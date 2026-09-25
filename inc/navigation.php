@@ -1,0 +1,432 @@
+<?php
+/**
+ * Navigation: builds one normalized tree (from a WP menu or automatically
+ * from product categories + pages) and renders desktop mega menus and the
+ * mobile drawer from it.
+ *
+ * Item shape: [ title, url, desc?, image?, quote?, children[] ]. A top item
+ * whose children themselves have children renders as a mega panel (columns);
+ * otherwise as a simple dropdown.
+ *
+ * @package Lumina
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Normalized navigation tree.
+ *
+ * @return array
+ */
+function lumina_nav_tree() {
+	static $tree = null;
+	if ( null !== $tree ) {
+		return $tree;
+	}
+	$locations = get_nav_menu_locations();
+	if ( 'menu' === lumina_opt( 'nav_source' ) && ! empty( $locations['primary'] ) ) {
+		$tree = lumina_nav_from_menu( (int) $locations['primary'] );
+	}
+	if ( empty( $tree ) ) {
+		$tree = get_transient( 'lumina_auto_nav' );
+		if ( false === $tree ) {
+			$tree = lumina_nav_auto();
+			set_transient( 'lumina_auto_nav', $tree, DAY_IN_SECONDS );
+		}
+	}
+	return $tree;
+}
+
+// Rebuild the smart menu when catalog structure changes.
+foreach ( array( 'created_product_cat', 'edited_product_cat', 'delete_product_cat', 'save_post_page', 'update_option_lumina_options' ) as $lumina_hook ) {
+	add_action(
+		$lumina_hook,
+		function () {
+			delete_transient( 'lumina_auto_nav' );
+		}
+	);
+}
+
+/**
+ * Tree from a WordPress menu.
+ *
+ * @param int $menu_id Menu.
+ * @return array
+ */
+function lumina_nav_from_menu( $menu_id ) {
+	$items = wp_get_nav_menu_items( $menu_id );
+	if ( ! $items ) {
+		return array();
+	}
+	$by_parent = array();
+	foreach ( $items as $item ) {
+		$by_parent[ (int) $item->menu_item_parent ][] = $item;
+	}
+	$build = function ( $parent ) use ( &$build, $by_parent ) {
+		$out = array();
+		foreach ( isset( $by_parent[ $parent ] ) ? $by_parent[ $parent ] : array() as $item ) {
+			$out[] = array(
+				'title'    => $item->title,
+				'url'      => $item->url,
+				'desc'     => $item->description,
+				'children' => $build( (int) $item->ID ),
+			);
+		}
+		return $out;
+	};
+	return $build( 0 );
+}
+
+/**
+ * Category term link helper.
+ *
+ * @param string $slug Slug.
+ * @return WP_Term|null
+ */
+function lumina_cat( $slug ) {
+	$t = get_term_by( 'slug', $slug, 'product_cat' );
+	return ( $t && ! is_wp_error( $t ) ) ? $t : null;
+}
+
+/**
+ * Children of a category as nav items.
+ *
+ * @param string $slug  Parent slug.
+ * @param int    $limit Limit.
+ * @return array
+ */
+function lumina_cat_children_items( $slug, $limit = 8 ) {
+	$parent = lumina_cat( $slug );
+	if ( ! $parent ) {
+		return array();
+	}
+	$terms = get_terms( array( 'taxonomy' => 'product_cat', 'parent' => $parent->term_id, 'hide_empty' => true, 'number' => $limit ) );
+	$terms = lumina_sort_tiers( (array) $terms );
+	$out   = array();
+	foreach ( (array) $terms as $t ) {
+		$out[] = array( 'title' => html_entity_decode( $t->name ), 'url' => get_term_link( $t ), 'children' => array() );
+	}
+	return $out;
+}
+
+/**
+ * Order price-level terms Value → Advanced → Premium → Luxury (others keep their order).
+ *
+ * @param WP_Term[] $terms Terms.
+ * @return WP_Term[]
+ */
+function lumina_sort_tiers( $terms ) {
+	$rank = array_flip( array( 'value', 'advanced', 'premium', 'luxury' ) );
+	usort(
+		$terms,
+		function ( $a, $b ) use ( $rank ) {
+			$ra = isset( $rank[ $a->slug ] ) ? $rank[ $a->slug ] : 99;
+			$rb = isset( $rank[ $b->slug ] ) ? $rank[ $b->slug ] : 99;
+			return $ra - $rb;
+		}
+	);
+	return $terms;
+}
+
+/**
+ * Find a page by title keyword.
+ *
+ * @param string $needle Keyword.
+ * @return WP_Post|null
+ */
+function lumina_find_page( $needle ) {
+	foreach ( get_pages( array( 'post_status' => 'publish' ) ) as $page ) {
+		if ( false !== stripos( $page->post_title, $needle ) ) {
+			return $page;
+		}
+	}
+	return null;
+}
+
+/**
+ * Smart navigation built from the store's categories and pages.
+ *
+ * @return array
+ */
+function lumina_nav_auto() {
+	$tree  = array();
+	$front = home_url( '/' );
+
+	// Hot tubs mega.
+	$tubs = lumina_cat( 'hot-tubs' );
+	if ( $tubs ) {
+		$cols = array();
+		$hs   = lumina_cat( 'hot-spring-spas' );
+		if ( $hs ) {
+			$cols[] = array(
+				'title'    => html_entity_decode( $hs->name ) . ' ' . __( 'Collections', 'lumina' ),
+				'url'      => get_term_link( $hs ),
+				'children' => array_merge( lumina_cat_children_items( 'hot-spring-spas' ), array( array( 'title' => __( 'View all models', 'lumina' ), 'url' => get_term_link( $hs ), 'children' => array(), 'more' => true ) ) ),
+			);
+		}
+		$val = lumina_cat_children_items( 'hot-tub-value' );
+		$fm  = lumina_cat( 'floor-models' );
+		if ( $fm ) {
+			$val[] = array( 'title' => __( 'Floor & showroom models', 'lumina' ), 'url' => get_term_link( $fm ), 'children' => array() );
+		}
+		if ( $val ) {
+			$cols[] = array( 'title' => __( 'Shop by price level', 'lumina' ), 'url' => '', 'children' => $val );
+		}
+		$help   = array(
+			array( 'title' => __( 'Hot tub finder quiz', 'lumina' ), 'url' => $front . '#finder', 'children' => array() ),
+			array( 'title' => __( 'Book a private wet test', 'lumina' ), 'url' => '#quote', 'quote' => __( 'Wet test', 'lumina' ), 'children' => array() ),
+			array( 'title' => __( 'Financing options', 'lumina' ), 'url' => $front . '#financing', 'children' => array() ),
+		);
+		$hs101  = get_category_by_slug( 'hot-tub-101' );
+		if ( $hs101 ) {
+			$help[] = array( 'title' => __( 'Hot Tub 101 guides', 'lumina' ), 'url' => get_category_link( $hs101 ), 'children' => array() );
+		}
+		$cols[] = array( 'title' => __( 'Buying help', 'lumina' ), 'url' => '', 'children' => $help );
+
+		$tree[] = array(
+			'title'    => __( 'Hot Tubs', 'lumina' ),
+			'url'      => get_term_link( $hs ? $hs : $tubs ),
+			'children' => $cols,
+			'feature'  => array(
+				'image' => lumina_opt( 'hero_image' ),
+				'title' => __( 'Feel it before you buy', 'lumina' ),
+				'text'  => __( 'Book a private 30-minute wet test at our showroom.', 'lumina' ),
+				'cta'   => __( 'Book a wet test', 'lumina' ),
+			),
+		);
+	}
+
+	// Saunas / cold plunge / swim spa interest pages.
+	foreach ( array( 'Swim Spa' => __( 'Swim Spas', 'lumina' ), 'Sauna' => __( 'Saunas', 'lumina' ), 'Plunge' => __( 'Cold Plunge', 'lumina' ) ) as $needle => $label ) {
+		$page = lumina_find_page( $needle );
+		if ( $page ) {
+			$tree[] = array( 'title' => $label, 'url' => get_permalink( $page ), 'children' => array() );
+		}
+	}
+
+	// Water care & accessories mega.
+	$store = array();
+	foreach ( array( 'spa-water-care', 'pool-water-care', 'hot-spring-spas-water-care', 'hot-spring-spas-accessories' ) as $slug ) {
+		$t = lumina_cat( $slug );
+		if ( ! $t ) {
+			continue;
+		}
+		$kids = lumina_cat_children_items( $slug, 6 );
+		if ( ! $kids ) {
+			// Grandchildren (e.g. Spa Water Care → SpaGuard → …) are flattened one level.
+			$sub = get_terms( array( 'taxonomy' => 'product_cat', 'parent' => $t->term_id, 'hide_empty' => false ) );
+			foreach ( (array) $sub as $s ) {
+				$kids[] = array( 'title' => html_entity_decode( $s->name ), 'url' => get_term_link( $s ), 'children' => array() );
+			}
+		}
+		$store[] = array( 'title' => html_entity_decode( $t->name ), 'url' => get_term_link( $t ), 'children' => $kids );
+	}
+	if ( $store ) {
+		$estore = get_page_by_path( 'e-store' );
+		$tree[] = array(
+			'title'    => __( 'Water Care & Shop', 'lumina' ),
+			'url'      => $estore ? get_permalink( $estore ) : get_permalink( wc_get_page_id( 'shop' ) ),
+			'children' => $store,
+			'feature'  => array(
+				'image' => 0,
+				'title' => __( 'Free in-store water testing', 'lumina' ),
+				'text'  => __( 'Bring a sample — we’ll tell you exactly what your spa needs.', 'lumina' ),
+				'cta'   => __( 'Shop water care', 'lumina' ),
+				'url'   => $estore ? get_permalink( $estore ) : get_permalink( wc_get_page_id( 'shop' ) ),
+			),
+		);
+	}
+
+	// Journal.
+	$blog = (int) get_option( 'page_for_posts' );
+	if ( $blog ) {
+		$tree[] = array( 'title' => __( 'Journal', 'lumina' ), 'url' => get_permalink( $blog ), 'children' => array() );
+	}
+
+	// Visit / contact.
+	$contact = get_page_by_path( 'contact' );
+	$tree[]  = array( 'title' => __( 'Visit Us', 'lumina' ), 'url' => $contact ? get_permalink( $contact ) : $front . '#showrooms', 'children' => array() );
+
+	return $tree;
+}
+
+/**
+ * Is a URL the current page?
+ *
+ * @param string $url URL.
+ * @return bool
+ */
+function lumina_is_current( $url ) {
+	if ( ! $url || '#' === $url[0] ) {
+		return false;
+	}
+	$current = trailingslashit( strtok( home_url( add_query_arg( array() ) ), '?' ) );
+	return trailingslashit( strtok( $url, '?' ) ) === $current;
+}
+
+/**
+ * Link attributes for a nav item ("#quote" opens the quote drawer).
+ *
+ * @param array $item Item.
+ * @return string
+ */
+function lumina_nav_href( $item ) {
+	if ( isset( $item['url'] ) && '#quote' === $item['url'] ) {
+		return 'href="#quote" data-quote data-source="menu"';
+	}
+	$url = isset( $item['url'] ) && $item['url'] ? $item['url'] : '#';
+	return 'href="' . esc_url( $url ) . '"' . ( lumina_is_current( $url ) ? ' aria-current="page"' : '' );
+}
+
+/**
+ * Desktop navigation.
+ *
+ * @param array  $items Items.
+ * @param string $tone  'dark' text on light header | 'light' text on transparent.
+ */
+function lumina_nav_desktop( $items, $tone = 'dark' ) {
+	if ( ! $items ) {
+		return;
+	}
+	echo '<ul class="lumina-nav flex items-center gap-1 xl:gap-2">';
+	foreach ( $items as $i => $item ) {
+		$has    = ! empty( $item['children'] );
+		$is_mega = $has && count( array_filter( $item['children'], function ( $c ) { return ! empty( $c['children'] ); } ) ) > 0;
+		$id     = 'nav-panel-' . sanitize_title( $item['title'] ) . '-' . $i;
+
+		// Mega panels span the header bar, so their <li> must not be the positioning context.
+		echo '<li class="' . ( $is_mega ? '' : 'relative' ) . '" data-nav-item>';
+		if ( $has ) {
+			echo '<button type="button" class="nav-link group" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '" data-nav-toggle>';
+			echo esc_html( $item['title'] ) . lumina_icon( 'chevron', 'h-4 w-4 transition-transform group-aria-expanded:rotate-180', 2 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '</button>';
+		} else {
+			echo '<a ' . lumina_nav_href( $item ) . ' class="nav-link">' . esc_html( $item['title'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+
+		if ( $is_mega ) {
+			lumina_mega_panel( $item, $id );
+		} elseif ( $has ) {
+			echo '<div id="' . esc_attr( $id ) . '" class="nav-panel nav-dropdown" hidden><ul class="py-2">';
+			foreach ( $item['children'] as $child ) {
+				echo '<li><a ' . lumina_nav_href( $child ) . ' class="block rounded-btn px-4 py-2.5 text-[15px] text-ink/80 hover:bg-surface hover:text-primary">' . esc_html( $child['title'] ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			if ( ! empty( $item['url'] ) && '#' !== $item['url'] ) {
+				echo '<li class="mt-1 border-t border-ink/10 pt-1"><a href="' . esc_url( $item['url'] ) . '" class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-primary">' . esc_html__( 'View all', 'lumina' ) . lumina_icon( 'arrow', 'h-4 w-4' ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			echo '</ul></div>';
+		}
+		echo '</li>';
+	}
+	echo '</ul>';
+}
+
+/**
+ * Mega panel for an item with column children.
+ *
+ * @param array  $item Item.
+ * @param string $id   Panel id.
+ */
+function lumina_mega_panel( $item, $id ) {
+	$feature = isset( $item['feature'] ) ? $item['feature'] : null;
+	echo '<div id="' . esc_attr( $id ) . '" class="nav-panel nav-mega" hidden>';
+	echo '<div class="container-x grid gap-10 py-10 ' . ( $feature ? 'lg:grid-cols-[1fr_320px]' : '' ) . '">';
+	echo '<div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-' . esc_attr( min( 4, max( 2, count( $item['children'] ) ) ) ) . '">';
+	foreach ( $item['children'] as $col ) {
+		echo '<div>';
+		if ( ! empty( $col['url'] ) && '#' !== $col['url'] ) {
+			echo '<a href="' . esc_url( $col['url'] ) . '" class="eyebrow text-primary hover:text-accent">' . esc_html( $col['title'] ) . '</a>';
+		} else {
+			echo '<p class="eyebrow text-primary">' . esc_html( $col['title'] ) . '</p>';
+		}
+		echo '<ul class="mt-4 space-y-1">';
+		foreach ( (array) $col['children'] as $link ) {
+			$more = ! empty( $link['more'] );
+			echo '<li><a ' . lumina_nav_href( $link ) . ' class="group/l flex items-center justify-between gap-3 rounded-btn py-2 pr-2 text-[15px] ' . ( $more ? 'font-semibold text-primary' : 'text-ink/80 hover:text-ink' ) . '"><span class="link-underline">' . esc_html( $link['title'] ) . '</span>' . lumina_icon( 'arrow', 'h-4 w-4 -translate-x-1 opacity-0 transition group-hover/l:translate-x-0 group-hover/l:opacity-100' ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		echo '</ul></div>';
+	}
+	echo '</div>';
+
+	if ( $feature ) {
+		$img = ! empty( $feature['image'] ) ? (int) $feature['image'] : 0;
+		echo '<div class="relative isolate flex min-h-[260px] flex-col justify-end overflow-hidden rounded-card bg-ink p-6 text-white">';
+		if ( $img ) {
+			echo lumina_img( $img, 'lumina-card', array( 'class' => 'absolute inset-0 -z-10 h-full w-full object-cover opacity-70', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		} else {
+			echo '<div class="absolute inset-0 -z-10 bg-gradient-to-br from-primary to-ink"></div>';
+		}
+		echo '<div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/40 to-transparent"></div>';
+		echo '<p class="font-display text-2xl leading-tight">' . esc_html( $feature['title'] ) . '</p>';
+		echo '<p class="mt-2 text-sm text-white/75">' . esc_html( $feature['text'] ) . '</p>';
+		if ( ! empty( $feature['url'] ) ) {
+			echo '<a href="' . esc_url( $feature['url'] ) . '" class="btn btn-accent btn-sm mt-5 self-start">' . esc_html( $feature['cta'] ) . '</a>';
+		} else {
+			echo lumina_quote_button( $feature['cta'], 'btn btn-accent btn-sm mt-5 self-start', array( 'source' => 'mega-menu', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		echo '</div>';
+	}
+	echo '</div></div>';
+}
+
+/**
+ * Mobile drawer navigation (accordion).
+ *
+ * @param array $items Items.
+ */
+function lumina_nav_mobile( $items ) {
+	echo '<ul class="divide-y divide-ink/10">';
+	foreach ( $items as $i => $item ) {
+		$has = ! empty( $item['children'] );
+		echo '<li>';
+		if ( ! $has ) {
+			echo '<a ' . lumina_nav_href( $item ) . ' class="flex items-center justify-between py-4 font-display text-xl text-ink">' . esc_html( $item['title'] ) . lumina_icon( 'arrow', 'h-5 w-5 text-ink/30' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		} else {
+			$id = 'm-panel-' . $i;
+			echo '<button type="button" class="group flex w-full items-center justify-between py-4 text-left font-display text-xl text-ink" aria-expanded="false" aria-controls="' . esc_attr( $id ) . '" data-accordion>' . esc_html( $item['title'] ) . lumina_icon( 'chevron', 'h-5 w-5 text-ink/40 transition-transform group-aria-expanded:rotate-180' ) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<div id="' . esc_attr( $id ) . '" class="pb-4" hidden>';
+			foreach ( $item['children'] as $child ) {
+				if ( ! empty( $child['children'] ) ) {
+					echo '<p class="eyebrow mt-3 text-primary">' . esc_html( $child['title'] ) . '</p><ul class="mt-1 grid grid-cols-2 gap-x-4">';
+					foreach ( $child['children'] as $link ) {
+						echo '<li><a ' . lumina_nav_href( $link ) . ' class="block py-2 text-[15px] text-ink/75">' . esc_html( $link['title'] ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					}
+					echo '</ul>';
+				} else {
+					echo '<a ' . lumina_nav_href( $child ) . ' class="block py-2 text-[15px] text-ink/75">' . esc_html( $child['title'] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				}
+			}
+			if ( ! empty( $item['url'] ) && '#' !== $item['url'] ) {
+				echo '<a href="' . esc_url( $item['url'] ) . '" class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">' . esc_html__( 'View all', 'lumina' ) . ' ' . esc_html( $item['title'] ) . lumina_icon( 'arrow', 'h-4 w-4' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			}
+			echo '</div>';
+		}
+		echo '</li>';
+	}
+	echo '</ul>';
+}
+
+/**
+ * Simple list of links from a menu location (footer / top bar).
+ *
+ * @param string $location Location.
+ * @param string $class    Link class.
+ * @param array  $fallback Fallback items [title => url].
+ */
+function lumina_menu_links( $location, $class, $fallback = array() ) {
+	$locations = get_nav_menu_locations();
+	$links     = array();
+	if ( ! empty( $locations[ $location ] ) ) {
+		foreach ( (array) wp_get_nav_menu_items( $locations[ $location ] ) as $item ) {
+			if ( ! $item->menu_item_parent && '#' !== $item->url ) {
+				$links[ $item->title ] = $item->url;
+			}
+		}
+	}
+	if ( ! $links ) {
+		$links = $fallback;
+	}
+	foreach ( $links as $title => $url ) {
+		echo '<li><a href="' . esc_url( $url ) . '" class="' . esc_attr( $class ) . '">' . esc_html( $title ) . '</a></li>';
+	}
+}

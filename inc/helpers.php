@@ -1,0 +1,404 @@
+<?php
+/**
+ * Template helpers.
+ *
+ * @package Lumina
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Print the site logo (keeps the site's existing logo).
+ *
+ * @param string $variant 'default' | 'light' (for dark / transparent backgrounds).
+ * @param string $class   Extra classes on the <img>.
+ */
+function lumina_logo( $variant = 'default', $class = '' ) {
+	$id = (int) lumina_opt( 'logo_id' );
+	if ( 'light' === $variant && (int) lumina_opt( 'logo_light_id' ) ) {
+		$id = (int) lumina_opt( 'logo_light_id' );
+	}
+	echo '<a href="' . esc_url( home_url( '/' ) ) . '" class="lumina-logo inline-flex items-center shrink-0" rel="home" aria-label="' . esc_attr( get_bloginfo( 'name' ) ) . ' — ' . esc_attr__( 'Home', 'lumina' ) . '">';
+	if ( $id && wp_attachment_is_image( $id ) ) {
+		$light_id     = (int) lumina_opt( 'logo_light_id' );
+		$needs_invert = ( 'light' === $variant && ! $light_id );
+		// In dark mode the regular logo swaps for the dark-background logo, or is shown in white.
+		$mode_class = 'light' === $variant ? '' : ( $light_id ? 'lumina-logo__img--has-dark ' : 'lumina-logo__img--auto ' );
+		$attr       = array(
+			'alt'           => get_bloginfo( 'name' ),
+			'loading'       => 'eager',
+			'fetchpriority' => 'high',
+			'decoding'      => 'async',
+		);
+		echo wp_get_attachment_image( $id, 'medium', false, array_merge( $attr, array( 'class' => trim( 'lumina-logo__img object-contain ' . $mode_class . ( $needs_invert ? 'lumina-logo-invert ' : '' ) . $class ) ) ) );
+		if ( 'light' !== $variant && $light_id ) {
+			echo wp_get_attachment_image( $light_id, 'medium', false, array_merge( $attr, array( 'class' => trim( 'lumina-logo__img lumina-logo__img--dark object-contain ' . $class ), 'fetchpriority' => 'low' ) ) );
+		}
+	} else {
+		echo '<span class="font-display text-2xl font-semibold tracking-tight">' . esc_html( get_bloginfo( 'name' ) ) . '</span>';
+	}
+	echo '</a>';
+}
+
+/**
+ * Digits-only phone for tel: links.
+ *
+ * @param string $phone Phone.
+ * @return string
+ */
+function lumina_tel( $phone = null ) {
+	$phone = null === $phone ? lumina_opt( 'phone' ) : $phone;
+	return 'tel:' . preg_replace( '/[^0-9+]/', '', (string) $phone );
+}
+
+/**
+ * Directions URL for the main showroom.
+ *
+ * @return string
+ */
+function lumina_map_url() {
+	$url = lumina_opt( 'map_url' );
+	if ( $url ) {
+		return $url;
+	}
+	$addr = trim( lumina_opt( 'address_line1' ) . ' ' . lumina_opt( 'address_line2' ) );
+	return $addr ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $addr ) : '#';
+}
+
+/**
+ * Showroom locations (from the site's saved locations).
+ *
+ * @return array
+ */
+function lumina_locations() {
+	$out = array();
+	foreach ( (array) lumina_legacy( 'locations', array() ) as $loc ) {
+		if ( empty( $loc['name'] ) ) {
+			continue;
+		}
+		$addr  = trim( ( isset( $loc['street'] ) ? $loc['street'] : '' ) );
+		$city  = trim( implode( ' ', array_filter( array( isset( $loc['city'] ) ? $loc['city'] . ',' : '', isset( $loc['state'] ) ? $loc['state'] : '', isset( $loc['zip'] ) ? $loc['zip'] : '' ) ) ), ', ' );
+		$out[] = array(
+			'name'  => $loc['name'],
+			'line1' => $addr,
+			'line2' => $city,
+			'phone' => isset( $loc['phone'] ) ? $loc['phone'] : '',
+			'map'   => ( ! empty( $loc['map_url'] ) && false !== stripos( $loc['map_url'], 'map' ) ) ? $loc['map_url'] :'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $addr . ' ' . $city ),
+		);
+	}
+	if ( ! $out && lumina_opt( 'address_line1' ) ) {
+		$out[] = array(
+			'name'  => __( 'Showroom', 'lumina' ),
+			'line1' => lumina_opt( 'address_line1' ),
+			'line2' => lumina_opt( 'address_line2' ),
+			'phone' => lumina_opt( 'phone' ),
+			'map'   => lumina_map_url(),
+		);
+	}
+	return $out;
+}
+
+/**
+ * Active social profiles.
+ *
+ * @return array network => url
+ */
+function lumina_socials() {
+	$out = array();
+	foreach ( array( 'facebook', 'instagram', 'youtube', 'pinterest', 'google' ) as $n ) {
+		$url = lumina_opt( 'social_' . $n );
+		if ( $url ) {
+			$out[ $n ] = $url;
+		}
+	}
+	return $out;
+}
+
+/**
+ * Lead interest options.
+ *
+ * @return string[]
+ */
+function lumina_interests() {
+	return array_values( array_filter( array_map( 'trim', explode( "\n", (string) lumina_opt( 'lead_interests' ) ) ) ) );
+}
+
+/**
+ * Render the lead form (native or Gravity Forms).
+ *
+ * @param array $args {
+ *   @type string $source   Where the form lives (hero, drawer, footer, exit, product, landing…).
+ *   @type string $product  Product name to attach.
+ *   @type string $button   Submit label.
+ *   @type string $theme    'light' | 'dark'.
+ *   @type bool   $compact  Fewer fields.
+ *   @type string $gravity  Override Gravity Forms shortcode.
+ * }
+ */
+function lumina_lead_form( $args = array() ) {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'source'  => 'site',
+			'product' => '',
+			'button'  => lumina_opt( 'quote_label' ),
+			'theme'   => 'light',
+			'compact' => false,
+			'gravity' => '',
+			'interest' => '',
+		)
+	);
+
+	$shortcode = $args['gravity'] ? $args['gravity'] : lumina_opt( 'gravity_shortcode' );
+	if ( $args['gravity'] || ( 'gravity' === lumina_opt( 'lead_form_mode' ) && $shortcode && shortcode_exists( 'gravityform' ) ) ) {
+		echo '<div class="lumina-gf">' . do_shortcode( $shortcode ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		return;
+	}
+
+	get_template_part( 'template-parts/lead/form', null, $args );
+}
+
+/**
+ * Button markup for opening the quote drawer.
+ *
+ * @param string $label   Label.
+ * @param string $classes Classes.
+ * @param array  $data    Prefill (product, interest, source).
+ * @return string
+ */
+function lumina_quote_button( $label = '', $classes = 'btn btn-accent', $data = array() ) {
+	$label = $label ? $label : lumina_opt( 'quote_label' );
+	$attrs = '';
+	foreach ( $data as $k => $v ) {
+		$attrs .= ' data-' . esc_attr( $k ) . '="' . esc_attr( $v ) . '"';
+	}
+	return '<button type="button" class="' . esc_attr( $classes ) . '" data-quote' . $attrs . '>' . esc_html( $label ) . '</button>';
+}
+
+/**
+ * Responsive attachment image or empty string.
+ *
+ * @param int    $id    Attachment ID.
+ * @param string $size  Size.
+ * @param array  $attr  Attributes.
+ * @return string
+ */
+function lumina_img( $id, $size = 'large', $attr = array() ) {
+	if ( ! $id ) {
+		return '';
+	}
+	$attr = wp_parse_args( $attr, array( 'loading' => 'lazy', 'decoding' => 'async' ) );
+	return wp_get_attachment_image( $id, $size, false, $attr );
+}
+
+/**
+ * Hero / background media: video when configured, otherwise image.
+ *
+ * @param string $class Classes for the media element.
+ */
+function lumina_hero_media( $class = 'absolute inset-0 h-full w-full object-cover' ) {
+	$type  = lumina_opt( 'hero_media_type' );
+	$video = (int) lumina_opt( 'hero_video' );
+	$image = (int) lumina_opt( 'hero_image' );
+	if ( 'video' === $type && $video ) {
+		$poster = $image ? wp_get_attachment_image_url( $image, 'full' ) : '';
+		printf(
+			'<video class="%1$s" autoplay muted loop playsinline preload="metadata" poster="%2$s" aria-hidden="true"><source src="%3$s" type="%4$s"></video>',
+			esc_attr( $class ),
+			esc_url( $poster ),
+			esc_url( wp_get_attachment_url( $video ) ),
+			esc_attr( get_post_mime_type( $video ) )
+		);
+		return;
+	}
+	if ( $image ) {
+		echo wp_get_attachment_image( $image, 'full', false, array( 'class' => $class, 'loading' => 'eager', 'fetchpriority' => 'high', 'alt' => '' ) );
+	}
+}
+
+/**
+ * Hot tub products for showcase sections.
+ *
+ * @param int    $limit Limit.
+ * @param string $cat   Category slug.
+ * @return WC_Product[]
+ */
+function lumina_hot_tubs( $limit = 8, $cat = 'hot-spring-spas' ) {
+	if ( ! function_exists( 'wc_get_products' ) ) {
+		return array();
+	}
+	$key = 'lumina_tubs_' . md5( $limit . $cat );
+	$ids = get_transient( $key );
+	if ( false === $ids ) {
+		$ids = wc_get_products(
+			array(
+				'limit'    => $limit,
+				'status'   => 'publish',
+				'category' => array( $cat ),
+				'orderby'  => 'menu_order',
+				'order'    => 'ASC',
+				'return'   => 'ids',
+			)
+		);
+		set_transient( $key, $ids, HOUR_IN_SECONDS );
+	}
+	return array_filter( array_map( 'wc_get_product', (array) $ids ) );
+}
+
+/**
+ * Representative image for a product category (its own thumbnail, else first
+ * product image).
+ *
+ * @param WP_Term $term Term.
+ * @return int Attachment ID.
+ */
+function lumina_term_image( $term ) {
+	$thumb = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
+	if ( $thumb ) {
+		return $thumb;
+	}
+	$ids = get_posts(
+		array(
+			'post_type'      => 'product',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'meta_key'       => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'tax_query'      => array( array( 'taxonomy' => 'product_cat', 'terms' => $term->term_id ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+		)
+	);
+	return $ids ? (int) get_post_thumbnail_id( $ids[0] ) : 0;
+}
+
+/**
+ * Collection / tier labels for a hot tub.
+ *
+ * @param int $product_id Product.
+ * @return array{collection:string,tier:string}
+ */
+function lumina_tub_meta( $product_id ) {
+	$out   = array( 'collection' => '', 'tier' => '' );
+	$terms = get_the_terms( $product_id, 'product_cat' );
+	if ( ! $terms || is_wp_error( $terms ) ) {
+		return $out;
+	}
+	foreach ( $terms as $t ) {
+		if ( false !== strpos( $t->slug, '-collection' ) ) {
+			$out['collection'] = html_entity_decode( $t->name );
+		}
+		if ( in_array( $t->slug, array( 'value', 'advanced', 'premium', 'luxury' ), true ) ) {
+			$out['tier'] = $t->name;
+		}
+	}
+	return $out;
+}
+
+/**
+ * Structured specs saved by the product specs meta box.
+ *
+ * @param int $product_id Product.
+ * @return array[] label/value rows.
+ */
+function lumina_product_specs( $product_id ) {
+	$rows = get_post_meta( $product_id, '_dsn_product_specs', true );
+	return is_array( $rows ) ? array_filter(
+		$rows,
+		function ( $r ) {
+			return ! empty( $r['label'] ) && ! empty( $r['value'] );
+		}
+	) : array();
+}
+
+/**
+ * Whether the product is sold by quote (no price) rather than online.
+ *
+ * @param WC_Product $product Product.
+ * @return bool
+ */
+function lumina_is_quote_product( $product ) {
+	return (bool) lumina_opt( 'quote_unpriced' ) && $product && '' === (string) $product->get_price();
+}
+
+/**
+ * Monthly payment estimate.
+ *
+ * @param float $price Price.
+ * @return float
+ */
+function lumina_monthly( $price ) {
+	$apr    = (float) lumina_opt( 'financing_apr' );
+	$months = max( 1, (int) lumina_opt( 'financing_months' ) );
+	$r      = $apr / 100 / 12;
+	return $r > 0 ? $price * $r / ( 1 - pow( 1 + $r, -$months ) ) : $price / $months;
+}
+
+/**
+ * Section heading block.
+ *
+ * @param string $eyebrow Eyebrow.
+ * @param string $title   Title.
+ * @param string $text    Intro.
+ * @param string $align   'center' | 'left'.
+ * @param bool   $dark    Dark background.
+ */
+function lumina_section_heading( $eyebrow, $title, $text = '', $align = 'center', $dark = false ) {
+	$wrap = 'center' === $align ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl';
+	echo '<div class="' . esc_attr( $wrap ) . ' reveal">';
+	if ( $eyebrow ) {
+		echo '<p class="eyebrow ' . ( $dark ? 'text-accent' : 'text-primary' ) . '">' . esc_html( $eyebrow ) . '</p>';
+	}
+	echo '<h2 class="mt-3 font-display text-3xl leading-tight tracking-tight sm:text-4xl lg:text-5xl ' . ( $dark ? 'text-white' : 'text-ink' ) . '">' . esc_html( $title ) . '</h2>';
+	if ( $text ) {
+		echo '<p class="mt-4 text-lg leading-relaxed ' . ( $dark ? 'text-white/70' : 'text-ink/65' ) . '">' . esc_html( $text ) . '</p>';
+	}
+	echo '</div>';
+}
+
+/**
+ * Enabled homepage sections in saved order.
+ *
+ * @return string[]
+ */
+function lumina_home_order() {
+	$all      = array_keys( lumina_home_sections() );
+	$order    = array_filter( array_map( 'trim', explode( ',', (string) lumina_opt( 'home_order' ) ) ) );
+	$order    = array_values( array_unique( array_merge( array_intersect( $order, $all ), $all ) ) );
+	$disabled = (array) lumina_opt( 'home_disabled' );
+	return array_values( array_diff( $order, $disabled ) );
+}
+
+/**
+ * Current page is using the transparent overlay header.
+ *
+ * @return bool
+ */
+function lumina_header_is_overlay() {
+	return 'overlay' === lumina_opt( 'header_layout' ) && is_front_page() && in_array( lumina_opt( 'hero_layout' ), array( 'cinematic', 'split' ), true );
+}
+
+/**
+ * Link for a hero tile. Links pointing outside this site (e.g. left over
+ * from a staging copy) are replaced by the best on-site match for the title.
+ *
+ * @param array $slide Slide (title, link).
+ * @return string
+ */
+function lumina_slide_link( $slide ) {
+	$link = isset( $slide['link'] ) ? (string) $slide['link'] : '';
+	if ( $link && ( 0 === strpos( $link, home_url() ) || 0 === strpos( $link, '/' ) || 0 === strpos( $link, '#' ) ) ) {
+		return $link;
+	}
+	$title = strtolower( isset( $slide['title'] ) ? $slide['title'] : '' );
+	if ( false !== strpos( $title, 'sauna' ) && function_exists( 'lumina_find_page' ) && lumina_find_page( 'Sauna' ) ) {
+		return get_permalink( lumina_find_page( 'Sauna' ) );
+	}
+	foreach ( array( 'swim' => 'Swim', 'plunge' => 'Plunge' ) as $needle => $page ) {
+		if ( false !== strpos( $title, $needle ) && lumina_find_page( $page ) ) {
+			return get_permalink( lumina_find_page( $page ) );
+		}
+	}
+	$cat = function_exists( 'lumina_cat' ) ? lumina_cat( 'hot-spring-spas' ) : null;
+	if ( $cat ) {
+		return get_term_link( $cat );
+	}
+	return function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
+}

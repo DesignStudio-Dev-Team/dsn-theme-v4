@@ -1,0 +1,19 @@
+/*
+Theme Name: DSN Lumina
+Theme URI: http://localhost/v4-theme-enhanced/
+Author: DesignStudio
+Author URI: https://designstudio.com
+Description: A high-end, conversion-first WooCommerce theme for hot tub, swim spa and sauna dealers. Multiple header, hero, card, shop, product and footer layouts; four design palettes; built-in lead capture (quote drawer, hot tub finder quiz, exit-intent offer, sticky mobile CTA) with a Leads inbox, email alerts and CRM webhook. Tailwind CSS front end with zero jQuery in the theme.
+Version: 1.0.0
+Requires at least: 6.4
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: lumina
+Tags: e-commerce, custom-logo, custom-menu, featured-images, full-width-template, theme-options, translation-ready
+WC requires at least: 8.0
+WC tested up to: 11.0
+*/
+
+/* All front-end styles live in assets/css/app.css (compiled by Tailwind from assets/src/app.css). */
