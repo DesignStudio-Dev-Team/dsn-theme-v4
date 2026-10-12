@@ -16,20 +16,20 @@ defined( 'ABSPATH' ) || exit;
  */
 function dns_v4_lead_fields() {
 	return array(
-		'name'     => __( 'Name', 'dns-v4' ),
-		'email'    => __( 'Email', 'dns-v4' ),
-		'phone'    => __( 'Phone', 'dns-v4' ),
-		'zip'      => __( 'ZIP', 'dns-v4' ),
-		'interest' => __( 'Interest', 'dns-v4' ),
-		'product'  => __( 'Product', 'dns-v4' ),
-		'timeline' => __( 'Timeline', 'dns-v4' ),
-		'message'  => __( 'Message', 'dns-v4' ),
-		'quiz'     => __( 'Quiz answers', 'dns-v4' ),
-		'source'   => __( 'Form', 'dns-v4' ),
-		'language' => __( 'Language', 'dns-v4' ),
-		'page'     => __( 'Page', 'dns-v4' ),
-		'utm'      => __( 'Campaign', 'dns-v4' ),
-		'referrer' => __( 'Referrer', 'dns-v4' ),
+		'name'     => __( 'Name', 'dns-theme-v4' ),
+		'email'    => __( 'Email', 'dns-theme-v4' ),
+		'phone'    => __( 'Phone', 'dns-theme-v4' ),
+		'zip'      => __( 'ZIP', 'dns-theme-v4' ),
+		'interest' => __( 'Interest', 'dns-theme-v4' ),
+		'product'  => __( 'Product', 'dns-theme-v4' ),
+		'timeline' => __( 'Timeline', 'dns-theme-v4' ),
+		'message'  => __( 'Message', 'dns-theme-v4' ),
+		'quiz'     => __( 'Quiz answers', 'dns-theme-v4' ),
+		'source'   => __( 'Form', 'dns-theme-v4' ),
+		'language' => __( 'Language', 'dns-theme-v4' ),
+		'page'     => __( 'Page', 'dns-theme-v4' ),
+		'utm'      => __( 'Campaign', 'dns-theme-v4' ),
+		'referrer' => __( 'Referrer', 'dns-theme-v4' ),
 	);
 }
 
@@ -40,12 +40,12 @@ add_action(
 			'dns_v4_lead',
 			array(
 				'labels'          => array(
-					'name'          => __( 'Leads', 'dns-v4' ),
-					'singular_name' => __( 'Lead', 'dns-v4' ),
-					'all_items'     => __( 'All Leads', 'dns-v4' ),
-					'edit_item'     => __( 'Lead details', 'dns-v4' ),
-					'search_items'  => __( 'Search leads', 'dns-v4' ),
-					'not_found'     => __( 'No leads yet — they’ll appear here as soon as visitors request a quote.', 'dns-v4' ),
+					'name'          => __( 'Leads', 'dns-theme-v4' ),
+					'singular_name' => __( 'Lead', 'dns-theme-v4' ),
+					'all_items'     => __( 'All Leads', 'dns-theme-v4' ),
+					'edit_item'     => __( 'Lead details', 'dns-theme-v4' ),
+					'search_items'  => __( 'Search leads', 'dns-theme-v4' ),
+					'not_found'     => __( 'No leads yet — they’ll appear here as soon as visitors request a quote.', 'dns-theme-v4' ),
 				),
 				'public'          => false,
 				'show_ui'         => true,
@@ -73,7 +73,7 @@ function dns_v4_save_lead( $data ) {
 		array(
 			'post_type'   => 'dns_v4_lead',
 			'post_status' => 'publish',
-			'post_title'  => $title ? $title : __( 'New lead', 'dns-v4' ),
+			'post_title'  => $title ? $title : __( 'New lead', 'dns-theme-v4' ),
 		),
 		true
 	);
@@ -178,8 +178,8 @@ function dns_v4_send_lead_email( $to, $id, $data ) {
 			$rows .= '<tr><td style="padding:6px 12px;color:#667;vertical-align:top">' . esc_html( $label ) . '</td><td style="padding:6px 12px;color:#111">' . nl2br( esc_html( $data[ $k ] ) ) . '</td></tr>';
 		}
 	}
-	$subject = sprintf( /* translators: 1: site, 2: lead title */ __( '[%1$s] New lead: %2$s', 'dns-v4' ), get_bloginfo( 'name' ), get_the_title( $id ) );
-	$body    = '<div style="font-family:system-ui,sans-serif"><h2 style="margin:0 0 12px">' . esc_html__( 'New website lead', 'dns-v4' ) . '</h2><table style="border-collapse:collapse">' . $rows . '</table><p><a href="' . esc_url( admin_url( 'post.php?post=' . $id . '&action=edit' ) ) . '">' . esc_html__( 'Open in Leads inbox', 'dns-v4' ) . '</a></p></div>';
+	$subject = sprintf( /* translators: 1: site, 2: lead title */ __( '[%1$s] New lead: %2$s', 'dns-theme-v4' ), get_bloginfo( 'name' ), get_the_title( $id ) );
+	$body    = '<div style="font-family:system-ui,sans-serif"><h2 style="margin:0 0 12px">' . esc_html__( 'New website lead', 'dns-theme-v4' ) . '</h2><table style="border-collapse:collapse">' . $rows . '</table><p><a href="' . esc_url( admin_url( 'post.php?post=' . $id . '&action=edit' ) ) . '">' . esc_html__( 'Open in Leads inbox', 'dns-theme-v4' ) . '</a></p></div>';
 	$headers = array( 'Content-Type: text/html; charset=UTF-8' );
 	if ( ! empty( $data['email'] ) ) {
 		$headers[] = 'Reply-To: ' . $data['name'] . ' <' . $data['email'] . '>';
@@ -198,11 +198,11 @@ function dns_v4_send_lead_email( $to, $id, $data ) {
  */
 function dns_v4_lead_statuses() {
 	return array(
-		'new'       => __( 'New', 'dns-v4' ),
-		'contacted' => __( 'Contacted', 'dns-v4' ),
-		'quoted'    => __( 'Quoted', 'dns-v4' ),
-		'won'       => __( 'Won', 'dns-v4' ),
-		'lost'      => __( 'Lost', 'dns-v4' ),
+		'new'       => __( 'New', 'dns-theme-v4' ),
+		'contacted' => __( 'Contacted', 'dns-theme-v4' ),
+		'quoted'    => __( 'Quoted', 'dns-theme-v4' ),
+		'won'       => __( 'Won', 'dns-theme-v4' ),
+		'lost'      => __( 'Lost', 'dns-theme-v4' ),
 	);
 }
 
@@ -211,12 +211,12 @@ add_filter(
 	function () {
 		return array(
 			'cb'       => '<input type="checkbox" />',
-			'title'    => __( 'Lead', 'dns-v4' ),
-			'status'   => __( 'Status', 'dns-v4' ),
-			'contact'  => __( 'Contact', 'dns-v4' ),
-			'interest' => __( 'Interest', 'dns-v4' ),
-			'source'   => __( 'Form / Campaign', 'dns-v4' ),
-			'date'     => __( 'Received', 'dns-v4' ),
+			'title'    => __( 'Lead', 'dns-theme-v4' ),
+			'status'   => __( 'Status', 'dns-theme-v4' ),
+			'contact'  => __( 'Contact', 'dns-theme-v4' ),
+			'interest' => __( 'Interest', 'dns-theme-v4' ),
+			'source'   => __( 'Form / Campaign', 'dns-theme-v4' ),
+			'date'     => __( 'Received', 'dns-theme-v4' ),
 		);
 	}
 );
@@ -270,11 +270,11 @@ add_action(
 	function () {
 		add_meta_box(
 			'dns_v4_lead_details',
-			__( 'Lead details', 'dns-v4' ),
+			__( 'Lead details', 'dns-theme-v4' ),
 			function ( $post ) {
 				wp_nonce_field( 'dns_v4_lead_status', 'dns_v4_lead_nonce' );
 				$status = get_post_meta( $post->ID, '_lead_status', true );
-				echo '<p><label><strong>' . esc_html__( 'Status', 'dns-v4' ) . '</strong><br><select name="dns_v4_lead_status">';
+				echo '<p><label><strong>' . esc_html__( 'Status', 'dns-theme-v4' ) . '</strong><br><select name="dns_v4_lead_status">';
 				foreach ( dns_v4_lead_statuses() as $k => $l ) {
 					echo '<option value="' . esc_attr( $k ) . '"' . selected( $status, $k, false ) . '>' . esc_html( $l ) . '</option>';
 				}
@@ -327,12 +327,12 @@ add_action(
 			return;
 		}
 		$current = isset( $_GET['lead_status'] ) ? sanitize_key( $_GET['lead_status'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		echo '<select name="lead_status"><option value="">' . esc_html__( 'All statuses', 'dns-v4' ) . '</option>';
+		echo '<select name="lead_status"><option value="">' . esc_html__( 'All statuses', 'dns-theme-v4' ) . '</option>';
 		foreach ( dns_v4_lead_statuses() as $k => $l ) {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $current, $k, false ) . '>' . esc_html( $l ) . '</option>';
 		}
 		echo '</select>';
-		echo '<a class="button" style="margin-left:6px" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=dns_v4_export_leads' ), 'dns_v4_export' ) ) . '">' . esc_html__( 'Export CSV', 'dns-v4' ) . '</a>';
+		echo '<a class="button" style="margin-left:6px" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=dns_v4_export_leads' ), 'dns_v4_export' ) ) . '">' . esc_html__( 'Export CSV', 'dns-theme-v4' ) . '</a>';
 	}
 );
 
@@ -350,14 +350,14 @@ add_action(
 	'admin_post_dns_v4_export_leads',
 	function () {
 		if ( ! current_user_can( 'edit_posts' ) || ! check_admin_referer( 'dns_v4_export' ) ) {
-			wp_die( esc_html__( 'Not allowed.', 'dns-v4' ) );
+			wp_die( esc_html__( 'Not allowed.', 'dns-theme-v4' ) );
 		}
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename=leads-' . gmdate( 'Y-m-d' ) . '.csv' );
 		$out    = fopen( 'php://output', 'w' );
 		$fields = dns_v4_lead_fields();
-		fputcsv( $out, array_merge( array( __( 'Date', 'dns-v4' ), __( 'Status', 'dns-v4' ) ), array_values( $fields ) ) );
+		fputcsv( $out, array_merge( array( __( 'Date', 'dns-theme-v4' ), __( 'Status', 'dns-theme-v4' ) ), array_values( $fields ) ) );
 		$ids = get_posts( array( 'post_type' => 'dns_v4_lead', 'posts_per_page' => -1, 'fields' => 'ids' ) );
 		foreach ( $ids as $id ) {
 			$row = array( get_the_date( 'Y-m-d H:i', $id ), get_post_meta( $id, '_lead_status', true ) );
@@ -403,22 +403,22 @@ add_action(
 	function () {
 		wp_add_dashboard_widget(
 			'dns_v4_leads_widget',
-			__( 'Website leads', 'dns-v4' ),
+			__( 'Website leads', 'dns-theme-v4' ),
 			function () {
 				$count = function ( $days ) {
 					$q = new WP_Query( array( 'post_type' => 'dns_v4_lead', 'posts_per_page' => 1, 'fields' => 'ids', 'date_query' => array( array( 'after' => $days . ' days ago' ) ) ) );
 					return (int) $q->found_posts;
 				};
-				echo '<p style="display:flex;gap:24px;font-size:14px"><span><strong style="font-size:24px;display:block">' . esc_html( $count( 7 ) ) . '</strong>' . esc_html__( 'last 7 days', 'dns-v4' ) . '</span><span><strong style="font-size:24px;display:block">' . esc_html( $count( 30 ) ) . '</strong>' . esc_html__( 'last 30 days', 'dns-v4' ) . '</span></p>';
+				echo '<p style="display:flex;gap:24px;font-size:14px"><span><strong style="font-size:24px;display:block">' . esc_html( $count( 7 ) ) . '</strong>' . esc_html__( 'last 7 days', 'dns-theme-v4' ) . '</span><span><strong style="font-size:24px;display:block">' . esc_html( $count( 30 ) ) . '</strong>' . esc_html__( 'last 30 days', 'dns-theme-v4' ) . '</span></p>';
 				$recent = get_posts( array( 'post_type' => 'dns_v4_lead', 'posts_per_page' => 5 ) );
 				if ( $recent ) {
 					echo '<ul>';
 					foreach ( $recent as $p ) {
-						echo '<li><a href="' . esc_url( get_edit_post_link( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a> <span style="color:#888">' . esc_html( sprintf( /* translators: %s: time span, e.g. "2 hours" */ __( '%s ago', 'dns-v4' ), human_time_diff( get_post_time( 'U', true, $p ) ) ) ) . '</span></li>';
+						echo '<li><a href="' . esc_url( get_edit_post_link( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a> <span style="color:#888">' . esc_html( sprintf( /* translators: %s: time span, e.g. "2 hours" */ __( '%s ago', 'dns-theme-v4' ), human_time_diff( get_post_time( 'U', true, $p ) ) ) ) . '</span></li>';
 					}
 					echo '</ul>';
 				}
-				echo '<p><a class="button button-primary" href="' . esc_url( admin_url( 'edit.php?post_type=dns_v4_lead' ) ) . '">' . esc_html__( 'Open Leads inbox', 'dns-v4' ) . '</a></p>';
+				echo '<p><a class="button button-primary" href="' . esc_url( admin_url( 'edit.php?post_type=dns_v4_lead' ) ) . '">' . esc_html__( 'Open Leads inbox', 'dns-theme-v4' ) . '</a></p>';
 			}
 		);
 	}

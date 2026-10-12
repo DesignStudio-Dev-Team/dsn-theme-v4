@@ -13,7 +13,7 @@ if ( post_password_required() ) {
 <div id="comments" class="comments">
 	<?php if ( have_comments() ) : ?>
 		<h2 class="font-display text-2xl text-ink">
-			<?php echo esc_html( sprintf( /* translators: %d count */ _n( '%d comment', '%d comments', get_comments_number(), 'dns-v4' ), get_comments_number() ) ); ?>
+			<?php echo esc_html( sprintf( /* translators: %d count */ _n( '%d comment', '%d comments', get_comments_number(), 'dns-theme-v4' ), get_comments_number() ) ); ?>
 		</h2>
 		<ol class="mt-6 space-y-6">
 			<?php wp_list_comments( array( 'style' => 'ol', 'avatar_size' => 44, 'short_ping' => true ) ); ?>

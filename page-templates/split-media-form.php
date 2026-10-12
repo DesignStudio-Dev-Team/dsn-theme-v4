@@ -65,7 +65,7 @@ while ( have_posts() ) :
 			</div>
 			<aside class="lg:sticky lg:top-[calc(7rem+var(--dns-v4-adminbar))] lg:self-start">
 				<div class="rounded-card bg-white p-6 shadow-lift ring-1 ring-ink/5 sm:p-8">
-					<p class="eyebrow text-primary"><?php esc_html_e( 'Free consultation', 'dns-v4' ); ?></p>
+					<p class="eyebrow text-primary"><?php esc_html_e( 'Free consultation', 'dns-theme-v4' ); ?></p>
 					<h2 class="mt-2 font-display text-3xl leading-tight text-ink"><?php echo esc_html( $dns_v4_head ? $dns_v4_head : dns_v4_opt( 'hero_form_title' ) ); ?></h2>
 					<p class="mt-2 text-ink/60"><?php echo esc_html( $dns_v4_text ? $dns_v4_text : dns_v4_opt( 'hero_form_text' ) ); ?></p>
 					<div class="mt-6">

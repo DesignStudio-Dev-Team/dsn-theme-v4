@@ -11,7 +11,7 @@ if ( ! $dns_v4_items ) {
 	return;
 }
 ?>
-<section class="border-b border-ink/5 bg-white" aria-label="<?php esc_attr_e( 'Why shop with us', 'dns-v4' ); ?>">
+<section class="border-b border-ink/5 bg-white" aria-label="<?php esc_attr_e( 'Why shop with us', 'dns-theme-v4' ); ?>">
 	<div class="container-x">
 		<ul class="grid grid-cols-2 divide-ink/5 lg:grid-cols-4 lg:divide-x">
 			<?php foreach ( $dns_v4_items as $dns_v4_i => $dns_v4_t ) : ?>

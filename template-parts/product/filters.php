@@ -11,9 +11,9 @@ $dns_v4_is_tubs = ! empty( $args['is_tubs'] );
 $dns_v4_current = is_product_category() ? get_queried_object_id() : 0;
 
 $dns_v4_groups = array(
-	__( 'Hot tubs', 'dns-v4' )   => array( 'hot-spring-spas', 'hot-tub-value', 'floor-models' ),
-	__( 'Water care', 'dns-v4' ) => array( 'spa-water-care', 'pool-water-care', 'hot-spring-spas-water-care' ),
-	__( 'Accessories', 'dns-v4' ) => array( 'hot-spring-spas-accessories', 'snow-tubes' ),
+	__( 'Hot tubs', 'dns-theme-v4' )   => array( 'hot-spring-spas', 'hot-tub-value', 'floor-models' ),
+	__( 'Water care', 'dns-theme-v4' ) => array( 'spa-water-care', 'pool-water-care', 'hot-spring-spas-water-care' ),
+	__( 'Accessories', 'dns-theme-v4' ) => array( 'hot-spring-spas-accessories', 'snow-tubes' ),
 );
 ?>
 <?php foreach ( $dns_v4_groups as $dns_v4_label => $dns_v4_slugs ) : ?>
@@ -45,15 +45,15 @@ $dns_v4_groups = array(
 
 <?php if ( ! $dns_v4_is_tubs ) : ?>
 	<div>
-		<p class="eyebrow text-ink/50"><?php esc_html_e( 'Price', 'dns-v4' ); ?></p>
+		<p class="eyebrow text-ink/50"><?php esc_html_e( 'Price', 'dns-theme-v4' ); ?></p>
 		<ul class="mt-3 space-y-0.5">
 			<?php
 			$dns_v4_ranges = array(
-				array( '', '', __( 'Any price', 'dns-v4' ) ),
-				array( 0, 25, __( 'Under $25', 'dns-v4' ) ),
-				array( 25, 50, __( '$25 – $50', 'dns-v4' ) ),
-				array( 50, 100, __( '$50 – $100', 'dns-v4' ) ),
-				array( 100, '', __( '$100 & up', 'dns-v4' ) ),
+				array( '', '', __( 'Any price', 'dns-theme-v4' ) ),
+				array( 0, 25, __( 'Under $25', 'dns-theme-v4' ) ),
+				array( 25, 50, __( '$25 – $50', 'dns-theme-v4' ) ),
+				array( 50, 100, __( '$50 – $100', 'dns-theme-v4' ) ),
+				array( 100, '', __( '$100 & up', 'dns-theme-v4' ) ),
 			);
 			foreach ( $dns_v4_ranges as $dns_v4_r ) :
 				$dns_v4_url    = remove_query_arg( array( 'min_price', 'max_price', 'paged' ), $dns_v4_base );
@@ -67,9 +67,9 @@ $dns_v4_groups = array(
 <?php endif; ?>
 
 <div class="rounded-card bg-surface p-5">
-	<p class="font-display text-lg text-ink"><?php esc_html_e( 'Need a hand?', 'dns-v4' ); ?></p>
-	<p class="mt-1 text-sm text-ink/60"><?php esc_html_e( 'Our team will point you to exactly the right product.', 'dns-v4' ); ?></p>
-	<?php echo dns_v4_quote_button( __( 'Ask an expert', 'dns-v4' ), 'btn btn-primary btn-sm mt-4 w-full', array( 'source' => 'shop-sidebar' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+	<p class="font-display text-lg text-ink"><?php esc_html_e( 'Need a hand?', 'dns-theme-v4' ); ?></p>
+	<p class="mt-1 text-sm text-ink/60"><?php esc_html_e( 'Our team will point you to exactly the right product.', 'dns-theme-v4' ); ?></p>
+	<?php echo dns_v4_quote_button( __( 'Ask an expert', 'dns-theme-v4' ), 'btn btn-primary btn-sm mt-4 w-full', array( 'source' => 'shop-sidebar' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 	<?php if ( dns_v4_opt( 'phone' ) ) : ?>
 		<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-primary" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4' ); ?><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a>
 	<?php endif; ?>

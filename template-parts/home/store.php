@@ -27,7 +27,7 @@ $dns_v4_cats = array_filter( array( dns_v4_cat( 'spaguard' ), dns_v4_cat( 'frog-
 <section class="section bg-surface">
 	<div class="container-x">
 		<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-			<?php dns_v4_section_heading( __( 'Shop water care', 'dns-v4' ), __( 'Crystal-clear water, delivered.', 'dns-v4' ), __( 'The same chemicals and accessories our service team uses — order online for delivery or in-store pickup.', 'dns-v4' ), 'left' ); ?>
+			<?php dns_v4_section_heading( __( 'Shop water care', 'dns-theme-v4' ), __( 'Crystal-clear water, delivered.', 'dns-theme-v4' ), __( 'The same chemicals and accessories our service team uses — order online for delivery or in-store pickup.', 'dns-theme-v4' ), 'left' ); ?>
 			<div class="reveal flex flex-wrap gap-2">
 				<?php foreach ( $dns_v4_cats as $dns_v4_t ) : ?>
 					<a class="chip bg-white" href="<?php echo esc_url( get_term_link( $dns_v4_t ) ); ?>"><?php echo esc_html( html_entity_decode( $dns_v4_t->name ) ); ?></a>
@@ -43,11 +43,11 @@ $dns_v4_cats = array_filter( array( dns_v4_cat( 'spaguard' ), dns_v4_cat( 'frog-
 			<div class="flex items-center gap-4">
 				<span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white/10 text-accent"><?php dns_v4_the_icon( 'droplet', 'h-6 w-6' ); ?></span>
 				<div>
-					<p class="font-display text-xl"><?php esc_html_e( 'Free in-store water testing', 'dns-v4' ); ?></p>
-					<p class="text-sm text-white/65"><?php esc_html_e( 'Bring a sample — we’ll tell you exactly what your water needs.', 'dns-v4' ); ?></p>
+					<p class="font-display text-xl"><?php esc_html_e( 'Free in-store water testing', 'dns-theme-v4' ); ?></p>
+					<p class="text-sm text-white/65"><?php esc_html_e( 'Bring a sample — we’ll tell you exactly what your water needs.', 'dns-theme-v4' ); ?></p>
 				</div>
 			</div>
-			<a href="<?php echo esc_url( $dns_v4_estore ? get_permalink( $dns_v4_estore ) : wc_get_page_permalink( 'shop' ) ); ?>" class="btn btn-accent shrink-0"><?php esc_html_e( 'Shop all water care', 'dns-v4' ); ?><?php dns_v4_the_icon( 'arrow', 'h-4 w-4' ); ?></a>
+			<a href="<?php echo esc_url( $dns_v4_estore ? get_permalink( $dns_v4_estore ) : wc_get_page_permalink( 'shop' ) ); ?>" class="btn btn-accent shrink-0"><?php esc_html_e( 'Shop all water care', 'dns-theme-v4' ); ?><?php dns_v4_the_icon( 'arrow', 'h-4 w-4' ); ?></a>
 		</div>
 	</div>
 </section>

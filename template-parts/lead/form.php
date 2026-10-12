@@ -20,20 +20,20 @@ $dns_v4_ints = dns_v4_interests();
 
 	<div class="lead-form__fields grid gap-3 sm:grid-cols-2">
 		<div class="field sm:col-span-2">
-			<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-name"><?php esc_html_e( 'Full name', 'dns-v4' ); ?></label>
+			<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-name"><?php esc_html_e( 'Full name', 'dns-theme-v4' ); ?></label>
 			<input class="input" id="<?php echo esc_attr( $dns_v4_uid ); ?>-name" name="name" type="text" autocomplete="name" required>
 		</div>
 		<div class="field">
-			<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-phone"><?php esc_html_e( 'Mobile phone', 'dns-v4' ); ?></label>
+			<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-phone"><?php esc_html_e( 'Mobile phone', 'dns-theme-v4' ); ?></label>
 			<input class="input" id="<?php echo esc_attr( $dns_v4_uid ); ?>-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
 		</div>
 		<div class="field">
-			<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-email"><?php esc_html_e( 'Email', 'dns-v4' ); ?></label>
+			<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-email"><?php esc_html_e( 'Email', 'dns-theme-v4' ); ?></label>
 			<input class="input" id="<?php echo esc_attr( $dns_v4_uid ); ?>-email" name="email" type="email" autocomplete="email" inputmode="email">
 		</div>
 		<?php if ( ! $dns_v4_a['compact'] ) : ?>
 			<div class="field">
-				<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-interest"><?php esc_html_e( 'I’m interested in', 'dns-v4' ); ?></label>
+				<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-interest"><?php esc_html_e( 'I’m interested in', 'dns-theme-v4' ); ?></label>
 				<select class="input" id="<?php echo esc_attr( $dns_v4_uid ); ?>-interest" name="interest" data-lead-interest>
 					<?php foreach ( $dns_v4_ints as $dns_v4_int ) : ?>
 						<option <?php selected( $dns_v4_a['interest'], $dns_v4_int ); ?>><?php echo esc_html( $dns_v4_int ); ?></option>
@@ -41,11 +41,11 @@ $dns_v4_ints = dns_v4_interests();
 				</select>
 			</div>
 			<div class="field">
-				<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-zip"><?php esc_html_e( 'ZIP code', 'dns-v4' ); ?></label>
+				<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-zip"><?php esc_html_e( 'ZIP code', 'dns-theme-v4' ); ?></label>
 				<input class="input" id="<?php echo esc_attr( $dns_v4_uid ); ?>-zip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10">
 			</div>
 			<fieldset class="field sm:col-span-2">
-				<legend><?php esc_html_e( 'When are you hoping to soak?', 'dns-v4' ); ?></legend>
+				<legend><?php esc_html_e( 'When are you hoping to soak?', 'dns-theme-v4' ); ?></legend>
 				<div class="mt-1.5 flex flex-wrap gap-2">
 					<?php foreach ( dns_v4_timelines() as $dns_v4_i => $dns_v4_t ) : ?>
 						<label class="choice"><input type="radio" name="timeline" value="<?php echo esc_attr( $dns_v4_t ); ?>" <?php checked( 0 === $dns_v4_i ); ?>><span><?php echo esc_html( $dns_v4_t ); ?></span></label>
@@ -53,8 +53,8 @@ $dns_v4_ints = dns_v4_interests();
 				</div>
 			</fieldset>
 			<details class="sm:col-span-2 group">
-				<summary class="cursor-pointer list-none text-sm font-semibold text-primary"><span class="group-open:hidden">+ <?php esc_html_e( 'Add a question or note', 'dns-v4' ); ?></span><span class="hidden group-open:inline">– <?php esc_html_e( 'Your note', 'dns-v4' ); ?></span></summary>
-				<textarea class="input mt-2" name="message" rows="3" aria-label="<?php esc_attr_e( 'Message', 'dns-v4' ); ?>"></textarea>
+				<summary class="cursor-pointer list-none text-sm font-semibold text-primary"><span class="group-open:hidden">+ <?php esc_html_e( 'Add a question or note', 'dns-theme-v4' ); ?></span><span class="hidden group-open:inline">– <?php esc_html_e( 'Your note', 'dns-theme-v4' ); ?></span></summary>
+				<textarea class="input mt-2" name="message" rows="3" aria-label="<?php esc_attr_e( 'Message', 'dns-theme-v4' ); ?>"></textarea>
 			</details>
 		<?php else : ?>
 			<input type="hidden" name="interest" value="<?php echo esc_attr( $dns_v4_a['interest'] ? $dns_v4_a['interest'] : ( $dns_v4_ints ? $dns_v4_ints[0] : '' ) ); ?>" data-lead-interest>
@@ -64,13 +64,13 @@ $dns_v4_ints = dns_v4_interests();
 	<button type="submit" class="btn btn-accent btn-lg mt-5 w-full"><span data-lead-label><?php echo esc_html( $dns_v4_a['button'] ); ?></span><?php dns_v4_the_icon( 'arrow', 'h-5 w-5' ); ?></button>
 	<p class="mt-3 flex items-start gap-2 text-xs <?php echo $dns_v4_dark ? 'text-white/55' : 'text-ink/50'; ?>"><?php dns_v4_the_icon( 'shield', 'mt-0.5 h-3.5 w-3.5 shrink-0' ); ?><span><?php echo esc_html( dns_v4_opt( 'lead_consent' ) ); ?></span></p>
 	<p class="lead-form__error mt-3 hidden rounded-btn bg-red-50 px-3 py-2 text-sm text-red-700" data-lead-error role="alert"></p>
-	<noscript><p class="mt-3 text-sm"><?php esc_html_e( 'Please call us:', 'dns-v4' ); ?> <a href="<?php echo esc_url( dns_v4_tel() ); ?>"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a></p></noscript>
+	<noscript><p class="mt-3 text-sm"><?php esc_html_e( 'Please call us:', 'dns-theme-v4' ); ?> <a href="<?php echo esc_url( dns_v4_tel() ); ?>"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a></p></noscript>
 </form>
 <div class="lead-success hidden text-center" data-lead-success>
 	<div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-primary/10 text-primary"><?php dns_v4_the_icon( 'check', 'h-7 w-7', 2.5 ); ?></div>
-	<p class="mt-4 font-display text-2xl <?php echo $dns_v4_dark ? 'text-white' : 'text-ink'; ?>"><?php esc_html_e( 'You’re all set!', 'dns-v4' ); ?></p>
+	<p class="mt-4 font-display text-2xl <?php echo $dns_v4_dark ? 'text-white' : 'text-ink'; ?>"><?php esc_html_e( 'You’re all set!', 'dns-theme-v4' ); ?></p>
 	<p class="mt-2 <?php echo $dns_v4_dark ? 'text-white/70' : 'text-ink/65'; ?>" data-lead-success-text><?php echo esc_html( dns_v4_opt( 'lead_thanks' ) ); ?></p>
 	<?php if ( dns_v4_opt( 'phone' ) ) : ?>
-		<p class="mt-4 text-sm <?php echo $dns_v4_dark ? 'text-white/60' : 'text-ink/55'; ?>"><?php esc_html_e( 'Can’t wait?', 'dns-v4' ); ?> <a class="font-semibold text-primary underline" href="<?php echo esc_url( dns_v4_tel() ); ?>"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a></p>
+		<p class="mt-4 text-sm <?php echo $dns_v4_dark ? 'text-white/60' : 'text-ink/55'; ?>"><?php esc_html_e( 'Can’t wait?', 'dns-theme-v4' ); ?> <a class="font-semibold text-primary underline" href="<?php echo esc_url( dns_v4_tel() ); ?>"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a></p>
 	<?php endif; ?>
 </div>

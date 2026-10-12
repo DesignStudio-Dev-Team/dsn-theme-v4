@@ -35,19 +35,19 @@ if ( count( $dns_v4_tubs ) < 3 ) {
 									<?php endif; ?>
 									<a href="<?php echo esc_url( $dns_v4_p->get_permalink() ); ?>" class="font-display text-3xl text-ink hover:text-primary"><?php echo esc_html( $dns_v4_p->get_name() ); ?></a>
 								</span>
-								<?php echo dns_v4_quote_button( __( 'Get price', 'dns-v4' ), 'btn btn-accent btn-sm', array( 'product' => $dns_v4_p->get_name(), 'source' => 'hero-showcase', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php echo dns_v4_quote_button( __( 'Get price', 'dns-theme-v4' ), 'btn btn-accent btn-sm', array( 'product' => $dns_v4_p->get_name(), 'source' => 'hero-showcase', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</figcaption>
 						</figure>
 					<?php endforeach; ?>
 				</div>
 				<div class="mt-6 flex items-center justify-center gap-3">
-					<button type="button" class="icon-btn border border-ink/15 bg-white" data-slide-prev aria-label="<?php esc_attr_e( 'Previous', 'dns-v4' ); ?>"><?php dns_v4_the_icon( 'arrow-l' ); ?></button>
+					<button type="button" class="icon-btn border border-ink/15 bg-white" data-slide-prev aria-label="<?php esc_attr_e( 'Previous', 'dns-theme-v4' ); ?>"><?php dns_v4_the_icon( 'arrow-l' ); ?></button>
 					<div class="flex gap-2">
 						<?php foreach ( $dns_v4_tubs as $dns_v4_i => $dns_v4_p ) : ?>
 							<button type="button" class="h-2 rounded-full bg-ink/20 transition-all aria-[current=true]:w-8 aria-[current=true]:bg-primary <?php echo $dns_v4_i ? 'w-2' : 'w-8'; ?>" data-slide-dot aria-label="<?php echo esc_attr( $dns_v4_p->get_name() ); ?>" aria-current="<?php echo $dns_v4_i ? 'false' : 'true'; ?>"></button>
 						<?php endforeach; ?>
 					</div>
-					<button type="button" class="icon-btn border border-ink/15 bg-white" data-slide-next aria-label="<?php esc_attr_e( 'Next', 'dns-v4' ); ?>"><?php dns_v4_the_icon( 'arrow' ); ?></button>
+					<button type="button" class="icon-btn border border-ink/15 bg-white" data-slide-next aria-label="<?php esc_attr_e( 'Next', 'dns-theme-v4' ); ?>"><?php dns_v4_the_icon( 'arrow' ); ?></button>
 				</div>
 			</div>
 		<?php endif; ?>

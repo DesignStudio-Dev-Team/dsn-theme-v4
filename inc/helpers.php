@@ -18,7 +18,7 @@ function dns_v4_logo( $variant = 'default', $class = '' ) {
 	if ( 'light' === $variant && (int) dns_v4_opt( 'logo_light_id' ) ) {
 		$id = (int) dns_v4_opt( 'logo_light_id' );
 	}
-	echo '<a href="' . esc_url( home_url( '/' ) ) . '" class="dns-v4-logo inline-flex items-center shrink-0" rel="home" aria-label="' . esc_attr( get_bloginfo( 'name' ) ) . ' — ' . esc_attr__( 'Home', 'dns-v4' ) . '">';
+	echo '<a href="' . esc_url( home_url( '/' ) ) . '" class="dns-v4-logo inline-flex items-center shrink-0" rel="home" aria-label="' . esc_attr( get_bloginfo( 'name' ) ) . ' — ' . esc_attr__( 'Home', 'dns-theme-v4' ) . '">';
 	if ( $id && wp_attachment_is_image( $id ) ) {
 		$light_id     = (int) dns_v4_opt( 'logo_light_id' );
 		$needs_invert = ( 'light' === $variant && ! $light_id );
@@ -88,7 +88,7 @@ function dns_v4_locations() {
 	}
 	if ( ! $out && dns_v4_opt( 'address_line1' ) ) {
 		$out[] = array(
-			'name'  => __( 'Showroom', 'dns-v4' ),
+			'name'  => __( 'Showroom', 'dns-theme-v4' ),
 			'line1' => dns_v4_opt( 'address_line1' ),
 			'line2' => dns_v4_opt( 'address_line2' ),
 			'phone' => dns_v4_opt( 'phone' ),
@@ -156,7 +156,7 @@ function dns_v4_interest( $name ) {
  * @return string[]
  */
 function dns_v4_timelines() {
-	return array( __( 'ASAP', 'dns-v4' ), __( '1–3 months', 'dns-v4' ), __( '3–6 months', 'dns-v4' ), __( 'Just researching', 'dns-v4' ) );
+	return array( __( 'ASAP', 'dns-theme-v4' ), __( '1–3 months', 'dns-theme-v4' ), __( '3–6 months', 'dns-theme-v4' ), __( 'Just researching', 'dns-theme-v4' ) );
 }
 
 /**

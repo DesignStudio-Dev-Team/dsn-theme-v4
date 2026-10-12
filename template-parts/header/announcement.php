@@ -31,7 +31,7 @@ if ( ! empty( $dns_v4_first['bg_type'] ) && 'gradient' === $dns_v4_first['bg_typ
 	$dns_v4_bg = 'linear-gradient(to ' . ( ! empty( $dns_v4_first['gradient_direction'] ) ? $dns_v4_first['gradient_direction'] : 'right' ) . ',' . $dns_v4_first['gradient_color_1'] . ',' . ( $dns_v4_first['gradient_color_2'] ? $dns_v4_first['gradient_color_2'] : $dns_v4_first['gradient_color_1'] ) . ')';
 }
 ?>
-<div class="announce relative z-50 overflow-hidden bg-ink text-white" data-announce style="<?php echo $dns_v4_bg ? 'background:' . esc_attr( $dns_v4_bg ) : ''; ?>" role="region" aria-label="<?php esc_attr_e( 'Promotions', 'dns-v4' ); ?>">
+<div class="announce relative z-50 overflow-hidden bg-ink text-white" data-announce style="<?php echo $dns_v4_bg ? 'background:' . esc_attr( $dns_v4_bg ) : ''; ?>" role="region" aria-label="<?php esc_attr_e( 'Promotions', 'dns-theme-v4' ); ?>">
 	<div class="container-x relative flex min-h-[40px] items-center justify-center py-2 pr-10 text-center text-[13px] sm:text-sm">
 		<?php foreach ( $dns_v4_bars as $dns_v4_i => $dns_v4_bar ) : ?>
 			<p class="announce__item flex flex-wrap items-center justify-center gap-x-3 gap-y-1 <?php echo $dns_v4_i ? 'hidden' : ''; ?>" data-announce-item style="<?php echo ! empty( $dns_v4_bar['text_color'] ) ? 'color:' . esc_attr( $dns_v4_bar['text_color'] ) : ''; ?>">
@@ -46,7 +46,7 @@ if ( ! empty( $dns_v4_first['bg_type'] ) && 'gradient' === $dns_v4_first['bg_typ
 			</p>
 		<?php endforeach; ?>
 		<?php if ( dns_v4_legacy( 'notifications_dismissible', 1 ) ) : ?>
-			<button type="button" class="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-white/70 hover:bg-white/10 hover:text-white" data-announce-close aria-label="<?php esc_attr_e( 'Dismiss', 'dns-v4' ); ?>"><?php dns_v4_the_icon( 'close', 'h-4 w-4' ); ?></button>
+			<button type="button" class="absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-white/70 hover:bg-white/10 hover:text-white" data-announce-close aria-label="<?php esc_attr_e( 'Dismiss', 'dns-theme-v4' ); ?>"><?php dns_v4_the_icon( 'close', 'h-4 w-4' ); ?></button>
 		<?php endif; ?>
 	</div>
 </div>

@@ -18,9 +18,9 @@ get_template_part(
 	'template-parts/content/page-hero',
 	null,
 	array(
-		'eyebrow' => __( 'The journal', 'dns-v4' ),
+		'eyebrow' => __( 'The journal', 'dns-theme-v4' ),
 		// The legacy intro describes the template to editors — only show it if it has been rewritten.
-		'text'    => ( $dns_v4_intro && false === stripos( $dns_v4_intro, 'template' ) ) ? $dns_v4_intro : __( 'Buying guides, water care how-tos and backyard inspiration.', 'dns-v4' ),
+		'text'    => ( $dns_v4_intro && false === stripos( $dns_v4_intro, 'template' ) ) ? $dns_v4_intro : __( 'Buying guides, water care how-tos and backyard inspiration.', 'dns-theme-v4' ),
 	)
 );
 
@@ -32,8 +32,8 @@ $dns_v4_cats = get_categories( array( 'orderby' => 'count', 'order' => 'DESC', '
 ?>
 <section class="section pt-10 sm:pt-12">
 	<div class="container-x">
-		<nav class="no-scrollbar -mx-4 mb-12 flex gap-2 overflow-x-auto px-4" aria-label="<?php esc_attr_e( 'Topics', 'dns-v4' ); ?>">
-			<a href="<?php echo esc_url( get_permalink( $dns_v4_id ) ); ?>" class="chip <?php echo $dns_v4_cat ? '' : 'chip--active'; ?>"><?php esc_html_e( 'All', 'dns-v4' ); ?></a>
+		<nav class="no-scrollbar -mx-4 mb-12 flex gap-2 overflow-x-auto px-4" aria-label="<?php esc_attr_e( 'Topics', 'dns-theme-v4' ); ?>">
+			<a href="<?php echo esc_url( get_permalink( $dns_v4_id ) ); ?>" class="chip <?php echo $dns_v4_cat ? '' : 'chip--active'; ?>"><?php esc_html_e( 'All', 'dns-theme-v4' ); ?></a>
 			<?php foreach ( $dns_v4_cats as $dns_v4_c ) : ?>
 				<a href="<?php echo esc_url( add_query_arg( 'topic', $dns_v4_c->term_id, get_permalink( $dns_v4_id ) ) ); ?>" class="chip <?php echo $dns_v4_cat === $dns_v4_c->term_id ? 'chip--active' : ''; ?>"><?php echo esc_html( $dns_v4_c->name ); ?></a>
 			<?php endforeach; ?>

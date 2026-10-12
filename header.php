@@ -17,7 +17,7 @@ $dns_v4_landing = is_page_template( 'page-templates/landing.php' ) && ! is_front
 </head>
 <body <?php body_class( 'bg-white font-body text-ink antialiased' ); ?>>
 <?php wp_body_open(); ?>
-<a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'dns-v4' ); ?></a>
+<a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'dns-theme-v4' ); ?></a>
 
 <?php
 if ( $dns_v4_landing ) {

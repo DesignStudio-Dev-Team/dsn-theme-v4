@@ -20,8 +20,8 @@ $dns_v4_class = isset( $args['class'] ) ? $args['class'] : '';
 if ( isset( $args['style'] ) && 'dropdown' === $args['style'] ) :
 	$dns_v4_menu_id = wp_unique_id( 'lang-menu-' );
 	?>
-	<nav aria-label="<?php esc_attr_e( 'Language', 'dns-v4' ); ?>" class="lang-menu relative <?php echo esc_attr( $dns_v4_class ); ?>" data-lang-menu>
-		<button type="button" class="icon-btn" data-lang-toggle aria-expanded="false" aria-controls="<?php echo esc_attr( $dns_v4_menu_id ); ?>" aria-label="<?php esc_attr_e( 'Choose language', 'dns-v4' ); ?>"><?php dns_v4_the_icon( 'globe' ); ?></button>
+	<nav aria-label="<?php esc_attr_e( 'Language', 'dns-theme-v4' ); ?>" class="lang-menu relative <?php echo esc_attr( $dns_v4_class ); ?>" data-lang-menu>
+		<button type="button" class="icon-btn" data-lang-toggle aria-expanded="false" aria-controls="<?php echo esc_attr( $dns_v4_menu_id ); ?>" aria-label="<?php esc_attr_e( 'Choose language', 'dns-theme-v4' ); ?>"><?php dns_v4_the_icon( 'globe' ); ?></button>
 		<ul id="<?php echo esc_attr( $dns_v4_menu_id ); ?>" class="lang-menu__panel" hidden>
 			<?php foreach ( $dns_v4_langs as $dns_v4_l ) : ?>
 				<?php $dns_v4_active = ! empty( $dns_v4_l['active'] ); ?>
@@ -43,7 +43,7 @@ if ( isset( $args['style'] ) && 'dropdown' === $args['style'] ) :
 	return;
 endif;
 ?>
-<nav aria-label="<?php esc_attr_e( 'Language', 'dns-v4' ); ?>" class="<?php echo esc_attr( $dns_v4_class ); ?>">
+<nav aria-label="<?php esc_attr_e( 'Language', 'dns-theme-v4' ); ?>" class="<?php echo esc_attr( $dns_v4_class ); ?>">
 	<ul class="flex flex-wrap items-center gap-2">
 		<?php foreach ( $dns_v4_langs as $dns_v4_l ) : ?>
 			<?php $dns_v4_active = ! empty( $dns_v4_l['active'] ); ?>

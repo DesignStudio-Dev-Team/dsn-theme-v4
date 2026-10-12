@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'after_setup_theme',
 	function () {
-		load_theme_textdomain( 'dns-v4', DNS_V4_DIR . '/languages' );
+		load_theme_textdomain( 'dns-theme-v4', DNS_V4_DIR . '/languages' );
 
 		add_theme_support( 'title-tag' );
 		add_theme_support( 'post-thumbnails' );
@@ -26,10 +26,10 @@ add_action(
 
 		register_nav_menus(
 			array(
-				'primary'           => __( 'Primary', 'dns-v4' ),
-				'top-bar-right'     => __( 'Top bar', 'dns-v4' ),
-				'footer-quicklinks' => __( 'Footer — Quick links', 'dns-v4' ),
-				'footer-shop'       => __( 'Footer — Shop', 'dns-v4' ),
+				'primary'           => __( 'Primary', 'dns-theme-v4' ),
+				'top-bar-right'     => __( 'Top bar', 'dns-theme-v4' ),
+				'footer-quicklinks' => __( 'Footer — Quick links', 'dns-theme-v4' ),
+				'footer-shop'       => __( 'Footer — Shop', 'dns-theme-v4' ),
 			)
 		);
 	}
@@ -40,7 +40,7 @@ add_action(
 	function () {
 		register_sidebar(
 			array(
-				'name'          => __( 'Blog sidebar', 'dns-v4' ),
+				'name'          => __( 'Blog sidebar', 'dns-theme-v4' ),
 				'id'            => 'sidebar-blog',
 				'before_widget' => '<section id="%1$s" class="widget mb-8 %2$s">',
 				'after_widget'  => '</section>',

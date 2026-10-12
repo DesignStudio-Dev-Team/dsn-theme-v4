@@ -12,8 +12,8 @@ $dns_v4_locations = dns_v4_locations();
 	<div class="container-x relative">
 		<div class="relative -mb-px grid items-center gap-8 border-b border-white/10 py-14 lg:grid-cols-[1.2fr_1fr] lg:py-16">
 			<div>
-				<p class="eyebrow text-accent"><?php esc_html_e( 'Your backyard retreat starts here', 'dns-v4' ); ?></p>
-				<p class="mt-3 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl"><?php esc_html_e( 'Get pricing, promos & a free backyard consult.', 'dns-v4' ); ?></p>
+				<p class="eyebrow text-accent"><?php esc_html_e( 'Your backyard retreat starts here', 'dns-theme-v4' ); ?></p>
+				<p class="mt-3 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl"><?php esc_html_e( 'Get pricing, promos & a free backyard consult.', 'dns-theme-v4' ); ?></p>
 			</div>
 			<div class="flex flex-col gap-3 sm:flex-row lg:justify-end">
 				<?php echo dns_v4_quote_button( dns_v4_opt( 'quote_label' ), 'btn btn-accent btn-lg', array( 'source' => 'footer-cta' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -33,7 +33,7 @@ $dns_v4_locations = dns_v4_locations();
 							<?php if ( $dns_v4_loc['phone'] ) : ?>
 								<a href="<?php echo esc_url( dns_v4_tel( $dns_v4_loc['phone'] ) ); ?>" class="text-white hover:text-accent" data-track="call"><?php echo esc_html( $dns_v4_loc['phone'] ); ?></a>
 							<?php endif; ?>
-							<a href="<?php echo esc_url( $dns_v4_loc['map'] ); ?>" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-accent hover:text-white"><?php esc_html_e( 'Directions', 'dns-v4' ); ?><?php dns_v4_the_icon( 'arrow', 'h-3.5 w-3.5' ); ?></a>
+							<a href="<?php echo esc_url( $dns_v4_loc['map'] ); ?>" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-accent hover:text-white"><?php esc_html_e( 'Directions', 'dns-theme-v4' ); ?><?php dns_v4_the_icon( 'arrow', 'h-3.5 w-3.5' ); ?></a>
 						</div>
 					</div>
 				<?php endforeach; ?>

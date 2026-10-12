@@ -48,7 +48,7 @@ add_filter(
 	'woocommerce_breadcrumb_defaults',
 	function ( $d ) {
 		$d['delimiter']   = '<span class="mx-2 text-ink/30">/</span>';
-		$d['wrap_before'] = '<nav class="text-sm text-ink/55" aria-label="' . esc_attr__( 'Breadcrumb', 'dns-v4' ) . '">';
+		$d['wrap_before'] = '<nav class="text-sm text-ink/55" aria-label="' . esc_attr__( 'Breadcrumb', 'dns-theme-v4' ) . '">';
 		$d['wrap_after']  = '</nav>';
 		return $d;
 	}
@@ -58,7 +58,7 @@ add_filter(
 add_filter(
 	'woocommerce_sale_flash',
 	function () {
-		return '<span class="badge badge-accent">' . esc_html__( 'Sale', 'dns-v4' ) . '</span>';
+		return '<span class="badge badge-accent">' . esc_html__( 'Sale', 'dns-theme-v4' ) . '</span>';
 	}
 );
 
@@ -66,7 +66,7 @@ add_filter(
 add_filter(
 	'woocommerce_empty_price_html',
 	function () {
-		return '<span class="text-primary font-semibold">' . esc_html__( 'Call for today’s price', 'dns-v4' ) . '</span>';
+		return '<span class="text-primary font-semibold">' . esc_html__( 'Call for today’s price', 'dns-theme-v4' ) . '</span>';
 	}
 );
 
@@ -99,14 +99,14 @@ function dns_v4_cart_count() {
  */
 function dns_v4_price_block( $product, $monthly = true ) {
 	if ( dns_v4_is_quote_product( $product ) ) {
-		echo '<p class="text-sm font-semibold text-primary">' . esc_html__( 'Request today’s price', 'dns-v4' ) . '</p>';
+		echo '<p class="text-sm font-semibold text-primary">' . esc_html__( 'Request today’s price', 'dns-theme-v4' ) . '</p>';
 		return;
 	}
 	echo '<div class="price-html">' . wp_kses_post( $product->get_price_html() ) . '</div>';
 	$price = (float) $product->get_price();
 	if ( $monthly && dns_v4_opt( 'financing_enabled' ) && $price >= 1000 ) {
 		/* translators: %s monthly amount */
-		echo '<p class="mt-1 text-xs text-ink/55">' . sprintf( esc_html__( 'or as low as %s/mo', 'dns-v4' ), wp_kses_post( wc_price( dns_v4_monthly( $price ), array( 'decimals' => 0 ) ) ) ) . '</p>';
+		echo '<p class="mt-1 text-xs text-ink/55">' . sprintf( esc_html__( 'or as low as %s/mo', 'dns-theme-v4' ), wp_kses_post( wc_price( dns_v4_monthly( $price ), array( 'decimals' => 0 ) ) ) ) . '</p>';
 	}
 }
 

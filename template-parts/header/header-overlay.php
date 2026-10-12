@@ -17,7 +17,7 @@ $dns_v4_overlay = dns_v4_header_is_overlay();
 			<?php if ( $dns_v4_overlay ) : ?>
 				<span class="logo-light"><?php dns_v4_logo( 'light' ); ?></span>
 			<?php endif; ?>
-			<nav class="hidden flex-1 justify-center lg:flex" aria-label="<?php esc_attr_e( 'Main', 'dns-v4' ); ?>">
+			<nav class="hidden flex-1 justify-center lg:flex" aria-label="<?php esc_attr_e( 'Main', 'dns-theme-v4' ); ?>">
 				<?php dns_v4_nav_desktop( dns_v4_nav_tree() ); ?>
 			</nav>
 			<?php get_template_part( 'template-parts/header/actions' ); ?>

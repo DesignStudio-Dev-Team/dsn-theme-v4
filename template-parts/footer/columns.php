@@ -34,13 +34,13 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 
 	<div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
 		<div>
-			<p class="footer-heading"><?php esc_html_e( 'Shop', 'dns-v4' ); ?></p>
+			<p class="footer-heading"><?php esc_html_e( 'Shop', 'dns-theme-v4' ); ?></p>
 			<ul class="mt-4 space-y-3 text-[15px]">
 				<?php dns_v4_menu_links( 'footer-shop', 'footer-link', $dns_v4_shop ); ?>
 			</ul>
 		</div>
 		<div>
-			<p class="footer-heading"><?php esc_html_e( 'Help & Info', 'dns-v4' ); ?></p>
+			<p class="footer-heading"><?php esc_html_e( 'Help & Info', 'dns-theme-v4' ); ?></p>
 			<ul class="mt-4 space-y-3 text-[15px]">
 				<?php
 				dns_v4_menu_links(
@@ -48,19 +48,19 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 					'footer-link',
 					array_filter(
 						array(
-							__( 'Hot tub finder', 'dns-v4' ) => home_url( '/#finder' ),
-							__( 'Financing', 'dns-v4' )      => home_url( '/#financing' ),
-							__( 'Journal', 'dns-v4' )        => $dns_v4_blog ? get_permalink( $dns_v4_blog ) : '',
-							__( 'My account', 'dns-v4' )     => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : '',
+							__( 'Hot tub finder', 'dns-theme-v4' ) => home_url( '/#finder' ),
+							__( 'Financing', 'dns-theme-v4' )      => home_url( '/#financing' ),
+							__( 'Journal', 'dns-theme-v4' )        => $dns_v4_blog ? get_permalink( $dns_v4_blog ) : '',
+							__( 'My account', 'dns-theme-v4' )     => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : '',
 						)
 					)
 				);
 				?>
-				<li><a href="#quote" data-quote data-source="footer" class="footer-link"><?php esc_html_e( 'Request a quote', 'dns-v4' ); ?></a></li>
+				<li><a href="#quote" data-quote data-source="footer" class="footer-link"><?php esc_html_e( 'Request a quote', 'dns-theme-v4' ); ?></a></li>
 			</ul>
 		</div>
 		<div class="col-span-2 sm:col-span-1">
-			<p class="footer-heading"><?php esc_html_e( 'Visit the showroom', 'dns-v4' ); ?></p>
+			<p class="footer-heading"><?php esc_html_e( 'Visit the showroom', 'dns-theme-v4' ); ?></p>
 			<ul class="mt-4 space-y-3 text-[15px] text-white/70">
 				<?php if ( dns_v4_opt( 'address_line1' ) ) : ?>
 					<li><a href="<?php echo esc_url( dns_v4_map_url() ); ?>" target="_blank" rel="noopener" class="footer-link"><?php echo esc_html( dns_v4_opt( 'address_line1' ) ); ?><br><?php echo esc_html( dns_v4_opt( 'address_line2' ) ); ?></a></li>

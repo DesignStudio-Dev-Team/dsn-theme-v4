@@ -14,7 +14,7 @@ msgstr ""
 "Language-Team: French\n"
 "Language: fr_FR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Domain: dns-v4\n"
+"X-Domain: dns-theme-v4\n"
 
 #: 404.php:14
 msgid "This page drifted away."

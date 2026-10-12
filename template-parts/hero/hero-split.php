@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
 						<p class="font-display text-2xl leading-tight text-ink sm:text-[1.7rem]"><?php echo esc_html( dns_v4_opt( 'hero_form_title' ) ); ?></p>
 						<p class="mt-1.5 text-sm text-ink/60"><?php echo esc_html( dns_v4_opt( 'hero_form_text' ) ); ?></p>
 					</div>
-					<span class="hidden shrink-0 rounded-full bg-accent/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent sm:inline"><?php esc_html_e( 'Free', 'dns-v4' ); ?></span>
+					<span class="hidden shrink-0 rounded-full bg-accent/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent sm:inline"><?php esc_html_e( 'Free', 'dns-theme-v4' ); ?></span>
 				</div>
 				<?php dns_v4_lead_form( array( 'source' => 'hero', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); ?>
 			</div>

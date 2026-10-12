@@ -23,7 +23,7 @@ $dns_v4_mins   = max( 1, (int) round( str_word_count( wp_strip_all_tags( get_the
 			<?php if ( $dns_v4_cat ) : ?>
 				<a href="<?php echo esc_url( get_category_link( $dns_v4_cat[0] ) ); ?>" class="relative z-10 text-primary hover:text-accent"><?php echo esc_html( $dns_v4_cat[0]->name ); ?></a>
 			<?php endif; ?>
-			<span><?php echo esc_html( sprintf( /* translators: %d minutes */ __( '%d min read', 'dns-v4' ), $dns_v4_mins ) ); ?></span>
+			<span><?php echo esc_html( sprintf( /* translators: %d minutes */ __( '%d min read', 'dns-theme-v4' ), $dns_v4_mins ) ); ?></span>
 		</p>
 		<h3 class="mt-2 font-display leading-snug text-ink <?php echo 'feature' === $dns_v4_layout ? 'text-3xl sm:text-4xl' : 'text-xl sm:text-[1.4rem]'; ?>">
 			<a href="<?php the_permalink(); ?>" class="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 group-hover:bg-[length:100%_1px]"><?php the_title(); ?></a>
