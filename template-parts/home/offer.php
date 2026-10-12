@@ -2,50 +2,50 @@
 /**
  * Home: limited-time offer banner with optional countdown.
  *
- * @package Lumina
+ * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
-$lumina_end = lumina_opt( 'offer_end' );
-if ( ! $lumina_end ) {
+$dns_v4_end = dns_v4_opt( 'offer_end' );
+if ( ! $dns_v4_end ) {
 	// Default to the end date of the site's active promotion bar.
-	foreach ( (array) lumina_legacy( 'notification_bars', array() ) as $lumina_bar ) {
-		if ( ! empty( $lumina_bar['enabled'] ) && ! empty( $lumina_bar['end_date'] ) && $lumina_bar['end_date'] >= current_time( 'Y-m-d' ) ) {
-			$lumina_end = $lumina_bar['end_date'];
+	foreach ( (array) dns_v4_legacy( 'notification_bars', array() ) as $dns_v4_bar ) {
+		if ( ! empty( $dns_v4_bar['enabled'] ) && ! empty( $dns_v4_bar['end_date'] ) && $dns_v4_bar['end_date'] >= current_time( 'Y-m-d' ) ) {
+			$dns_v4_end = $dns_v4_bar['end_date'];
 			break;
 		}
 	}
 }
-$lumina_img = (int) lumina_opt( 'offer_image' );
+$dns_v4_img = (int) dns_v4_opt( 'offer_image' );
 ?>
 <section class="py-8 sm:py-12">
 	<div class="container-x">
 		<div class="reveal relative isolate grid overflow-hidden rounded-card bg-primary text-white lg:grid-cols-[1.2fr_1fr]">
 			<div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,.18),transparent_55%)]"></div>
 			<div class="p-8 sm:p-12 lg:p-14">
-				<p class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-[.18em]"><?php lumina_the_icon( 'gift', 'h-4 w-4' ); ?><?php echo esc_html( lumina_opt( 'offer_eyebrow' ) ); ?></p>
-				<h2 class="mt-5 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl"><?php echo esc_html( lumina_opt( 'offer_title' ) ); ?></h2>
-				<p class="mt-4 max-w-lg text-lg text-white/80"><?php echo esc_html( lumina_opt( 'offer_text' ) ); ?></p>
-				<?php if ( $lumina_end ) : ?>
-					<div class="mt-8 flex gap-3" data-countdown="<?php echo esc_attr( $lumina_end ); ?>T23:59:59">
-						<?php foreach ( array( 'd' => __( 'Days', 'lumina' ), 'h' => __( 'Hrs', 'lumina' ), 'm' => __( 'Min', 'lumina' ), 's' => __( 'Sec', 'lumina' ) ) as $lumina_k => $lumina_l ) : ?>
+				<p class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-[.18em]"><?php dns_v4_the_icon( 'gift', 'h-4 w-4' ); ?><?php echo esc_html( dns_v4_opt( 'offer_eyebrow' ) ); ?></p>
+				<h2 class="mt-5 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl"><?php echo esc_html( dns_v4_opt( 'offer_title' ) ); ?></h2>
+				<p class="mt-4 max-w-lg text-lg text-white/80"><?php echo esc_html( dns_v4_opt( 'offer_text' ) ); ?></p>
+				<?php if ( $dns_v4_end ) : ?>
+					<div class="mt-8 flex gap-3" data-countdown="<?php echo esc_attr( $dns_v4_end ); ?>T23:59:59">
+						<?php foreach ( array( 'd' => __( 'Days', 'dns-v4' ), 'h' => __( 'Hrs', 'dns-v4' ), 'm' => __( 'Min', 'dns-v4' ), 's' => __( 'Sec', 'dns-v4' ) ) as $dns_v4_k => $dns_v4_l ) : ?>
 							<div class="min-w-[68px] rounded-btn bg-ink/25 px-3 py-2.5 text-center backdrop-blur">
-								<span class="block font-display text-3xl tabular-nums" data-cd="<?php echo esc_attr( $lumina_k ); ?>">00</span>
-								<span class="text-[10px] uppercase tracking-[.2em] text-white/70"><?php echo esc_html( $lumina_l ); ?></span>
+								<span class="block font-display text-3xl tabular-nums" data-cd="<?php echo esc_attr( $dns_v4_k ); ?>">00</span>
+								<span class="text-[10px] uppercase tracking-[.2em] text-white/70"><?php echo esc_html( $dns_v4_l ); ?></span>
 							</div>
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>
 				<div class="mt-8 flex flex-col gap-3 sm:flex-row">
-					<?php echo lumina_quote_button( __( 'Claim event pricing', 'lumina' ), 'btn btn-accent btn-lg', array( 'source' => 'offer', 'interest' => lumina_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<?php $lumina_fm = lumina_cat( 'floor-models' ); ?>
-					<?php if ( $lumina_fm ) : ?>
-						<a href="<?php echo esc_url( get_term_link( $lumina_fm ) ); ?>" class="btn btn-ghost-light btn-lg"><?php esc_html_e( 'See floor models', 'lumina' ); ?></a>
+					<?php echo dns_v4_quote_button( __( 'Claim event pricing', 'dns-v4' ), 'btn btn-accent btn-lg', array( 'source' => 'offer', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php $dns_v4_fm = dns_v4_cat( 'floor-models' ); ?>
+					<?php if ( $dns_v4_fm ) : ?>
+						<a href="<?php echo esc_url( get_term_link( $dns_v4_fm ) ); ?>" class="btn btn-ghost-light btn-lg"><?php esc_html_e( 'See floor models', 'dns-v4' ); ?></a>
 					<?php endif; ?>
 				</div>
 			</div>
 			<div class="relative min-h-[260px]">
-				<?php echo lumina_img( $lumina_img, 'large', array( 'class' => 'absolute inset-0 h-full w-full object-cover', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo dns_v4_img( $dns_v4_img, 'large', array( 'class' => 'absolute inset-0 h-full w-full object-cover', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<div class="absolute inset-0 bg-gradient-to-r from-primary via-primary/10 to-transparent max-lg:bg-gradient-to-b"></div>
 			</div>
 		</div>

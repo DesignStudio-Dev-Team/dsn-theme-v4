@@ -3,22 +3,22 @@
  * Header layout: Cinematic — transparent over the homepage hero, turns solid
  * on scroll. On inner pages it behaves like the classic header.
  *
- * @package Lumina
+ * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
-$lumina_overlay = lumina_header_is_overlay();
+$dns_v4_overlay = dns_v4_header_is_overlay();
 ?>
-<header class="site-header <?php echo $lumina_overlay ? 'site-header--overlay' : ''; ?> <?php echo lumina_opt( 'header_sticky' ) ? 'is-sticky' : ''; ?>" data-header <?php echo $lumina_overlay ? 'data-overlay' : ''; ?>>
-	<?php get_template_part( 'template-parts/header/topbar', null, array( 'tone' => $lumina_overlay ? 'light' : 'dark' ) ); ?>
-	<div class="header-bar <?php echo $lumina_overlay ? '' : 'bg-white/95 backdrop-blur-md'; ?>">
+<header class="site-header <?php echo $dns_v4_overlay ? 'site-header--overlay' : ''; ?> <?php echo dns_v4_opt( 'header_sticky' ) ? 'is-sticky' : ''; ?>" data-header <?php echo $dns_v4_overlay ? 'data-overlay' : ''; ?>>
+	<?php get_template_part( 'template-parts/header/topbar', null, array( 'tone' => $dns_v4_overlay ? 'light' : 'dark' ) ); ?>
+	<div class="header-bar <?php echo $dns_v4_overlay ? '' : 'bg-white/95 backdrop-blur-md'; ?>">
 		<div class="container-x flex h-[80px] items-center justify-between gap-6">
-			<span class="logo-default"><?php lumina_logo(); ?></span>
-			<?php if ( $lumina_overlay ) : ?>
-				<span class="logo-light"><?php lumina_logo( 'light' ); ?></span>
+			<span class="logo-default"><?php dns_v4_logo(); ?></span>
+			<?php if ( $dns_v4_overlay ) : ?>
+				<span class="logo-light"><?php dns_v4_logo( 'light' ); ?></span>
 			<?php endif; ?>
-			<nav class="hidden flex-1 justify-center lg:flex" aria-label="<?php esc_attr_e( 'Main', 'lumina' ); ?>">
-				<?php lumina_nav_desktop( lumina_nav_tree() ); ?>
+			<nav class="hidden flex-1 justify-center lg:flex" aria-label="<?php esc_attr_e( 'Main', 'dns-v4' ); ?>">
+				<?php dns_v4_nav_desktop( dns_v4_nav_tree() ); ?>
 			</nav>
 			<?php get_template_part( 'template-parts/header/actions' ); ?>
 		</div>

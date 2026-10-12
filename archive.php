@@ -2,7 +2,7 @@
 /**
  * Archives (categories, tags, dates, authors).
  *
- * @package Lumina
+ * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;

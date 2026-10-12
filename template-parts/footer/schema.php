@@ -2,27 +2,27 @@
 /**
  * LocalBusiness structured data (helps local search → more showroom visits).
  *
- * @package Lumina
+ * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
 if ( ! is_front_page() ) {
 	return;
 }
-$lumina_logo_id = (int) lumina_opt( 'logo_id' );
-$lumina_schema  = array(
+$dns_v4_logo_id = (int) dns_v4_opt( 'logo_id' );
+$dns_v4_schema  = array(
 	'@context'  => 'https://schema.org',
 	'@type'     => 'Store',
 	'name'      => get_bloginfo( 'name' ),
 	'url'       => home_url( '/' ),
-	'telephone' => lumina_opt( 'phone' ),
-	'email'     => lumina_opt( 'email' ),
-	'image'     => $lumina_logo_id ? wp_get_attachment_url( $lumina_logo_id ) : '',
+	'telephone' => dns_v4_opt( 'phone' ),
+	'email'     => dns_v4_opt( 'email' ),
+	'image'     => $dns_v4_logo_id ? wp_get_attachment_url( $dns_v4_logo_id ) : '',
 	'address'   => array(
 		'@type'         => 'PostalAddress',
-		'streetAddress' => lumina_opt( 'address_line1' ),
-		'addressLocality' => trim( strtok( (string) lumina_opt( 'address_line2' ), ',' ) ),
+		'streetAddress' => dns_v4_opt( 'address_line1' ),
+		'addressLocality' => trim( strtok( (string) dns_v4_opt( 'address_line2' ), ',' ) ),
 	),
-	'sameAs'    => array_values( lumina_socials() ),
+	'sameAs'    => array_values( dns_v4_socials() ),
 );
-echo '<script type="application/ld+json">' . wp_json_encode( array_filter( $lumina_schema ) ) . '</script>';
+echo '<script type="application/ld+json">' . wp_json_encode( array_filter( $dns_v4_schema ) ) . '</script>';

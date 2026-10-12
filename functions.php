@@ -2,30 +2,30 @@
 /**
  * DesignStudio v4 — theme bootstrap.
  *
- * @package Lumina
+ * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LUMINA_VERSION', '1.0.0' );
-define( 'LUMINA_DIR', get_template_directory() );
-define( 'LUMINA_URI', get_template_directory_uri() );
+define( 'DNS_V4_VERSION', '4.0.0' );
+define( 'DNS_V4_DIR', get_template_directory() );
+define( 'DNS_V4_URI', get_template_directory_uri() );
 
-require LUMINA_DIR . '/inc/i18n.php';
-require LUMINA_DIR . '/inc/options.php';
-require LUMINA_DIR . '/inc/helpers.php';
-require LUMINA_DIR . '/inc/icons.php';
-require LUMINA_DIR . '/inc/setup.php';
-require LUMINA_DIR . '/inc/assets.php';
-require LUMINA_DIR . '/inc/navigation.php';
-require LUMINA_DIR . '/inc/leads.php';
-require LUMINA_DIR . '/inc/rest.php';
-require LUMINA_DIR . '/inc/meta-boxes.php';
+require DNS_V4_DIR . '/inc/i18n.php';
+require DNS_V4_DIR . '/inc/options.php';
+require DNS_V4_DIR . '/inc/helpers.php';
+require DNS_V4_DIR . '/inc/icons.php';
+require DNS_V4_DIR . '/inc/setup.php';
+require DNS_V4_DIR . '/inc/assets.php';
+require DNS_V4_DIR . '/inc/navigation.php';
+require DNS_V4_DIR . '/inc/leads.php';
+require DNS_V4_DIR . '/inc/rest.php';
+require DNS_V4_DIR . '/inc/meta-boxes.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
-	require LUMINA_DIR . '/inc/woocommerce.php';
+	require DNS_V4_DIR . '/inc/woocommerce.php';
 }
 
 if ( is_admin() ) {
-	require LUMINA_DIR . '/inc/admin/options-page.php';
+	require DNS_V4_DIR . '/inc/admin/options-page.php';
 }

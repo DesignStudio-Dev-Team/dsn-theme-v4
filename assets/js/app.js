@@ -8,7 +8,7 @@
 ( function () {
 	'use strict';
 
-	const L = window.Lumina || {};
+	const L = window.DnsV4 || {};
 	const i18n = L.i18n || {};
 	const $ = ( s, c = document ) => c.querySelector( s );
 	const $$ = ( s, c = document ) => Array.from( c.querySelectorAll( s ) );
@@ -85,8 +85,8 @@
 			}
 		} );
 		const meta = $( 'meta[name="theme-color"]' );
-		if ( meta && window.LuminaModeColors ) {
-			meta.setAttribute( 'content', window.LuminaModeColors[ dark ? 'dark' : 'light' ] );
+		if ( meta && window.DnsV4ModeColors ) {
+			meta.setAttribute( 'content', window.DnsV4ModeColors[ dark ? 'dark' : 'light' ] );
 		}
 	};
 	const setMode = ( dark, save ) => {
@@ -96,9 +96,9 @@
 		setTimeout( () => root.classList.remove( 'mode-switching' ), 400 );
 		if ( save ) {
 			try {
-				window.localStorage.setItem( 'lumina_mode', dark ? 'dark' : 'light' );
+				window.localStorage.setItem( 'dns_v4_mode', dark ? 'dark' : 'light' );
 			} catch ( e ) {}
-			track( 'lumina_color_mode', { mode: dark ? 'dark' : 'light' } );
+			track( 'dns_v4_color_mode', { mode: dark ? 'dark' : 'light' } );
 		}
 	};
 	on( document, 'click', ( e ) => {
@@ -112,7 +112,7 @@
 		const follow = ( ev ) => {
 			let saved = null;
 			try {
-				saved = window.localStorage.getItem( 'lumina_mode' );
+				saved = window.localStorage.getItem( 'dns_v4_mode' );
 			} catch ( e ) {}
 			if ( ! saved || ! L.modeToggle ) {
 				setMode( ev.matches, false );
@@ -411,7 +411,7 @@
 	 * ---------------------------------------------------------------- */
 	const announce = $( '[data-announce]' );
 	if ( announce ) {
-		if ( session.get( 'lumina_announce' ) === 'closed' ) {
+		if ( session.get( 'dns_v4_announce' ) === 'closed' ) {
 			announce.hidden = true;
 		}
 		const items = $$( '[data-announce-item]', announce );
@@ -425,7 +425,7 @@
 		}
 		on( $( '[data-announce-close]', announce ), 'click', () => {
 			announce.hidden = true;
-			session.set( 'lumina_announce', 'closed' );
+			session.set( 'dns_v4_announce', 'closed' );
 			setHeaderVars();
 		} );
 	}
@@ -437,11 +437,11 @@
 		const params = new URLSearchParams( window.location.search );
 		const keys = [ 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'msclkid' ];
 		const found = keys.filter( ( k ) => params.get( k ) ).map( ( k ) => `${ k }=${ params.get( k ) }` );
-		if ( found.length && ! session.get( 'lumina_utm' ) ) {
-			session.set( 'lumina_utm', found.join( '&' ) );
+		if ( found.length && ! session.get( 'dns_v4_utm' ) ) {
+			session.set( 'dns_v4_utm', found.join( '&' ) );
 		}
-		if ( ! session.get( 'lumina_ref' ) && document.referrer && document.referrer.indexOf( window.location.host ) === -1 ) {
-			session.set( 'lumina_ref', document.referrer );
+		if ( ! session.get( 'dns_v4_ref' ) && document.referrer && document.referrer.indexOf( window.location.host ) === -1 ) {
+			session.set( 'dns_v4_ref', document.referrer );
 		}
 	} )();
 
@@ -488,11 +488,11 @@
 			}
 		}
 		openDrawer( 'quote' );
-		track( 'lumina_quote_open', { source: d.source || '', product } );
+		track( 'dns_v4_quote_open', { source: d.source || '', product } );
 	} );
 
 	/* ------------------------------------------------------------------
-	 * Lead forms → lumina/v1/lead
+	 * Lead forms → dns-v4/v1/lead
 	 * ---------------------------------------------------------------- */
 	on( document, 'submit', async ( e ) => {
 		const form = e.target.closest( '[data-lead-form]' );
@@ -540,8 +540,8 @@
 				.join( '\n' );
 		}
 		data.page = window.location.href;
-		data.utm = session.get( 'lumina_utm' ) || '';
-		data.referrer = session.get( 'lumina_ref' ) || '';
+		data.utm = session.get( 'dns_v4_utm' ) || '';
+		data.referrer = session.get( 'dns_v4_ref' ) || '';
 
 		const btn = $( 'button[type=submit]', form );
 		const label = $( '[data-lead-label]', form );
@@ -558,9 +558,9 @@
 			if ( ! res.ok ) {
 				throw new Error( json.message || i18n.error );
 			}
-			store.set( 'lumina_lead', Date.now() );
+			store.set( 'dns_v4_lead', Date.now() );
 			track( 'generate_lead', { source: data.source, interest: data.interest || '', product: data.product || '' } );
-			form.dispatchEvent( new CustomEvent( 'lumina:lead', { bubbles: true, detail: data } ) );
+			form.dispatchEvent( new CustomEvent( 'dns-v4:lead', { bubbles: true, detail: data } ) );
 			const success = form.nextElementSibling;
 			if ( success && success.hasAttribute( 'data-lead-success' ) && ! quiz ) {
 				form.hidden = true;
@@ -590,16 +590,16 @@
 	}
 	if ( exitModal && L.exitPopup ) {
 		const WEEK = 7 * 864e5;
-		const seen = store.get( 'lumina_exit_seen', 0 );
-		const eligible = () => ! store.get( 'lumina_lead' ) && Date.now() - seen > WEEK && ! $( '.drawer.is-open' ) && exitModal.hidden;
+		const seen = store.get( 'dns_v4_exit_seen', 0 );
+		const eligible = () => ! store.get( 'dns_v4_lead' ) && Date.now() - seen > WEEK && ! $( '.drawer.is-open' ) && exitModal.hidden;
 		const show = () => {
 			if ( ! eligible() ) {
 				return;
 			}
 			exitModal.hidden = false;
 			lockScroll( true );
-			store.set( 'lumina_exit_seen', Date.now() );
-			track( 'lumina_exit_offer_shown' );
+			store.set( 'dns_v4_exit_seen', Date.now() );
+			track( 'dns_v4_exit_offer_shown' );
 			cleanup();
 		};
 		const armedAt = Date.now() + 8000;
@@ -702,7 +702,7 @@
 			} catch ( e ) {
 				list.innerHTML = '';
 			}
-			track( 'lumina_quiz_complete', { tier: qs.get( 'tier' ), collection: qs.get( 'collection' ) } );
+			track( 'dns_v4_quiz_complete', { tier: qs.get( 'tier' ), collection: qs.get( 'collection' ) } );
 		};
 
 		on( quiz, 'click', ( e ) => {
@@ -712,7 +712,7 @@
 				quiz._answers[ opt.dataset.key ] = { value: opt.dataset.value, tier: opt.dataset.tier, collection: opt.dataset.collection };
 				setTimeout( () => go( Math.min( current + 1, steps.length - 1 ) ), 180 );
 				if ( current === 0 ) {
-					track( 'lumina_quiz_start' );
+					track( 'dns_v4_quiz_start' );
 				}
 			}
 			if ( e.target.closest( '[data-quiz-back]' ) && current > 0 ) {
@@ -727,7 +727,7 @@
 				go( 0 );
 			}
 		} );
-		on( quiz, 'lumina:lead', showResults );
+		on( quiz, 'dns-v4:lead', showResults );
 	} );
 
 	/* ------------------------------------------------------------------
@@ -1068,7 +1068,7 @@
 	/* ------------------------------------------------------------------
 	 * Saved items (hearts) — stored in this browser
 	 * ---------------------------------------------------------------- */
-	const getSaved = () => ( store.get( 'lumina_saved', [] ) || [] ).map( Number ).filter( Boolean );
+	const getSaved = () => ( store.get( 'dns_v4_saved', [] ) || [] ).map( Number ).filter( Boolean );
 	const paintSaved = () => {
 		const saved = getSaved();
 		$$( '[data-save]' ).forEach( ( b ) => {
@@ -1090,7 +1090,7 @@
 		const id = Number( b.dataset.save );
 		let saved = getSaved();
 		saved = saved.includes( id ) ? saved.filter( ( x ) => x !== id ) : saved.concat( id );
-		store.set( 'lumina_saved', saved );
+		store.set( 'dns_v4_saved', saved );
 		paintSaved();
 		if ( saved.includes( id ) ) {
 			toast( i18n.saved );
@@ -1145,7 +1145,7 @@
 		}
 		const call = e.target.closest( '[data-track="call"]' );
 		if ( call ) {
-			track( 'lumina_call_click', { href: call.getAttribute( 'href' ) } );
+			track( 'dns_v4_call_click', { href: call.getAttribute( 'href' ) } );
 		}
 	} );
 

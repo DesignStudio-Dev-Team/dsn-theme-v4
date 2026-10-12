@@ -43,7 +43,7 @@ Pages that use these templates render without being reassigned, and editors stil
 - **Products without a price** (hot tubs) become quote pages. They offer price requests, wet-test booking, a financing estimate and a comparison of similar models.
 - **Lead scoring data.** Every lead records its timeline, ZIP code, source form, page, UTM/gclid/fbclid values and referrer.
 - **Leads inbox** (admin menu → Leads). Includes statuses (New → Won/Lost), CSV export, a dashboard widget, email alerts and an optional CRM webhook.
-- **Analytics.** Pushes `dataLayer` events: `generate_lead`, `lumina_quote_open`, `lumina_quiz_*`, `add_to_cart`, `lumina_call_click` and `add_to_wishlist`.
+- **Analytics.** Pushes `dataLayer` events: `generate_lead`, `dns_v4_quote_open`, `dns_v4_quiz_*`, `add_to_cart`, `dns_v4_call_click` and `add_to_wishlist`.
 - **Financing.** Includes a calculator and "as low as $X/mo" on priced items over $1,000.
 - **Countdown.** Runs to the end date of your active promotion bar.
 - **Gravity Forms.** Set any form to Gravity Forms in DesignStudio v4 Options. A form shortcode set on an Interest page always takes priority.
@@ -57,7 +57,7 @@ Pages that use these templates render without being reassigned, and editors stil
 
 ## Light / dark mode
 
-Colors are CSS variables, generated per palette in `lumina_mode_tokens()` (`inc/options.php`). In Tailwind, `text-ink`, `border-ink`, `bg-white` and `bg-surface` read mode-aware variables, so templates never need `dark:` variants. `bg-ink` stays a deep "dark section" color in both modes.
+Colors are CSS variables, generated per palette in `dns_v4_mode_tokens()` (`inc/options.php`). In Tailwind, `text-ink`, `border-ink`, `bg-white` and `bg-surface` read mode-aware variables, so templates never need `dark:` variants. `bg-ink` stays a deep "dark section" color in both modes.
 
 An inline script in `<head>` applies the right mode before first paint, so pages never flash the wrong mode. The mode comes from, in order:
 
@@ -74,12 +74,12 @@ WPML decides which languages the site has. The theme follows it:
 - **Front end:** each page uses the language of the page (WPML), and the theme loads its translations for that language's locale.
 - **wp-admin:** each user sees the theme in the language set in their own profile. Languages the theme hasn't been translated into yet fall back to English.
 - **Included translations:** `languages/nl_NL` and `languages/fr_FR`. Other regional variants (`nl_BE`, `fr_BE`, `fr_CA`…) use these automatically. To override a variant, add a dedicated `nl_BE.po`/`.mo`.
-- **DesignStudio v4 Options text:** enter it in the site's default language. Translate it in **WPML → String Translation** (domain `admin_texts_lumina_options`). Sample text you haven't changed is translated by the theme files automatically. Strings register with WPML the first time DesignStudio v4 Options is saved. The fields are listed in `wpml-config.xml`, along with page/product custom fields (translate or copy) and the Leads post type (never translated).
-- **Categories and pages:** the theme refers to them by their default-language slug (e.g. `hot-spring-spas`, `contact`). On other languages it uses their translations, via `lumina_term()`, `lumina_page()` and `lumina_tr_id()` in `inc/i18n.php`.
+- **DesignStudio v4 Options text:** enter it in the site's default language. Translate it in **WPML → String Translation** (domain `admin_texts_dns_v4_options`). Sample text you haven't changed is translated by the theme files automatically. Strings register with WPML the first time DesignStudio v4 Options is saved. The fields are listed in `wpml-config.xml`, along with page/product custom fields (translate or copy) and the Leads post type (never translated).
+- **Categories and pages:** the theme refers to them by their default-language slug (e.g. `hot-spring-spas`, `contact`). On other languages it uses their translations, via `dns_v4_term()`, `dns_v4_page()` and `dns_v4_tr_id()` in `inc/i18n.php`.
 - **Leads:** interest and timeline are stored in the default language, and the visitor's language is recorded. Each recipient gets alert emails in their profile language.
 - **Language switcher:** in the top bar and the mobile menu (`template-parts/header/language-switcher.php`). It's hidden when only one language is active.
 
-After changing theme strings, regenerate `languages/lumina.pot` (e.g. `wp i18n make-pot . languages/lumina.pot --domain=lumina`). Then update the `.po` files (Poedit or `msgmerge`) and recompile the `.mo` files.
+After changing theme strings, regenerate `languages/dns-v4.pot` (e.g. `wp i18n make-pot . languages/dns-v4.pot --domain=dns-v4`). Then update the `.po` files (Poedit or `msgmerge`) and recompile the `.mo` files.
 
 ## Development
 

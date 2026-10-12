@@ -1,16 +1,16 @@
 /**
- * Lumina admin — tabs, media pickers, homepage section ordering.
+ * Theme admin — tabs, media pickers, homepage section ordering.
  * Vanilla JS; the media picker uses WordPress core's wp.media API.
  */
 ( function () {
 	'use strict';
 
 	// Tabs.
-	const tabs = document.querySelectorAll( '.lumina-tab' );
+	const tabs = document.querySelectorAll( '.dns-v4-tab' );
 	tabs.forEach( ( tab ) => {
 		tab.addEventListener( 'click', () => {
 			tabs.forEach( ( t ) => t.setAttribute( 'aria-selected', t === tab ? 'true' : 'false' ) );
-			document.querySelectorAll( '.lumina-panel' ).forEach( ( p ) => {
+			document.querySelectorAll( '.dns-v4-panel' ).forEach( ( p ) => {
 				p.hidden = p.dataset.panel !== tab.dataset.tab;
 			} );
 			const url = new URL( window.location.href );
