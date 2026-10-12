@@ -26,6 +26,7 @@ function lumina_lead_fields() {
 		'message'  => __( 'Message', 'lumina' ),
 		'quiz'     => __( 'Quiz answers', 'lumina' ),
 		'source'   => __( 'Form', 'lumina' ),
+		'language' => __( 'Language', 'lumina' ),
 		'page'     => __( 'Page', 'lumina' ),
 		'utm'      => __( 'Campaign', 'lumina' ),
 		'referrer' => __( 'Referrer', 'lumina' ),
@@ -123,7 +124,19 @@ function lumina_send_webhook( $id, $data ) {
 }
 
 /**
- * Email the sales team.
+ * Display name of a lead's language code.
+ *
+ * @param string $code Language code.
+ * @return string
+ */
+function lumina_lead_language( $code ) {
+	$langs = lumina_languages();
+	return isset( $langs[ $code ] ) ? $langs[ $code ]['name'] : $code;
+}
+
+/**
+ * Email the sales team — each recipient in their own profile language when
+ * they have a user account, otherwise in the site's default language.
  *
  * @param int   $id   Lead ID.
  * @param array $data Data.
@@ -132,6 +145,32 @@ function lumina_notify_lead( $id, $data ) {
 	$to = array_filter( array_map( 'trim', explode( ',', (string) lumina_opt( 'lead_email_to' ) ) ), 'is_email' );
 	if ( ! $to ) {
 		return;
+	}
+	$by_locale = array();
+	foreach ( $to as $email ) {
+		$user                   = get_user_by( 'email', $email );
+		$locale                 = $user ? get_user_locale( $user ) : lumina_default_locale();
+		$by_locale[ $locale ][] = $email;
+	}
+	foreach ( $by_locale as $locale => $emails ) {
+		$switched = switch_to_locale( $locale );
+		lumina_send_lead_email( $emails, $id, $data );
+		if ( $switched ) {
+			restore_previous_locale();
+		}
+	}
+}
+
+/**
+ * Build and send the lead alert in the current locale.
+ *
+ * @param string[] $to   Recipients.
+ * @param int      $id   Lead ID.
+ * @param array    $data Data.
+ */
+function lumina_send_lead_email( $to, $id, $data ) {
+	if ( ! empty( $data['language'] ) ) {
+		$data['language'] = lumina_lead_language( $data['language'] );
 	}
 	$rows = '';
 	foreach ( lumina_lead_fields() as $k => $label ) {
@@ -213,6 +252,9 @@ add_action(
 				break;
 			case 'source':
 				echo esc_html( ucfirst( $m( 'source' ) ) );
+				if ( $m( 'language' ) ) {
+					echo ' <span style="color:#777">· ' . esc_html( strtoupper( $m( 'language' ) ) ) . '</span>';
+				}
 				if ( $m( 'utm' ) ) {
 					echo '<br><span style="color:#777">' . esc_html( $m( 'utm' ) ) . '</span>';
 				}
@@ -246,6 +288,8 @@ add_action(
 						$v = '<a href="mailto:' . esc_attr( $v ) . '">' . esc_html( $v ) . '</a>';
 					} elseif ( 'phone' === $k ) {
 						$v = '<a href="' . esc_url( lumina_tel( $v ) ) . '">' . esc_html( $v ) . '</a>';
+					} elseif ( 'language' === $k ) {
+						$v = esc_html( lumina_lead_language( $v ) );
 					} elseif ( 'page' === $k || 'referrer' === $k ) {
 						$v = '<a href="' . esc_url( $v ) . '" target="_blank" rel="noopener">' . esc_html( $v ) . '</a>';
 					} else {
@@ -370,7 +414,7 @@ add_action(
 				if ( $recent ) {
 					echo '<ul>';
 					foreach ( $recent as $p ) {
-						echo '<li><a href="' . esc_url( get_edit_post_link( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a> <span style="color:#888">' . esc_html( human_time_diff( get_post_time( 'U', true, $p ) ) ) . ' ' . esc_html__( 'ago', 'lumina' ) . '</span></li>';
+						echo '<li><a href="' . esc_url( get_edit_post_link( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a> <span style="color:#888">' . esc_html( sprintf( /* translators: %s: time span, e.g. "2 hours" */ __( '%s ago', 'lumina' ), human_time_diff( get_post_time( 'U', true, $p ) ) ) ) . '</span></li>';
 					}
 					echo '</ul>';
 				}

@@ -124,6 +124,7 @@ function lumina_js_config() {
 		'exitPopup'  => (bool) lumina_opt( 'exit_popup' ) && ! is_admin() && ! ( $wc && ( is_cart() || is_checkout() ) ),
 		'currency'   => $wc ? get_woocommerce_currency() : 'USD',
 		'locale'     => str_replace( '_', '-', get_locale() ),
+		'lang'       => lumina_is_multilingual() ? lumina_lang() : '',
 		'colorMode'  => lumina_opt( 'color_mode' ),
 		'modeToggle' => (bool) lumina_opt( 'mode_toggle' ),
 		'i18n'       => array(
@@ -140,6 +141,12 @@ function lumina_js_config() {
 			'saved'      => __( 'Saved', 'lumina' ),
 			'toDark'     => __( 'Switch to dark mode', 'lumina' ),
 			'toLight'    => __( 'Switch to light mode', 'lumina' ),
+			'requestPricing' => __( 'Request pricing', 'lumina' ),
+			'requestPrice'   => __( 'Request today’s price', 'lumina' ),
+			'shopNow'        => __( 'Shop now', 'lumina' ),
+			'qty'            => __( 'Quantity', 'lumina' ),
+			'addToCart'      => __( 'Add to cart', 'lumina' ),
+			'getPrice'       => __( 'Get price', 'lumina' ),
 		),
 	);
 }

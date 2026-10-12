@@ -28,10 +28,10 @@ function lumina_nav_tree() {
 		$tree = lumina_nav_from_menu( (int) $locations['primary'] );
 	}
 	if ( empty( $tree ) ) {
-		$tree = get_transient( 'lumina_auto_nav' );
+		$tree = get_transient( lumina_l10n_key( 'lumina_auto_nav' ) );
 		if ( false === $tree ) {
 			$tree = lumina_nav_auto();
-			set_transient( 'lumina_auto_nav', $tree, DAY_IN_SECONDS );
+			set_transient( lumina_l10n_key( 'lumina_auto_nav' ), $tree, DAY_IN_SECONDS );
 		}
 	}
 	return $tree;
@@ -42,7 +42,7 @@ foreach ( array( 'created_product_cat', 'edited_product_cat', 'delete_product_ca
 	add_action(
 		$lumina_hook,
 		function () {
-			delete_transient( 'lumina_auto_nav' );
+			lumina_delete_lang_transient( 'lumina_auto_nav' );
 		}
 	);
 }
@@ -78,14 +78,13 @@ function lumina_nav_from_menu( $menu_id ) {
 }
 
 /**
- * Category term link helper.
+ * Product category by its default-language slug, in the current language.
  *
  * @param string $slug Slug.
  * @return WP_Term|null
  */
 function lumina_cat( $slug ) {
-	$t = get_term_by( 'slug', $slug, 'product_cat' );
-	return ( $t && ! is_wp_error( $t ) ) ? $t : null;
+	return lumina_term( $slug, 'product_cat' );
 }
 
 /**
@@ -120,8 +119,10 @@ function lumina_sort_tiers( $terms ) {
 	usort(
 		$terms,
 		function ( $a, $b ) use ( $rank ) {
-			$ra = isset( $rank[ $a->slug ] ) ? $rank[ $a->slug ] : 99;
-			$rb = isset( $rank[ $b->slug ] ) ? $rank[ $b->slug ] : 99;
+			$sa = lumina_term_slug( $a );
+			$sb = lumina_term_slug( $b );
+			$ra = isset( $rank[ $sa ] ) ? $rank[ $sa ] : 99;
+			$rb = isset( $rank[ $sb ] ) ? $rank[ $sb ] : 99;
 			return $ra - $rb;
 		}
 	);
@@ -129,18 +130,35 @@ function lumina_sort_tiers( $terms ) {
 }
 
 /**
- * Find a page by title keyword.
+ * Find a page by (default-language) title keyword; returns its translation in
+ * the current language.
  *
  * @param string $needle Keyword.
  * @return WP_Post|null
  */
 function lumina_find_page( $needle ) {
-	foreach ( get_pages( array( 'post_status' => 'publish' ) ) as $page ) {
-		if ( false !== stripos( $page->post_title, $needle ) ) {
-			return $page;
-		}
+	static $cache = array();
+	$key = lumina_lang_key( $needle );
+	if ( array_key_exists( $key, $cache ) ) {
+		return $cache[ $key ];
 	}
-	return null;
+	$found = lumina_in_lang(
+		lumina_default_lang(),
+		function () use ( $needle ) {
+			foreach ( get_pages( array( 'post_status' => 'publish' ) ) as $page ) {
+				if ( false !== stripos( $page->post_title, $needle ) ) {
+					return $page;
+				}
+			}
+			return null;
+		}
+	);
+	if ( $found ) {
+		$id    = lumina_tr_id( $found->ID, 'page' );
+		$found = $id === (int) $found->ID ? $found : get_post( $id );
+	}
+	$cache[ $key ] = $found ? $found : null;
+	return $cache[ $key ];
 }
 
 /**
@@ -159,7 +177,7 @@ function lumina_nav_auto() {
 		$hs   = lumina_cat( 'hot-spring-spas' );
 		if ( $hs ) {
 			$cols[] = array(
-				'title'    => html_entity_decode( $hs->name ) . ' ' . __( 'Collections', 'lumina' ),
+				'title'    => sprintf( /* translators: %s: brand / category name */ __( '%s Collections', 'lumina' ), html_entity_decode( $hs->name ) ),
 				'url'      => get_term_link( $hs ),
 				'children' => array_merge( lumina_cat_children_items( 'hot-spring-spas' ), array( array( 'title' => __( 'View all models', 'lumina' ), 'url' => get_term_link( $hs ), 'children' => array(), 'more' => true ) ) ),
 			);
@@ -177,7 +195,7 @@ function lumina_nav_auto() {
 			array( 'title' => __( 'Book a private wet test', 'lumina' ), 'url' => '#quote', 'quote' => __( 'Wet test', 'lumina' ), 'children' => array() ),
 			array( 'title' => __( 'Financing options', 'lumina' ), 'url' => $front . '#financing', 'children' => array() ),
 		);
-		$hs101  = get_category_by_slug( 'hot-tub-101' );
+		$hs101  = lumina_term( 'hot-tub-101', 'category' );
 		if ( $hs101 ) {
 			$help[] = array( 'title' => __( 'Hot Tub 101 guides', 'lumina' ), 'url' => get_category_link( $hs101 ), 'children' => array() );
 		}
@@ -222,7 +240,7 @@ function lumina_nav_auto() {
 		$store[] = array( 'title' => html_entity_decode( $t->name ), 'url' => get_term_link( $t ), 'children' => $kids );
 	}
 	if ( $store ) {
-		$estore = get_page_by_path( 'e-store' );
+		$estore = lumina_page( 'e-store' );
 		$tree[] = array(
 			'title'    => __( 'Water Care & Shop', 'lumina' ),
 			'url'      => $estore ? get_permalink( $estore ) : get_permalink( wc_get_page_id( 'shop' ) ),
@@ -244,7 +262,7 @@ function lumina_nav_auto() {
 	}
 
 	// Visit / contact.
-	$contact = get_page_by_path( 'contact' );
+	$contact = lumina_page( 'contact' );
 	$tree[]  = array( 'title' => __( 'Visit Us', 'lumina' ), 'url' => $contact ? get_permalink( $contact ) : $front . '#showrooms', 'children' => array() );
 
 	return $tree;
@@ -362,7 +380,7 @@ function lumina_mega_panel( $item, $id ) {
 		if ( ! empty( $feature['url'] ) ) {
 			echo '<a href="' . esc_url( $feature['url'] ) . '" class="btn btn-accent btn-sm mt-5 self-start">' . esc_html( $feature['cta'] ) . '</a>';
 		} else {
-			echo lumina_quote_button( $feature['cta'], 'btn btn-accent btn-sm mt-5 self-start', array( 'source' => 'mega-menu', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo lumina_quote_button( $feature['cta'], 'btn btn-accent btn-sm mt-5 self-start', array( 'source' => 'mega-menu', 'interest' => lumina_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 		echo '</div>';
 	}
@@ -397,7 +415,7 @@ function lumina_nav_mobile( $items ) {
 				}
 			}
 			if ( ! empty( $item['url'] ) && '#' !== $item['url'] ) {
-				echo '<a href="' . esc_url( $item['url'] ) . '" class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">' . esc_html__( 'View all', 'lumina' ) . ' ' . esc_html( $item['title'] ) . lumina_icon( 'arrow', 'h-4 w-4' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '<a href="' . esc_url( $item['url'] ) . '" class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">' . esc_html( sprintf( /* translators: %s: menu section, e.g. "Hot Tubs" */ __( 'View all %s', 'lumina' ), $item['title'] ) ) . lumina_icon( 'arrow', 'h-4 w-4' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			echo '</div>';
 		}

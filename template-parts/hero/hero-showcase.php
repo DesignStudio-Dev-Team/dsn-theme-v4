@@ -35,7 +35,7 @@ if ( count( $lumina_tubs ) < 3 ) {
 									<?php endif; ?>
 									<a href="<?php echo esc_url( $lumina_p->get_permalink() ); ?>" class="font-display text-3xl text-ink hover:text-primary"><?php echo esc_html( $lumina_p->get_name() ); ?></a>
 								</span>
-								<?php echo lumina_quote_button( __( 'Get price', 'lumina' ), 'btn btn-accent btn-sm', array( 'product' => $lumina_p->get_name(), 'source' => 'hero-showcase', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php echo lumina_quote_button( __( 'Get price', 'lumina' ), 'btn btn-accent btn-sm', array( 'product' => $lumina_p->get_name(), 'source' => 'hero-showcase', 'interest' => lumina_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</figcaption>
 						</figure>
 					<?php endforeach; ?>

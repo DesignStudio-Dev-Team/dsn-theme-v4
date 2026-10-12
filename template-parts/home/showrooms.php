@@ -69,7 +69,7 @@ $lumina_img       = ! empty( $lumina_slides[0]['image'] ) ? (int) $lumina_slides
 					<p class="eyebrow text-accent"><?php esc_html_e( 'Private wet test', 'lumina' ); ?></p>
 					<p class="mt-2 font-display text-3xl leading-tight sm:text-4xl"><?php esc_html_e( 'Bring a swimsuit. Leave with certainty.', 'lumina' ); ?></p>
 					<p class="mt-3 max-w-md text-white/75"><?php esc_html_e( '30 minutes, your choice of models, towels provided. The fastest way to know which spa is right.', 'lumina' ); ?></p>
-					<?php echo lumina_quote_button( __( 'Reserve my wet test', 'lumina' ), 'btn btn-accent btn-lg mt-6', array( 'source' => 'showrooms', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo lumina_quote_button( __( 'Reserve my wet test', 'lumina' ), 'btn btn-accent btn-lg mt-6', array( 'source' => 'showrooms', 'interest' => lumina_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 			</div>
 		</div>

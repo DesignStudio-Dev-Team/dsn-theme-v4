@@ -22,6 +22,7 @@ defined( 'ABSPATH' ) || exit;
 			</form>
 			<?php lumina_nav_mobile( lumina_nav_tree() ); ?>
 			<?php get_template_part( 'template-parts/header/mode-toggle', null, array( 'class' => 'mt-4 flex w-full items-center gap-3 rounded-card border border-ink/10 px-4 py-3 text-left font-semibold text-ink', 'label' => true ) ); ?>
+			<?php get_template_part( 'template-parts/header/language-switcher', null, array( 'style' => 'chips', 'class' => 'mt-4' ) ); ?>
 
 			<div class="mt-6 rounded-card bg-surface p-5">
 				<p class="font-display text-xl text-ink"><?php esc_html_e( 'Talk to a local expert', 'lumina' ); ?></p>

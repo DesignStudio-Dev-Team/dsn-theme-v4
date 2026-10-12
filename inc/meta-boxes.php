@@ -17,12 +17,12 @@ defined( 'ABSPATH' ) || exit;
  * @return array template => [title, fields[]]
  */
 function lumina_meta_groups() {
-	$align = array( 'left' => 'Left', 'center' => 'Center', 'right' => 'Right' );
+	$align = array( 'left' => __( 'Left', 'lumina' ), 'center' => __( 'Center', 'lumina' ), 'right' => __( 'Right', 'lumina' ) );
 	return array(
 		'page-templates/split-media-form.php' => array(
 			'title'  => __( 'Lead landing page', 'lumina' ),
 			'fields' => array(
-				'_dsn_split_media_type'      => array( 'type' => 'select', 'label' => __( 'Media type', 'lumina' ), 'options' => array( 'image' => 'Image', 'video' => 'Video' ) ),
+				'_dsn_split_media_type'      => array( 'type' => 'select', 'label' => __( 'Media type', 'lumina' ), 'options' => array( 'image' => __( 'Image', 'lumina' ), 'video' => __( 'Video', 'lumina' ) ) ),
 				'_dsn_split_image'           => array( 'type' => 'media', 'label' => __( 'Image', 'lumina' ) ),
 				'_dsn_split_video'           => array( 'type' => 'media', 'label' => __( 'Video (mp4 / webm)', 'lumina' ) ),
 				'_dsn_split_logo'            => array( 'type' => 'media', 'label' => __( 'Brand logo over media', 'lumina' ) ),

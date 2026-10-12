@@ -47,7 +47,7 @@ $lumina_ints = lumina_interests();
 			<fieldset class="field sm:col-span-2">
 				<legend><?php esc_html_e( 'When are you hoping to soak?', 'lumina' ); ?></legend>
 				<div class="mt-1.5 flex flex-wrap gap-2">
-					<?php foreach ( array( __( 'ASAP', 'lumina' ), __( '1–3 months', 'lumina' ), __( '3–6 months', 'lumina' ), __( 'Just researching', 'lumina' ) ) as $lumina_i => $lumina_t ) : ?>
+					<?php foreach ( lumina_timelines() as $lumina_i => $lumina_t ) : ?>
 						<label class="choice"><input type="radio" name="timeline" value="<?php echo esc_attr( $lumina_t ); ?>" <?php checked( 0 === $lumina_i ); ?>><span><?php echo esc_html( $lumina_t ); ?></span></label>
 					<?php endforeach; ?>
 				</div>

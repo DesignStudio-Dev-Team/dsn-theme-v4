@@ -124,6 +124,71 @@ function lumina_interests() {
 }
 
 /**
+ * Lead interest options as entered in the default (source) language.
+ *
+ * @return string[]
+ */
+function lumina_source_interests() {
+	return array_values( array_filter( array_map( 'trim', explode( "\n", (string) lumina_opt_source( 'lead_interests' ) ) ) ) );
+}
+
+/**
+ * Interest option in the current language for one of the theme's built-in
+ * interests (templates preselect them by their English name). Matched by
+ * position in the interest list, so it follows translations made in WPML
+ * String Translation.
+ *
+ * @param string $name English name, e.g. 'Hot Tubs'.
+ * @return string
+ */
+function lumina_interest( $name ) {
+	$i = array_search( $name, lumina_source_interests(), true );
+	if ( false === $i ) {
+		$i = array_search( $name, array( 'Hot Tubs', 'Swim Spas', 'Saunas', 'Cold Plunge', 'Water Care', 'Service & Repair' ), true );
+	}
+	$current = lumina_interests();
+	return ( false !== $i && isset( $current[ $i ] ) ) ? $current[ $i ] : $name;
+}
+
+/**
+ * Lead timeline choices.
+ *
+ * @return string[]
+ */
+function lumina_timelines() {
+	return array( __( 'ASAP', 'lumina' ), __( '1–3 months', 'lumina' ), __( '3–6 months', 'lumina' ), __( 'Just researching', 'lumina' ) );
+}
+
+/**
+ * Lead timeline choices in the default (source) language.
+ *
+ * @return string[]
+ */
+function lumina_source_timelines() {
+	$switched = switch_to_locale( lumina_default_locale() );
+	$list     = lumina_timelines();
+	if ( $switched ) {
+		restore_previous_locale();
+	}
+	return $list;
+}
+
+/**
+ * A visitor's answer from one of the lists above, converted to the same entry
+ * in the site's default language — so the Leads inbox, emails and CRM get
+ * consistent values whatever language the form was filled in.
+ *
+ * @param string   $value   Submitted value.
+ * @param string[] $current Choices in the visitor's language.
+ * @param string[] $source  The same choices in the default language.
+ * @return string
+ */
+function lumina_to_source_choice( $value, $current, $source ) {
+	$i = array_search( $value, $current, true );
+	return ( false !== $i && isset( $source[ $i ] ) ) ? $source[ $i ] : $value;
+}
+
+/**
  * Render the lead form (native or Gravity Forms).
  *
  * @param array $args {
@@ -227,14 +292,14 @@ function lumina_hot_tubs( $limit = 8, $cat = 'hot-spring-spas' ) {
 	if ( ! function_exists( 'wc_get_products' ) ) {
 		return array();
 	}
-	$key = 'lumina_tubs_' . md5( $limit . $cat );
+	$key = lumina_lang_key( 'lumina_tubs_' . md5( $limit . $cat ) );
 	$ids = get_transient( $key );
 	if ( false === $ids ) {
 		$ids = wc_get_products(
 			array(
 				'limit'    => $limit,
 				'status'   => 'publish',
-				'category' => array( $cat ),
+				'category' => lumina_term_slugs( array( $cat ) ),
 				'orderby'  => 'menu_order',
 				'order'    => 'ASC',
 				'return'   => 'ids',
@@ -259,11 +324,12 @@ function lumina_term_image( $term ) {
 	}
 	$ids = get_posts(
 		array(
-			'post_type'      => 'product',
-			'posts_per_page' => 1,
-			'fields'         => 'ids',
-			'meta_key'       => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery
-			'tax_query'      => array( array( 'taxonomy' => 'product_cat', 'terms' => $term->term_id ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+			'post_type'        => 'product',
+			'posts_per_page'   => 1,
+			'fields'           => 'ids',
+			'suppress_filters' => false,
+			'meta_key'         => '_thumbnail_id', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'tax_query'        => array( array( 'taxonomy' => 'product_cat', 'terms' => $term->term_id ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
 		)
 	);
 	return $ids ? (int) get_post_thumbnail_id( $ids[0] ) : 0;
@@ -282,10 +348,11 @@ function lumina_tub_meta( $product_id ) {
 		return $out;
 	}
 	foreach ( $terms as $t ) {
-		if ( false !== strpos( $t->slug, '-collection' ) ) {
+		$slug = lumina_term_slug( $t );
+		if ( false !== strpos( $slug, '-collection' ) ) {
 			$out['collection'] = html_entity_decode( $t->name );
 		}
-		if ( in_array( $t->slug, array( 'value', 'advanced', 'premium', 'luxury' ), true ) ) {
+		if ( in_array( $slug, array( 'value', 'advanced', 'premium', 'luxury' ), true ) ) {
 			$out['tier'] = $t->name;
 		}
 	}
@@ -316,6 +383,20 @@ function lumina_product_specs( $product_id ) {
  */
 function lumina_is_quote_product( $product ) {
 	return (bool) lumina_opt( 'quote_unpriced' ) && $product && '' === (string) $product->get_price();
+}
+
+/**
+ * Whole-currency amount as plain text in the store's currency format (e.g.
+ * "$12,000" or "12.000 €").
+ *
+ * @param float $amount Amount.
+ * @return string
+ */
+function lumina_money( $amount ) {
+	if ( function_exists( 'wc_price' ) ) {
+		return html_entity_decode( wp_strip_all_tags( wc_price( $amount, array( 'decimals' => 0 ) ) ), ENT_QUOTES, 'UTF-8' );
+	}
+	return '$' . number_format_i18n( $amount );
 }
 
 /**

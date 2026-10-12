@@ -24,7 +24,7 @@ $lumina_badge = get_post_meta( $lumina_id, '_lumina_badge', true );
 if ( ! $lumina_badge && $lumina_p->is_on_sale() ) {
 	$lumina_badge = __( 'Sale', 'lumina' );
 }
-if ( ! $lumina_badge && has_term( 'floor-models', 'product_cat', $lumina_id ) ) {
+if ( ! $lumina_badge && lumina_has_term( 'floor-models', $lumina_id ) ) {
 	$lumina_badge = __( 'Floor model', 'lumina' );
 }
 $lumina_img_id = $lumina_p->get_image_id();
@@ -62,7 +62,7 @@ $lumina_sub    = $lumina_meta['collection'] ? $lumina_meta['collection'] : wp_st
 		</div>
 		<div class="relative z-10 mt-4 flex gap-2">
 			<?php if ( $lumina_quote ) : ?>
-				<?php echo lumina_quote_button( __( 'Get price', 'lumina' ), 'btn btn-accent btn-sm min-w-0 flex-1 px-3', array( 'product' => $lumina_p->get_name(), 'image' => $lumina_img_id ? wp_get_attachment_image_url( $lumina_img_id, 'thumbnail' ) : '', 'interest' => 'Hot Tubs', 'source' => 'product-card' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo lumina_quote_button( __( 'Get price', 'lumina' ), 'btn btn-accent btn-sm min-w-0 flex-1 px-3', array( 'product' => $lumina_p->get_name(), 'image' => $lumina_img_id ? wp_get_attachment_image_url( $lumina_img_id, 'thumbnail' ) : '', 'interest' => lumina_interest( 'Hot Tubs' ), 'source' => 'product-card' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<a href="<?php echo esc_url( $lumina_p->get_permalink() ); ?>" class="btn btn-outline btn-sm hidden sm:inline-flex"><?php esc_html_e( 'Details', 'lumina' ); ?></a>
 			<?php elseif ( $lumina_p->is_purchasable() && $lumina_p->is_in_stock() && $lumina_p->is_type( 'simple' ) ) : ?>
 				<a href="<?php echo esc_url( $lumina_p->add_to_cart_url() ); ?>" class="btn btn-primary btn-sm min-w-0 flex-1 px-3" data-add-to-cart="<?php echo esc_attr( $lumina_id ); ?>" rel="nofollow"><?php lumina_the_icon( 'plus', 'h-4 w-4', 2.25 ); ?><span><?php esc_html_e( 'Add to cart', 'lumina' ); ?></span></a>

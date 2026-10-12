@@ -17,7 +17,7 @@ $lumina_months = (int) lumina_opt( 'financing_months' );
 		<div>
 			<?php lumina_section_heading( __( 'Financing', 'lumina' ), lumina_opt( 'financing_title' ), lumina_opt( 'financing_text' ), 'left' ); ?>
 			<div class="reveal mt-8 flex flex-col gap-3 sm:flex-row">
-				<?php echo lumina_quote_button( __( 'Get pre-qualified', 'lumina' ), 'btn btn-accent btn-lg', array( 'source' => 'financing', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo lumina_quote_button( __( 'Get pre-qualified', 'lumina' ), 'btn btn-accent btn-lg', array( 'source' => 'financing', 'interest' => lumina_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php if ( lumina_opt( 'phone' ) ) : ?>
 					<a href="<?php echo esc_url( lumina_tel() ); ?>" class="btn btn-outline btn-lg" data-track="call"><?php lumina_the_icon( 'phone', 'h-5 w-5' ); ?><?php esc_html_e( 'Talk it through', 'lumina' ); ?></a>
 				<?php endif; ?>
@@ -27,10 +27,10 @@ $lumina_months = (int) lumina_opt( 'financing_months' );
 		<div class="reveal rounded-card bg-surface p-6 ring-1 ring-ink/5 sm:p-9" data-finance style="--d:120ms">
 			<div class="flex items-baseline justify-between gap-4">
 				<label for="fin-price" class="font-semibold text-ink"><?php esc_html_e( 'Hot tub price', 'lumina' ); ?></label>
-				<output class="font-display text-2xl text-ink" data-finance-price-out><?php echo esc_html( '$' . number_format( $lumina_price ) ); ?></output>
+				<output class="font-display text-2xl text-ink" data-finance-price-out><?php echo esc_html( lumina_money( $lumina_price ) ); ?></output>
 			</div>
 			<input id="fin-price" type="range" min="4000" max="25000" step="500" value="<?php echo esc_attr( $lumina_price ); ?>" class="range mt-4 w-full" data-finance-price>
-			<div class="mt-1 flex justify-between text-xs text-ink/45"><span>$4,000</span><span>$25,000</span></div>
+			<div class="mt-1 flex justify-between text-xs text-ink/45"><span><?php echo esc_html( lumina_money( 4000 ) ); ?></span><span><?php echo esc_html( lumina_money( 25000 ) ); ?></span></div>
 
 			<p class="mt-7 font-semibold text-ink"><?php esc_html_e( 'Term', 'lumina' ); ?></p>
 			<div class="mt-3 grid grid-cols-4 gap-2">

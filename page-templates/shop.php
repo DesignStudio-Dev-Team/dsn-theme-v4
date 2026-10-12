@@ -14,9 +14,9 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	$lumina_id       = get_the_ID();
-	$lumina_tiles    = array_filter( array_map( 'absint', (array) get_post_meta( $lumina_id, '_dsn_shop_grid_categories', true ) ) );
-	$lumina_featured = array_filter( array_map( 'absint', (array) get_post_meta( $lumina_id, '_dsn_shop_featured_products', true ) ) );
-	$lumina_grid     = array_filter( array_map( 'absint', (array) get_post_meta( $lumina_id, '_dsn_shop_filter_categories', true ) ) );
+	$lumina_tiles    = lumina_tr_ids( array_map( 'absint', (array) get_post_meta( $lumina_id, '_dsn_shop_grid_categories', true ) ), 'product_cat' );
+	$lumina_featured = lumina_tr_ids( array_map( 'absint', (array) get_post_meta( $lumina_id, '_dsn_shop_featured_products', true ) ), 'product' );
+	$lumina_grid     = lumina_tr_ids( array_map( 'absint', (array) get_post_meta( $lumina_id, '_dsn_shop_filter_categories', true ) ), 'product_cat' );
 	$lumina_per      = max( 4, (int) get_post_meta( $lumina_id, '_dsn_shop_per_page', true ) );
 	$lumina_intro    = wp_strip_all_tags( get_the_content() );
 

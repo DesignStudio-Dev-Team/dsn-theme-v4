@@ -73,6 +73,13 @@ function lumina_rest_lead( WP_REST_Request $req ) {
 		'referrer' => esc_url_raw( (string) $req->get_param( 'referrer' ) ),
 	);
 
+	// Store choices in the site's default language; remember the visitor's language.
+	$data['interest'] = lumina_to_source_choice( $data['interest'], lumina_interests(), lumina_source_interests() );
+	$data['timeline'] = lumina_to_source_choice( $data['timeline'], lumina_timelines(), lumina_source_timelines() );
+	if ( lumina_is_multilingual() ) {
+		$data['language'] = lumina_lang();
+	}
+
 	$errors = array();
 	if ( '' === $data['name'] ) {
 		$errors[] = 'name';
@@ -99,24 +106,32 @@ function lumina_rest_lead( WP_REST_Request $req ) {
  * @return WP_REST_Response
  */
 function lumina_rest_recommend( WP_REST_Request $req ) {
-	$tier       = sanitize_key( (string) $req->get_param( 'tier' ) );
-	$collection = sanitize_key( (string) $req->get_param( 'collection' ) );
+	// The quiz sends default-language slugs; match on the current-language term IDs.
+	$cat = function ( $slug ) {
+		$term = $slug ? lumina_cat( $slug ) : null;
+		return $term ? array( 'taxonomy' => 'product_cat', 'field' => 'term_id', 'terms' => (int) $term->term_id ) : null;
+	};
+	$tier       = $cat( sanitize_key( (string) $req->get_param( 'tier' ) ) );
+	$collection = $cat( sanitize_key( (string) $req->get_param( 'collection' ) ) );
+	$fallback   = $cat( 'hot-spring-spas' );
 
 	$try = array();
 	if ( $tier && $collection ) {
-		$try[] = array( 'relation' => 'AND', array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => $tier ), array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => $collection ) );
+		$try[] = array( 'relation' => 'AND', $tier, $collection );
 	}
 	if ( $tier ) {
-		$try[] = array( array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => $tier ) );
+		$try[] = array( $tier );
 	}
 	if ( $collection ) {
-		$try[] = array( array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => $collection ) );
+		$try[] = array( $collection );
 	}
-	$try[] = array( array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => 'hot-spring-spas' ) );
+	if ( $fallback ) {
+		$try[] = array( $fallback );
+	}
 
 	$ids = array();
 	foreach ( $try as $tax ) {
-		$ids = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 3, 'fields' => 'ids', 'tax_query' => $tax, 'orderby' => 'menu_order title', 'order' => 'ASC' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+		$ids = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 3, 'fields' => 'ids', 'tax_query' => $tax, 'orderby' => 'menu_order title', 'order' => 'ASC', 'suppress_filters' => false ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 		if ( $ids ) {
 			break;
 		}

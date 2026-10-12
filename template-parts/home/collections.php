@@ -39,7 +39,7 @@ $lumina_tiers = $lumina_value ? lumina_sort_tiers( (array) get_terms( array( 'ta
 					</div>
 					<p class="mt-4 text-xs font-semibold uppercase tracking-[.18em] text-primary"><?php echo esc_html( sprintf( /* translators: %d count */ _n( '%d model', '%d models', $lumina_t->count, 'lumina' ), $lumina_t->count ) ); ?></p>
 					<h3 class="mt-1.5 font-display text-2xl text-ink"><?php echo esc_html( html_entity_decode( $lumina_t->name ) ); ?></h3>
-					<p class="mt-2 flex-1 text-[15px] leading-relaxed text-ink/60"><?php echo esc_html( isset( $lumina_blurbs[ $lumina_t->slug ] ) ? $lumina_blurbs[ $lumina_t->slug ] : wp_strip_all_tags( term_description( $lumina_t ) ) ); ?></p>
+					<p class="mt-2 flex-1 text-[15px] leading-relaxed text-ink/60"><?php echo esc_html( isset( $lumina_blurbs[ lumina_term_slug( $lumina_t ) ] ) ? $lumina_blurbs[ lumina_term_slug( $lumina_t ) ] : wp_strip_all_tags( term_description( $lumina_t ) ) ); ?></p>
 					<span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink group-hover:text-primary"><?php esc_html_e( 'Explore', 'lumina' ); ?><?php lumina_the_icon( 'arrow', 'h-4 w-4 transition group-hover:translate-x-1' ); ?></span>
 				</a>
 			<?php endforeach; ?>

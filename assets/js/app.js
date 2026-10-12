@@ -46,6 +46,8 @@
 		window.dataLayer = window.dataLayer || [];
 		window.dataLayer.push( Object.assign( { event }, data ) );
 	};
+	// Theme REST calls carry the page's language so replies come back in it.
+	const withLang = ( url ) => ( L.lang ? url + ( url.indexOf( '?' ) === -1 ? '?' : '&' ) + 'lang=' + encodeURIComponent( L.lang ) : url );
 	const esc = ( s ) => String( s == null ? '' : s ).replace( /[&<>"']/g, ( c ) => ( { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ c ] ) );
 	const money = ( minor, prices ) => {
 		const unit = prices && typeof prices.currency_minor_unit === 'number' ? prices.currency_minor_unit : 2;
@@ -353,7 +355,7 @@
 			}
 			searchCtl = new AbortController();
 			try {
-				const res = await fetch( `${ L.storeApi }products?search=${ encodeURIComponent( q ) }&per_page=6`, { signal: searchCtl.signal } );
+				const res = await fetch( withLang( `${ L.storeApi }products?search=${ encodeURIComponent( q ) }&per_page=6` ), { signal: searchCtl.signal } );
 				const items = await res.json();
 				if ( popular ) {
 					popular.hidden = true;
@@ -368,7 +370,7 @@
 						.map(
 							( p ) => `<li><a href="${ esc( p.permalink ) }" class="flex items-center gap-4 rounded-btn p-2 transition hover:bg-surface">
 						<span class="h-16 w-16 shrink-0 overflow-hidden rounded-btn bg-surface">${ p.images && p.images[ 0 ] ? `<img src="${ esc( p.images[ 0 ].thumbnail ) }" alt="" class="h-full w-full object-contain p-1" loading="lazy">` : '' }</span>
-						<span class="min-w-0"><span class="block truncate font-semibold text-ink">${ esc( p.name ) }</span><span class="text-sm text-ink/60">${ p.prices && p.prices.price !== '' && p.prices.price !== '0' ? money( p.prices.price, p.prices ) : esc( 'Request pricing' ) }</span></span></a></li>`
+						<span class="min-w-0"><span class="block truncate font-semibold text-ink">${ esc( p.name ) }</span><span class="text-sm text-ink/60">${ p.prices && p.prices.price !== '' && p.prices.price !== '0' ? money( p.prices.price, p.prices ) : esc( i18n.requestPricing ) }</span></span></a></li>`
 						)
 						.join( '' ) +
 					`</ul><a href="${ esc( L.shopUrl ) }?s=${ encodeURIComponent( q ) }&post_type=product" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">${ esc( i18n.viewAll ) } →</a>`;
@@ -523,7 +525,7 @@
 		err.classList.add( 'hidden' );
 
 		try {
-			const res = await fetch( L.rest + 'lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( data ) } );
+			const res = await fetch( withLang( L.rest + 'lead' ), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( data ) } );
 			const json = await res.json().catch( () => ( {} ) );
 			if ( ! res.ok ) {
 				throw new Error( json.message || i18n.error );
@@ -659,7 +661,7 @@
 			const a = quiz._answers;
 			const qs = new URLSearchParams( { tier: ( a.level && a.level.tier ) || '', collection: ( a.use && a.use.collection ) || '' } );
 			try {
-				const res = await fetch( L.rest + 'recommend?' + qs.toString() );
+				const res = await fetch( withLang( L.rest + 'recommend?' + qs.toString() ) );
 				const items = await res.json();
 				list.innerHTML = items
 					.map(
@@ -703,6 +705,13 @@
 	/* ------------------------------------------------------------------
 	 * Financing calculator
 	 * ---------------------------------------------------------------- */
+	const wholeMoney = ( value ) => {
+		try {
+			return new Intl.NumberFormat( L.locale || 'en-US', { style: 'currency', currency: L.currency || 'USD', maximumFractionDigits: 0 } ).format( value );
+		} catch ( e ) {
+			return '$' + value.toLocaleString();
+		}
+	};
 	$$( '[data-finance]' ).forEach( ( f ) => {
 		const price = $( '[data-finance-price]', f );
 		const priceOut = $( '[data-finance-price-out]', f );
@@ -713,8 +722,8 @@
 			const n = termEl ? Number( termEl.value ) : L.months || 120;
 			const r = ( L.apr || 0 ) / 100 / 12;
 			const m = r > 0 ? ( p * r ) / ( 1 - Math.pow( 1 + r, -n ) ) : p / n;
-			priceOut.textContent = '$' + p.toLocaleString( 'en-US' );
-			out.textContent = '$' + Math.round( m ).toLocaleString( 'en-US' );
+			priceOut.textContent = wholeMoney( p );
+			out.textContent = wholeMoney( Math.round( m ) );
 			price.style.background = `linear-gradient(90deg, rgb(var(--c-primary)) ${ ( ( p - price.min ) / ( price.max - price.min ) ) * 100 }%, rgb(var(--c-ink) / .1) 0)`;
 		};
 		on( f, 'input', calc );
@@ -894,7 +903,7 @@
 	 * ---------------------------------------------------------------- */
 	let nonce = L.storeNonce || '';
 	const api = async ( path, method = 'GET', body ) => {
-		const res = await fetch( L.storeApi + path, {
+		const res = await fetch( withLang( L.storeApi + path ), {
 			method,
 			credentials: 'same-origin',
 			headers: Object.assign( { 'Content-Type': 'application/json' }, nonce ? { Nonce: nonce } : {} ),
@@ -925,7 +934,7 @@
 		const foot = $( '[data-cart-footer]', drawer );
 		$( '[data-cart-drawer-count]', drawer ).textContent = cart.items_count ? `(${ cart.items_count })` : '';
 		if ( ! cart.items || ! cart.items.length ) {
-			list.innerHTML = `<div class="py-16 text-center"><p class="text-ink/55">${ esc( i18n.empty ) }</p><a href="${ esc( L.shopUrl ) }" class="btn btn-primary mt-5">Shop now</a></div>`;
+			list.innerHTML = `<div class="py-16 text-center"><p class="text-ink/55">${ esc( i18n.empty ) }</p><a href="${ esc( L.shopUrl ) }" class="btn btn-primary mt-5">${ esc( i18n.shopNow ) }</a></div>`;
 			foot.hidden = true;
 			$( '[data-free-ship]', drawer ).hidden = true;
 			return;
@@ -940,7 +949,7 @@
 					<div class="flex items-start justify-between gap-3"><a href="${ esc( it.permalink ) }" class="font-semibold leading-snug text-ink hover:text-primary">${ it.name }</a>
 					<strong class="shrink-0 text-ink">${ money( it.totals.line_subtotal, it.totals ) }</strong></div>
 					<div class="mt-3 flex items-center justify-between">
-						<div class="qty h-10"><button type="button" data-cart-qty="-1" aria-label="-">−</button><input type="number" value="${ it.quantity }" min="1" readonly aria-label="Qty" class="w-10"><button type="button" data-cart-qty="1" aria-label="+">+</button></div>
+						<div class="qty h-10"><button type="button" data-cart-qty="-1" aria-label="-">−</button><input type="number" value="${ it.quantity }" min="1" readonly aria-label="${ esc( i18n.qty ) }" class="w-10"><button type="button" data-cart-qty="1" aria-label="+">+</button></div>
 						<button type="button" class="text-sm text-ink/50 underline-offset-4 hover:text-red-600 hover:underline" data-cart-remove>${ esc( i18n.remove ) }</button>
 					</div>
 				</div></li>`
@@ -1082,10 +1091,10 @@
 					const priced = p.prices && p.prices.price !== '';
 					return `<li><article class="product-card group relative flex h-full flex-col">
 						<div class="product-card__media relative overflow-hidden"><a href="${ esc( p.permalink ) }" class="block aspect-square">${ p.images && p.images[ 0 ] ? `<img src="${ esc( p.images[ 0 ].src ) }" alt="" class="h-full w-full object-contain p-5" loading="lazy">` : '' }</a>
-						<button type="button" class="save-btn is-saved absolute right-3 top-3" data-save="${ p.id }" aria-pressed="true" aria-label="Remove"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></button></div>
+						<button type="button" class="save-btn is-saved absolute right-3 top-3" data-save="${ p.id }" aria-pressed="true" aria-label="${ esc( i18n.remove ) }"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></button></div>
 						<div class="product-card__body flex flex-1 flex-col"><h3 class="font-display text-xl text-ink"><a href="${ esc( p.permalink ) }">${ p.name }</a></h3>
-						<p class="mt-2 flex-1 text-[15px] font-semibold ${ priced ? 'text-ink' : 'text-primary' }">${ priced ? money( p.prices.price, p.prices ) : 'Request today’s price' }</p>
-						<div class="mt-4">${ priced && p.is_purchasable ? `<a href="${ esc( p.add_to_cart.url ) }" class="btn btn-primary btn-sm w-full" data-add-to-cart="${ p.id }">Add to cart</a>` : `<button type="button" class="btn btn-accent btn-sm w-full" data-quote data-product="${ esc( p.name ) }" data-source="wishlist">Get price</button>` }</div></div></article></li>`;
+						<p class="mt-2 flex-1 text-[15px] font-semibold ${ priced ? 'text-ink' : 'text-primary' }">${ priced ? money( p.prices.price, p.prices ) : esc( i18n.requestPrice ) }</p>
+						<div class="mt-4">${ priced && p.is_purchasable ? `<a href="${ esc( p.add_to_cart.url ) }" class="btn btn-primary btn-sm w-full" data-add-to-cart="${ p.id }">${ esc( i18n.addToCart ) }</a>` : `<button type="button" class="btn btn-accent btn-sm w-full" data-quote data-product="${ esc( p.name ) }" data-source="wishlist">${ esc( i18n.getPrice ) }</button>` }</div></div></article></li>`;
 				} )
 				.join( '' );
 			const cta = $( '[data-saved-cta] [data-quote]' );

@@ -11,6 +11,7 @@ define( 'LUMINA_VERSION', '1.0.0' );
 define( 'LUMINA_DIR', get_template_directory() );
 define( 'LUMINA_URI', get_template_directory_uri() );
 
+require LUMINA_DIR . '/inc/i18n.php';
 require LUMINA_DIR . '/inc/options.php';
 require LUMINA_DIR . '/inc/helpers.php';
 require LUMINA_DIR . '/inc/icons.php';

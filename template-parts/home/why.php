@@ -19,7 +19,7 @@ $lumina_img    = ! empty( $lumina_slides[1]['image'] ) ? (int) $lumina_slides[1]
 			<div class="absolute -bottom-6 left-6 right-6 rounded-card bg-white p-5 shadow-lift sm:left-auto sm:right-[-1.5rem] sm:w-72">
 				<p class="flex items-center gap-2 font-semibold text-ink"><?php lumina_the_icon( 'droplet', 'h-5 w-5 text-accent' ); ?><?php esc_html_e( 'Try before you buy', 'lumina' ); ?></p>
 				<p class="mt-2 text-sm leading-relaxed text-ink/75"><?php esc_html_e( 'Wet-test any model in a private suite before you decide.', 'lumina' ); ?></p>
-				<?php echo lumina_quote_button( __( 'Book a wet test', 'lumina' ), 'mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent', array( 'source' => 'why-us', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo lumina_quote_button( __( 'Book a wet test', 'lumina' ), 'mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent', array( 'source' => 'why-us', 'interest' => lumina_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
 		</div>
 		<div>

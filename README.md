@@ -67,6 +67,20 @@ An inline script in `<head>` applies the right mode before first paint, so pages
 
 Product photos keep a soft light background in dark mode, since they're shot on white. The logo switches to the "Logo for dark backgrounds" if one is set, or is shown in white otherwise.
 
+## Languages (WPML)
+
+WPML decides which languages the site has. The theme follows it:
+
+- **Front end:** each page uses the language of the page (WPML), and the theme loads its translations for that language's locale.
+- **wp-admin:** each user sees the theme in the language set in their own profile. Languages the theme hasn't been translated into yet fall back to English.
+- **Included translations:** `languages/nl_NL` and `languages/fr_FR`. Other regional variants (`nl_BE`, `fr_BE`, `fr_CA`…) use these automatically. To override a variant, add a dedicated `nl_BE.po`/`.mo`.
+- **Lumina Options text:** enter it in the site's default language. Translate it in **WPML → String Translation** (domain `admin_texts_lumina_options`). Sample text you haven't changed is translated by the theme files automatically. Strings register with WPML the first time Lumina Options is saved. The fields are listed in `wpml-config.xml`, along with page/product custom fields (translate or copy) and the Leads post type (never translated).
+- **Categories and pages:** the theme refers to them by their default-language slug (e.g. `hot-spring-spas`, `contact`). On other languages it uses their translations, via `lumina_term()`, `lumina_page()` and `lumina_tr_id()` in `inc/i18n.php`.
+- **Leads:** interest and timeline are stored in the default language, and the visitor's language is recorded. Each recipient gets alert emails in their profile language.
+- **Language switcher:** in the top bar and the mobile menu (`template-parts/header/language-switcher.php`). It's hidden when only one language is active.
+
+After changing theme strings, regenerate `languages/lumina.pot` (e.g. `wp i18n make-pot . languages/lumina.pot --domain=lumina`). Then update the `.po` files (Poedit or `msgmerge`) and recompile the `.mo` files.
+
 ## Development
 
 ```bash

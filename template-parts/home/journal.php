@@ -6,7 +6,7 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-$lumina_posts = get_posts( array( 'numberposts' => 3, 'post_status' => 'publish', 'meta_key' => '_thumbnail_id' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+$lumina_posts = get_posts( array( 'numberposts' => 3, 'post_status' => 'publish', 'meta_key' => '_thumbnail_id', 'suppress_filters' => false ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 if ( ! $lumina_posts ) {
 	return;
 }

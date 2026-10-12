@@ -20,11 +20,13 @@ defined( 'ABSPATH' ) || exit;
  * @return mixed
  */
 function lumina_legacy( $key, $default = '' ) {
-	static $legacy = null;
-	if ( null === $legacy ) {
-		$legacy = get_option( 'dsn_options', array() );
-		$legacy = is_array( $legacy ) ? $legacy : array();
+	static $cache = array();
+	$lang = lumina_lang_key( 'legacy' );
+	if ( ! isset( $cache[ $lang ] ) ) {
+		$legacy         = get_option( 'dsn_options', array() );
+		$cache[ $lang ] = is_array( $legacy ) ? $legacy : array();
 	}
+	$legacy = $cache[ $lang ];
 	return ( isset( $legacy[ $key ] ) && '' !== $legacy[ $key ] && array() !== $legacy[ $key ] ) ? $legacy[ $key ] : $default;
 }
 
@@ -142,14 +144,16 @@ function lumina_home_sections() {
 }
 
 /**
- * Default option values.
+ * Default option values, in the current locale (cached per locale, since text
+ * defaults are translated).
  *
  * @return array
  */
 function lumina_defaults() {
-	static $defaults = null;
-	if ( null !== $defaults ) {
-		return $defaults;
+	static $cache = array();
+	$locale = determine_locale();
+	if ( isset( $cache[ $locale ] ) ) {
+		return $cache[ $locale ];
 	}
 
 	$slides = array();
@@ -172,7 +176,7 @@ function lumina_defaults() {
 		'email'               => lumina_legacy( 'email', get_option( 'admin_email' ) ),
 		'address_line1'       => lumina_legacy( 'address_line1', '' ),
 		'address_line2'       => lumina_legacy( 'address_line2', '' ),
-		'hours'               => "Mon–Fri 10am – 7pm\nSat 10am – 5pm\nSun 12pm – 4pm",
+		'hours'               => implode( "\n", array( __( 'Mon–Fri 10am – 7pm', 'lumina' ), __( 'Sat 10am – 5pm', 'lumina' ), __( 'Sun 12pm – 4pm', 'lumina' ) ) ),
 		'map_url'             => '',
 		'footer_tagline'      => lumina_legacy( 'footer_tagline', '' ),
 		'social_facebook'     => lumina_legacy( 'social_facebook', '' ),
@@ -263,7 +267,7 @@ function lumina_defaults() {
 		'gravity_shortcode'   => lumina_legacy( 'hero_overlay_shortcode', '' ),
 		'lead_email_to'       => get_option( 'admin_email' ),
 		'lead_webhook'        => '',
-		'lead_interests'      => "Hot Tubs\nSwim Spas\nSaunas\nCold Plunge\nWater Care\nService & Repair",
+		'lead_interests'      => implode( "\n", array( __( 'Hot Tubs', 'lumina' ), __( 'Swim Spas', 'lumina' ), __( 'Saunas', 'lumina' ), __( 'Cold Plunge', 'lumina' ), __( 'Water Care', 'lumina' ), __( 'Service & Repair', 'lumina' ) ) ),
 		'quote_label'         => __( 'Get My Price', 'lumina' ),
 		'lead_thanks'         => __( 'Thanks! A local expert will reach out shortly — usually within one business hour.', 'lumina' ),
 		'lead_consent'        => __( 'By submitting, you agree to be contacted about your inquiry. No spam, ever.', 'lumina' ),
@@ -284,7 +288,31 @@ function lumina_defaults() {
 		'shop_per_page'       => 12,
 	);
 
+	$cache[ $locale ] = $defaults;
 	return $defaults;
+}
+
+/**
+ * Default option values in the site's default (source) language — what the
+ * Lumina Options screen shows and saves, whatever the admin's own language,
+ * so WPML String Translation always receives source-language originals.
+ *
+ * @return array
+ */
+function lumina_source_defaults() {
+	static $source = null;
+	$locale = lumina_default_locale();
+	if ( determine_locale() === $locale ) {
+		return lumina_defaults();
+	}
+	if ( null === $source ) {
+		$switched = switch_to_locale( $locale );
+		$source   = lumina_defaults();
+		if ( $switched ) {
+			restore_previous_locale();
+		}
+	}
+	return $source;
 }
 
 /**
@@ -294,16 +322,76 @@ function lumina_defaults() {
  * @return mixed
  */
 function lumina_opt( $key ) {
-	static $saved = null;
-	if ( null === $saved ) {
-		$saved = get_option( 'lumina_options', array() );
-		$saved = is_array( $saved ) ? $saved : array();
+	static $cache = array();
+	$lang = lumina_lang_key( 'opts' );
+	if ( ! isset( $cache[ $lang ] ) ) {
+		$saved          = get_option( 'lumina_options', array() );
+		$cache[ $lang ] = is_array( $saved ) ? $saved : array();
 	}
-	if ( array_key_exists( $key, $saved ) ) {
-		return $saved[ $key ];
+	if ( array_key_exists( $key, $cache[ $lang ] ) ) {
+		return lumina_localize_default( $key, $cache[ $lang ][ $key ] );
 	}
 	$defaults = lumina_defaults();
 	return isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
+}
+
+/**
+ * Theme option as stored, in the default (source) language — for the Lumina
+ * Options screen.
+ *
+ * @param string $key Key.
+ * @return mixed
+ */
+function lumina_opt_source( $key ) {
+	static $saved = null;
+	if ( null === $saved ) {
+		$saved = lumina_in_lang(
+			lumina_default_lang(),
+			function () {
+				return get_option( 'lumina_options', array() );
+			}
+		);
+	}
+	if ( is_array( $saved ) && array_key_exists( $key, $saved ) ) {
+		return $saved[ $key ];
+	}
+	$defaults = lumina_source_defaults();
+	return isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
+}
+
+/**
+ * Saved text that is still the theme's untouched sample text is shown in the
+ * visitor's language from the theme's own translations. Customized text is
+ * left alone (WPML String Translation has already translated it, if a
+ * translation exists).
+ *
+ * @param string $key   Option key.
+ * @param mixed  $value Saved value.
+ * @return mixed
+ */
+function lumina_localize_default( $key, $value ) {
+	if ( determine_locale() === lumina_default_locale() ) {
+		return $value;
+	}
+	$source  = lumina_source_defaults();
+	$current = lumina_defaults();
+	if ( ! isset( $source[ $key ], $current[ $key ] ) ) {
+		return $value;
+	}
+	$swap = function ( $value, $source, $current ) use ( &$swap ) {
+		if ( is_string( $value ) && is_string( $source ) && is_string( $current ) ) {
+			return $value === $source ? $current : $value;
+		}
+		if ( is_array( $value ) && is_array( $source ) && is_array( $current ) ) {
+			foreach ( $value as $k => $v ) {
+				if ( isset( $source[ $k ], $current[ $k ] ) ) {
+					$value[ $k ] = $swap( $v, $source[ $k ], $current[ $k ] );
+				}
+			}
+		}
+		return $value;
+	};
+	return $swap( $value, $source[ $key ], $current[ $key ] );
 }
 
 /**

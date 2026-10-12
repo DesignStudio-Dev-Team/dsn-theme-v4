@@ -126,8 +126,8 @@ while ( have_posts() ) :
 					<?php if ( $lumina_quote ) : ?>
 						<div class="rounded-card border border-ink/10 p-5 sm:p-6">
 							<div class="grid gap-3 sm:grid-cols-2">
-								<?php echo lumina_quote_button( __( 'Get today’s price', 'lumina' ), 'btn btn-accent btn-lg w-full sm:col-span-2', array( 'product' => $product->get_name(), 'image' => $lumina_images ? wp_get_attachment_image_url( $lumina_images[0], 'thumbnail' ) : '', 'interest' => 'Hot Tubs', 'source' => 'product' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								<?php echo lumina_quote_button( __( 'Book a wet test', 'lumina' ), 'btn btn-outline w-full', array( 'product' => $product->get_name(), 'interest' => 'Hot Tubs', 'source' => 'product-wet-test', 'title' => __( 'Book your private wet test', 'lumina' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php echo lumina_quote_button( __( 'Get today’s price', 'lumina' ), 'btn btn-accent btn-lg w-full sm:col-span-2', array( 'product' => $product->get_name(), 'image' => $lumina_images ? wp_get_attachment_image_url( $lumina_images[0], 'thumbnail' ) : '', 'interest' => lumina_interest( 'Hot Tubs' ), 'source' => 'product' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php echo lumina_quote_button( __( 'Book a wet test', 'lumina' ), 'btn btn-outline w-full', array( 'product' => $product->get_name(), 'interest' => lumina_interest( 'Hot Tubs' ), 'source' => 'product-wet-test', 'title' => __( 'Book your private wet test', 'lumina' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								<?php if ( lumina_opt( 'phone' ) ) : ?>
 									<a href="<?php echo esc_url( lumina_tel() ); ?>" class="btn btn-outline w-full" data-track="call"><?php lumina_the_icon( 'phone', 'h-4 w-4' ); ?><?php esc_html_e( 'Call now', 'lumina' ); ?></a>
 								<?php endif; ?>
@@ -166,7 +166,7 @@ while ( have_posts() ) :
 					<?php else : ?>
 						<div class="rounded-card border border-ink/10 p-5">
 							<p class="font-semibold text-ink"><?php esc_html_e( 'Currently out of stock', 'lumina' ); ?></p>
-							<?php echo lumina_quote_button( __( 'Notify me / order in', 'lumina' ), 'btn btn-primary mt-3 w-full', array( 'product' => $product->get_name(), 'interest' => 'Water Care', 'source' => 'out-of-stock' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php echo lumina_quote_button( __( 'Notify me / order in', 'lumina' ), 'btn btn-primary mt-3 w-full', array( 'product' => $product->get_name(), 'interest' => lumina_interest( 'Water Care' ), 'source' => 'out-of-stock' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</div>
 					<?php endif; ?>
 
@@ -229,7 +229,7 @@ while ( have_posts() ) :
 
 	<?php
 	// Hot tubs compare against other hot tubs (same brand line); everything else uses WooCommerce's related products.
-	if ( $lumina_quote && has_term( 'hot-spring-spas', 'product_cat', $lumina_id ) ) {
+	if ( $lumina_quote && lumina_has_term( 'hot-spring-spas', $lumina_id ) ) {
 		$lumina_related = array_values( array_filter( lumina_hot_tubs( 12 ), function ( $p ) use ( $lumina_id ) {
 			return $p->get_id() !== $lumina_id;
 		} ) );

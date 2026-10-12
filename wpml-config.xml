@@ -1,0 +1,141 @@
+<wpml-config>
+	<!-- Leads are an internal inbox, never translated. -->
+	<custom-types>
+		<custom-type translate="0">lumina_lead</custom-type>
+	</custom-types>
+
+	<!--
+		Page template and product fields.
+		translate = edited per language; copy = same value in every language.
+		Category / product ID lists are copied and mapped to each language's
+		translation by the theme when the page is shown.
+	-->
+	<custom-fields>
+		<!-- Lead landing page -->
+		<custom-field action="copy">_dsn_split_media_type</custom-field>
+		<custom-field action="copy">_dsn_split_image</custom-field>
+		<custom-field action="copy">_dsn_split_video</custom-field>
+		<custom-field action="copy">_dsn_split_logo</custom-field>
+		<custom-field action="translate">_dsn_split_left_text</custom-field>
+		<custom-field action="translate">_dsn_split_right_heading</custom-field>
+		<custom-field action="translate">_dsn_split_right_text</custom-field>
+		<custom-field action="copy">_dsn_split_right_shortcode</custom-field>
+
+		<!-- Two columns -->
+		<custom-field action="copy">_dsn_two_col_hide_title</custom-field>
+		<custom-field action="copy">_dsn_two_col_title_align</custom-field>
+		<custom-field action="translate">_dsn_two_col_1_heading</custom-field>
+		<custom-field action="copy">_dsn_two_col_1_heading_align</custom-field>
+		<custom-field action="translate">_dsn_two_col_1_text</custom-field>
+		<custom-field action="copy">_dsn_two_col_1_image</custom-field>
+		<custom-field action="translate">_dsn_two_col_2_heading</custom-field>
+		<custom-field action="copy">_dsn_two_col_2_heading_align</custom-field>
+		<custom-field action="translate">_dsn_two_col_2_text</custom-field>
+		<custom-field action="copy">_dsn_two_col_2_image</custom-field>
+
+		<!-- Store landing -->
+		<custom-field action="copy">_dsn_shop_show_categories</custom-field>
+		<custom-field action="copy">_dsn_shop_grid_categories</custom-field>
+		<custom-field action="copy">_dsn_shop_show_featured</custom-field>
+		<custom-field action="copy">_dsn_shop_featured_products</custom-field>
+		<custom-field action="copy">_dsn_shop_filter_categories</custom-field>
+		<custom-field action="copy">_dsn_shop_per_page</custom-field>
+
+		<!-- Blog landing -->
+		<custom-field action="translate">_dsn_blog_landing_intro</custom-field>
+		<custom-field action="copy">_dsn_blog_landing_per_page</custom-field>
+
+		<!-- Campaign landing page -->
+		<custom-field action="translate">_lumina_landing_eyebrow</custom-field>
+		<custom-field action="translate">_lumina_landing_subtitle</custom-field>
+		<custom-field action="copy">_lumina_landing_image</custom-field>
+		<custom-field action="translate">_lumina_landing_bullets</custom-field>
+		<custom-field action="copy">_lumina_landing_form</custom-field>
+
+		<!-- Products -->
+		<custom-field action="translate">_dsn_product_specs</custom-field>
+		<custom-field action="translate">_lumina_badge</custom-field>
+		<custom-field action="copy">_lumina_video</custom-field>
+		<custom-field action="copy">_dsn_reserve_gf_shortcode</custom-field>
+	</custom-fields>
+
+	<custom-fields-texts>
+		<key name="_dsn_product_specs">
+			<key name="*">
+				<key name="label" />
+				<key name="value" />
+			</key>
+		</key>
+	</custom-fields-texts>
+
+	<!-- Lumina Options text → WPML String Translation (domain admin_texts_lumina_options). -->
+	<admin-texts>
+		<key name="lumina_options">
+			<key name="hero_eyebrow" />
+			<key name="hero_title" />
+			<key name="hero_subtitle" />
+			<key name="hero_cta_text" />
+			<key name="hero_cta2_text" />
+			<key name="hero_cta2_link" />
+			<key name="hero_form_title" />
+			<key name="hero_form_text" />
+			<key name="hero_slides">
+				<key name="*">
+					<key name="title" />
+					<key name="link" />
+				</key>
+			</key>
+			<key name="trust_items">
+				<key name="*">
+					<key name="text" />
+				</key>
+			</key>
+			<key name="why_title" />
+			<key name="why_text" />
+			<key name="why_items">
+				<key name="*">
+					<key name="title" />
+					<key name="text" />
+				</key>
+			</key>
+			<key name="offer_eyebrow" />
+			<key name="offer_title" />
+			<key name="offer_text" />
+			<key name="testimonials">
+				<key name="*">
+					<key name="quote" />
+					<key name="name" />
+					<key name="meta" />
+				</key>
+			</key>
+			<key name="cta_title" />
+			<key name="cta_text" />
+			<key name="financing_title" />
+			<key name="financing_text" />
+			<key name="financing_disclaimer" />
+			<key name="quote_label" />
+			<key name="lead_interests" />
+			<key name="lead_thanks" />
+			<key name="lead_consent" />
+			<key name="exit_title" />
+			<key name="exit_text" />
+			<key name="exit_button" />
+			<key name="quiz_title" />
+			<key name="quiz_text" />
+			<key name="hours" />
+			<key name="footer_tagline" />
+			<key name="address_line1" />
+			<key name="address_line2" />
+		</key>
+		<!-- Promotion bars kept from the previous theme. -->
+		<key name="dsn_options">
+			<key name="notification_bars">
+				<key name="*">
+					<key name="message" />
+					<key name="link_text" />
+					<key name="link_url" />
+				</key>
+			</key>
+		</key>
+	</admin-texts>
+</wpml-config>

@@ -29,23 +29,26 @@ $lumina_hours = array_filter( array_map( 'trim', explode( "\n", (string) lumina_
 				<span class="hidden items-center gap-2 xl:inline-flex"><?php lumina_the_icon( 'clock', 'h-3.5 w-3.5' ); ?><?php echo esc_html( $lumina_hours[0] ); ?></span>
 			<?php endif; ?>
 		</div>
-		<ul class="flex items-center gap-5">
-			<?php
-			lumina_menu_links(
-				'top-bar-right',
-				'hover:text-accent',
-				array_filter(
-					array(
-						__( 'Financing', 'lumina' ) => home_url( '/#financing' ),
-						__( 'Service', 'lumina' )   => home_url( '/#showrooms' ),
-						__( 'Journal', 'lumina' )   => get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : '',
+		<div class="flex items-center gap-5">
+			<ul class="flex items-center gap-5">
+				<?php
+				lumina_menu_links(
+					'top-bar-right',
+					'hover:text-accent',
+					array_filter(
+						array(
+							__( 'Financing', 'lumina' ) => home_url( '/#financing' ),
+							__( 'Service', 'lumina' )   => home_url( '/#showrooms' ),
+							__( 'Journal', 'lumina' )   => get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : '',
+						)
 					)
-				)
-			);
-			?>
-			<?php foreach ( lumina_socials() as $lumina_net => $lumina_url ) : ?>
-				<li class="hidden xl:block"><a href="<?php echo esc_url( $lumina_url ); ?>" target="_blank" rel="noopener" class="hover:text-accent" aria-label="<?php echo esc_attr( ucfirst( $lumina_net ) ); ?>"><?php lumina_the_icon( $lumina_net, 'h-3.5 w-3.5' ); ?></a></li>
-			<?php endforeach; ?>
-		</ul>
+				);
+				?>
+				<?php foreach ( lumina_socials() as $lumina_net => $lumina_url ) : ?>
+					<li class="hidden xl:block"><a href="<?php echo esc_url( $lumina_url ); ?>" target="_blank" rel="noopener" class="hover:text-accent" aria-label="<?php echo esc_attr( ucfirst( $lumina_net ) ); ?>"><?php lumina_the_icon( $lumina_net, 'h-3.5 w-3.5' ); ?></a></li>
+				<?php endforeach; ?>
+			</ul>
+			<?php get_template_part( 'template-parts/header/language-switcher' ); ?>
+		</div>
 	</div>
 </div>

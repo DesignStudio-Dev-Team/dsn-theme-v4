@@ -88,7 +88,7 @@ $lumina_total = count( $lumina_steps ) + 1;
 				<p class="font-display text-2xl leading-tight sm:text-3xl"><?php esc_html_e( 'Your matches are ready!', 'lumina' ); ?></p>
 				<p class="mt-2 text-ink/60"><?php esc_html_e( 'Where should we send your personalized picks and pricing?', 'lumina' ); ?></p>
 				<div class="mt-6" data-quiz-form>
-					<?php lumina_lead_form( array( 'source' => 'quiz', 'compact' => true, 'button' => __( 'Show my matches', 'lumina' ), 'interest' => 'Hot Tubs' ) ); ?>
+					<?php lumina_lead_form( array( 'source' => 'quiz', 'compact' => true, 'button' => __( 'Show my matches', 'lumina' ), 'interest' => lumina_interest( 'Hot Tubs' ) ) ); ?>
 				</div>
 				<button type="button" class="mt-4 text-sm text-ink/45 underline-offset-4 hover:underline" data-quiz-skip><?php esc_html_e( 'Just show me the results', 'lumina' ); ?></button>
 			</div>
@@ -98,7 +98,7 @@ $lumina_total = count( $lumina_steps ) + 1;
 				<p class="mt-2 font-display text-2xl sm:text-3xl"><?php esc_html_e( 'Models that fit your life', 'lumina' ); ?></p>
 				<div class="mt-6 grid gap-4 sm:grid-cols-3" data-quiz-list></div>
 				<div class="mt-6 flex flex-col gap-3 sm:flex-row">
-					<?php echo lumina_quote_button( __( 'Book a wet test', 'lumina' ), 'btn btn-accent flex-1', array( 'source' => 'quiz-results', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo lumina_quote_button( __( 'Book a wet test', 'lumina' ), 'btn btn-accent flex-1', array( 'source' => 'quiz-results', 'interest' => lumina_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<button type="button" class="btn btn-outline" data-quiz-restart><?php esc_html_e( 'Start over', 'lumina' ); ?></button>
 				</div>
 			</div>

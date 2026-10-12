@@ -58,7 +58,7 @@ function lumina_options_schema() {
 				'hero_cta_text'   => array( 'type' => 'text', 'label' => __( 'Primary button (opens quote form)', 'lumina' ) ),
 				'hero_cta2_text'  => array( 'type' => 'text', 'label' => __( 'Secondary button', 'lumina' ) ),
 				'hero_cta2_link'  => array( 'type' => 'text', 'label' => __( 'Secondary button link', 'lumina' ) ),
-				'hero_media_type' => array( 'type' => 'select', 'label' => __( 'Hero media', 'lumina' ), 'options' => array( 'image' => 'Image', 'video' => 'Video' ) ),
+				'hero_media_type' => array( 'type' => 'select', 'label' => __( 'Hero media', 'lumina' ), 'options' => array( 'image' => __( 'Image', 'lumina' ), 'video' => __( 'Video', 'lumina' ) ) ),
 				'hero_image'      => array( 'type' => 'media', 'label' => __( 'Hero image (also video poster)', 'lumina' ) ),
 				'hero_video'      => array( 'type' => 'media', 'label' => __( 'Hero video', 'lumina' ) ),
 				'hero_form_title' => array( 'type' => 'text', 'label' => __( 'Split hero: form title', 'lumina' ) ),
@@ -130,7 +130,7 @@ function lumina_options_schema() {
 				'social_instagram' => array( 'type' => 'url', 'label' => 'Instagram' ),
 				'social_youtube'   => array( 'type' => 'url', 'label' => 'YouTube' ),
 				'social_pinterest' => array( 'type' => 'url', 'label' => 'Pinterest' ),
-				'social_google'    => array( 'type' => 'url', 'label' => 'Google Business' ),
+				'social_google'    => array( 'type' => 'url', 'label' => __( 'Google Business', 'lumina' ) ),
 			),
 		),
 	);
@@ -166,7 +166,7 @@ add_action(
 add_action(
 	'after_switch_theme',
 	function () {
-		delete_transient( 'lumina_auto_nav' );
+		lumina_delete_lang_transient( 'lumina_auto_nav' );
 	}
 );
 
@@ -234,7 +234,7 @@ function lumina_sanitize_options( $in ) {
 		}
 	}
 	// Bust caches that depend on options.
-	delete_transient( 'lumina_auto_nav' );
+	lumina_delete_lang_transient( 'lumina_auto_nav' );
 	return $out;
 }
 
@@ -259,6 +259,22 @@ function lumina_render_options_page() {
 				<a class="button" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank"><?php esc_html_e( 'View site', 'lumina' ); ?></a>
 			</div>
 		</header>
+
+		<?php if ( lumina_is_multilingual() ) : ?>
+			<?php $lumina_langs = lumina_languages(); ?>
+			<div class="notice notice-info inline">
+				<p>
+					<?php
+					printf(
+						/* translators: %s: name of the site's default language */
+						esc_html__( 'Enter text here in %s, the site’s default language. Translate it in WPML → String Translation (domain “admin_texts_lumina_options”). Sample text you haven’t changed is translated automatically.', 'lumina' ),
+						'<strong>' . esc_html( isset( $lumina_langs[ lumina_default_lang() ] ) ? $lumina_langs[ lumina_default_lang() ]['name'] : lumina_default_lang() ) . '</strong>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					);
+					?>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=wpml-string-translation/menu/string-translation.php&context=admin_texts_lumina_options' ) ); ?>"><?php esc_html_e( 'Translate options text', 'lumina' ); ?></a>
+				</p>
+			</div>
+		<?php endif; ?>
 
 		<form method="post" action="options.php">
 			<?php settings_fields( 'lumina_options' ); ?>
@@ -291,7 +307,7 @@ function lumina_render_options_page() {
  * @param array  $f   Field.
  */
 function lumina_render_option_field( $key, $f ) {
-	$v    = lumina_opt( $key );
+	$v    = lumina_opt_source( $key );
 	$name = 'lumina_options[' . $key . ']';
 	echo '<div class="lumina-field lumina-field--' . esc_attr( $f['type'] ) . '">';
 	echo '<div class="lumina-field__label">' . esc_html( $f['label'] ) . '</div><div class="lumina-field__control">';
@@ -318,7 +334,7 @@ function lumina_render_option_field( $key, $f ) {
 				'midnight'  => array( '#1c3a52', '#c9a45c', '#0b1522', '#f7f4ee' ),
 				'coastal'   => array( '#0b6e8f', '#ea6a2a', '#0c1f33', '#f4f8fa' ),
 				'evergreen' => array( '#23503f', '#b56a34', '#12231c', '#f4f1ea' ),
-				'custom'    => array( lumina_opt( 'color_primary' ), lumina_opt( 'color_accent' ), lumina_opt( 'color_ink' ), lumina_opt( 'color_surface' ) ),
+				'custom'    => array( lumina_opt_source( 'color_primary' ), lumina_opt_source( 'color_accent' ), lumina_opt_source( 'color_ink' ), lumina_opt_source( 'color_surface' ) ),
 			);
 			echo '<div class="lumina-cards">';
 			foreach ( $f['options'] as $ok => $ol ) {
@@ -372,7 +388,7 @@ function lumina_render_option_field( $key, $f ) {
 			$sections = lumina_home_sections();
 			$all      = array_keys( $sections );
 			$order    = array_values( array_unique( array_merge( array_intersect( array_filter( explode( ',', (string) $v ) ), $all ), $all ) ) );
-			$disabled = (array) lumina_opt( 'home_disabled' );
+			$disabled = (array) lumina_opt_source( 'home_disabled' );
 			echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( implode( ',', $order ) ) . '" data-sections-input>';
 			echo '<ol class="lumina-sections" data-sections>';
 			foreach ( $order as $s ) {

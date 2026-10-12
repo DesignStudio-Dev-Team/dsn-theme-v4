@@ -40,7 +40,7 @@ if ( ! $lumina_desc ) {
 			<p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink/65"><?php echo esc_html( $lumina_desc ); ?></p>
 			<?php if ( $lumina_is_tubs ) : ?>
 				<div class="mt-7 flex flex-col gap-3 sm:flex-row">
-					<?php echo lumina_quote_button( __( 'Get pricing on this collection', 'lumina' ), 'btn btn-accent', array( 'source' => 'category-hero', 'interest' => 'Hot Tubs', 'product' => $lumina_title ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo lumina_quote_button( __( 'Get pricing on this collection', 'lumina' ), 'btn btn-accent', array( 'source' => 'category-hero', 'interest' => lumina_interest( 'Hot Tubs' ), 'product' => $lumina_title ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<a href="<?php echo esc_url( home_url( '/#finder' ) ); ?>" class="btn btn-outline"><?php lumina_the_icon( 'sparkle', 'h-4 w-4' ); ?><?php esc_html_e( 'Help me choose', 'lumina' ); ?></a>
 				</div>
 			<?php endif; ?>

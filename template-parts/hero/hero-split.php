@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 					</div>
 					<span class="hidden shrink-0 rounded-full bg-accent/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent sm:inline"><?php esc_html_e( 'Free', 'lumina' ); ?></span>
 				</div>
-				<?php lumina_lead_form( array( 'source' => 'hero', 'interest' => 'Hot Tubs' ) ); ?>
+				<?php lumina_lead_form( array( 'source' => 'hero', 'interest' => lumina_interest( 'Hot Tubs' ) ) ); ?>
 			</div>
 		</div>
 	</div>

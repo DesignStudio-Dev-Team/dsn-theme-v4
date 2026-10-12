@@ -10,14 +10,14 @@ if ( ! function_exists( 'wc_get_products' ) ) {
 	return;
 }
 // Prefer the featured products chosen on the E-Store page.
-$lumina_estore = get_page_by_path( 'e-store' );
-$lumina_ids    = $lumina_estore ? array_filter( array_map( 'absint', (array) get_post_meta( $lumina_estore->ID, '_dsn_shop_featured_products', true ) ) ) : array();
+$lumina_estore = lumina_page( 'e-store' );
+$lumina_ids    = $lumina_estore ? lumina_tr_ids( array_map( 'absint', (array) get_post_meta( $lumina_estore->ID, '_dsn_shop_featured_products', true ) ), 'product' ) : array();
 $lumina_prods  = $lumina_ids ? wc_get_products( array( 'include' => $lumina_ids, 'status' => 'publish', 'limit' => 8, 'orderby' => 'include' ) ) : array();
 $lumina_prods  = array_values( array_filter( $lumina_prods, function ( $p ) {
 	return '' !== (string) $p->get_price();
 } ) );
 if ( count( $lumina_prods ) < 4 ) {
-	$lumina_prods = wc_get_products( array( 'status' => 'publish', 'limit' => 8, 'category' => array( 'spaguard', 'frog-water-care', 'hot-spring-spas-water-care' ), 'orderby' => 'popularity' ) );
+	$lumina_prods = wc_get_products( array( 'status' => 'publish', 'limit' => 8, 'category' => lumina_term_slugs( array( 'spaguard', 'frog-water-care', 'hot-spring-spas-water-care' ) ), 'orderby' => 'popularity' ) );
 }
 if ( ! $lumina_prods ) {
 	return;

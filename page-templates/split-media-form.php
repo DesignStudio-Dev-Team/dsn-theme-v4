@@ -29,7 +29,9 @@ while ( have_posts() ) :
 		$lumina_video = 'video' === lumina_opt( 'hero_media_type' ) ? (int) lumina_opt( 'hero_video' ) : 0;
 		$lumina_type  = $lumina_video ? 'video' : 'image';
 	}
-	$lumina_interest = false !== stripos( get_the_title(), 'sauna' ) ? 'Saunas' : ( false !== stripos( get_the_title(), 'plunge' ) ? 'Cold Plunge' : ( false !== stripos( get_the_title(), 'swim' ) ? 'Swim Spas' : 'Hot Tubs' ) );
+	// Matched on the default-language title, so translated pages pick the same interest.
+	$lumina_title    = get_the_title( (int) apply_filters( 'wpml_object_id', get_the_ID(), 'page', true, lumina_default_lang() ) );
+	$lumina_interest = lumina_interest( false !== stripos( $lumina_title, 'sauna' ) ? 'Saunas' : ( false !== stripos( $lumina_title, 'plunge' ) ? 'Cold Plunge' : ( false !== stripos( $lumina_title, 'swim' ) ? 'Swim Spas' : 'Hot Tubs' ) ) );
 	?>
 	<section class="relative bg-surface">
 		<div class="container-x grid gap-10 py-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-14 lg:py-16">

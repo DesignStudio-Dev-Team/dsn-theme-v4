@@ -37,7 +37,7 @@ $lumina_img = (int) lumina_opt( 'offer_image' );
 					</div>
 				<?php endif; ?>
 				<div class="mt-8 flex flex-col gap-3 sm:flex-row">
-					<?php echo lumina_quote_button( __( 'Claim event pricing', 'lumina' ), 'btn btn-accent btn-lg', array( 'source' => 'offer', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo lumina_quote_button( __( 'Claim event pricing', 'lumina' ), 'btn btn-accent btn-lg', array( 'source' => 'offer', 'interest' => lumina_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php $lumina_fm = lumina_cat( 'floor-models' ); ?>
 					<?php if ( $lumina_fm ) : ?>
 						<a href="<?php echo esc_url( get_term_link( $lumina_fm ) ); ?>" class="btn btn-ghost-light btn-lg"><?php esc_html_e( 'See floor models', 'lumina' ); ?></a>
