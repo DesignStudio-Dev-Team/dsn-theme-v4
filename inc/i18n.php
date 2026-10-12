@@ -10,7 +10,7 @@
  * Everything here degrades to plain single-language behavior when WPML is not
  * active (the wpml_* filters simply return their first argument).
  *
- * Editable text in Lumina Options is translated with WPML String Translation
+ * Editable text in DesignStudio v4 Options is translated with WPML String Translation
  * (see wpml-config.xml); untouched sample text is translated by the theme's own
  * .mo files, so only customized text needs a String Translation entry.
  *
@@ -91,7 +91,7 @@ function lumina_languages() {
 
 /**
  * Locale of the default (source) language — what the site's own content and
- * the Lumina Options text are written in.
+ * the DesignStudio v4 Options text are written in.
  *
  * @return string
  */

@@ -1,6 +1,6 @@
 <?php
 /**
- * Lumina quick lead form, submitted with fetch() to lumina/v1/lead. Without
+ * DesignStudio v4 quick lead form, submitted with fetch() to lumina/v1/lead. Without
  * JavaScript a <noscript> note points visitors to the phone number.
  *
  * @package Lumina

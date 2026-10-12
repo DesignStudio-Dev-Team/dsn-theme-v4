@@ -2,7 +2,7 @@
   "name": "dsn-lumina",
   "version": "1.0.0",
   "private": true,
-  "description": "Tailwind build tooling for the DSN Lumina WordPress theme.",
+  "description": "Tailwind build tooling for the DesignStudio v4 WordPress theme.",
   "scripts": {
     "build": "tailwindcss -i ./assets/src/app.css -o ./assets/css/app.css --minify",
     "watch": "tailwindcss -i ./assets/src/app.css -o ./assets/css/app.css --watch"

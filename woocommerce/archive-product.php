@@ -2,7 +2,7 @@
 /**
  * Shop & product category archive.
  *
- * Layout (sidebar filters / top filter bar) comes from Lumina Options.
+ * Layout (sidebar filters / top filter bar) comes from DesignStudio v4 Options.
  * Hot tub categories get lead-focused extras (finder card in the grid,
  * wet-test band); water care categories get shopping extras.
  *
@@ -72,7 +72,7 @@ if ( ! $lumina_desc ) {
 
 		<?php if ( 'sidebar' === $lumina_layout ) : ?>
 			<aside class="hidden lg:block" aria-label="<?php esc_attr_e( 'Filters', 'lumina' ); ?>">
-				<div class="sticky top-28 space-y-8">
+				<div class="sticky top-[calc(7rem+var(--lumina-adminbar))] space-y-8">
 					<?php get_template_part( 'template-parts/product/filters', null, array( 'base' => $lumina_base, 'is_tubs' => $lumina_is_tubs, 'min' => $lumina_min, 'max' => $lumina_max ) ); ?>
 				</div>
 			</aside>

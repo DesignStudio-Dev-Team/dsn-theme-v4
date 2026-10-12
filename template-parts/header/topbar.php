@@ -48,7 +48,6 @@ $lumina_hours = array_filter( array_map( 'trim', explode( "\n", (string) lumina_
 					<li class="hidden xl:block"><a href="<?php echo esc_url( $lumina_url ); ?>" target="_blank" rel="noopener" class="hover:text-accent" aria-label="<?php echo esc_attr( ucfirst( $lumina_net ) ); ?>"><?php lumina_the_icon( $lumina_net, 'h-3.5 w-3.5' ); ?></a></li>
 				<?php endforeach; ?>
 			</ul>
-			<?php get_template_part( 'template-parts/header/language-switcher' ); ?>
 		</div>
 	</div>
 </div>

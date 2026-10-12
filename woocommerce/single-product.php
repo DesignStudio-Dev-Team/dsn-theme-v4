@@ -58,7 +58,7 @@ while ( have_posts() ) :
 						<?php endforeach; ?>
 					</div>
 				<?php else : ?>
-					<div class="<?php echo 'sticky' === $lumina_layout ? 'lg:sticky lg:top-28' : ''; ?>">
+					<div class="<?php echo 'sticky' === $lumina_layout ? 'lg:sticky lg:top-[calc(7rem+var(--lumina-adminbar))]' : ''; ?>">
 						<button type="button" class="product-stage group relative block aspect-square w-full overflow-hidden rounded-card bg-surface sm:aspect-[5/4]" data-lightbox="<?php echo esc_url( $lumina_images ? wp_get_attachment_image_url( $lumina_images[0], 'full' ) : '' ); ?>" data-gallery-main aria-label="<?php esc_attr_e( 'Enlarge image', 'lumina' ); ?>">
 							<div class="absolute inset-[12%] rounded-full bg-white shadow-[0_40px_120px_-40px_rgb(var(--c-ink)/.35)]"></div>
 							<?php
@@ -84,7 +84,7 @@ while ( have_posts() ) :
 			</div>
 
 			<!-- Details -->
-			<div class="<?php echo 'sticky' === $lumina_layout ? 'lg:sticky lg:top-28 lg:self-start' : 'grid gap-10 lg:grid-cols-2'; ?>">
+			<div class="<?php echo 'sticky' === $lumina_layout ? 'lg:sticky lg:top-[calc(7rem+var(--lumina-adminbar))] lg:self-start' : 'grid gap-10 lg:grid-cols-2'; ?>">
 				<div>
 					<div class="flex items-start justify-between gap-4">
 						<div>

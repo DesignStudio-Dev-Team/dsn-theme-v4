@@ -1,6 +1,6 @@
 <?php
 /**
- * Appearance → Lumina Options.
+ * Appearance → DesignStudio v4 Options.
  *
  * @package Lumina
  */
@@ -139,7 +139,7 @@ function lumina_options_schema() {
 add_action(
 	'admin_menu',
 	function () {
-		add_theme_page( __( 'Lumina Options', 'lumina' ), __( 'Lumina Options', 'lumina' ), 'edit_theme_options', 'lumina-options', 'lumina_render_options_page' );
+		add_theme_page( __( 'DesignStudio v4 Options', 'lumina' ), __( 'DesignStudio v4 Options', 'lumina' ), 'edit_theme_options', 'lumina-options', 'lumina_render_options_page' );
 	}
 );
 
@@ -251,7 +251,7 @@ function lumina_render_options_page() {
 	<div class="wrap lumina-admin">
 		<header class="lumina-admin__head">
 			<div>
-				<h1><?php esc_html_e( 'Lumina Options', 'lumina' ); ?></h1>
+				<h1><?php esc_html_e( 'DesignStudio v4 Options', 'lumina' ); ?></h1>
 				<p><?php esc_html_e( 'Choose layouts and design, tune lead capture, and manage homepage content. Changes apply instantly across the site.', 'lumina' ); ?></p>
 			</div>
 			<div class="lumina-admin__links">

@@ -1,7 +1,7 @@
 <?php
 /**
  * Homepage: selected hero layout + sections in the order chosen in
- * Appearance → Lumina Options → Homepage.
+ * Appearance → DesignStudio v4 Options → Homepage.
  *
  * @package Lumina
  */

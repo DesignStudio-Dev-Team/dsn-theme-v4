@@ -63,7 +63,7 @@ while ( have_posts() ) :
 					</ul>
 				</div>
 			</div>
-			<aside class="lg:sticky lg:top-28 lg:self-start">
+			<aside class="lg:sticky lg:top-[calc(7rem+var(--lumina-adminbar))] lg:self-start">
 				<div class="rounded-card bg-white p-6 shadow-lift ring-1 ring-ink/5 sm:p-8">
 					<p class="eyebrow text-primary"><?php esc_html_e( 'Free consultation', 'lumina' ); ?></p>
 					<h2 class="mt-2 font-display text-3xl leading-tight text-ink"><?php echo esc_html( $lumina_head ? $lumina_head : lumina_opt( 'hero_form_title' ) ); ?></h2>
