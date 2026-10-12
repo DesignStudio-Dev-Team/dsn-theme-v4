@@ -115,7 +115,7 @@ function lumina_choices() {
 			'menu' => __( 'WordPress menu (Appearance → Menus → Primary)', 'lumina' ),
 		),
 		'lead_form_mode' => array(
-			'native'  => __( 'Lumina quick form (short, fast, saves to Leads)', 'lumina' ),
+			'native'  => __( 'DesignStudio v4 quick form (short, fast, saves to Leads)', 'lumina' ),
 			'gravity' => __( 'Gravity Forms shortcode', 'lumina' ),
 		),
 	);
@@ -294,7 +294,7 @@ function lumina_defaults() {
 
 /**
  * Default option values in the site's default (source) language — what the
- * Lumina Options screen shows and saves, whatever the admin's own language,
+ * DesignStudio v4 Options screen shows and saves, whatever the admin's own language,
  * so WPML String Translation always receives source-language originals.
  *
  * @return array

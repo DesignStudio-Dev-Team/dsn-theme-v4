@@ -2,7 +2,7 @@
 /**
  * Shop & product category archive.
  *
- * Layout (sidebar filters / top filter bar) comes from Lumina Options.
+ * Layout (sidebar filters / top filter bar) comes from DesignStudio v4 Options.
  * Hot tub categories get lead-focused extras (finder card in the grid,
  * wet-test band); water care categories get shopping extras.
  *

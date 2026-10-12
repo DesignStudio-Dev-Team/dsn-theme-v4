@@ -1,10 +1,10 @@
-# DSN Lumina
+# DesignStudio v4
 
 A premium WordPress + WooCommerce theme for hot tub, swim spa and sauna dealers. It's built to turn visits into leads and sales. The front end is Tailwind CSS plus one vanilla-JS file, and none of the theme code uses jQuery.
 
 ## Using your existing data
 
-The theme reads the site's existing `dsn_options`: logo, phone, address, hero video and image, hero tiles, promotion bars and their dates, showrooms, social links and Gravity Forms shortcodes. Nothing needs to be entered again. Anything you save in **Appearance → Lumina Options** replaces the old value.
+The theme reads the site's existing `dsn_options`: logo, phone, address, hero video and image, hero tiles, promotion bars and their dates, showrooms, social links and Gravity Forms shortcodes. Nothing needs to be entered again. Anything you save in **Appearance → DesignStudio v4 Options** replaces the old value.
 
 Existing page templates keep their file names and `_dsn_*` fields:
 
@@ -16,7 +16,7 @@ Existing page templates keep their file names and `_dsn_*` fields:
 
 Pages that use these templates render without being reassigned, and editors still get their meta boxes.
 
-## Layout & design options (Appearance → Lumina Options)
+## Layout & design options (Appearance → DesignStudio v4 Options)
 
 | Area | Choices |
 |---|---|
@@ -46,7 +46,7 @@ Pages that use these templates render without being reassigned, and editors stil
 - **Analytics.** Pushes `dataLayer` events: `generate_lead`, `lumina_quote_open`, `lumina_quiz_*`, `add_to_cart`, `lumina_call_click` and `add_to_wishlist`.
 - **Financing.** Includes a calculator and "as low as $X/mo" on priced items over $1,000.
 - **Countdown.** Runs to the end date of your active promotion bar.
-- **Gravity Forms.** Set any form to Gravity Forms in Lumina Options. A form shortcode set on an Interest page always takes priority.
+- **Gravity Forms.** Set any form to Gravity Forms in DesignStudio v4 Options. A form shortcode set on an Interest page always takes priority.
 
 ## Store
 
@@ -74,7 +74,7 @@ WPML decides which languages the site has. The theme follows it:
 - **Front end:** each page uses the language of the page (WPML), and the theme loads its translations for that language's locale.
 - **wp-admin:** each user sees the theme in the language set in their own profile. Languages the theme hasn't been translated into yet fall back to English.
 - **Included translations:** `languages/nl_NL` and `languages/fr_FR`. Other regional variants (`nl_BE`, `fr_BE`, `fr_CA`…) use these automatically. To override a variant, add a dedicated `nl_BE.po`/`.mo`.
-- **Lumina Options text:** enter it in the site's default language. Translate it in **WPML → String Translation** (domain `admin_texts_lumina_options`). Sample text you haven't changed is translated by the theme files automatically. Strings register with WPML the first time Lumina Options is saved. The fields are listed in `wpml-config.xml`, along with page/product custom fields (translate or copy) and the Leads post type (never translated).
+- **DesignStudio v4 Options text:** enter it in the site's default language. Translate it in **WPML → String Translation** (domain `admin_texts_lumina_options`). Sample text you haven't changed is translated by the theme files automatically. Strings register with WPML the first time DesignStudio v4 Options is saved. The fields are listed in `wpml-config.xml`, along with page/product custom fields (translate or copy) and the Leads post type (never translated).
 - **Categories and pages:** the theme refers to them by their default-language slug (e.g. `hot-spring-spas`, `contact`). On other languages it uses their translations, via `lumina_term()`, `lumina_page()` and `lumina_tr_id()` in `inc/i18n.php`.
 - **Leads:** interest and timeline are stored in the default language, and the visitor's language is recorded. Each recipient gets alert emails in their profile language.
 - **Language switcher:** in the top bar and the mobile menu (`template-parts/header/language-switcher.php`). It's hidden when only one language is active.

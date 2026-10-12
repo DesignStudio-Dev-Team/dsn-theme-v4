@@ -1,6 +1,6 @@
 <?php
 /**
- * DSN Lumina — theme bootstrap.
+ * DesignStudio v4 — theme bootstrap.
  *
  * @package Lumina
  */

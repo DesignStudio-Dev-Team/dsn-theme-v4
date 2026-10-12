@@ -3,7 +3,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: DSN Lumina 1.0.0\n"
+"Project-Id-Version: DesignStudio v4 1.0.0\n"
 "Report-Msgid-Bugs-To: https://designstudio.com\n"
 "POT-Creation-Date: 2026-10-12 10:13-0400\n"
 "MIME-Version: 1.0\n"
@@ -420,8 +420,8 @@ msgid "Google Business"
 msgstr "Google Business"
 
 #: inc/admin/options-page.php:142 inc/admin/options-page.php:254
-msgid "Lumina Options"
-msgstr "Lumina-opties"
+msgid "DesignStudio v4 Options"
+msgstr "DesignStudio v4-opties"
 
 #: inc/admin/options-page.php:255
 msgid "Choose layouts and design, tune lead capture, and manage homepage content. Changes apply instantly across the site."
@@ -769,8 +769,8 @@ msgid "Form intro"
 msgstr "Formulierintro"
 
 #: inc/meta-boxes.php:32 inc/meta-boxes.php:75
-msgid "Form shortcode (blank = Lumina quick form)"
-msgstr "Formulier-shortcode (leeg = Lumina-snelformulier)"
+msgid "Form shortcode (blank = DesignStudio v4 quick form)"
+msgstr "Formulier-shortcode (leeg = DesignStudio v4-snelformulier)"
 
 #: inc/meta-boxes.php:36
 msgid "Two columns"
@@ -897,8 +897,8 @@ msgid "Custom quote form shortcode for this product (optional)"
 msgstr "Eigen offerteformulier-shortcode voor dit product (optioneel)"
 
 #: inc/meta-boxes.php:232
-msgid "Lumina — specs & selling"
-msgstr "Lumina — specificaties & verkoop"
+msgid "DesignStudio v4 — specs & selling"
+msgstr "DesignStudio v4 — specificaties & verkoop"
 
 #. translators: %s: brand / category name
 #: inc/navigation.php:180
@@ -1159,8 +1159,8 @@ msgid "WordPress menu (Appearance → Menus → Primary)"
 msgstr "WordPress-menu (Weergave → Menu’s → Primair)"
 
 #: inc/options.php:118
-msgid "Lumina quick form (short, fast, saves to Leads)"
-msgstr "Lumina-snelformulier (kort, snel, slaat op in Leads)"
+msgid "DesignStudio v4 quick form (short, fast, saves to Leads)"
+msgstr "DesignStudio v4-snelformulier (kort, snel, slaat op in Leads)"
 
 #: inc/options.php:119
 msgid "Gravity Forms shortcode"

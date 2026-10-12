@@ -1,5 +1,5 @@
 /**
- * DSN Lumina — front-end behaviour. Vanilla JS, no jQuery, no build step.
+ * DesignStudio v4 — front-end behaviour. Vanilla JS, no jQuery, no build step.
  *
  * Modules: header, navigation, drawers, search, announcements, quote drawer,
  * lead forms, exit offer, quiz, financing, countdown, sliders & carousels,

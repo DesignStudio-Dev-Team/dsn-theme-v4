@@ -29,7 +29,7 @@ function lumina_meta_groups() {
 				'_dsn_split_left_text'       => array( 'type' => 'textarea', 'label' => __( 'Intro text (under media)', 'lumina' ) ),
 				'_dsn_split_right_heading'   => array( 'type' => 'text', 'label' => __( 'Form heading', 'lumina' ) ),
 				'_dsn_split_right_text'      => array( 'type' => 'textarea', 'label' => __( 'Form intro', 'lumina' ) ),
-				'_dsn_split_right_shortcode' => array( 'type' => 'text', 'label' => __( 'Form shortcode (blank = Lumina quick form)', 'lumina' ) ),
+				'_dsn_split_right_shortcode' => array( 'type' => 'text', 'label' => __( 'Form shortcode (blank = DesignStudio v4 quick form)', 'lumina' ) ),
 			),
 		),
 		'page-templates/two-column.php'       => array(
@@ -72,7 +72,7 @@ function lumina_meta_groups() {
 				'_lumina_landing_subtitle' => array( 'type' => 'textarea', 'label' => __( 'Subtitle', 'lumina' ) ),
 				'_lumina_landing_image'    => array( 'type' => 'media', 'label' => __( 'Background image', 'lumina' ) ),
 				'_lumina_landing_bullets'  => array( 'type' => 'textarea', 'label' => __( 'Benefit bullets (one per line)', 'lumina' ) ),
-				'_lumina_landing_form'     => array( 'type' => 'text', 'label' => __( 'Form shortcode (blank = Lumina quick form)', 'lumina' ) ),
+				'_lumina_landing_form'     => array( 'type' => 'text', 'label' => __( 'Form shortcode (blank = DesignStudio v4 quick form)', 'lumina' ) ),
 			),
 		),
 	);
@@ -229,7 +229,7 @@ add_action(
 	function () {
 		add_meta_box(
 			'lumina_product_fields',
-			__( 'Lumina — specs & selling', 'lumina' ),
+			__( 'DesignStudio v4 — specs & selling', 'lumina' ),
 			function ( $post ) {
 				wp_nonce_field( 'lumina_meta', 'lumina_meta_nonce' );
 				foreach ( lumina_product_meta_fields() as $key => $f ) {

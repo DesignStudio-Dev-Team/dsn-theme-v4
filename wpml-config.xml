@@ -68,7 +68,7 @@
 		</key>
 	</custom-fields-texts>
 
-	<!-- Lumina Options text → WPML String Translation (domain admin_texts_lumina_options). -->
+	<!-- DesignStudio v4 Options text → WPML String Translation (domain admin_texts_lumina_options). -->
 	<admin-texts>
 		<key name="lumina_options">
 			<key name="hero_eyebrow" />
