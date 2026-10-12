@@ -1,10 +1,10 @@
 <?php
 /**
  * Leads inbox: every quote request, quiz result and exit-offer signup is
- * saved as a private `lumina_lead` post, emailed to the sales team and
+ * saved as a private `dns_v4_lead` post, emailed to the sales team and
  * optionally forwarded to a CRM webhook.
  *
- * @package Lumina
+ * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,22 +14,22 @@ defined( 'ABSPATH' ) || exit;
  *
  * @return array
  */
-function lumina_lead_fields() {
+function dns_v4_lead_fields() {
 	return array(
-		'name'     => __( 'Name', 'lumina' ),
-		'email'    => __( 'Email', 'lumina' ),
-		'phone'    => __( 'Phone', 'lumina' ),
-		'zip'      => __( 'ZIP', 'lumina' ),
-		'interest' => __( 'Interest', 'lumina' ),
-		'product'  => __( 'Product', 'lumina' ),
-		'timeline' => __( 'Timeline', 'lumina' ),
-		'message'  => __( 'Message', 'lumina' ),
-		'quiz'     => __( 'Quiz answers', 'lumina' ),
-		'source'   => __( 'Form', 'lumina' ),
-		'language' => __( 'Language', 'lumina' ),
-		'page'     => __( 'Page', 'lumina' ),
-		'utm'      => __( 'Campaign', 'lumina' ),
-		'referrer' => __( 'Referrer', 'lumina' ),
+		'name'     => __( 'Name', 'dns-v4' ),
+		'email'    => __( 'Email', 'dns-v4' ),
+		'phone'    => __( 'Phone', 'dns-v4' ),
+		'zip'      => __( 'ZIP', 'dns-v4' ),
+		'interest' => __( 'Interest', 'dns-v4' ),
+		'product'  => __( 'Product', 'dns-v4' ),
+		'timeline' => __( 'Timeline', 'dns-v4' ),
+		'message'  => __( 'Message', 'dns-v4' ),
+		'quiz'     => __( 'Quiz answers', 'dns-v4' ),
+		'source'   => __( 'Form', 'dns-v4' ),
+		'language' => __( 'Language', 'dns-v4' ),
+		'page'     => __( 'Page', 'dns-v4' ),
+		'utm'      => __( 'Campaign', 'dns-v4' ),
+		'referrer' => __( 'Referrer', 'dns-v4' ),
 	);
 }
 
@@ -37,15 +37,15 @@ add_action(
 	'init',
 	function () {
 		register_post_type(
-			'lumina_lead',
+			'dns_v4_lead',
 			array(
 				'labels'          => array(
-					'name'          => __( 'Leads', 'lumina' ),
-					'singular_name' => __( 'Lead', 'lumina' ),
-					'all_items'     => __( 'All Leads', 'lumina' ),
-					'edit_item'     => __( 'Lead details', 'lumina' ),
-					'search_items'  => __( 'Search leads', 'lumina' ),
-					'not_found'     => __( 'No leads yet — they’ll appear here as soon as visitors request a quote.', 'lumina' ),
+					'name'          => __( 'Leads', 'dns-v4' ),
+					'singular_name' => __( 'Lead', 'dns-v4' ),
+					'all_items'     => __( 'All Leads', 'dns-v4' ),
+					'edit_item'     => __( 'Lead details', 'dns-v4' ),
+					'search_items'  => __( 'Search leads', 'dns-v4' ),
+					'not_found'     => __( 'No leads yet — they’ll appear here as soon as visitors request a quote.', 'dns-v4' ),
 				),
 				'public'          => false,
 				'show_ui'         => true,
@@ -67,13 +67,13 @@ add_action(
  * @param array $data Sanitized data.
  * @return int|WP_Error Post ID.
  */
-function lumina_save_lead( $data ) {
+function dns_v4_save_lead( $data ) {
 	$title = trim( $data['name'] . ' — ' . ( $data['product'] ? $data['product'] : ( $data['interest'] ? $data['interest'] : ucfirst( $data['source'] ) ) ), ' —' );
 	$id    = wp_insert_post(
 		array(
-			'post_type'   => 'lumina_lead',
+			'post_type'   => 'dns_v4_lead',
 			'post_status' => 'publish',
-			'post_title'  => $title ? $title : __( 'New lead', 'lumina' ),
+			'post_title'  => $title ? $title : __( 'New lead', 'dns-v4' ),
 		),
 		true
 	);
@@ -93,12 +93,12 @@ function lumina_save_lead( $data ) {
 			if ( function_exists( 'fastcgi_finish_request' ) ) {
 				fastcgi_finish_request();
 			}
-			lumina_notify_lead( $id, $data );
-			lumina_send_webhook( $id, $data );
+			dns_v4_notify_lead( $id, $data );
+			dns_v4_send_webhook( $id, $data );
 		}
 	);
 
-	do_action( 'lumina_lead_saved', $id, $data );
+	do_action( 'dns_v4_lead_saved', $id, $data );
 	return $id;
 }
 
@@ -108,8 +108,8 @@ function lumina_save_lead( $data ) {
  * @param int   $id   Lead ID.
  * @param array $data Data.
  */
-function lumina_send_webhook( $id, $data ) {
-	$hook = lumina_opt( 'lead_webhook' );
+function dns_v4_send_webhook( $id, $data ) {
+	$hook = dns_v4_opt( 'lead_webhook' );
 	if ( ! $hook || ! wp_http_validate_url( $hook ) ) {
 		return;
 	}
@@ -129,8 +129,8 @@ function lumina_send_webhook( $id, $data ) {
  * @param string $code Language code.
  * @return string
  */
-function lumina_lead_language( $code ) {
-	$langs = lumina_languages();
+function dns_v4_lead_language( $code ) {
+	$langs = dns_v4_languages();
 	return isset( $langs[ $code ] ) ? $langs[ $code ]['name'] : $code;
 }
 
@@ -141,20 +141,20 @@ function lumina_lead_language( $code ) {
  * @param int   $id   Lead ID.
  * @param array $data Data.
  */
-function lumina_notify_lead( $id, $data ) {
-	$to = array_filter( array_map( 'trim', explode( ',', (string) lumina_opt( 'lead_email_to' ) ) ), 'is_email' );
+function dns_v4_notify_lead( $id, $data ) {
+	$to = array_filter( array_map( 'trim', explode( ',', (string) dns_v4_opt( 'lead_email_to' ) ) ), 'is_email' );
 	if ( ! $to ) {
 		return;
 	}
 	$by_locale = array();
 	foreach ( $to as $email ) {
 		$user                   = get_user_by( 'email', $email );
-		$locale                 = $user ? get_user_locale( $user ) : lumina_default_locale();
+		$locale                 = $user ? get_user_locale( $user ) : dns_v4_default_locale();
 		$by_locale[ $locale ][] = $email;
 	}
 	foreach ( $by_locale as $locale => $emails ) {
 		$switched = switch_to_locale( $locale );
-		lumina_send_lead_email( $emails, $id, $data );
+		dns_v4_send_lead_email( $emails, $id, $data );
 		if ( $switched ) {
 			restore_previous_locale();
 		}
@@ -168,18 +168,18 @@ function lumina_notify_lead( $id, $data ) {
  * @param int      $id   Lead ID.
  * @param array    $data Data.
  */
-function lumina_send_lead_email( $to, $id, $data ) {
+function dns_v4_send_lead_email( $to, $id, $data ) {
 	if ( ! empty( $data['language'] ) ) {
-		$data['language'] = lumina_lead_language( $data['language'] );
+		$data['language'] = dns_v4_lead_language( $data['language'] );
 	}
 	$rows = '';
-	foreach ( lumina_lead_fields() as $k => $label ) {
+	foreach ( dns_v4_lead_fields() as $k => $label ) {
 		if ( ! empty( $data[ $k ] ) ) {
 			$rows .= '<tr><td style="padding:6px 12px;color:#667;vertical-align:top">' . esc_html( $label ) . '</td><td style="padding:6px 12px;color:#111">' . nl2br( esc_html( $data[ $k ] ) ) . '</td></tr>';
 		}
 	}
-	$subject = sprintf( /* translators: 1: site, 2: lead title */ __( '[%1$s] New lead: %2$s', 'lumina' ), get_bloginfo( 'name' ), get_the_title( $id ) );
-	$body    = '<div style="font-family:system-ui,sans-serif"><h2 style="margin:0 0 12px">' . esc_html__( 'New website lead', 'lumina' ) . '</h2><table style="border-collapse:collapse">' . $rows . '</table><p><a href="' . esc_url( admin_url( 'post.php?post=' . $id . '&action=edit' ) ) . '">' . esc_html__( 'Open in Leads inbox', 'lumina' ) . '</a></p></div>';
+	$subject = sprintf( /* translators: 1: site, 2: lead title */ __( '[%1$s] New lead: %2$s', 'dns-v4' ), get_bloginfo( 'name' ), get_the_title( $id ) );
+	$body    = '<div style="font-family:system-ui,sans-serif"><h2 style="margin:0 0 12px">' . esc_html__( 'New website lead', 'dns-v4' ) . '</h2><table style="border-collapse:collapse">' . $rows . '</table><p><a href="' . esc_url( admin_url( 'post.php?post=' . $id . '&action=edit' ) ) . '">' . esc_html__( 'Open in Leads inbox', 'dns-v4' ) . '</a></p></div>';
 	$headers = array( 'Content-Type: text/html; charset=UTF-8' );
 	if ( ! empty( $data['email'] ) ) {
 		$headers[] = 'Reply-To: ' . $data['name'] . ' <' . $data['email'] . '>';
@@ -196,33 +196,33 @@ function lumina_send_lead_email( $to, $id, $data ) {
  *
  * @return array
  */
-function lumina_lead_statuses() {
+function dns_v4_lead_statuses() {
 	return array(
-		'new'       => __( 'New', 'lumina' ),
-		'contacted' => __( 'Contacted', 'lumina' ),
-		'quoted'    => __( 'Quoted', 'lumina' ),
-		'won'       => __( 'Won', 'lumina' ),
-		'lost'      => __( 'Lost', 'lumina' ),
+		'new'       => __( 'New', 'dns-v4' ),
+		'contacted' => __( 'Contacted', 'dns-v4' ),
+		'quoted'    => __( 'Quoted', 'dns-v4' ),
+		'won'       => __( 'Won', 'dns-v4' ),
+		'lost'      => __( 'Lost', 'dns-v4' ),
 	);
 }
 
 add_filter(
-	'manage_lumina_lead_posts_columns',
+	'manage_dns_v4_lead_posts_columns',
 	function () {
 		return array(
 			'cb'       => '<input type="checkbox" />',
-			'title'    => __( 'Lead', 'lumina' ),
-			'status'   => __( 'Status', 'lumina' ),
-			'contact'  => __( 'Contact', 'lumina' ),
-			'interest' => __( 'Interest', 'lumina' ),
-			'source'   => __( 'Form / Campaign', 'lumina' ),
-			'date'     => __( 'Received', 'lumina' ),
+			'title'    => __( 'Lead', 'dns-v4' ),
+			'status'   => __( 'Status', 'dns-v4' ),
+			'contact'  => __( 'Contact', 'dns-v4' ),
+			'interest' => __( 'Interest', 'dns-v4' ),
+			'source'   => __( 'Form / Campaign', 'dns-v4' ),
+			'date'     => __( 'Received', 'dns-v4' ),
 		);
 	}
 );
 
 add_action(
-	'manage_lumina_lead_posts_custom_column',
+	'manage_dns_v4_lead_posts_custom_column',
 	function ( $col, $id ) {
 		$m = function ( $k ) use ( $id ) {
 			return (string) get_post_meta( $id, '_lead_' . $k, true );
@@ -230,12 +230,12 @@ add_action(
 		switch ( $col ) {
 			case 'status':
 				$s = $m( 'status' ) ? $m( 'status' ) : 'new';
-				$l = lumina_lead_statuses();
-				echo '<span class="lumina-status lumina-status--' . esc_attr( $s ) . '">' . esc_html( isset( $l[ $s ] ) ? $l[ $s ] : $s ) . '</span>';
+				$l = dns_v4_lead_statuses();
+				echo '<span class="dns-v4-status dns-v4-status--' . esc_attr( $s ) . '">' . esc_html( isset( $l[ $s ] ) ? $l[ $s ] : $s ) . '</span>';
 				break;
 			case 'contact':
 				if ( $m( 'phone' ) ) {
-					echo '<a href="' . esc_url( lumina_tel( $m( 'phone' ) ) ) . '">' . esc_html( $m( 'phone' ) ) . '</a><br>';
+					echo '<a href="' . esc_url( dns_v4_tel( $m( 'phone' ) ) ) . '">' . esc_html( $m( 'phone' ) ) . '</a><br>';
 				}
 				if ( $m( 'email' ) ) {
 					echo '<a href="mailto:' . esc_attr( $m( 'email' ) ) . '">' . esc_html( $m( 'email' ) ) . '</a>';
@@ -266,20 +266,20 @@ add_action(
 );
 
 add_action(
-	'add_meta_boxes_lumina_lead',
+	'add_meta_boxes_dns_v4_lead',
 	function () {
 		add_meta_box(
-			'lumina_lead_details',
-			__( 'Lead details', 'lumina' ),
+			'dns_v4_lead_details',
+			__( 'Lead details', 'dns-v4' ),
 			function ( $post ) {
-				wp_nonce_field( 'lumina_lead_status', 'lumina_lead_nonce' );
+				wp_nonce_field( 'dns_v4_lead_status', 'dns_v4_lead_nonce' );
 				$status = get_post_meta( $post->ID, '_lead_status', true );
-				echo '<p><label><strong>' . esc_html__( 'Status', 'lumina' ) . '</strong><br><select name="lumina_lead_status">';
-				foreach ( lumina_lead_statuses() as $k => $l ) {
+				echo '<p><label><strong>' . esc_html__( 'Status', 'dns-v4' ) . '</strong><br><select name="dns_v4_lead_status">';
+				foreach ( dns_v4_lead_statuses() as $k => $l ) {
 					echo '<option value="' . esc_attr( $k ) . '"' . selected( $status, $k, false ) . '>' . esc_html( $l ) . '</option>';
 				}
 				echo '</select></label></p><table class="widefat striped"><tbody>';
-				foreach ( lumina_lead_fields() as $k => $label ) {
+				foreach ( dns_v4_lead_fields() as $k => $label ) {
 					$v = get_post_meta( $post->ID, '_lead_' . $k, true );
 					if ( '' === $v ) {
 						continue;
@@ -287,9 +287,9 @@ add_action(
 					if ( 'email' === $k ) {
 						$v = '<a href="mailto:' . esc_attr( $v ) . '">' . esc_html( $v ) . '</a>';
 					} elseif ( 'phone' === $k ) {
-						$v = '<a href="' . esc_url( lumina_tel( $v ) ) . '">' . esc_html( $v ) . '</a>';
+						$v = '<a href="' . esc_url( dns_v4_tel( $v ) ) . '">' . esc_html( $v ) . '</a>';
 					} elseif ( 'language' === $k ) {
-						$v = esc_html( lumina_lead_language( $v ) );
+						$v = esc_html( dns_v4_lead_language( $v ) );
 					} elseif ( 'page' === $k || 'referrer' === $k ) {
 						$v = '<a href="' . esc_url( $v ) . '" target="_blank" rel="noopener">' . esc_html( $v ) . '</a>';
 					} else {
@@ -299,7 +299,7 @@ add_action(
 				}
 				echo '</tbody></table>';
 			},
-			'lumina_lead',
+			'dns_v4_lead',
 			'normal',
 			'high'
 		);
@@ -307,13 +307,13 @@ add_action(
 );
 
 add_action(
-	'save_post_lumina_lead',
+	'save_post_dns_v4_lead',
 	function ( $id ) {
-		if ( ! isset( $_POST['lumina_lead_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['lumina_lead_nonce'] ), 'lumina_lead_status' ) || ! current_user_can( 'edit_post', $id ) ) {
+		if ( ! isset( $_POST['dns_v4_lead_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['dns_v4_lead_nonce'] ), 'dns_v4_lead_status' ) || ! current_user_can( 'edit_post', $id ) ) {
 			return;
 		}
-		$status = isset( $_POST['lumina_lead_status'] ) ? sanitize_key( $_POST['lumina_lead_status'] ) : 'new';
-		if ( isset( lumina_lead_statuses()[ $status ] ) ) {
+		$status = isset( $_POST['dns_v4_lead_status'] ) ? sanitize_key( $_POST['dns_v4_lead_status'] ) : 'new';
+		if ( isset( dns_v4_lead_statuses()[ $status ] ) ) {
 			update_post_meta( $id, '_lead_status', $status );
 		}
 	}
@@ -323,23 +323,23 @@ add_action(
 add_action(
 	'restrict_manage_posts',
 	function ( $type ) {
-		if ( 'lumina_lead' !== $type ) {
+		if ( 'dns_v4_lead' !== $type ) {
 			return;
 		}
 		$current = isset( $_GET['lead_status'] ) ? sanitize_key( $_GET['lead_status'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		echo '<select name="lead_status"><option value="">' . esc_html__( 'All statuses', 'lumina' ) . '</option>';
-		foreach ( lumina_lead_statuses() as $k => $l ) {
+		echo '<select name="lead_status"><option value="">' . esc_html__( 'All statuses', 'dns-v4' ) . '</option>';
+		foreach ( dns_v4_lead_statuses() as $k => $l ) {
 			echo '<option value="' . esc_attr( $k ) . '"' . selected( $current, $k, false ) . '>' . esc_html( $l ) . '</option>';
 		}
 		echo '</select>';
-		echo '<a class="button" style="margin-left:6px" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=lumina_export_leads' ), 'lumina_export' ) ) . '">' . esc_html__( 'Export CSV', 'lumina' ) . '</a>';
+		echo '<a class="button" style="margin-left:6px" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=dns_v4_export_leads' ), 'dns_v4_export' ) ) . '">' . esc_html__( 'Export CSV', 'dns-v4' ) . '</a>';
 	}
 );
 
 add_action(
 	'pre_get_posts',
 	function ( $q ) {
-		if ( is_admin() && $q->is_main_query() && 'lumina_lead' === $q->get( 'post_type' ) && ! empty( $_GET['lead_status'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		if ( is_admin() && $q->is_main_query() && 'dns_v4_lead' === $q->get( 'post_type' ) && ! empty( $_GET['lead_status'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			$q->set( 'meta_key', '_lead_status' ); // phpcs:ignore WordPress.DB.SlowDBQuery
 			$q->set( 'meta_value', sanitize_key( $_GET['lead_status'] ) ); // phpcs:ignore WordPress.DB.SlowDBQuery, WordPress.Security.NonceVerification
 		}
@@ -347,18 +347,18 @@ add_action(
 );
 
 add_action(
-	'admin_post_lumina_export_leads',
+	'admin_post_dns_v4_export_leads',
 	function () {
-		if ( ! current_user_can( 'edit_posts' ) || ! check_admin_referer( 'lumina_export' ) ) {
-			wp_die( esc_html__( 'Not allowed.', 'lumina' ) );
+		if ( ! current_user_can( 'edit_posts' ) || ! check_admin_referer( 'dns_v4_export' ) ) {
+			wp_die( esc_html__( 'Not allowed.', 'dns-v4' ) );
 		}
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename=leads-' . gmdate( 'Y-m-d' ) . '.csv' );
 		$out    = fopen( 'php://output', 'w' );
-		$fields = lumina_lead_fields();
-		fputcsv( $out, array_merge( array( __( 'Date', 'lumina' ), __( 'Status', 'lumina' ) ), array_values( $fields ) ) );
-		$ids = get_posts( array( 'post_type' => 'lumina_lead', 'posts_per_page' => -1, 'fields' => 'ids' ) );
+		$fields = dns_v4_lead_fields();
+		fputcsv( $out, array_merge( array( __( 'Date', 'dns-v4' ), __( 'Status', 'dns-v4' ) ), array_values( $fields ) ) );
+		$ids = get_posts( array( 'post_type' => 'dns_v4_lead', 'posts_per_page' => -1, 'fields' => 'ids' ) );
 		foreach ( $ids as $id ) {
 			$row = array( get_the_date( 'Y-m-d H:i', $id ), get_post_meta( $id, '_lead_status', true ) );
 			foreach ( array_keys( $fields ) as $k ) {
@@ -377,12 +377,12 @@ add_action(
 	'admin_menu',
 	function () {
 		global $menu;
-		$new = get_posts( array( 'post_type' => 'lumina_lead', 'posts_per_page' => 99, 'fields' => 'ids', 'meta_key' => '_lead_status', 'meta_value' => 'new', 'no_found_rows' => true ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+		$new = get_posts( array( 'post_type' => 'dns_v4_lead', 'posts_per_page' => 99, 'fields' => 'ids', 'meta_key' => '_lead_status', 'meta_value' => 'new', 'no_found_rows' => true ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 		if ( ! $new ) {
 			return;
 		}
 		foreach ( (array) $menu as $i => $item ) {
-			if ( 'edit.php?post_type=lumina_lead' === $item[2] ) {
+			if ( 'edit.php?post_type=dns_v4_lead' === $item[2] ) {
 				$menu[ $i ][0] .= ' <span class="awaiting-mod"><span class="pending-count">' . count( $new ) . '</span></span>'; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
 			}
 		}
@@ -393,7 +393,7 @@ add_action(
 add_action(
 	'admin_head',
 	function () {
-		echo '<style>.lumina-status{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;background:#eef}.lumina-status--new{background:#fde8e1;color:#a2381a}.lumina-status--contacted{background:#e6f0fb;color:#1d4f8a}.lumina-status--quoted{background:#fff4d6;color:#7a5800}.lumina-status--won{background:#dff5e6;color:#17663a}.lumina-status--lost{background:#eee;color:#666}</style>';
+		echo '<style>.dns-v4-status{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;background:#eef}.dns-v4-status--new{background:#fde8e1;color:#a2381a}.dns-v4-status--contacted{background:#e6f0fb;color:#1d4f8a}.dns-v4-status--quoted{background:#fff4d6;color:#7a5800}.dns-v4-status--won{background:#dff5e6;color:#17663a}.dns-v4-status--lost{background:#eee;color:#666}</style>';
 	}
 );
 
@@ -402,23 +402,23 @@ add_action(
 	'wp_dashboard_setup',
 	function () {
 		wp_add_dashboard_widget(
-			'lumina_leads_widget',
-			__( 'Website leads', 'lumina' ),
+			'dns_v4_leads_widget',
+			__( 'Website leads', 'dns-v4' ),
 			function () {
 				$count = function ( $days ) {
-					$q = new WP_Query( array( 'post_type' => 'lumina_lead', 'posts_per_page' => 1, 'fields' => 'ids', 'date_query' => array( array( 'after' => $days . ' days ago' ) ) ) );
+					$q = new WP_Query( array( 'post_type' => 'dns_v4_lead', 'posts_per_page' => 1, 'fields' => 'ids', 'date_query' => array( array( 'after' => $days . ' days ago' ) ) ) );
 					return (int) $q->found_posts;
 				};
-				echo '<p style="display:flex;gap:24px;font-size:14px"><span><strong style="font-size:24px;display:block">' . esc_html( $count( 7 ) ) . '</strong>' . esc_html__( 'last 7 days', 'lumina' ) . '</span><span><strong style="font-size:24px;display:block">' . esc_html( $count( 30 ) ) . '</strong>' . esc_html__( 'last 30 days', 'lumina' ) . '</span></p>';
-				$recent = get_posts( array( 'post_type' => 'lumina_lead', 'posts_per_page' => 5 ) );
+				echo '<p style="display:flex;gap:24px;font-size:14px"><span><strong style="font-size:24px;display:block">' . esc_html( $count( 7 ) ) . '</strong>' . esc_html__( 'last 7 days', 'dns-v4' ) . '</span><span><strong style="font-size:24px;display:block">' . esc_html( $count( 30 ) ) . '</strong>' . esc_html__( 'last 30 days', 'dns-v4' ) . '</span></p>';
+				$recent = get_posts( array( 'post_type' => 'dns_v4_lead', 'posts_per_page' => 5 ) );
 				if ( $recent ) {
 					echo '<ul>';
 					foreach ( $recent as $p ) {
-						echo '<li><a href="' . esc_url( get_edit_post_link( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a> <span style="color:#888">' . esc_html( sprintf( /* translators: %s: time span, e.g. "2 hours" */ __( '%s ago', 'lumina' ), human_time_diff( get_post_time( 'U', true, $p ) ) ) ) . '</span></li>';
+						echo '<li><a href="' . esc_url( get_edit_post_link( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a> <span style="color:#888">' . esc_html( sprintf( /* translators: %s: time span, e.g. "2 hours" */ __( '%s ago', 'dns-v4' ), human_time_diff( get_post_time( 'U', true, $p ) ) ) ) . '</span></li>';
 					}
 					echo '</ul>';
 				}
-				echo '<p><a class="button button-primary" href="' . esc_url( admin_url( 'edit.php?post_type=lumina_lead' ) ) . '">' . esc_html__( 'Open Leads inbox', 'lumina' ) . '</a></p>';
+				echo '<p><a class="button button-primary" href="' . esc_url( admin_url( 'edit.php?post_type=dns_v4_lead' ) ) . '">' . esc_html__( 'Open Leads inbox', 'dns-v4' ) . '</a></p>';
 			}
 		);
 	}

@@ -7,7 +7,7 @@
  * scripts are only allowed on the pages that genuinely need them (classic
  * cart, checkout and account).
  *
- * @package Lumina
+ * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @return bool
  */
-function lumina_needs_wc_scripts() {
+function dns_v4_needs_wc_scripts() {
 	if ( ! function_exists( 'is_cart' ) ) {
 		return false;
 	}
@@ -27,16 +27,16 @@ function lumina_needs_wc_scripts() {
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		$fonts = lumina_fonts();
-		wp_enqueue_style( 'lumina-fonts', 'https://fonts.googleapis.com/css2?' . $fonts['google'] . '&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		$fonts = dns_v4_fonts();
+		wp_enqueue_style( 'dns-v4-fonts', 'https://fonts.googleapis.com/css2?' . $fonts['google'] . '&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 
-		$css = LUMINA_DIR . '/assets/css/app.css';
-		wp_enqueue_style( 'lumina', LUMINA_URI . '/assets/css/app.css', array(), file_exists( $css ) ? (string) filemtime( $css ) : LUMINA_VERSION );
-		wp_add_inline_style( 'lumina', lumina_css_variables() );
+		$css = DNS_V4_DIR . '/assets/css/app.css';
+		wp_enqueue_style( 'dns-v4', DNS_V4_URI . '/assets/css/app.css', array(), file_exists( $css ) ? (string) filemtime( $css ) : DNS_V4_VERSION );
+		wp_add_inline_style( 'dns-v4', dns_v4_css_variables() );
 
-		$js = LUMINA_DIR . '/assets/js/app.js';
-		wp_enqueue_script( 'lumina', LUMINA_URI . '/assets/js/app.js', array(), file_exists( $js ) ? (string) filemtime( $js ) : LUMINA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
-		wp_add_inline_script( 'lumina', 'window.Lumina=' . wp_json_encode( lumina_js_config() ) . ';', 'before' );
+		$js = DNS_V4_DIR . '/assets/js/app.js';
+		wp_enqueue_script( 'dns-v4', DNS_V4_URI . '/assets/js/app.js', array(), file_exists( $js ) ? (string) filemtime( $js ) : DNS_V4_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_add_inline_script( 'dns-v4', 'window.DnsV4=' . wp_json_encode( dns_v4_js_config() ) . ';', 'before' );
 
 		if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 			wp_enqueue_script( 'comment-reply' );
@@ -48,7 +48,7 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		if ( ! class_exists( 'WooCommerce' ) || lumina_needs_wc_scripts() ) {
+		if ( ! class_exists( 'WooCommerce' ) || dns_v4_needs_wc_scripts() ) {
 			return;
 		}
 		foreach ( array( 'woocommerce', 'wc-cart-fragments', 'wc-add-to-cart', 'wc-single-product', 'wc-add-to-cart-variation', 'jquery-blockui', 'js-cookie', 'wc-jquery-blockui', 'wc-js-cookie', 'flexslider', 'wc-flexslider', 'photoswipe', 'photoswipe-ui-default', 'wc-photoswipe', 'wc-photoswipe-ui-default', 'zoom', 'wc-zoom', 'selectWoo', 'wc-country-select', 'wc-address-i18n' ) as $handle ) {
@@ -66,21 +66,21 @@ add_action(
  *
  * @return string
  */
-function lumina_css_variables() {
-	$p     = lumina_palette();
-	$f     = lumina_fonts();
+function dns_v4_css_variables() {
+	$p     = dns_v4_palette();
+	$f     = dns_v4_fonts();
 	$rgb   = function ( $hex ) {
-		return implode( ' ', lumina_hex_to_rgb( $hex ) );
+		return implode( ' ', dns_v4_hex_to_rgb( $hex ) );
 	};
 	$radii = array(
 		'soft'  => array( '14px', '10px' ),
 		'round' => array( '22px', '999px' ),
 		'sharp' => array( '2px', '2px' ),
 	);
-	$r     = isset( $radii[ lumina_opt( 'radius' ) ] ) ? $radii[ lumina_opt( 'radius' ) ] : $radii['soft'];
+	$r     = isset( $radii[ dns_v4_opt( 'radius' ) ] ) ? $radii[ dns_v4_opt( 'radius' ) ] : $radii['soft'];
 
 	$modes = '';
-	foreach ( lumina_mode_tokens() as $mode => $tokens ) {
+	foreach ( dns_v4_mode_tokens() as $mode => $tokens ) {
 		$decl = '';
 		foreach ( $tokens as $k => $v ) {
 			$decl .= '--c-' . $k . ':' . implode( ' ', $v ) . ';';
@@ -99,54 +99,54 @@ function lumina_css_variables() {
 		$f['body'],
 		$r[0],
 		$r[1],
-		(int) lumina_opt( 'logo_height' )
+		(int) dns_v4_opt( 'logo_height' )
 	);
 }
 
 /**
- * Front-end config exposed as window.Lumina.
+ * Front-end config exposed as window.DnsV4.
  *
  * @return array
  */
-function lumina_js_config() {
+function dns_v4_js_config() {
 	$wc = class_exists( 'WooCommerce' );
 	return array(
-		'rest'       => esc_url_raw( rest_url( 'lumina/v1/' ) ),
+		'rest'       => esc_url_raw( rest_url( 'dns-v4/v1/' ) ),
 		'storeApi'   => esc_url_raw( rest_url( 'wc/store/v1/' ) ),
 		'storeNonce' => $wc ? wp_create_nonce( 'wc_store_api' ) : '',
 		'cartUrl'    => $wc ? wc_get_cart_url() : '',
 		'checkoutUrl' => $wc ? wc_get_checkout_url() : '',
 		'shopUrl'    => $wc ? get_permalink( wc_get_page_id( 'shop' ) ) : home_url( '/' ),
-		'miniCart'   => (bool) lumina_opt( 'mini_cart' ) && $wc && ! lumina_needs_wc_scripts(),
-		'freeShip'   => (float) lumina_opt( 'free_ship_threshold' ),
-		'apr'        => (float) lumina_opt( 'financing_apr' ),
-		'months'     => (int) lumina_opt( 'financing_months' ),
-		'exitPopup'  => (bool) lumina_opt( 'exit_popup' ) && ! is_admin() && ! ( $wc && ( is_cart() || is_checkout() ) ),
+		'miniCart'   => (bool) dns_v4_opt( 'mini_cart' ) && $wc && ! dns_v4_needs_wc_scripts(),
+		'freeShip'   => (float) dns_v4_opt( 'free_ship_threshold' ),
+		'apr'        => (float) dns_v4_opt( 'financing_apr' ),
+		'months'     => (int) dns_v4_opt( 'financing_months' ),
+		'exitPopup'  => (bool) dns_v4_opt( 'exit_popup' ) && ! is_admin() && ! ( $wc && ( is_cart() || is_checkout() ) ),
 		'currency'   => $wc ? get_woocommerce_currency() : 'USD',
 		'locale'     => str_replace( '_', '-', get_locale() ),
-		'lang'       => lumina_is_multilingual() ? lumina_lang() : '',
-		'colorMode'  => lumina_opt( 'color_mode' ),
-		'modeToggle' => (bool) lumina_opt( 'mode_toggle' ),
+		'lang'       => dns_v4_is_multilingual() ? dns_v4_lang() : '',
+		'colorMode'  => dns_v4_opt( 'color_mode' ),
+		'modeToggle' => (bool) dns_v4_opt( 'mode_toggle' ),
 		'i18n'       => array(
-			'added'      => __( 'Added to your cart', 'lumina' ),
-			'error'      => __( 'Something went wrong. Please try again or call us.', 'lumina' ),
-			'sending'    => __( 'Sending…', 'lumina' ),
-			'empty'      => __( 'Your cart is empty.', 'lumina' ),
-			'remove'     => __( 'Remove', 'lumina' ),
-			'freeShip'   => __( 'You’ve unlocked free shipping!', 'lumina' ),
-			'awayFrom'   => __( 'You’re %s away from free shipping', 'lumina' ),
-			'noResults'  => __( 'No matches — try another word.', 'lumina' ),
-			'viewAll'    => __( 'View all results', 'lumina' ),
-			'required'   => __( 'Please fill in the highlighted fields.', 'lumina' ),
-			'saved'      => __( 'Saved', 'lumina' ),
-			'toDark'     => __( 'Switch to dark mode', 'lumina' ),
-			'toLight'    => __( 'Switch to light mode', 'lumina' ),
-			'requestPricing' => __( 'Request pricing', 'lumina' ),
-			'requestPrice'   => __( 'Request today’s price', 'lumina' ),
-			'shopNow'        => __( 'Shop now', 'lumina' ),
-			'qty'            => __( 'Quantity', 'lumina' ),
-			'addToCart'      => __( 'Add to cart', 'lumina' ),
-			'getPrice'       => __( 'Get price', 'lumina' ),
+			'added'      => __( 'Added to your cart', 'dns-v4' ),
+			'error'      => __( 'Something went wrong. Please try again or call us.', 'dns-v4' ),
+			'sending'    => __( 'Sending…', 'dns-v4' ),
+			'empty'      => __( 'Your cart is empty.', 'dns-v4' ),
+			'remove'     => __( 'Remove', 'dns-v4' ),
+			'freeShip'   => __( 'You’ve unlocked free shipping!', 'dns-v4' ),
+			'awayFrom'   => __( 'You’re %s away from free shipping', 'dns-v4' ),
+			'noResults'  => __( 'No matches — try another word.', 'dns-v4' ),
+			'viewAll'    => __( 'View all results', 'dns-v4' ),
+			'required'   => __( 'Please fill in the highlighted fields.', 'dns-v4' ),
+			'saved'      => __( 'Saved', 'dns-v4' ),
+			'toDark'     => __( 'Switch to dark mode', 'dns-v4' ),
+			'toLight'    => __( 'Switch to light mode', 'dns-v4' ),
+			'requestPricing' => __( 'Request pricing', 'dns-v4' ),
+			'requestPrice'   => __( 'Request today’s price', 'dns-v4' ),
+			'shopNow'        => __( 'Shop now', 'dns-v4' ),
+			'qty'            => __( 'Quantity', 'dns-v4' ),
+			'addToCart'      => __( 'Add to cart', 'dns-v4' ),
+			'getPrice'       => __( 'Get price', 'dns-v4' ),
 		),
 	);
 }
@@ -157,15 +157,15 @@ function lumina_js_config() {
 add_action(
 	'wp_head',
 	function () {
-		$mode   = lumina_opt( 'color_mode' );
-		$toggle = lumina_opt( 'mode_toggle' ) ? 1 : 0;
-		$tokens = lumina_mode_tokens();
+		$mode   = dns_v4_opt( 'color_mode' );
+		$toggle = dns_v4_opt( 'mode_toggle' ) ? 1 : 0;
+		$tokens = dns_v4_mode_tokens();
 		$colors = array(
 			'light' => '#' . vsprintf( '%02x%02x%02x', $tokens['light']['card'] ),
 			'dark'  => '#' . vsprintf( '%02x%02x%02x', $tokens['dark']['page'] ),
 		);
 		printf(
-			"<script>(function(d){d.classList.add('js');var m=%s,s=null;if(%d){try{s=localStorage.getItem('lumina_mode')}catch(e){}}if(s==='light'||s==='dark')m=s;else if(m==='auto')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.classList.toggle('dark',m==='dark');window.LuminaModeColors=%s;})(document.documentElement)</script>
+			"<script>(function(d){d.classList.add('js');var m=%s,s=null;if(%d){try{s=localStorage.getItem('dns_v4_mode')}catch(e){}}if(s==='light'||s==='dark')m=s;else if(m==='auto')m=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.classList.toggle('dark',m==='dark');window.DnsV4ModeColors=%s;})(document.documentElement)</script>
 ",
 			wp_json_encode( $mode ),
 			$toggle, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -179,7 +179,7 @@ add_action(
 add_filter(
 	'language_attributes',
 	function ( $output ) {
-		return ( ! is_admin() && 'dark' === lumina_opt( 'color_mode' ) ) ? $output . ' class="dark"' : $output;
+		return ( ! is_admin() && 'dark' === dns_v4_opt( 'color_mode' ) ) ? $output . ' class="dark"' : $output;
 	}
 );
 
@@ -201,7 +201,7 @@ add_filter(
 add_action(
 	'enqueue_block_editor_assets',
 	function () {
-		$fonts = lumina_fonts();
-		wp_enqueue_style( 'lumina-editor-fonts', 'https://fonts.googleapis.com/css2?' . $fonts['google'] . '&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
+		$fonts = dns_v4_fonts();
+		wp_enqueue_style( 'dns-v4-editor-fonts', 'https://fonts.googleapis.com/css2?' . $fonts['google'] . '&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 	}
 );

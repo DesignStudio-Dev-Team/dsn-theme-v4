@@ -2,12 +2,12 @@
 /**
  * Theme options: schema, defaults and getter.
  *
- * Everything is stored in one `lumina_options` array. Where the site already
+ * Everything is stored in one `dns_v4_options` array. Where the site already
  * holds a value in the previous theme's `dsn_options` (phone, logo, hero
  * media, showrooms, notification bars, Gravity Forms shortcodes…), that value
  * is used as the default, so switching themes needs no re-entry.
  *
- * @package Lumina
+ * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -19,9 +19,9 @@ defined( 'ABSPATH' ) || exit;
  * @param mixed  $default Fallback.
  * @return mixed
  */
-function lumina_legacy( $key, $default = '' ) {
+function dns_v4_legacy( $key, $default = '' ) {
 	static $cache = array();
-	$lang = lumina_lang_key( 'legacy' );
+	$lang = dns_v4_lang_key( 'legacy' );
 	if ( ! isset( $cache[ $lang ] ) ) {
 		$legacy         = get_option( 'dsn_options', array() );
 		$cache[ $lang ] = is_array( $legacy ) ? $legacy : array();
@@ -36,13 +36,13 @@ function lumina_legacy( $key, $default = '' ) {
  *
  * @return string
  */
-function lumina_legacy_offer_title() {
-	foreach ( (array) lumina_legacy( 'notification_bars', array() ) as $bar ) {
+function dns_v4_legacy_offer_title() {
+	foreach ( (array) dns_v4_legacy( 'notification_bars', array() ) as $bar ) {
 		if ( ! empty( $bar['enabled'] ) && ! empty( $bar['message'] ) ) {
 			return $bar['message'];
 		}
 	}
-	return __( 'Seasonal Showroom Event', 'lumina' );
+	return __( 'Seasonal Showroom Event', 'dns-v4' );
 }
 
 /**
@@ -51,72 +51,72 @@ function lumina_legacy_offer_title() {
  *
  * @return array
  */
-function lumina_choices() {
+function dns_v4_choices() {
 	return array(
 		'header_layout'  => array(
-			'classic'  => __( 'Classic — logo left, menu, CTA right', 'lumina' ),
-			'centered' => __( 'Boutique — centered logo, split navigation', 'lumina' ),
-			'overlay'  => __( 'Cinematic — transparent over the hero', 'lumina' ),
+			'classic'  => __( 'Classic — logo left, menu, CTA right', 'dns-v4' ),
+			'centered' => __( 'Boutique — centered logo, split navigation', 'dns-v4' ),
+			'overlay'  => __( 'Cinematic — transparent over the hero', 'dns-v4' ),
 		),
 		'hero_layout'    => array(
-			'split'     => __( 'Split + Lead Form — highest conversion', 'lumina' ),
-			'cinematic' => __( 'Cinematic — full-bleed video / image', 'lumina' ),
-			'showcase'  => __( 'Showcase — featured models slider', 'lumina' ),
-			'editorial' => __( 'Editorial — headline + image mosaic', 'lumina' ),
+			'split'     => __( 'Split + Lead Form — highest conversion', 'dns-v4' ),
+			'cinematic' => __( 'Cinematic — full-bleed video / image', 'dns-v4' ),
+			'showcase'  => __( 'Showcase — featured models slider', 'dns-v4' ),
+			'editorial' => __( 'Editorial — headline + image mosaic', 'dns-v4' ),
 		),
 		'card_style'     => array(
-			'elevated' => __( 'Elevated — soft card with shadow', 'lumina' ),
-			'minimal'  => __( 'Minimal — image on tint, no border', 'lumina' ),
-			'outline'  => __( 'Outline — crisp bordered card', 'lumina' ),
+			'elevated' => __( 'Elevated — soft card with shadow', 'dns-v4' ),
+			'minimal'  => __( 'Minimal — image on tint, no border', 'dns-v4' ),
+			'outline'  => __( 'Outline — crisp bordered card', 'dns-v4' ),
 		),
 		'shop_layout'    => array(
-			'sidebar' => __( 'Sidebar filters', 'lumina' ),
-			'top'     => __( 'Top filter bar (full-width grid)', 'lumina' ),
+			'sidebar' => __( 'Sidebar filters', 'dns-v4' ),
+			'top'     => __( 'Top filter bar (full-width grid)', 'dns-v4' ),
 		),
 		'product_layout' => array(
-			'sticky'  => __( 'Gallery left, sticky details right', 'lumina' ),
-			'stacked' => __( 'Wide gallery on top, details below', 'lumina' ),
+			'sticky'  => __( 'Gallery left, sticky details right', 'dns-v4' ),
+			'stacked' => __( 'Wide gallery on top, details below', 'dns-v4' ),
 		),
 		'footer_layout'  => array(
-			'mega'    => __( 'Mega — CTA band, showrooms, 4 columns', 'lumina' ),
-			'cta'     => __( 'Conversion — big lead form band', 'lumina' ),
-			'minimal' => __( 'Minimal — single row', 'lumina' ),
+			'mega'    => __( 'Mega — CTA band, showrooms, 4 columns', 'dns-v4' ),
+			'cta'     => __( 'Conversion — big lead form band', 'dns-v4' ),
+			'minimal' => __( 'Minimal — single row', 'dns-v4' ),
 		),
 		'blog_layout'    => array(
-			'magazine' => __( 'Magazine — featured post + grid', 'lumina' ),
-			'grid'     => __( 'Grid', 'lumina' ),
-			'list'     => __( 'List', 'lumina' ),
+			'magazine' => __( 'Magazine — featured post + grid', 'dns-v4' ),
+			'grid'     => __( 'Grid', 'dns-v4' ),
+			'list'     => __( 'List', 'dns-v4' ),
 		),
 		'palette'        => array(
-			'brand'     => __( 'Brand — your site colors', 'lumina' ),
-			'midnight'  => __( 'Midnight Luxe — navy & champagne gold', 'lumina' ),
-			'coastal'   => __( 'Coastal — ocean blue & sunset', 'lumina' ),
-			'evergreen' => __( 'Evergreen — forest & copper', 'lumina' ),
-			'custom'    => __( 'Custom — pick below', 'lumina' ),
+			'brand'     => __( 'Brand — your site colors', 'dns-v4' ),
+			'midnight'  => __( 'Midnight Luxe — navy & champagne gold', 'dns-v4' ),
+			'coastal'   => __( 'Coastal — ocean blue & sunset', 'dns-v4' ),
+			'evergreen' => __( 'Evergreen — forest & copper', 'dns-v4' ),
+			'custom'    => __( 'Custom — pick below', 'dns-v4' ),
 		),
 		'color_mode'     => array(
-			'light' => __( 'Light — bright, airy showroom feel', 'lumina' ),
-			'dark'  => __( 'Dark — moody, high-end evening look', 'lumina' ),
-			'auto'  => __( 'Auto — follow each visitor’s device setting', 'lumina' ),
+			'light' => __( 'Light — bright, airy showroom feel', 'dns-v4' ),
+			'dark'  => __( 'Dark — moody, high-end evening look', 'dns-v4' ),
+			'auto'  => __( 'Auto — follow each visitor’s device setting', 'dns-v4' ),
 		),
 		'font_pair'      => array(
-			'luxe'    => __( 'Luxe — Fraunces / Inter', 'lumina' ),
-			'modern'  => __( 'Modern — Manrope / Inter', 'lumina' ),
-			'classic' => __( 'Classic — Playfair Display / Lato', 'lumina' ),
-			'brand'   => __( 'Brand — Montserrat / Inter', 'lumina' ),
+			'luxe'    => __( 'Luxe — Fraunces / Inter', 'dns-v4' ),
+			'modern'  => __( 'Modern — Manrope / Inter', 'dns-v4' ),
+			'classic' => __( 'Classic — Playfair Display / Lato', 'dns-v4' ),
+			'brand'   => __( 'Brand — Montserrat / Inter', 'dns-v4' ),
 		),
 		'radius'         => array(
-			'soft'  => __( 'Soft corners', 'lumina' ),
-			'round' => __( 'Round / pill buttons', 'lumina' ),
-			'sharp' => __( 'Sharp / architectural', 'lumina' ),
+			'soft'  => __( 'Soft corners', 'dns-v4' ),
+			'round' => __( 'Round / pill buttons', 'dns-v4' ),
+			'sharp' => __( 'Sharp / architectural', 'dns-v4' ),
 		),
 		'nav_source'     => array(
-			'auto' => __( 'Smart — built from your product categories & pages', 'lumina' ),
-			'menu' => __( 'WordPress menu (Appearance → Menus → Primary)', 'lumina' ),
+			'auto' => __( 'Smart — built from your product categories & pages', 'dns-v4' ),
+			'menu' => __( 'WordPress menu (Appearance → Menus → Primary)', 'dns-v4' ),
 		),
 		'lead_form_mode' => array(
-			'native'  => __( 'DesignStudio v4 quick form (short, fast, saves to Leads)', 'lumina' ),
-			'gravity' => __( 'Gravity Forms shortcode', 'lumina' ),
+			'native'  => __( 'DesignStudio v4 quick form (short, fast, saves to Leads)', 'dns-v4' ),
+			'gravity' => __( 'Gravity Forms shortcode', 'dns-v4' ),
 		),
 	);
 }
@@ -126,20 +126,20 @@ function lumina_choices() {
  *
  * @return array
  */
-function lumina_home_sections() {
+function dns_v4_home_sections() {
 	return array(
-		'trust'        => __( 'Trust bar', 'lumina' ),
-		'collections'  => __( 'Shop by collection', 'lumina' ),
-		'featured'     => __( 'Featured hot tubs', 'lumina' ),
-		'quiz'         => __( 'Hot tub finder quiz', 'lumina' ),
-		'why'          => __( 'Why buy from us', 'lumina' ),
-		'offer'        => __( 'Limited-time offer banner', 'lumina' ),
-		'store'        => __( 'Water care & accessories shop', 'lumina' ),
-		'financing'    => __( 'Financing calculator', 'lumina' ),
-		'testimonials' => __( 'Testimonials', 'lumina' ),
-		'showrooms'    => __( 'Showrooms / visit us', 'lumina' ),
-		'journal'      => __( 'Latest from the journal', 'lumina' ),
-		'cta'          => __( 'Final call to action', 'lumina' ),
+		'trust'        => __( 'Trust bar', 'dns-v4' ),
+		'collections'  => __( 'Shop by collection', 'dns-v4' ),
+		'featured'     => __( 'Featured hot tubs', 'dns-v4' ),
+		'quiz'         => __( 'Hot tub finder quiz', 'dns-v4' ),
+		'why'          => __( 'Why buy from us', 'dns-v4' ),
+		'offer'        => __( 'Limited-time offer banner', 'dns-v4' ),
+		'store'        => __( 'Water care & accessories shop', 'dns-v4' ),
+		'financing'    => __( 'Financing calculator', 'dns-v4' ),
+		'testimonials' => __( 'Testimonials', 'dns-v4' ),
+		'showrooms'    => __( 'Showrooms / visit us', 'dns-v4' ),
+		'journal'      => __( 'Latest from the journal', 'dns-v4' ),
+		'cta'          => __( 'Final call to action', 'dns-v4' ),
 	);
 }
 
@@ -149,7 +149,7 @@ function lumina_home_sections() {
  *
  * @return array
  */
-function lumina_defaults() {
+function dns_v4_defaults() {
 	static $cache = array();
 	$locale = determine_locale();
 	if ( isset( $cache[ $locale ] ) ) {
@@ -157,7 +157,7 @@ function lumina_defaults() {
 	}
 
 	$slides = array();
-	foreach ( (array) lumina_legacy( 'hero_slides', array() ) as $slide ) {
+	foreach ( (array) dns_v4_legacy( 'hero_slides', array() ) as $slide ) {
 		if ( ! empty( $slide['image'] ) ) {
 			$slides[] = array(
 				'image' => (int) $slide['image'],
@@ -169,21 +169,21 @@ function lumina_defaults() {
 
 	$defaults = array(
 		// Brand & contact.
-		'logo_id'             => (int) lumina_legacy( 'header_logo', get_theme_mod( 'custom_logo', 0 ) ),
+		'logo_id'             => (int) dns_v4_legacy( 'header_logo', get_theme_mod( 'custom_logo', 0 ) ),
 		'logo_light_id'       => 0,
 		'logo_height'         => 44,
-		'phone'               => lumina_legacy( 'phone', '' ),
-		'email'               => lumina_legacy( 'email', get_option( 'admin_email' ) ),
-		'address_line1'       => lumina_legacy( 'address_line1', '' ),
-		'address_line2'       => lumina_legacy( 'address_line2', '' ),
-		'hours'               => implode( "\n", array( __( 'Mon–Fri 10am – 7pm', 'lumina' ), __( 'Sat 10am – 5pm', 'lumina' ), __( 'Sun 12pm – 4pm', 'lumina' ) ) ),
+		'phone'               => dns_v4_legacy( 'phone', '' ),
+		'email'               => dns_v4_legacy( 'email', get_option( 'admin_email' ) ),
+		'address_line1'       => dns_v4_legacy( 'address_line1', '' ),
+		'address_line2'       => dns_v4_legacy( 'address_line2', '' ),
+		'hours'               => implode( "\n", array( __( 'Mon–Fri 10am – 7pm', 'dns-v4' ), __( 'Sat 10am – 5pm', 'dns-v4' ), __( 'Sun 12pm – 4pm', 'dns-v4' ) ) ),
 		'map_url'             => '',
-		'footer_tagline'      => lumina_legacy( 'footer_tagline', '' ),
-		'social_facebook'     => lumina_legacy( 'social_facebook', '' ),
-		'social_instagram'    => lumina_legacy( 'social_instagram', '' ),
-		'social_youtube'      => lumina_legacy( 'social_youtube', '' ),
+		'footer_tagline'      => dns_v4_legacy( 'footer_tagline', '' ),
+		'social_facebook'     => dns_v4_legacy( 'social_facebook', '' ),
+		'social_instagram'    => dns_v4_legacy( 'social_instagram', '' ),
+		'social_youtube'      => dns_v4_legacy( 'social_youtube', '' ),
 		'social_pinterest'    => '',
-		'social_google'       => lumina_legacy( 'social_google', '' ),
+		'social_google'       => dns_v4_legacy( 'social_google', '' ),
 
 		// Layouts.
 		'header_layout'       => 'classic',
@@ -204,82 +204,82 @@ function lumina_defaults() {
 		'mode_toggle'         => 1,
 		'font_pair'           => 'luxe',
 		'radius'              => 'soft',
-		'color_primary'       => lumina_legacy( 'color_primary', '#006a7a' ),
-		'color_accent'        => lumina_legacy( 'color_accent', '#c1481f' ),
-		'color_ink'           => lumina_legacy( 'color_footer_bg', '#0f2e33' ),
-		'color_surface'       => lumina_legacy( 'color_bg', '#f5f7f3' ),
+		'color_primary'       => dns_v4_legacy( 'color_primary', '#006a7a' ),
+		'color_accent'        => dns_v4_legacy( 'color_accent', '#c1481f' ),
+		'color_ink'           => dns_v4_legacy( 'color_footer_bg', '#0f2e33' ),
+		'color_surface'       => dns_v4_legacy( 'color_bg', '#f5f7f3' ),
 
 		// Hero.
-		'hero_eyebrow'        => __( 'Minnesota’s wet-test hot tub showroom', 'lumina' ),
-		'hero_title'          => __( 'Your private resort, delivered to the backyard.', 'lumina' ),
-		'hero_subtitle'       => lumina_legacy( 'hero_subtitle', __( 'Wet-test real spas in our showroom and get delivery, setup, and water care built into every purchase.', 'lumina' ) ),
-		'hero_cta_text'       => __( 'Get My Price', 'lumina' ),
-		'hero_cta2_text'      => __( 'Find My Hot Tub', 'lumina' ),
+		'hero_eyebrow'        => __( 'Minnesota’s wet-test hot tub showroom', 'dns-v4' ),
+		'hero_title'          => __( 'Your private resort, delivered to the backyard.', 'dns-v4' ),
+		'hero_subtitle'       => dns_v4_legacy( 'hero_subtitle', __( 'Wet-test real spas in our showroom and get delivery, setup, and water care built into every purchase.', 'dns-v4' ) ),
+		'hero_cta_text'       => __( 'Get My Price', 'dns-v4' ),
+		'hero_cta2_text'      => __( 'Find My Hot Tub', 'dns-v4' ),
 		'hero_cta2_link'      => '#finder',
-		'hero_media_type'     => lumina_legacy( 'hero_media_type', 'image' ),
-		'hero_image'          => (int) lumina_legacy( 'hero_bg_image', 0 ),
-		'hero_video'          => (int) lumina_legacy( 'hero_bg_video', 0 ),
+		'hero_media_type'     => dns_v4_legacy( 'hero_media_type', 'image' ),
+		'hero_image'          => (int) dns_v4_legacy( 'hero_bg_image', 0 ),
+		'hero_video'          => (int) dns_v4_legacy( 'hero_bg_video', 0 ),
 		'hero_slides'         => $slides,
-		'hero_form_title'     => __( 'Get today’s best price', 'lumina' ),
-		'hero_form_text'      => __( 'Tell us what you’re looking for — a local expert replies within one business hour.', 'lumina' ),
+		'hero_form_title'     => __( 'Get today’s best price', 'dns-v4' ),
+		'hero_form_text'      => __( 'Tell us what you’re looking for — a local expert replies within one business hour.', 'dns-v4' ),
 
 		// Home sections.
-		'home_order'          => implode( ',', array_keys( lumina_home_sections() ) ),
+		'home_order'          => implode( ',', array_keys( dns_v4_home_sections() ) ),
 		'home_disabled'       => array(),
 		'trust_items'         => array(
-			array( 'icon' => 'shield', 'text' => __( 'Authorized Hot Spring® dealer', 'lumina' ) ),
-			array( 'icon' => 'truck', 'text' => __( 'Delivery & setup included', 'lumina' ) ),
-			array( 'icon' => 'droplet', 'text' => __( 'Wet-test before you buy', 'lumina' ) ),
-			array( 'icon' => 'wrench', 'text' => __( 'Factory-trained service team', 'lumina' ) ),
+			array( 'icon' => 'shield', 'text' => __( 'Authorized Hot Spring® dealer', 'dns-v4' ) ),
+			array( 'icon' => 'truck', 'text' => __( 'Delivery & setup included', 'dns-v4' ) ),
+			array( 'icon' => 'droplet', 'text' => __( 'Wet-test before you buy', 'dns-v4' ) ),
+			array( 'icon' => 'wrench', 'text' => __( 'Factory-trained service team', 'dns-v4' ) ),
 		),
-		'why_title'           => __( 'The dealer that stays with you after delivery day.', 'lumina' ),
-		'why_text'            => __( 'Buying a hot tub is a 15-year decision. We make it easy — honest advice, no-pressure wet tests, and a local team that keeps your water perfect for years.', 'lumina' ),
+		'why_title'           => __( 'The dealer that stays with you after delivery day.', 'dns-v4' ),
+		'why_text'            => __( 'Buying a hot tub is a 15-year decision. We make it easy — honest advice, no-pressure wet tests, and a local team that keeps your water perfect for years.', 'dns-v4' ),
 		'why_items'           => array(
-			array( 'icon' => 'droplet', 'title' => __( 'Wet-test in private suites', 'lumina' ), 'text' => __( 'Bring a swimsuit and feel the jets before you commit. Book a 30-minute private soak.', 'lumina' ) ),
-			array( 'icon' => 'truck', 'title' => __( 'White-glove delivery', 'lumina' ), 'text' => __( 'Site check, crane or dolly delivery, electrical guidance and first fill — handled.', 'lumina' ) ),
-			array( 'icon' => 'sparkle', 'title' => __( 'Water care for life', 'lumina' ), 'text' => __( 'Free water testing in store, plus the chemicals and advice to keep it crystal clear.', 'lumina' ) ),
-			array( 'icon' => 'wrench', 'title' => __( 'Local service team', 'lumina' ), 'text' => __( 'Factory-certified technicians who answer the phone — and show up.', 'lumina' ) ),
+			array( 'icon' => 'droplet', 'title' => __( 'Wet-test in private suites', 'dns-v4' ), 'text' => __( 'Bring a swimsuit and feel the jets before you commit. Book a 30-minute private soak.', 'dns-v4' ) ),
+			array( 'icon' => 'truck', 'title' => __( 'White-glove delivery', 'dns-v4' ), 'text' => __( 'Site check, crane or dolly delivery, electrical guidance and first fill — handled.', 'dns-v4' ) ),
+			array( 'icon' => 'sparkle', 'title' => __( 'Water care for life', 'dns-v4' ), 'text' => __( 'Free water testing in store, plus the chemicals and advice to keep it crystal clear.', 'dns-v4' ) ),
+			array( 'icon' => 'wrench', 'title' => __( 'Local service team', 'dns-v4' ), 'text' => __( 'Factory-certified technicians who answer the phone — and show up.', 'dns-v4' ) ),
 		),
-		'offer_eyebrow'       => __( 'Limited-time event', 'lumina' ),
-		'offer_title'         => lumina_legacy_offer_title(),
-		'offer_text'          => __( 'Event pricing on select showroom and floor models. Lock in your price with a no-obligation quote before it ends.', 'lumina' ),
+		'offer_eyebrow'       => __( 'Limited-time event', 'dns-v4' ),
+		'offer_title'         => dns_v4_legacy_offer_title(),
+		'offer_text'          => __( 'Event pricing on select showroom and floor models. Lock in your price with a no-obligation quote before it ends.', 'dns-v4' ),
 		'offer_end'           => '',
-		'offer_image'         => (int) lumina_legacy( 'hero_right_image', 0 ),
+		'offer_image'         => (int) dns_v4_legacy( 'hero_right_image', 0 ),
 		'testimonials'        => array(
-			array( 'quote' => __( 'They let us wet-test three models before we picked one. Delivery crew was in and out in an hour and the water has been perfect ever since.', 'lumina' ), 'name' => __( 'The Andersons', 'lumina' ), 'meta' => __( 'Highlife® Envoy owners', 'lumina' ) ),
-			array( 'quote' => __( 'No pressure at all. They asked how we’d actually use it and pointed us to a smaller, cheaper tub that fits us perfectly.', 'lumina' ), 'name' => __( 'Megan R.', 'lumina' ), 'meta' => __( 'Hot Spot® Relay owner', 'lumina' ) ),
-			array( 'quote' => __( 'Service is the real difference. A sensor failed in February and a tech was here two days later.', 'lumina' ), 'name' => __( 'Tom & Jess K.', 'lumina' ), 'meta' => __( 'Limelight® Pulse owners', 'lumina' ) ),
+			array( 'quote' => __( 'They let us wet-test three models before we picked one. Delivery crew was in and out in an hour and the water has been perfect ever since.', 'dns-v4' ), 'name' => __( 'The Andersons', 'dns-v4' ), 'meta' => __( 'Highlife® Envoy owners', 'dns-v4' ) ),
+			array( 'quote' => __( 'No pressure at all. They asked how we’d actually use it and pointed us to a smaller, cheaper tub that fits us perfectly.', 'dns-v4' ), 'name' => __( 'Megan R.', 'dns-v4' ), 'meta' => __( 'Hot Spot® Relay owner', 'dns-v4' ) ),
+			array( 'quote' => __( 'Service is the real difference. A sensor failed in February and a tech was here two days later.', 'dns-v4' ), 'name' => __( 'Tom & Jess K.', 'dns-v4' ), 'meta' => __( 'Limelight® Pulse owners', 'dns-v4' ) ),
 		),
-		'cta_title'           => __( 'Ready to feel the difference?', 'lumina' ),
-		'cta_text'            => __( 'Get pricing, current promotions and a free backyard consultation. No pressure — just straight answers.', 'lumina' ),
+		'cta_title'           => __( 'Ready to feel the difference?', 'dns-v4' ),
+		'cta_text'            => __( 'Get pricing, current promotions and a free backyard consultation. No pressure — just straight answers.', 'dns-v4' ),
 
 		// Financing.
 		'financing_enabled'   => 1,
 		'financing_apr'       => '7.99',
 		'financing_months'    => 120,
 		'financing_price'     => 12000,
-		'financing_title'     => __( 'Own it for less than a night out.', 'lumina' ),
-		'financing_text'      => __( 'Flexible financing with approved credit. Estimate your monthly payment, then ask us about pre-qualification — it only takes a few minutes.', 'lumina' ),
-		'financing_disclaimer' => __( 'Estimate only. Subject to credit approval; rates and terms vary.', 'lumina' ),
+		'financing_title'     => __( 'Own it for less than a night out.', 'dns-v4' ),
+		'financing_text'      => __( 'Flexible financing with approved credit. Estimate your monthly payment, then ask us about pre-qualification — it only takes a few minutes.', 'dns-v4' ),
+		'financing_disclaimer' => __( 'Estimate only. Subject to credit approval; rates and terms vary.', 'dns-v4' ),
 
 		// Lead generation.
 		'lead_form_mode'      => 'native',
-		'gravity_shortcode'   => lumina_legacy( 'hero_overlay_shortcode', '' ),
+		'gravity_shortcode'   => dns_v4_legacy( 'hero_overlay_shortcode', '' ),
 		'lead_email_to'       => get_option( 'admin_email' ),
 		'lead_webhook'        => '',
-		'lead_interests'      => implode( "\n", array( __( 'Hot Tubs', 'lumina' ), __( 'Swim Spas', 'lumina' ), __( 'Saunas', 'lumina' ), __( 'Cold Plunge', 'lumina' ), __( 'Water Care', 'lumina' ), __( 'Service & Repair', 'lumina' ) ) ),
-		'quote_label'         => __( 'Get My Price', 'lumina' ),
-		'lead_thanks'         => __( 'Thanks! A local expert will reach out shortly — usually within one business hour.', 'lumina' ),
-		'lead_consent'        => __( 'By submitting, you agree to be contacted about your inquiry. No spam, ever.', 'lumina' ),
+		'lead_interests'      => implode( "\n", array( __( 'Hot Tubs', 'dns-v4' ), __( 'Swim Spas', 'dns-v4' ), __( 'Saunas', 'dns-v4' ), __( 'Cold Plunge', 'dns-v4' ), __( 'Water Care', 'dns-v4' ), __( 'Service & Repair', 'dns-v4' ) ) ),
+		'quote_label'         => __( 'Get My Price', 'dns-v4' ),
+		'lead_thanks'         => __( 'Thanks! A local expert will reach out shortly — usually within one business hour.', 'dns-v4' ),
+		'lead_consent'        => __( 'By submitting, you agree to be contacted about your inquiry. No spam, ever.', 'dns-v4' ),
 		'sticky_mobile_bar'   => 1,
 		'floating_quote'      => 1,
 		'exit_popup'          => 1,
-		'exit_title'          => __( 'Before you go — get the 2026 Hot Tub Buyer’s Guide', 'lumina' ),
-		'exit_text'           => __( 'Plus current showroom pricing and this month’s promotions, sent straight to your inbox.', 'lumina' ),
-		'exit_button'         => __( 'Send Me the Guide', 'lumina' ),
-		'exit_image'          => (int) lumina_legacy( 'hero_right_image', 0 ),
-		'quiz_title'          => __( 'Find your perfect hot tub in 60 seconds', 'lumina' ),
-		'quiz_text'           => __( 'Answer four quick questions and we’ll match you with the models that fit your space, your crew and your budget.', 'lumina' ),
+		'exit_title'          => __( 'Before you go — get the 2026 Hot Tub Buyer’s Guide', 'dns-v4' ),
+		'exit_text'           => __( 'Plus current showroom pricing and this month’s promotions, sent straight to your inbox.', 'dns-v4' ),
+		'exit_button'         => __( 'Send Me the Guide', 'dns-v4' ),
+		'exit_image'          => (int) dns_v4_legacy( 'hero_right_image', 0 ),
+		'quiz_title'          => __( 'Find your perfect hot tub in 60 seconds', 'dns-v4' ),
+		'quiz_text'           => __( 'Answer four quick questions and we’ll match you with the models that fit your space, your crew and your budget.', 'dns-v4' ),
 
 		// Store.
 		'quote_unpriced'      => 1,
@@ -299,15 +299,15 @@ function lumina_defaults() {
  *
  * @return array
  */
-function lumina_source_defaults() {
+function dns_v4_source_defaults() {
 	static $source = null;
-	$locale = lumina_default_locale();
+	$locale = dns_v4_default_locale();
 	if ( determine_locale() === $locale ) {
-		return lumina_defaults();
+		return dns_v4_defaults();
 	}
 	if ( null === $source ) {
 		$switched = switch_to_locale( $locale );
-		$source   = lumina_defaults();
+		$source   = dns_v4_defaults();
 		if ( $switched ) {
 			restore_previous_locale();
 		}
@@ -321,41 +321,41 @@ function lumina_source_defaults() {
  * @param string $key Key.
  * @return mixed
  */
-function lumina_opt( $key ) {
+function dns_v4_opt( $key ) {
 	static $cache = array();
-	$lang = lumina_lang_key( 'opts' );
+	$lang = dns_v4_lang_key( 'opts' );
 	if ( ! isset( $cache[ $lang ] ) ) {
-		$saved          = get_option( 'lumina_options', array() );
+		$saved          = get_option( 'dns_v4_options', array() );
 		$cache[ $lang ] = is_array( $saved ) ? $saved : array();
 	}
 	if ( array_key_exists( $key, $cache[ $lang ] ) ) {
-		return lumina_localize_default( $key, $cache[ $lang ][ $key ] );
+		return dns_v4_localize_default( $key, $cache[ $lang ][ $key ] );
 	}
-	$defaults = lumina_defaults();
+	$defaults = dns_v4_defaults();
 	return isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
 }
 
 /**
- * Theme option as stored, in the default (source) language — for the Lumina
+ * Theme option as stored, in the default (source) language — for the Theme
  * Options screen.
  *
  * @param string $key Key.
  * @return mixed
  */
-function lumina_opt_source( $key ) {
+function dns_v4_opt_source( $key ) {
 	static $saved = null;
 	if ( null === $saved ) {
-		$saved = lumina_in_lang(
-			lumina_default_lang(),
+		$saved = dns_v4_in_lang(
+			dns_v4_default_lang(),
 			function () {
-				return get_option( 'lumina_options', array() );
+				return get_option( 'dns_v4_options', array() );
 			}
 		);
 	}
 	if ( is_array( $saved ) && array_key_exists( $key, $saved ) ) {
 		return $saved[ $key ];
 	}
-	$defaults = lumina_source_defaults();
+	$defaults = dns_v4_source_defaults();
 	return isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
 }
 
@@ -369,12 +369,12 @@ function lumina_opt_source( $key ) {
  * @param mixed  $value Saved value.
  * @return mixed
  */
-function lumina_localize_default( $key, $value ) {
-	if ( determine_locale() === lumina_default_locale() ) {
+function dns_v4_localize_default( $key, $value ) {
+	if ( determine_locale() === dns_v4_default_locale() ) {
 		return $value;
 	}
-	$source  = lumina_source_defaults();
-	$current = lumina_defaults();
+	$source  = dns_v4_source_defaults();
+	$current = dns_v4_defaults();
 	if ( ! isset( $source[ $key ], $current[ $key ] ) ) {
 		return $value;
 	}
@@ -399,28 +399,28 @@ function lumina_localize_default( $key, $value ) {
  *
  * @return array{primary:string,accent:string,ink:string,surface:string,on_accent:string}
  */
-function lumina_palette() {
+function dns_v4_palette() {
 	$palettes = array(
 		'brand'     => array(
-			'primary' => lumina_legacy( 'color_primary', '#006a7a' ),
-			'accent'  => lumina_legacy( 'color_accent', '#c1481f' ),
-			'ink'     => lumina_legacy( 'color_footer_bg', '#0f2e33' ),
+			'primary' => dns_v4_legacy( 'color_primary', '#006a7a' ),
+			'accent'  => dns_v4_legacy( 'color_accent', '#c1481f' ),
+			'ink'     => dns_v4_legacy( 'color_footer_bg', '#0f2e33' ),
 			'surface' => '#f6f4ef',
 		),
 		'midnight'  => array( 'primary' => '#1c3a52', 'accent' => '#c9a45c', 'ink' => '#0b1522', 'surface' => '#f7f4ee' ),
 		'coastal'   => array( 'primary' => '#0b6e8f', 'accent' => '#ea6a2a', 'ink' => '#0c1f33', 'surface' => '#f4f8fa' ),
 		'evergreen' => array( 'primary' => '#23503f', 'accent' => '#b56a34', 'ink' => '#12231c', 'surface' => '#f4f1ea' ),
 		'custom'    => array(
-			'primary' => lumina_opt( 'color_primary' ),
-			'accent'  => lumina_opt( 'color_accent' ),
-			'ink'     => lumina_opt( 'color_ink' ),
-			'surface' => lumina_opt( 'color_surface' ),
+			'primary' => dns_v4_opt( 'color_primary' ),
+			'accent'  => dns_v4_opt( 'color_accent' ),
+			'ink'     => dns_v4_opt( 'color_ink' ),
+			'surface' => dns_v4_opt( 'color_surface' ),
 		),
 	);
-	$key = lumina_opt( 'palette' );
+	$key = dns_v4_opt( 'palette' );
 	$p   = isset( $palettes[ $key ] ) ? $palettes[ $key ] : $palettes['brand'];
 
-	$p['on_accent'] = lumina_luminance( $p['accent'] ) > 0.45 ? $p['ink'] : '#ffffff';
+	$p['on_accent'] = dns_v4_luminance( $p['accent'] ) > 0.45 ? $p['ink'] : '#ffffff';
 	return $p;
 }
 
@@ -430,8 +430,8 @@ function lumina_palette() {
  * @param string $hex Hex color.
  * @return float
  */
-function lumina_luminance( $hex ) {
-	$rgb = lumina_hex_to_rgb( $hex );
+function dns_v4_luminance( $hex ) {
+	$rgb = dns_v4_hex_to_rgb( $hex );
 	$c   = array_map(
 		function ( $v ) {
 			$v = $v / 255;
@@ -448,7 +448,7 @@ function lumina_luminance( $hex ) {
  * @param string $hex Hex color.
  * @return int[]
  */
-function lumina_hex_to_rgb( $hex ) {
+function dns_v4_hex_to_rgb( $hex ) {
 	$hex = ltrim( (string) $hex, '#' );
 	if ( 3 === strlen( $hex ) ) {
 		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
@@ -464,14 +464,14 @@ function lumina_hex_to_rgb( $hex ) {
  *
  * @return array{display:string,body:string,google:string}
  */
-function lumina_fonts() {
+function dns_v4_fonts() {
 	$pairs = array(
 		'luxe'    => array( 'display' => '"Fraunces", Georgia, serif', 'body' => '"Inter", system-ui, sans-serif', 'google' => 'family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700' ),
 		'modern'  => array( 'display' => '"Manrope", system-ui, sans-serif', 'body' => '"Inter", system-ui, sans-serif', 'google' => 'family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700' ),
 		'classic' => array( 'display' => '"Playfair Display", Georgia, serif', 'body' => '"Lato", system-ui, sans-serif', 'google' => 'family=Playfair+Display:wght@500;600;700&family=Lato:wght@400;700' ),
 		'brand'   => array( 'display' => '"Montserrat", system-ui, sans-serif', 'body' => '"Inter", system-ui, sans-serif', 'google' => 'family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600;700' ),
 	);
-	$key = lumina_opt( 'font_pair' );
+	$key = dns_v4_opt( 'font_pair' );
 	return isset( $pairs[ $key ] ) ? $pairs[ $key ] : $pairs['luxe'];
 }
 
@@ -483,8 +483,8 @@ function lumina_fonts() {
  * @param float  $amount 0 = base, 1 = target.
  * @return int[] RGB.
  */
-function lumina_mix( $hex, $target, $amount ) {
-	$rgb = lumina_hex_to_rgb( $hex );
+function dns_v4_mix( $hex, $target, $amount ) {
+	$rgb = dns_v4_hex_to_rgb( $hex );
 	foreach ( $rgb as $i => $c ) {
 		$rgb[ $i ] = (int) round( $c + ( $target[ $i ] - $c ) * $amount );
 	}
@@ -500,9 +500,9 @@ function lumina_mix( $hex, $target, $amount ) {
  *
  * @return array{light:array,dark:array}
  */
-function lumina_mode_tokens() {
-	$p     = lumina_palette();
-	$ink   = lumina_hex_to_rgb( $p['ink'] );
+function dns_v4_mode_tokens() {
+	$p     = dns_v4_palette();
+	$ink   = dns_v4_hex_to_rgb( $p['ink'] );
 	$black = array( 0, 0, 0 );
 	$white = array( 255, 255, 255 );
 	return array(
@@ -512,17 +512,17 @@ function lumina_mode_tokens() {
 			'line'         => $ink,
 			'card'         => $white,
 			'page'         => $white,
-			'surface'      => lumina_hex_to_rgb( $p['surface'] ),
-			'primary-text' => lumina_hex_to_rgb( $p['primary'] ),
+			'surface'      => dns_v4_hex_to_rgb( $p['surface'] ),
+			'primary-text' => dns_v4_hex_to_rgb( $p['primary'] ),
 		),
 		'dark'  => array(
-			'text'         => lumina_mix( $p['surface'], $white, 0.5 ),
-			'deep'         => lumina_mix( $p['ink'], $black, 0.55 ),
+			'text'         => dns_v4_mix( $p['surface'], $white, 0.5 ),
+			'deep'         => dns_v4_mix( $p['ink'], $black, 0.55 ),
 			'line'         => $white,
-			'card'         => lumina_mix( $p['ink'], $white, 0.06 ),
-			'page'         => lumina_mix( $p['ink'], $black, 0.38 ),
-			'surface'      => lumina_mix( $p['ink'], $black, 0.18 ),
-			'primary-text' => lumina_mix( $p['primary'], $white, 0.5 ),
+			'card'         => dns_v4_mix( $p['ink'], $white, 0.06 ),
+			'page'         => dns_v4_mix( $p['ink'], $black, 0.38 ),
+			'surface'      => dns_v4_mix( $p['ink'], $black, 0.18 ),
+			'primary-text' => dns_v4_mix( $p['primary'], $white, 0.5 ),
 		),
 	);
 }

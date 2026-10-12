@@ -14,7 +14,7 @@ msgstr ""
 "Language-Team: French\n"
 "Language: fr_FR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Domain: lumina\n"
+"X-Domain: dns-v4\n"
 
 #: 404.php:14
 msgid "This page drifted away."
@@ -438,8 +438,8 @@ msgstr "Voir le site"
 #. translators: %s: name of the site's default language
 #: inc/admin/options-page.php:270
 #, php-format
-msgid "Enter text here in %s, the site’s default language. Translate it in WPML → String Translation (domain “admin_texts_lumina_options”). Sample text you haven’t changed is translated automatically."
-msgstr "Saisissez le texte ici en %s, la langue par défaut du site. Traduisez-le dans WPML → String Translation (domaine « admin_texts_lumina_options »). Les textes d’exemple que vous n’avez pas modifiés sont traduits automatiquement."
+msgid "Enter text here in %s, the site’s default language. Translate it in WPML → String Translation (domain “admin_texts_dns_v4_options”). Sample text you haven’t changed is translated automatically."
+msgstr "Saisissez le texte ici en %s, la langue par défaut du site. Traduisez-le dans WPML → String Translation (domaine « admin_texts_dns_v4_options »). Les textes d’exemple que vous n’avez pas modifiés sont traduits automatiquement."
 
 #: inc/admin/options-page.php:274
 msgid "Translate options text"

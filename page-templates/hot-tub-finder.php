@@ -2,7 +2,7 @@
 /**
  * Template Name: Hot Tub Finder (quiz)
  *
- * @package Lumina
+ * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;

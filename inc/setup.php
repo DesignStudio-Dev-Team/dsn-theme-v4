@@ -2,7 +2,7 @@
 /**
  * Theme setup.
  *
- * @package Lumina
+ * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'after_setup_theme',
 	function () {
-		load_theme_textdomain( 'lumina', LUMINA_DIR . '/languages' );
+		load_theme_textdomain( 'dns-v4', DNS_V4_DIR . '/languages' );
 
 		add_theme_support( 'title-tag' );
 		add_theme_support( 'post-thumbnails' );
@@ -21,15 +21,15 @@ add_action(
 		add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
 		add_theme_support( 'woocommerce', array( 'thumbnail_image_width' => 600, 'single_image_width' => 1200 ) );
 
-		add_image_size( 'lumina-card', 720, 540, true );
-		add_image_size( 'lumina-wide', 1600, 900, true );
+		add_image_size( 'dns-v4-card', 720, 540, true );
+		add_image_size( 'dns-v4-wide', 1600, 900, true );
 
 		register_nav_menus(
 			array(
-				'primary'           => __( 'Primary', 'lumina' ),
-				'top-bar-right'     => __( 'Top bar', 'lumina' ),
-				'footer-quicklinks' => __( 'Footer — Quick links', 'lumina' ),
-				'footer-shop'       => __( 'Footer — Shop', 'lumina' ),
+				'primary'           => __( 'Primary', 'dns-v4' ),
+				'top-bar-right'     => __( 'Top bar', 'dns-v4' ),
+				'footer-quicklinks' => __( 'Footer — Quick links', 'dns-v4' ),
+				'footer-shop'       => __( 'Footer — Shop', 'dns-v4' ),
 			)
 		);
 	}
@@ -40,7 +40,7 @@ add_action(
 	function () {
 		register_sidebar(
 			array(
-				'name'          => __( 'Blog sidebar', 'lumina' ),
+				'name'          => __( 'Blog sidebar', 'dns-v4' ),
 				'id'            => 'sidebar-blog',
 				'before_widget' => '<section id="%1$s" class="widget mb-8 %2$s">',
 				'after_widget'  => '</section>',
@@ -64,13 +64,13 @@ add_action(
 add_filter(
 	'body_class',
 	function ( $classes ) {
-		$classes[] = 'header-' . sanitize_html_class( lumina_opt( 'header_layout' ) );
-		$classes[] = 'radius-' . sanitize_html_class( lumina_opt( 'radius' ) );
-		$classes[] = 'cards-' . sanitize_html_class( lumina_opt( 'card_style' ) );
-		if ( lumina_header_is_overlay() ) {
+		$classes[] = 'header-' . sanitize_html_class( dns_v4_opt( 'header_layout' ) );
+		$classes[] = 'radius-' . sanitize_html_class( dns_v4_opt( 'radius' ) );
+		$classes[] = 'cards-' . sanitize_html_class( dns_v4_opt( 'card_style' ) );
+		if ( dns_v4_header_is_overlay() ) {
 			$classes[] = 'has-overlay-header';
 		}
-		if ( lumina_opt( 'sticky_mobile_bar' ) ) {
+		if ( dns_v4_opt( 'sticky_mobile_bar' ) ) {
 			$classes[] = 'has-mobile-bar';
 		}
 		return $classes;

@@ -1,7 +1,7 @@
 <wpml-config>
 	<!-- Leads are an internal inbox, never translated. -->
 	<custom-types>
-		<custom-type translate="0">lumina_lead</custom-type>
+		<custom-type translate="0">dns_v4_lead</custom-type>
 	</custom-types>
 
 	<!--
@@ -46,16 +46,16 @@
 		<custom-field action="copy">_dsn_blog_landing_per_page</custom-field>
 
 		<!-- Campaign landing page -->
-		<custom-field action="translate">_lumina_landing_eyebrow</custom-field>
-		<custom-field action="translate">_lumina_landing_subtitle</custom-field>
-		<custom-field action="copy">_lumina_landing_image</custom-field>
-		<custom-field action="translate">_lumina_landing_bullets</custom-field>
-		<custom-field action="copy">_lumina_landing_form</custom-field>
+		<custom-field action="translate">_dns_v4_landing_eyebrow</custom-field>
+		<custom-field action="translate">_dns_v4_landing_subtitle</custom-field>
+		<custom-field action="copy">_dns_v4_landing_image</custom-field>
+		<custom-field action="translate">_dns_v4_landing_bullets</custom-field>
+		<custom-field action="copy">_dns_v4_landing_form</custom-field>
 
 		<!-- Products -->
 		<custom-field action="translate">_dsn_product_specs</custom-field>
-		<custom-field action="translate">_lumina_badge</custom-field>
-		<custom-field action="copy">_lumina_video</custom-field>
+		<custom-field action="translate">_dns_v4_badge</custom-field>
+		<custom-field action="copy">_dns_v4_video</custom-field>
 		<custom-field action="copy">_dsn_reserve_gf_shortcode</custom-field>
 	</custom-fields>
 
@@ -68,9 +68,9 @@
 		</key>
 	</custom-fields-texts>
 
-	<!-- DesignStudio v4 Options text → WPML String Translation (domain admin_texts_lumina_options). -->
+	<!-- DesignStudio v4 Options text → WPML String Translation (domain admin_texts_dns_v4_options). -->
 	<admin-texts>
-		<key name="lumina_options">
+		<key name="dns_v4_options">
 			<key name="hero_eyebrow" />
 			<key name="hero_title" />
 			<key name="hero_subtitle" />

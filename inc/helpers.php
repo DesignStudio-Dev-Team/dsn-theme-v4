@@ -2,7 +2,7 @@
 /**
  * Template helpers.
  *
- * @package Lumina
+ * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -13,26 +13,26 @@ defined( 'ABSPATH' ) || exit;
  * @param string $variant 'default' | 'light' (for dark / transparent backgrounds).
  * @param string $class   Extra classes on the <img>.
  */
-function lumina_logo( $variant = 'default', $class = '' ) {
-	$id = (int) lumina_opt( 'logo_id' );
-	if ( 'light' === $variant && (int) lumina_opt( 'logo_light_id' ) ) {
-		$id = (int) lumina_opt( 'logo_light_id' );
+function dns_v4_logo( $variant = 'default', $class = '' ) {
+	$id = (int) dns_v4_opt( 'logo_id' );
+	if ( 'light' === $variant && (int) dns_v4_opt( 'logo_light_id' ) ) {
+		$id = (int) dns_v4_opt( 'logo_light_id' );
 	}
-	echo '<a href="' . esc_url( home_url( '/' ) ) . '" class="lumina-logo inline-flex items-center shrink-0" rel="home" aria-label="' . esc_attr( get_bloginfo( 'name' ) ) . ' — ' . esc_attr__( 'Home', 'lumina' ) . '">';
+	echo '<a href="' . esc_url( home_url( '/' ) ) . '" class="dns-v4-logo inline-flex items-center shrink-0" rel="home" aria-label="' . esc_attr( get_bloginfo( 'name' ) ) . ' — ' . esc_attr__( 'Home', 'dns-v4' ) . '">';
 	if ( $id && wp_attachment_is_image( $id ) ) {
-		$light_id     = (int) lumina_opt( 'logo_light_id' );
+		$light_id     = (int) dns_v4_opt( 'logo_light_id' );
 		$needs_invert = ( 'light' === $variant && ! $light_id );
 		// In dark mode the regular logo swaps for the dark-background logo, or is shown in white.
-		$mode_class = 'light' === $variant ? '' : ( $light_id ? 'lumina-logo__img--has-dark ' : 'lumina-logo__img--auto ' );
+		$mode_class = 'light' === $variant ? '' : ( $light_id ? 'dns-v4-logo__img--has-dark ' : 'dns-v4-logo__img--auto ' );
 		$attr       = array(
 			'alt'           => get_bloginfo( 'name' ),
 			'loading'       => 'eager',
 			'fetchpriority' => 'high',
 			'decoding'      => 'async',
 		);
-		echo wp_get_attachment_image( $id, 'medium', false, array_merge( $attr, array( 'class' => trim( 'lumina-logo__img object-contain ' . $mode_class . ( $needs_invert ? 'lumina-logo-invert ' : '' ) . $class ) ) ) );
+		echo wp_get_attachment_image( $id, 'medium', false, array_merge( $attr, array( 'class' => trim( 'dns-v4-logo__img object-contain ' . $mode_class . ( $needs_invert ? 'dns-v4-logo-invert ' : '' ) . $class ) ) ) );
 		if ( 'light' !== $variant && $light_id ) {
-			echo wp_get_attachment_image( $light_id, 'medium', false, array_merge( $attr, array( 'class' => trim( 'lumina-logo__img lumina-logo__img--dark object-contain ' . $class ), 'fetchpriority' => 'low' ) ) );
+			echo wp_get_attachment_image( $light_id, 'medium', false, array_merge( $attr, array( 'class' => trim( 'dns-v4-logo__img dns-v4-logo__img--dark object-contain ' . $class ), 'fetchpriority' => 'low' ) ) );
 		}
 	} else {
 		echo '<span class="font-display text-2xl font-semibold tracking-tight">' . esc_html( get_bloginfo( 'name' ) ) . '</span>';
@@ -46,8 +46,8 @@ function lumina_logo( $variant = 'default', $class = '' ) {
  * @param string $phone Phone.
  * @return string
  */
-function lumina_tel( $phone = null ) {
-	$phone = null === $phone ? lumina_opt( 'phone' ) : $phone;
+function dns_v4_tel( $phone = null ) {
+	$phone = null === $phone ? dns_v4_opt( 'phone' ) : $phone;
 	return 'tel:' . preg_replace( '/[^0-9+]/', '', (string) $phone );
 }
 
@@ -56,12 +56,12 @@ function lumina_tel( $phone = null ) {
  *
  * @return string
  */
-function lumina_map_url() {
-	$url = lumina_opt( 'map_url' );
+function dns_v4_map_url() {
+	$url = dns_v4_opt( 'map_url' );
 	if ( $url ) {
 		return $url;
 	}
-	$addr = trim( lumina_opt( 'address_line1' ) . ' ' . lumina_opt( 'address_line2' ) );
+	$addr = trim( dns_v4_opt( 'address_line1' ) . ' ' . dns_v4_opt( 'address_line2' ) );
 	return $addr ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $addr ) : '#';
 }
 
@@ -70,9 +70,9 @@ function lumina_map_url() {
  *
  * @return array
  */
-function lumina_locations() {
+function dns_v4_locations() {
 	$out = array();
-	foreach ( (array) lumina_legacy( 'locations', array() ) as $loc ) {
+	foreach ( (array) dns_v4_legacy( 'locations', array() ) as $loc ) {
 		if ( empty( $loc['name'] ) ) {
 			continue;
 		}
@@ -86,13 +86,13 @@ function lumina_locations() {
 			'map'   => ( ! empty( $loc['map_url'] ) && false !== stripos( $loc['map_url'], 'map' ) ) ? $loc['map_url'] :'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $addr . ' ' . $city ),
 		);
 	}
-	if ( ! $out && lumina_opt( 'address_line1' ) ) {
+	if ( ! $out && dns_v4_opt( 'address_line1' ) ) {
 		$out[] = array(
-			'name'  => __( 'Showroom', 'lumina' ),
-			'line1' => lumina_opt( 'address_line1' ),
-			'line2' => lumina_opt( 'address_line2' ),
-			'phone' => lumina_opt( 'phone' ),
-			'map'   => lumina_map_url(),
+			'name'  => __( 'Showroom', 'dns-v4' ),
+			'line1' => dns_v4_opt( 'address_line1' ),
+			'line2' => dns_v4_opt( 'address_line2' ),
+			'phone' => dns_v4_opt( 'phone' ),
+			'map'   => dns_v4_map_url(),
 		);
 	}
 	return $out;
@@ -103,10 +103,10 @@ function lumina_locations() {
  *
  * @return array network => url
  */
-function lumina_socials() {
+function dns_v4_socials() {
 	$out = array();
 	foreach ( array( 'facebook', 'instagram', 'youtube', 'pinterest', 'google' ) as $n ) {
-		$url = lumina_opt( 'social_' . $n );
+		$url = dns_v4_opt( 'social_' . $n );
 		if ( $url ) {
 			$out[ $n ] = $url;
 		}
@@ -119,8 +119,8 @@ function lumina_socials() {
  *
  * @return string[]
  */
-function lumina_interests() {
-	return array_values( array_filter( array_map( 'trim', explode( "\n", (string) lumina_opt( 'lead_interests' ) ) ) ) );
+function dns_v4_interests() {
+	return array_values( array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_opt( 'lead_interests' ) ) ) ) );
 }
 
 /**
@@ -128,8 +128,8 @@ function lumina_interests() {
  *
  * @return string[]
  */
-function lumina_source_interests() {
-	return array_values( array_filter( array_map( 'trim', explode( "\n", (string) lumina_opt_source( 'lead_interests' ) ) ) ) );
+function dns_v4_source_interests() {
+	return array_values( array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_opt_source( 'lead_interests' ) ) ) ) );
 }
 
 /**
@@ -141,12 +141,12 @@ function lumina_source_interests() {
  * @param string $name English name, e.g. 'Hot Tubs'.
  * @return string
  */
-function lumina_interest( $name ) {
-	$i = array_search( $name, lumina_source_interests(), true );
+function dns_v4_interest( $name ) {
+	$i = array_search( $name, dns_v4_source_interests(), true );
 	if ( false === $i ) {
 		$i = array_search( $name, array( 'Hot Tubs', 'Swim Spas', 'Saunas', 'Cold Plunge', 'Water Care', 'Service & Repair' ), true );
 	}
-	$current = lumina_interests();
+	$current = dns_v4_interests();
 	return ( false !== $i && isset( $current[ $i ] ) ) ? $current[ $i ] : $name;
 }
 
@@ -155,8 +155,8 @@ function lumina_interest( $name ) {
  *
  * @return string[]
  */
-function lumina_timelines() {
-	return array( __( 'ASAP', 'lumina' ), __( '1–3 months', 'lumina' ), __( '3–6 months', 'lumina' ), __( 'Just researching', 'lumina' ) );
+function dns_v4_timelines() {
+	return array( __( 'ASAP', 'dns-v4' ), __( '1–3 months', 'dns-v4' ), __( '3–6 months', 'dns-v4' ), __( 'Just researching', 'dns-v4' ) );
 }
 
 /**
@@ -164,9 +164,9 @@ function lumina_timelines() {
  *
  * @return string[]
  */
-function lumina_source_timelines() {
-	$switched = switch_to_locale( lumina_default_locale() );
-	$list     = lumina_timelines();
+function dns_v4_source_timelines() {
+	$switched = switch_to_locale( dns_v4_default_locale() );
+	$list     = dns_v4_timelines();
 	if ( $switched ) {
 		restore_previous_locale();
 	}
@@ -183,7 +183,7 @@ function lumina_source_timelines() {
  * @param string[] $source  The same choices in the default language.
  * @return string
  */
-function lumina_to_source_choice( $value, $current, $source ) {
+function dns_v4_to_source_choice( $value, $current, $source ) {
 	$i = array_search( $value, $current, true );
 	return ( false !== $i && isset( $source[ $i ] ) ) ? $source[ $i ] : $value;
 }
@@ -200,13 +200,13 @@ function lumina_to_source_choice( $value, $current, $source ) {
  *   @type string $gravity  Override Gravity Forms shortcode.
  * }
  */
-function lumina_lead_form( $args = array() ) {
+function dns_v4_lead_form( $args = array() ) {
 	$args = wp_parse_args(
 		$args,
 		array(
 			'source'  => 'site',
 			'product' => '',
-			'button'  => lumina_opt( 'quote_label' ),
+			'button'  => dns_v4_opt( 'quote_label' ),
 			'theme'   => 'light',
 			'compact' => false,
 			'gravity' => '',
@@ -214,9 +214,9 @@ function lumina_lead_form( $args = array() ) {
 		)
 	);
 
-	$shortcode = $args['gravity'] ? $args['gravity'] : lumina_opt( 'gravity_shortcode' );
-	if ( $args['gravity'] || ( 'gravity' === lumina_opt( 'lead_form_mode' ) && $shortcode && shortcode_exists( 'gravityform' ) ) ) {
-		echo '<div class="lumina-gf">' . do_shortcode( $shortcode ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	$shortcode = $args['gravity'] ? $args['gravity'] : dns_v4_opt( 'gravity_shortcode' );
+	if ( $args['gravity'] || ( 'gravity' === dns_v4_opt( 'lead_form_mode' ) && $shortcode && shortcode_exists( 'gravityform' ) ) ) {
+		echo '<div class="dns-v4-gf">' . do_shortcode( $shortcode ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		return;
 	}
 
@@ -231,8 +231,8 @@ function lumina_lead_form( $args = array() ) {
  * @param array  $data    Prefill (product, interest, source).
  * @return string
  */
-function lumina_quote_button( $label = '', $classes = 'btn btn-accent', $data = array() ) {
-	$label = $label ? $label : lumina_opt( 'quote_label' );
+function dns_v4_quote_button( $label = '', $classes = 'btn btn-accent', $data = array() ) {
+	$label = $label ? $label : dns_v4_opt( 'quote_label' );
 	$attrs = '';
 	foreach ( $data as $k => $v ) {
 		$attrs .= ' data-' . esc_attr( $k ) . '="' . esc_attr( $v ) . '"';
@@ -248,7 +248,7 @@ function lumina_quote_button( $label = '', $classes = 'btn btn-accent', $data = 
  * @param array  $attr  Attributes.
  * @return string
  */
-function lumina_img( $id, $size = 'large', $attr = array() ) {
+function dns_v4_img( $id, $size = 'large', $attr = array() ) {
 	if ( ! $id ) {
 		return '';
 	}
@@ -261,10 +261,10 @@ function lumina_img( $id, $size = 'large', $attr = array() ) {
  *
  * @param string $class Classes for the media element.
  */
-function lumina_hero_media( $class = 'absolute inset-0 h-full w-full object-cover' ) {
-	$type  = lumina_opt( 'hero_media_type' );
-	$video = (int) lumina_opt( 'hero_video' );
-	$image = (int) lumina_opt( 'hero_image' );
+function dns_v4_hero_media( $class = 'absolute inset-0 h-full w-full object-cover' ) {
+	$type  = dns_v4_opt( 'hero_media_type' );
+	$video = (int) dns_v4_opt( 'hero_video' );
+	$image = (int) dns_v4_opt( 'hero_image' );
 	if ( 'video' === $type && $video ) {
 		$poster = $image ? wp_get_attachment_image_url( $image, 'full' ) : '';
 		printf(
@@ -288,18 +288,18 @@ function lumina_hero_media( $class = 'absolute inset-0 h-full w-full object-cove
  * @param string $cat   Category slug.
  * @return WC_Product[]
  */
-function lumina_hot_tubs( $limit = 8, $cat = 'hot-spring-spas' ) {
+function dns_v4_hot_tubs( $limit = 8, $cat = 'hot-spring-spas' ) {
 	if ( ! function_exists( 'wc_get_products' ) ) {
 		return array();
 	}
-	$key = lumina_lang_key( 'lumina_tubs_' . md5( $limit . $cat ) );
+	$key = dns_v4_lang_key( 'dns_v4_tubs_' . md5( $limit . $cat ) );
 	$ids = get_transient( $key );
 	if ( false === $ids ) {
 		$ids = wc_get_products(
 			array(
 				'limit'    => $limit,
 				'status'   => 'publish',
-				'category' => lumina_term_slugs( array( $cat ) ),
+				'category' => dns_v4_term_slugs( array( $cat ) ),
 				'orderby'  => 'menu_order',
 				'order'    => 'ASC',
 				'return'   => 'ids',
@@ -317,7 +317,7 @@ function lumina_hot_tubs( $limit = 8, $cat = 'hot-spring-spas' ) {
  * @param WP_Term $term Term.
  * @return int Attachment ID.
  */
-function lumina_term_image( $term ) {
+function dns_v4_term_image( $term ) {
 	$thumb = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
 	if ( $thumb ) {
 		return $thumb;
@@ -341,14 +341,14 @@ function lumina_term_image( $term ) {
  * @param int $product_id Product.
  * @return array{collection:string,tier:string}
  */
-function lumina_tub_meta( $product_id ) {
+function dns_v4_tub_meta( $product_id ) {
 	$out   = array( 'collection' => '', 'tier' => '' );
 	$terms = get_the_terms( $product_id, 'product_cat' );
 	if ( ! $terms || is_wp_error( $terms ) ) {
 		return $out;
 	}
 	foreach ( $terms as $t ) {
-		$slug = lumina_term_slug( $t );
+		$slug = dns_v4_term_slug( $t );
 		if ( false !== strpos( $slug, '-collection' ) ) {
 			$out['collection'] = html_entity_decode( $t->name );
 		}
@@ -365,7 +365,7 @@ function lumina_tub_meta( $product_id ) {
  * @param int $product_id Product.
  * @return array[] label/value rows.
  */
-function lumina_product_specs( $product_id ) {
+function dns_v4_product_specs( $product_id ) {
 	$rows = get_post_meta( $product_id, '_dsn_product_specs', true );
 	return is_array( $rows ) ? array_filter(
 		$rows,
@@ -381,8 +381,8 @@ function lumina_product_specs( $product_id ) {
  * @param WC_Product $product Product.
  * @return bool
  */
-function lumina_is_quote_product( $product ) {
-	return (bool) lumina_opt( 'quote_unpriced' ) && $product && '' === (string) $product->get_price();
+function dns_v4_is_quote_product( $product ) {
+	return (bool) dns_v4_opt( 'quote_unpriced' ) && $product && '' === (string) $product->get_price();
 }
 
 /**
@@ -392,7 +392,7 @@ function lumina_is_quote_product( $product ) {
  * @param float $amount Amount.
  * @return string
  */
-function lumina_money( $amount ) {
+function dns_v4_money( $amount ) {
 	if ( function_exists( 'wc_price' ) ) {
 		return html_entity_decode( wp_strip_all_tags( wc_price( $amount, array( 'decimals' => 0 ) ) ), ENT_QUOTES, 'UTF-8' );
 	}
@@ -405,9 +405,9 @@ function lumina_money( $amount ) {
  * @param float $price Price.
  * @return float
  */
-function lumina_monthly( $price ) {
-	$apr    = (float) lumina_opt( 'financing_apr' );
-	$months = max( 1, (int) lumina_opt( 'financing_months' ) );
+function dns_v4_monthly( $price ) {
+	$apr    = (float) dns_v4_opt( 'financing_apr' );
+	$months = max( 1, (int) dns_v4_opt( 'financing_months' ) );
 	$r      = $apr / 100 / 12;
 	return $r > 0 ? $price * $r / ( 1 - pow( 1 + $r, -$months ) ) : $price / $months;
 }
@@ -421,7 +421,7 @@ function lumina_monthly( $price ) {
  * @param string $align   'center' | 'left'.
  * @param bool   $dark    Dark background.
  */
-function lumina_section_heading( $eyebrow, $title, $text = '', $align = 'center', $dark = false ) {
+function dns_v4_section_heading( $eyebrow, $title, $text = '', $align = 'center', $dark = false ) {
 	$wrap = 'center' === $align ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl';
 	echo '<div class="' . esc_attr( $wrap ) . ' reveal">';
 	if ( $eyebrow ) {
@@ -439,11 +439,11 @@ function lumina_section_heading( $eyebrow, $title, $text = '', $align = 'center'
  *
  * @return string[]
  */
-function lumina_home_order() {
-	$all      = array_keys( lumina_home_sections() );
-	$order    = array_filter( array_map( 'trim', explode( ',', (string) lumina_opt( 'home_order' ) ) ) );
+function dns_v4_home_order() {
+	$all      = array_keys( dns_v4_home_sections() );
+	$order    = array_filter( array_map( 'trim', explode( ',', (string) dns_v4_opt( 'home_order' ) ) ) );
 	$order    = array_values( array_unique( array_merge( array_intersect( $order, $all ), $all ) ) );
-	$disabled = (array) lumina_opt( 'home_disabled' );
+	$disabled = (array) dns_v4_opt( 'home_disabled' );
 	return array_values( array_diff( $order, $disabled ) );
 }
 
@@ -452,8 +452,8 @@ function lumina_home_order() {
  *
  * @return bool
  */
-function lumina_header_is_overlay() {
-	return 'overlay' === lumina_opt( 'header_layout' ) && is_front_page() && in_array( lumina_opt( 'hero_layout' ), array( 'cinematic', 'split' ), true );
+function dns_v4_header_is_overlay() {
+	return 'overlay' === dns_v4_opt( 'header_layout' ) && is_front_page() && in_array( dns_v4_opt( 'hero_layout' ), array( 'cinematic', 'split' ), true );
 }
 
 /**
@@ -463,21 +463,21 @@ function lumina_header_is_overlay() {
  * @param array $slide Slide (title, link).
  * @return string
  */
-function lumina_slide_link( $slide ) {
+function dns_v4_slide_link( $slide ) {
 	$link = isset( $slide['link'] ) ? (string) $slide['link'] : '';
 	if ( $link && ( 0 === strpos( $link, home_url() ) || 0 === strpos( $link, '/' ) || 0 === strpos( $link, '#' ) ) ) {
 		return $link;
 	}
 	$title = strtolower( isset( $slide['title'] ) ? $slide['title'] : '' );
-	if ( false !== strpos( $title, 'sauna' ) && function_exists( 'lumina_find_page' ) && lumina_find_page( 'Sauna' ) ) {
-		return get_permalink( lumina_find_page( 'Sauna' ) );
+	if ( false !== strpos( $title, 'sauna' ) && function_exists( 'dns_v4_find_page' ) && dns_v4_find_page( 'Sauna' ) ) {
+		return get_permalink( dns_v4_find_page( 'Sauna' ) );
 	}
 	foreach ( array( 'swim' => 'Swim', 'plunge' => 'Plunge' ) as $needle => $page ) {
-		if ( false !== strpos( $title, $needle ) && lumina_find_page( $page ) ) {
-			return get_permalink( lumina_find_page( $page ) );
+		if ( false !== strpos( $title, $needle ) && dns_v4_find_page( $page ) ) {
+			return get_permalink( dns_v4_find_page( $page ) );
 		}
 	}
-	$cat = function_exists( 'lumina_cat' ) ? lumina_cat( 'hot-spring-spas' ) : null;
+	$cat = function_exists( 'dns_v4_cat' ) ? dns_v4_cat( 'hot-spring-spas' ) : null;
 	if ( $cat ) {
 		return get_term_link( $cat );
 	}

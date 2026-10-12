@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 // Colors are CSS custom properties holding "r g b" channels (set per palette in
-// inc/assets.php → lumina_css_variables()), so opacity modifiers like bg-ink/60 work.
+// inc/assets.php → dns_v4_css_variables()), so opacity modifiers like bg-ink/60 work.
 const rgb = ( v ) => `rgb(var(${ v }) / <alpha-value>)`;
 
 module.exports = {
@@ -16,7 +16,7 @@ module.exports = {
 				'on-accent': rgb( '--c-on-accent' ),
 			},
 			// Light/dark mode: the same utility classes resolve to mode-aware
-			// tokens (see lumina_mode_tokens()). `bg-ink` stays a deep section
+			// tokens (see dns_v4_mode_tokens()). `bg-ink` stays a deep section
 			// color in both modes while `text-ink` / `border-ink` flip.
 			textColor: { ink: rgb( '--c-text' ), primary: rgb( '--c-primary-text' ) },
 			placeholderColor: { ink: rgb( '--c-text' ) },

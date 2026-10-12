@@ -14,7 +14,7 @@
  * (see wpml-config.xml); untouched sample text is translated by the theme's own
  * .mo files, so only customized text needs a String Translation entry.
  *
- * @package Lumina
+ * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 add_filter(
 	'load_textdomain_mofile',
 	function ( $mofile, $domain ) {
-		if ( 'lumina' !== $domain || is_readable( $mofile ) || is_readable( substr( $mofile, 0, -3 ) . '.l10n.php' ) ) {
+		if ( 'dns-v4' !== $domain || is_readable( $mofile ) || is_readable( substr( $mofile, 0, -3 ) . '.l10n.php' ) ) {
 			return $mofile;
 		}
 		$fallbacks = array(
@@ -49,7 +49,7 @@ add_filter(
  *
  * @return bool
  */
-function lumina_is_multilingual() {
+function dns_v4_is_multilingual() {
 	return defined( 'ICL_SITEPRESS_VERSION' );
 }
 
@@ -58,7 +58,7 @@ function lumina_is_multilingual() {
  *
  * @return string
  */
-function lumina_lang() {
+function dns_v4_lang() {
 	$lang = apply_filters( 'wpml_current_language', null );
 	return ( $lang && 'all' !== $lang ) ? $lang : strtok( determine_locale(), '_' );
 }
@@ -68,9 +68,9 @@ function lumina_lang() {
  *
  * @return string
  */
-function lumina_default_lang() {
+function dns_v4_default_lang() {
 	$lang = apply_filters( 'wpml_default_language', null );
-	return $lang ? $lang : strtok( lumina_default_locale(), '_' );
+	return $lang ? $lang : strtok( dns_v4_default_locale(), '_' );
 }
 
 /**
@@ -78,7 +78,7 @@ function lumina_default_lang() {
  *
  * @return array
  */
-function lumina_languages() {
+function dns_v4_languages() {
 	$out = array();
 	foreach ( (array) apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) ) as $code => $l ) {
 		$out[ $code ] = array(
@@ -95,9 +95,9 @@ function lumina_languages() {
  *
  * @return string
  */
-function lumina_default_locale() {
+function dns_v4_default_locale() {
 	$code  = apply_filters( 'wpml_default_language', null );
-	$langs = $code ? lumina_languages() : array();
+	$langs = $code ? dns_v4_languages() : array();
 	if ( isset( $langs[ $code ] ) ) {
 		return $langs[ $code ]['locale'];
 	}
@@ -113,9 +113,9 @@ function lumina_default_locale() {
  * @param callable $fn   Callback.
  * @return mixed Callback result.
  */
-function lumina_in_lang( $lang, $fn ) {
+function dns_v4_in_lang( $lang, $fn ) {
 	$current = apply_filters( 'wpml_current_language', null );
-	if ( ! lumina_is_multilingual() || ! $lang || $lang === $current ) {
+	if ( ! dns_v4_is_multilingual() || ! $lang || $lang === $current ) {
 		return $fn();
 	}
 	do_action( 'wpml_switch_language', $lang );
@@ -132,21 +132,21 @@ function lumina_in_lang( $lang, $fn ) {
  * @param string $type Post type or taxonomy.
  * @return int
  */
-function lumina_tr_id( $id, $type ) {
+function dns_v4_tr_id( $id, $type ) {
 	return $id ? (int) apply_filters( 'wpml_object_id', (int) $id, $type, true ) : 0;
 }
 
 /**
- * lumina_tr_id() for a list of IDs (order kept, duplicates dropped).
+ * dns_v4_tr_id() for a list of IDs (order kept, duplicates dropped).
  *
  * @param int[]  $ids  IDs.
  * @param string $type Post type or taxonomy.
  * @return int[]
  */
-function lumina_tr_ids( $ids, $type ) {
+function dns_v4_tr_ids( $ids, $type ) {
 	$out = array();
 	foreach ( (array) $ids as $id ) {
-		$out[] = lumina_tr_id( $id, $type );
+		$out[] = dns_v4_tr_id( $id, $type );
 	}
 	return array_values( array_unique( array_filter( $out ) ) );
 }
@@ -162,20 +162,20 @@ function lumina_tr_ids( $ids, $type ) {
  * @param string $taxonomy Taxonomy.
  * @return WP_Term|null
  */
-function lumina_term( $slug, $taxonomy = 'product_cat' ) {
+function dns_v4_term( $slug, $taxonomy = 'product_cat' ) {
 	static $cache = array();
-	$key = $taxonomy . '|' . $slug . '|' . lumina_lang();
+	$key = $taxonomy . '|' . $slug . '|' . dns_v4_lang();
 	if ( array_key_exists( $key, $cache ) ) {
 		return $cache[ $key ];
 	}
-	$term = lumina_in_lang(
-		lumina_default_lang(),
+	$term = dns_v4_in_lang(
+		dns_v4_default_lang(),
 		function () use ( $slug, $taxonomy ) {
 			return get_term_by( 'slug', $slug, $taxonomy );
 		}
 	);
 	if ( $term && ! is_wp_error( $term ) ) {
-		$id   = lumina_tr_id( $term->term_id, $taxonomy );
+		$id   = dns_v4_tr_id( $term->term_id, $taxonomy );
 		$term = $id === (int) $term->term_id ? $term : get_term( $id, $taxonomy );
 	} else {
 		$term = get_term_by( 'slug', $slug, $taxonomy );
@@ -191,15 +191,15 @@ function lumina_term( $slug, $taxonomy = 'product_cat' ) {
  * @param WP_Term $term Term.
  * @return string
  */
-function lumina_term_slug( $term ) {
+function dns_v4_term_slug( $term ) {
 	static $cache = array();
-	if ( ! lumina_is_multilingual() ) {
+	if ( ! dns_v4_is_multilingual() ) {
 		return $term->slug;
 	}
 	if ( ! isset( $cache[ $term->term_id ] ) ) {
-		$default = lumina_default_lang();
+		$default = dns_v4_default_lang();
 		$orig_id = (int) apply_filters( 'wpml_object_id', $term->term_id, $term->taxonomy, true, $default );
-		$orig    = $orig_id === (int) $term->term_id ? $term : lumina_in_lang(
+		$orig    = $orig_id === (int) $term->term_id ? $term : dns_v4_in_lang(
 			$default,
 			function () use ( $orig_id, $term ) {
 				return get_term( $orig_id, $term->taxonomy );
@@ -218,8 +218,8 @@ function lumina_term_slug( $term ) {
  * @param string $taxonomy Taxonomy.
  * @return bool
  */
-function lumina_has_term( $slug, $post_id, $taxonomy = 'product_cat' ) {
-	$term = lumina_term( $slug, $taxonomy );
+function dns_v4_has_term( $slug, $post_id, $taxonomy = 'product_cat' ) {
+	$term = dns_v4_term( $slug, $taxonomy );
 	return $term ? has_term( (int) $term->term_id, $taxonomy, $post_id ) : false;
 }
 
@@ -230,10 +230,10 @@ function lumina_has_term( $slug, $post_id, $taxonomy = 'product_cat' ) {
  * @param string[] $slugs Default-language slugs.
  * @return string[]
  */
-function lumina_term_slugs( $slugs ) {
+function dns_v4_term_slugs( $slugs ) {
 	$out = array();
 	foreach ( $slugs as $slug ) {
-		$term  = lumina_term( $slug );
+		$term  = dns_v4_term( $slug );
 		$out[] = $term ? $term->slug : $slug;
 	}
 	return $out;
@@ -245,9 +245,9 @@ function lumina_term_slugs( $slugs ) {
  * @param string $path Page path (e.g. 'contact').
  * @return WP_Post|null
  */
-function lumina_page( $path ) {
-	$page = lumina_in_lang(
-		lumina_default_lang(),
+function dns_v4_page( $path ) {
+	$page = dns_v4_in_lang(
+		dns_v4_default_lang(),
 		function () use ( $path ) {
 			$found = get_posts( array( 'post_type' => 'page', 'pagename' => $path, 'post_status' => 'publish', 'numberposts' => 1, 'suppress_filters' => false ) );
 			return $found ? $found[0] : get_page_by_path( $path );
@@ -256,7 +256,7 @@ function lumina_page( $path ) {
 	if ( ! $page ) {
 		return null;
 	}
-	$id = lumina_tr_id( $page->ID, 'page' );
+	$id = dns_v4_tr_id( $page->ID, 'page' );
 	return $id === (int) $page->ID ? $page : get_post( $id );
 }
 
@@ -266,8 +266,8 @@ function lumina_page( $path ) {
  * @param string $key Base key.
  * @return string
  */
-function lumina_lang_key( $key ) {
-	return lumina_is_multilingual() ? $key . '_' . lumina_lang() : $key;
+function dns_v4_lang_key( $key ) {
+	return dns_v4_is_multilingual() ? $key . '_' . dns_v4_lang() : $key;
 }
 
 /**
@@ -277,9 +277,9 @@ function lumina_lang_key( $key ) {
  * @param string $key Base key.
  * @return string
  */
-function lumina_l10n_key( $key ) {
-	$mo = apply_filters( 'load_textdomain_mofile', LUMINA_DIR . '/languages/' . determine_locale() . '.mo', 'lumina' );
-	return lumina_lang_key( $key ) . ( is_readable( $mo ) ? '_' . filemtime( $mo ) : '' );
+function dns_v4_l10n_key( $key ) {
+	$mo = apply_filters( 'load_textdomain_mofile', DNS_V4_DIR . '/languages/' . determine_locale() . '.mo', 'dns-v4' );
+	return dns_v4_lang_key( $key ) . ( is_readable( $mo ) ? '_' . filemtime( $mo ) : '' );
 }
 
 /**
@@ -287,7 +287,7 @@ function lumina_l10n_key( $key ) {
  *
  * @param string $key Base key.
  */
-function lumina_delete_lang_transient( $key ) {
+function dns_v4_delete_lang_transient( $key ) {
 	global $wpdb;
 	delete_transient( $key );
 	// Per-language (and per-translation-file) copies: <key>_<lang>[_<mtime>].
@@ -306,10 +306,10 @@ add_filter(
 	function ( $result, $server, $request ) {
 		$route = $request->get_route();
 		$lang  = sanitize_key( (string) $request->get_param( 'lang' ) );
-		if ( ! $lang || ! lumina_is_multilingual() || ( 0 !== strpos( $route, '/lumina/v1/' ) && 0 !== strpos( $route, '/wc/store/' ) ) ) {
+		if ( ! $lang || ! dns_v4_is_multilingual() || ( 0 !== strpos( $route, '/dns-v4/v1/' ) && 0 !== strpos( $route, '/wc/store/' ) ) ) {
 			return $result;
 		}
-		$langs = lumina_languages();
+		$langs = dns_v4_languages();
 		if ( isset( $langs[ $lang ] ) ) {
 			do_action( 'wpml_switch_language', $lang );
 			switch_to_locale( $langs[ $lang ]['locale'] );

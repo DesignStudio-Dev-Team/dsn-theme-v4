@@ -6,7 +6,7 @@
  * page content (Interest pages, Two Column pages, E-Store, Blog Template,
  * product specs) keeps working and stays editable.
  *
- * @package Lumina
+ * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -16,63 +16,63 @@ defined( 'ABSPATH' ) || exit;
  *
  * @return array template => [title, fields[]]
  */
-function lumina_meta_groups() {
-	$align = array( 'left' => __( 'Left', 'lumina' ), 'center' => __( 'Center', 'lumina' ), 'right' => __( 'Right', 'lumina' ) );
+function dns_v4_meta_groups() {
+	$align = array( 'left' => __( 'Left', 'dns-v4' ), 'center' => __( 'Center', 'dns-v4' ), 'right' => __( 'Right', 'dns-v4' ) );
 	return array(
 		'page-templates/split-media-form.php' => array(
-			'title'  => __( 'Lead landing page', 'lumina' ),
+			'title'  => __( 'Lead landing page', 'dns-v4' ),
 			'fields' => array(
-				'_dsn_split_media_type'      => array( 'type' => 'select', 'label' => __( 'Media type', 'lumina' ), 'options' => array( 'image' => __( 'Image', 'lumina' ), 'video' => __( 'Video', 'lumina' ) ) ),
-				'_dsn_split_image'           => array( 'type' => 'media', 'label' => __( 'Image', 'lumina' ) ),
-				'_dsn_split_video'           => array( 'type' => 'media', 'label' => __( 'Video (mp4 / webm)', 'lumina' ) ),
-				'_dsn_split_logo'            => array( 'type' => 'media', 'label' => __( 'Brand logo over media', 'lumina' ) ),
-				'_dsn_split_left_text'       => array( 'type' => 'textarea', 'label' => __( 'Intro text (under media)', 'lumina' ) ),
-				'_dsn_split_right_heading'   => array( 'type' => 'text', 'label' => __( 'Form heading', 'lumina' ) ),
-				'_dsn_split_right_text'      => array( 'type' => 'textarea', 'label' => __( 'Form intro', 'lumina' ) ),
-				'_dsn_split_right_shortcode' => array( 'type' => 'text', 'label' => __( 'Form shortcode (blank = DesignStudio v4 quick form)', 'lumina' ) ),
+				'_dsn_split_media_type'      => array( 'type' => 'select', 'label' => __( 'Media type', 'dns-v4' ), 'options' => array( 'image' => __( 'Image', 'dns-v4' ), 'video' => __( 'Video', 'dns-v4' ) ) ),
+				'_dsn_split_image'           => array( 'type' => 'media', 'label' => __( 'Image', 'dns-v4' ) ),
+				'_dsn_split_video'           => array( 'type' => 'media', 'label' => __( 'Video (mp4 / webm)', 'dns-v4' ) ),
+				'_dsn_split_logo'            => array( 'type' => 'media', 'label' => __( 'Brand logo over media', 'dns-v4' ) ),
+				'_dsn_split_left_text'       => array( 'type' => 'textarea', 'label' => __( 'Intro text (under media)', 'dns-v4' ) ),
+				'_dsn_split_right_heading'   => array( 'type' => 'text', 'label' => __( 'Form heading', 'dns-v4' ) ),
+				'_dsn_split_right_text'      => array( 'type' => 'textarea', 'label' => __( 'Form intro', 'dns-v4' ) ),
+				'_dsn_split_right_shortcode' => array( 'type' => 'text', 'label' => __( 'Form shortcode (blank = DesignStudio v4 quick form)', 'dns-v4' ) ),
 			),
 		),
 		'page-templates/two-column.php'       => array(
-			'title'  => __( 'Two columns', 'lumina' ),
+			'title'  => __( 'Two columns', 'dns-v4' ),
 			'fields' => array(
-				'_dsn_two_col_hide_title'      => array( 'type' => 'checkbox', 'label' => __( 'Hide page title', 'lumina' ) ),
-				'_dsn_two_col_title_align'     => array( 'type' => 'select', 'label' => __( 'Title alignment', 'lumina' ), 'options' => $align ),
-				'_dsn_two_col_1_heading'       => array( 'type' => 'text', 'label' => __( 'Left heading', 'lumina' ) ),
-				'_dsn_two_col_1_heading_align' => array( 'type' => 'select', 'label' => __( 'Left heading alignment', 'lumina' ), 'options' => $align ),
-				'_dsn_two_col_1_text'          => array( 'type' => 'textarea', 'label' => __( 'Left text (HTML allowed)', 'lumina' ) ),
-				'_dsn_two_col_1_image'         => array( 'type' => 'media', 'label' => __( 'Left image', 'lumina' ) ),
-				'_dsn_two_col_2_heading'       => array( 'type' => 'text', 'label' => __( 'Right heading', 'lumina' ) ),
-				'_dsn_two_col_2_heading_align' => array( 'type' => 'select', 'label' => __( 'Right heading alignment', 'lumina' ), 'options' => $align ),
-				'_dsn_two_col_2_text'          => array( 'type' => 'textarea', 'label' => __( 'Right text (HTML allowed)', 'lumina' ) ),
-				'_dsn_two_col_2_image'         => array( 'type' => 'media', 'label' => __( 'Right image', 'lumina' ) ),
+				'_dsn_two_col_hide_title'      => array( 'type' => 'checkbox', 'label' => __( 'Hide page title', 'dns-v4' ) ),
+				'_dsn_two_col_title_align'     => array( 'type' => 'select', 'label' => __( 'Title alignment', 'dns-v4' ), 'options' => $align ),
+				'_dsn_two_col_1_heading'       => array( 'type' => 'text', 'label' => __( 'Left heading', 'dns-v4' ) ),
+				'_dsn_two_col_1_heading_align' => array( 'type' => 'select', 'label' => __( 'Left heading alignment', 'dns-v4' ), 'options' => $align ),
+				'_dsn_two_col_1_text'          => array( 'type' => 'textarea', 'label' => __( 'Left text (HTML allowed)', 'dns-v4' ) ),
+				'_dsn_two_col_1_image'         => array( 'type' => 'media', 'label' => __( 'Left image', 'dns-v4' ) ),
+				'_dsn_two_col_2_heading'       => array( 'type' => 'text', 'label' => __( 'Right heading', 'dns-v4' ) ),
+				'_dsn_two_col_2_heading_align' => array( 'type' => 'select', 'label' => __( 'Right heading alignment', 'dns-v4' ), 'options' => $align ),
+				'_dsn_two_col_2_text'          => array( 'type' => 'textarea', 'label' => __( 'Right text (HTML allowed)', 'dns-v4' ) ),
+				'_dsn_two_col_2_image'         => array( 'type' => 'media', 'label' => __( 'Right image', 'dns-v4' ) ),
 			),
 		),
 		'page-templates/shop.php'             => array(
-			'title'  => __( 'Store landing', 'lumina' ),
+			'title'  => __( 'Store landing', 'dns-v4' ),
 			'fields' => array(
-				'_dsn_shop_show_categories'  => array( 'type' => 'checkbox', 'label' => __( 'Show category tiles', 'lumina' ) ),
-				'_dsn_shop_grid_categories'  => array( 'type' => 'cats', 'label' => __( 'Category tiles', 'lumina' ) ),
-				'_dsn_shop_show_featured'    => array( 'type' => 'checkbox', 'label' => __( 'Show featured products', 'lumina' ) ),
-				'_dsn_shop_featured_products' => array( 'type' => 'ids', 'label' => __( 'Featured product IDs (comma separated)', 'lumina' ) ),
-				'_dsn_shop_filter_categories' => array( 'type' => 'cats', 'label' => __( 'Categories listed in the product grid', 'lumina' ) ),
-				'_dsn_shop_per_page'         => array( 'type' => 'number', 'label' => __( 'Products per page', 'lumina' ) ),
+				'_dsn_shop_show_categories'  => array( 'type' => 'checkbox', 'label' => __( 'Show category tiles', 'dns-v4' ) ),
+				'_dsn_shop_grid_categories'  => array( 'type' => 'cats', 'label' => __( 'Category tiles', 'dns-v4' ) ),
+				'_dsn_shop_show_featured'    => array( 'type' => 'checkbox', 'label' => __( 'Show featured products', 'dns-v4' ) ),
+				'_dsn_shop_featured_products' => array( 'type' => 'ids', 'label' => __( 'Featured product IDs (comma separated)', 'dns-v4' ) ),
+				'_dsn_shop_filter_categories' => array( 'type' => 'cats', 'label' => __( 'Categories listed in the product grid', 'dns-v4' ) ),
+				'_dsn_shop_per_page'         => array( 'type' => 'number', 'label' => __( 'Products per page', 'dns-v4' ) ),
 			),
 		),
 		'page-templates/blog-landing.php'     => array(
-			'title'  => __( 'Blog landing', 'lumina' ),
+			'title'  => __( 'Blog landing', 'dns-v4' ),
 			'fields' => array(
-				'_dsn_blog_landing_intro'    => array( 'type' => 'textarea', 'label' => __( 'Intro text', 'lumina' ) ),
-				'_dsn_blog_landing_per_page' => array( 'type' => 'number', 'label' => __( 'Posts per page', 'lumina' ) ),
+				'_dsn_blog_landing_intro'    => array( 'type' => 'textarea', 'label' => __( 'Intro text', 'dns-v4' ) ),
+				'_dsn_blog_landing_per_page' => array( 'type' => 'number', 'label' => __( 'Posts per page', 'dns-v4' ) ),
 			),
 		),
 		'page-templates/landing.php'          => array(
-			'title'  => __( 'Campaign landing page', 'lumina' ),
+			'title'  => __( 'Campaign landing page', 'dns-v4' ),
 			'fields' => array(
-				'_lumina_landing_eyebrow'  => array( 'type' => 'text', 'label' => __( 'Eyebrow', 'lumina' ) ),
-				'_lumina_landing_subtitle' => array( 'type' => 'textarea', 'label' => __( 'Subtitle', 'lumina' ) ),
-				'_lumina_landing_image'    => array( 'type' => 'media', 'label' => __( 'Background image', 'lumina' ) ),
-				'_lumina_landing_bullets'  => array( 'type' => 'textarea', 'label' => __( 'Benefit bullets (one per line)', 'lumina' ) ),
-				'_lumina_landing_form'     => array( 'type' => 'text', 'label' => __( 'Form shortcode (blank = DesignStudio v4 quick form)', 'lumina' ) ),
+				'_dns_v4_landing_eyebrow'  => array( 'type' => 'text', 'label' => __( 'Eyebrow', 'dns-v4' ) ),
+				'_dns_v4_landing_subtitle' => array( 'type' => 'textarea', 'label' => __( 'Subtitle', 'dns-v4' ) ),
+				'_dns_v4_landing_image'    => array( 'type' => 'media', 'label' => __( 'Background image', 'dns-v4' ) ),
+				'_dns_v4_landing_bullets'  => array( 'type' => 'textarea', 'label' => __( 'Benefit bullets (one per line)', 'dns-v4' ) ),
+				'_dns_v4_landing_form'     => array( 'type' => 'text', 'label' => __( 'Form shortcode (blank = DesignStudio v4 quick form)', 'dns-v4' ) ),
 			),
 		),
 	);
@@ -82,18 +82,18 @@ add_action(
 	'add_meta_boxes_page',
 	function ( $post ) {
 		$template = get_page_template_slug( $post );
-		$groups   = lumina_meta_groups();
+		$groups   = dns_v4_meta_groups();
 		if ( ! isset( $groups[ $template ] ) ) {
 			return;
 		}
 		add_meta_box(
-			'lumina_template_fields',
+			'dns_v4_template_fields',
 			$groups[ $template ]['title'],
 			function ( $post ) use ( $groups, $template ) {
-				wp_nonce_field( 'lumina_meta', 'lumina_meta_nonce' );
-				echo '<div class="lumina-meta">';
+				wp_nonce_field( 'dns_v4_meta', 'dns_v4_meta_nonce' );
+				echo '<div class="dns-v4-meta">';
 				foreach ( $groups[ $template ]['fields'] as $key => $f ) {
-					lumina_meta_field( $post->ID, $key, $f );
+					dns_v4_meta_field( $post->ID, $key, $f );
 				}
 				echo '</div>';
 			},
@@ -111,10 +111,10 @@ add_action(
  * @param string $key     Meta key.
  * @param array  $f       Field.
  */
-function lumina_meta_field( $post_id, $key, $f ) {
+function dns_v4_meta_field( $post_id, $key, $f ) {
 	$v    = get_post_meta( $post_id, $key, true );
-	$name = 'lumina_meta[' . $key . ']';
-	echo '<p class="lumina-meta__row"><label><strong>' . esc_html( $f['label'] ) . '</strong><br>';
+	$name = 'dns_v4_meta[' . $key . ']';
+	echo '<p class="dns-v4-meta__row"><label><strong>' . esc_html( $f['label'] ) . '</strong><br>';
 	switch ( $f['type'] ) {
 		case 'textarea':
 			echo '<textarea class="widefat" rows="4" name="' . esc_attr( $name ) . '">' . esc_textarea( $v ) . '</textarea>';
@@ -127,13 +127,13 @@ function lumina_meta_field( $post_id, $key, $f ) {
 			echo '</select>';
 			break;
 		case 'checkbox':
-			echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="0"><input type="checkbox" name="' . esc_attr( $name ) . '" value="1"' . checked( $v, '1', false ) . '> ' . esc_html__( 'Enabled', 'lumina' );
+			echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="0"><input type="checkbox" name="' . esc_attr( $name ) . '" value="1"' . checked( $v, '1', false ) . '> ' . esc_html__( 'Enabled', 'dns-v4' );
 			break;
 		case 'media':
 			$url = $v ? wp_get_attachment_url( (int) $v ) : '';
-			echo '<span class="lumina-media" data-media><input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '" data-media-input>';
-			echo '<span class="lumina-media__preview" data-media-preview>' . ( $url ? '<img src="' . esc_url( $url ) . '" alt="">' : '' ) . '</span>';
-			echo '<button type="button" class="button" data-media-pick>' . esc_html__( 'Choose', 'lumina' ) . '</button> <button type="button" class="button-link" data-media-clear>' . esc_html__( 'Remove', 'lumina' ) . '</button></span>';
+			echo '<span class="dns-v4-media" data-media><input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '" data-media-input>';
+			echo '<span class="dns-v4-media__preview" data-media-preview>' . ( $url ? '<img src="' . esc_url( $url ) . '" alt="">' : '' ) . '</span>';
+			echo '<button type="button" class="button" data-media-pick>' . esc_html__( 'Choose', 'dns-v4' ) . '</button> <button type="button" class="button-link" data-media-clear>' . esc_html__( 'Remove', 'dns-v4' ) . '</button></span>';
 			break;
 		case 'cats':
 			$sel = array_map( 'intval', (array) $v );
@@ -141,7 +141,7 @@ function lumina_meta_field( $post_id, $key, $f ) {
 			foreach ( get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) ) as $t ) {
 				echo '<option value="' . esc_attr( $t->term_id ) . '"' . ( in_array( $t->term_id, $sel, true ) ? ' selected' : '' ) . '>' . esc_html( html_entity_decode( $t->name ) ) . '</option>';
 			}
-			echo '</select><br><small>' . esc_html__( 'Ctrl/Cmd-click to select several.', 'lumina' ) . '</small>';
+			echo '</select><br><small>' . esc_html__( 'Ctrl/Cmd-click to select several.', 'dns-v4' ) . '</small>';
 			break;
 		case 'ids':
 			echo '<input type="text" class="widefat" name="' . esc_attr( $name ) . '" value="' . esc_attr( implode( ',', array_map( 'intval', (array) $v ) ) ) . '">';
@@ -158,18 +158,18 @@ function lumina_meta_field( $post_id, $key, $f ) {
 add_action(
 	'save_post',
 	function ( $post_id ) {
-		if ( ! isset( $_POST['lumina_meta_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['lumina_meta_nonce'] ), 'lumina_meta' ) || ! current_user_can( 'edit_post', $post_id ) || wp_is_post_revision( $post_id ) ) {
+		if ( ! isset( $_POST['dns_v4_meta_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['dns_v4_meta_nonce'] ), 'dns_v4_meta' ) || ! current_user_can( 'edit_post', $post_id ) || wp_is_post_revision( $post_id ) ) {
 			return;
 		}
 		$post_type = get_post_type( $post_id );
 		if ( 'product' === $post_type ) {
-			$fields = lumina_product_meta_fields();
+			$fields = dns_v4_product_meta_fields();
 		} else {
-			$groups   = lumina_meta_groups();
+			$groups   = dns_v4_meta_groups();
 			$template = get_page_template_slug( $post_id );
 			$fields   = isset( $groups[ $template ] ) ? $groups[ $template ]['fields'] : array();
 		}
-		$in = isset( $_POST['lumina_meta'] ) ? wp_unslash( $_POST['lumina_meta'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$in = isset( $_POST['dns_v4_meta'] ) ? wp_unslash( $_POST['dns_v4_meta'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		foreach ( $fields as $key => $f ) {
 			$raw = isset( $in[ $key ] ) ? $in[ $key ] : '';
 			switch ( $f['type'] ) {
@@ -215,12 +215,12 @@ add_action(
  *
  * @return array
  */
-function lumina_product_meta_fields() {
+function dns_v4_product_meta_fields() {
 	return array(
-		'_dsn_product_specs'         => array( 'type' => 'specs', 'label' => __( 'Specifications — one per line as “Label | Value” (e.g. Seats | 7 adults)', 'lumina' ) ),
-		'_lumina_badge'              => array( 'type' => 'text', 'label' => __( 'Card badge (e.g. Best Seller, Floor Model)', 'lumina' ) ),
-		'_lumina_video'              => array( 'type' => 'text', 'label' => __( 'Product video URL (YouTube / mp4)', 'lumina' ) ),
-		'_dsn_reserve_gf_shortcode'  => array( 'type' => 'text', 'label' => __( 'Custom quote form shortcode for this product (optional)', 'lumina' ) ),
+		'_dsn_product_specs'         => array( 'type' => 'specs', 'label' => __( 'Specifications — one per line as “Label | Value” (e.g. Seats | 7 adults)', 'dns-v4' ) ),
+		'_dns_v4_badge'              => array( 'type' => 'text', 'label' => __( 'Card badge (e.g. Best Seller, Floor Model)', 'dns-v4' ) ),
+		'_dns_v4_video'              => array( 'type' => 'text', 'label' => __( 'Product video URL (YouTube / mp4)', 'dns-v4' ) ),
+		'_dsn_reserve_gf_shortcode'  => array( 'type' => 'text', 'label' => __( 'Custom quote form shortcode for this product (optional)', 'dns-v4' ) ),
 	);
 }
 
@@ -228,20 +228,20 @@ add_action(
 	'add_meta_boxes_product',
 	function () {
 		add_meta_box(
-			'lumina_product_fields',
-			__( 'DesignStudio v4 — specs & selling', 'lumina' ),
+			'dns_v4_product_fields',
+			__( 'DesignStudio v4 — specs & selling', 'dns-v4' ),
 			function ( $post ) {
-				wp_nonce_field( 'lumina_meta', 'lumina_meta_nonce' );
-				foreach ( lumina_product_meta_fields() as $key => $f ) {
+				wp_nonce_field( 'dns_v4_meta', 'dns_v4_meta_nonce' );
+				foreach ( dns_v4_product_meta_fields() as $key => $f ) {
 					if ( 'specs' === $f['type'] ) {
 						$lines = array();
-						foreach ( lumina_product_specs( $post->ID ) as $row ) {
+						foreach ( dns_v4_product_specs( $post->ID ) as $row ) {
 							$lines[] = $row['label'] . ' | ' . $row['value'];
 						}
-						echo '<p><label><strong>' . esc_html( $f['label'] ) . '</strong><br><textarea class="widefat" rows="6" name="lumina_meta[' . esc_attr( $key ) . ']">' . esc_textarea( implode( "\n", $lines ) ) . '</textarea></label></p>';
+						echo '<p><label><strong>' . esc_html( $f['label'] ) . '</strong><br><textarea class="widefat" rows="6" name="dns_v4_meta[' . esc_attr( $key ) . ']">' . esc_textarea( implode( "\n", $lines ) ) . '</textarea></label></p>';
 						continue;
 					}
-					lumina_meta_field( $post->ID, $key, $f );
+					dns_v4_meta_field( $post->ID, $key, $f );
 				}
 			},
 			'product',
@@ -258,7 +258,7 @@ add_action(
 			return;
 		}
 		wp_enqueue_media();
-		wp_enqueue_script( 'lumina-admin', LUMINA_URI . '/assets/js/admin.js', array(), LUMINA_VERSION, true );
-		wp_add_inline_style( 'common', '.lumina-media{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lumina-media__preview img{max-height:60px;max-width:120px;border-radius:4px;display:block}' );
+		wp_enqueue_script( 'dns-v4-admin', DNS_V4_URI . '/assets/js/admin.js', array(), DNS_V4_VERSION, true );
+		wp_add_inline_style( 'common', '.dns-v4-media{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dns-v4-media__preview img{max-height:60px;max-width:120px;border-radius:4px;display:block}' );
 	}
 );

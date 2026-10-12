@@ -2,10 +2,10 @@
 /**
  * REST endpoints used by the front end (vanilla fetch, no jQuery).
  *
- *   POST lumina/v1/lead       — save a lead (cache-safe: no nonce; honeypot + rate limit)
- *   GET  lumina/v1/recommend  — hot tub finder results
+ *   POST dns-v4/v1/lead       — save a lead (cache-safe: no nonce; honeypot + rate limit)
+ *   GET  dns-v4/v1/recommend  — hot tub finder results
  *
- * @package Lumina
+ * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,20 +14,20 @@ add_action(
 	'rest_api_init',
 	function () {
 		register_rest_route(
-			'lumina/v1',
+			'dns-v4/v1',
 			'/lead',
 			array(
 				'methods'             => 'POST',
-				'callback'            => 'lumina_rest_lead',
+				'callback'            => 'dns_v4_rest_lead',
 				'permission_callback' => '__return_true',
 			)
 		);
 		register_rest_route(
-			'lumina/v1',
+			'dns-v4/v1',
 			'/recommend',
 			array(
 				'methods'             => 'GET',
-				'callback'            => 'lumina_rest_recommend',
+				'callback'            => 'dns_v4_rest_recommend',
 				'permission_callback' => '__return_true',
 			)
 		);
@@ -40,17 +40,17 @@ add_action(
  * @param WP_REST_Request $req Request.
  * @return WP_REST_Response|WP_Error
  */
-function lumina_rest_lead( WP_REST_Request $req ) {
+function dns_v4_rest_lead( WP_REST_Request $req ) {
 	// Honeypot: real people never fill this hidden field.
 	if ( '' !== (string) $req->get_param( 'website' ) ) {
-		return rest_ensure_response( array( 'ok' => true, 'message' => lumina_opt( 'lead_thanks' ) ) );
+		return rest_ensure_response( array( 'ok' => true, 'message' => dns_v4_opt( 'lead_thanks' ) ) );
 	}
 
 	$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '0';
-	$key   = 'lumina_rl_' . md5( $ip );
+	$key   = 'dns_v4_rl_' . md5( $ip );
 	$count = (int) get_transient( $key );
 	if ( $count >= 6 ) {
-		return new WP_Error( 'lumina_rate', __( 'Too many requests. Please call us instead.', 'lumina' ), array( 'status' => 429 ) );
+		return new WP_Error( 'dns_v4_rate', __( 'Too many requests. Please call us instead.', 'dns-v4' ), array( 'status' => 429 ) );
 	}
 	set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS );
 
@@ -74,10 +74,10 @@ function lumina_rest_lead( WP_REST_Request $req ) {
 	);
 
 	// Store choices in the site's default language; remember the visitor's language.
-	$data['interest'] = lumina_to_source_choice( $data['interest'], lumina_interests(), lumina_source_interests() );
-	$data['timeline'] = lumina_to_source_choice( $data['timeline'], lumina_timelines(), lumina_source_timelines() );
-	if ( lumina_is_multilingual() ) {
-		$data['language'] = lumina_lang();
+	$data['interest'] = dns_v4_to_source_choice( $data['interest'], dns_v4_interests(), dns_v4_source_interests() );
+	$data['timeline'] = dns_v4_to_source_choice( $data['timeline'], dns_v4_timelines(), dns_v4_source_timelines() );
+	if ( dns_v4_is_multilingual() ) {
+		$data['language'] = dns_v4_lang();
 	}
 
 	$errors = array();
@@ -88,15 +88,15 @@ function lumina_rest_lead( WP_REST_Request $req ) {
 		$errors[] = is_email( $data['email'] ) ? 'phone' : 'email';
 	}
 	if ( $errors ) {
-		return new WP_Error( 'lumina_invalid', __( 'Please add your name and an email or phone number.', 'lumina' ), array( 'status' => 422, 'fields' => $errors ) );
+		return new WP_Error( 'dns_v4_invalid', __( 'Please add your name and an email or phone number.', 'dns-v4' ), array( 'status' => 422, 'fields' => $errors ) );
 	}
 
-	$id = lumina_save_lead( $data );
+	$id = dns_v4_save_lead( $data );
 	if ( is_wp_error( $id ) ) {
-		return new WP_Error( 'lumina_save', __( 'We couldn’t save your request. Please call us.', 'lumina' ), array( 'status' => 500 ) );
+		return new WP_Error( 'dns_v4_save', __( 'We couldn’t save your request. Please call us.', 'dns-v4' ), array( 'status' => 500 ) );
 	}
 
-	return rest_ensure_response( array( 'ok' => true, 'message' => lumina_opt( 'lead_thanks' ) ) );
+	return rest_ensure_response( array( 'ok' => true, 'message' => dns_v4_opt( 'lead_thanks' ) ) );
 }
 
 /**
@@ -105,10 +105,10 @@ function lumina_rest_lead( WP_REST_Request $req ) {
  * @param WP_REST_Request $req Request.
  * @return WP_REST_Response
  */
-function lumina_rest_recommend( WP_REST_Request $req ) {
+function dns_v4_rest_recommend( WP_REST_Request $req ) {
 	// The quiz sends default-language slugs; match on the current-language term IDs.
 	$cat = function ( $slug ) {
-		$term = $slug ? lumina_cat( $slug ) : null;
+		$term = $slug ? dns_v4_cat( $slug ) : null;
 		return $term ? array( 'taxonomy' => 'product_cat', 'field' => 'term_id', 'terms' => (int) $term->term_id ) : null;
 	};
 	$tier       = $cat( sanitize_key( (string) $req->get_param( 'tier' ) ) );
@@ -139,12 +139,12 @@ function lumina_rest_recommend( WP_REST_Request $req ) {
 
 	$out = array();
 	foreach ( $ids as $id ) {
-		$meta  = lumina_tub_meta( $id );
+		$meta  = dns_v4_tub_meta( $id );
 		$out[] = array(
 			'id'         => $id,
 			'name'       => html_entity_decode( get_the_title( $id ) ),
 			'url'        => get_permalink( $id ),
-			'image'      => get_the_post_thumbnail_url( $id, 'lumina-card' ),
+			'image'      => get_the_post_thumbnail_url( $id, 'dns-v4-card' ),
 			'collection' => $meta['collection'],
 			'tier'       => $meta['tier'],
 		);

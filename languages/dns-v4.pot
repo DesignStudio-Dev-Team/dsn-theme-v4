@@ -445,7 +445,7 @@ msgstr ""
 #, php-format
 msgid ""
 "Enter text here in %s, the site’s default language. Translate it in WPML → "
-"String Translation (domain “admin_texts_lumina_options”). Sample text you "
+"String Translation (domain “admin_texts_dns_v4_options”). Sample text you "
 "haven’t changed is translated automatically."
 msgstr ""
 

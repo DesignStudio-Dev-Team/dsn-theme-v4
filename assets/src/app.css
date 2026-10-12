@@ -18,13 +18,13 @@
 		--radius: 14px;
 		--radius-btn: 10px;
 		--header-h: 116px;
-		--lumina-adminbar: 0px;
+		--dns-v4-adminbar: 0px;
 	}
 	/* WP toolbar height for logged-in users: fixed 32px/46px, scrolls away (position:absolute) at <=600px. */
-	:root:has(body.admin-bar) { --lumina-adminbar: 32px; }
-	@media (max-width: 782px) { :root:has(body.admin-bar) { --lumina-adminbar: 46px; } }
-	@media (max-width: 600px) { :root:has(body.admin-bar) { --lumina-adminbar: 0px; } }
-	html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(110px + var(--lumina-adminbar)); }
+	:root:has(body.admin-bar) { --dns-v4-adminbar: 32px; }
+	@media (max-width: 782px) { :root:has(body.admin-bar) { --dns-v4-adminbar: 46px; } }
+	@media (max-width: 600px) { :root:has(body.admin-bar) { --dns-v4-adminbar: 0px; } }
+	html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(110px + var(--dns-v4-adminbar)); }
 	body { @apply bg-white font-body text-[16px] leading-normal text-ink; text-rendering: optimizeLegibility; }
 	h1, h2, h3, h4 { @apply font-display font-medium; font-optical-sizing: auto; }
 	::selection { @apply bg-primary/20 text-ink; }
@@ -46,7 +46,7 @@
 	.section { @apply py-16 sm:py-20 lg:py-28; }
 	.eyebrow { @apply text-xs font-bold uppercase tracking-[.2em]; }
 	.skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:z-[100] focus:rounded-btn focus:bg-ink focus:px-4 focus:py-2 focus:text-white; }
-	.skip-link:focus { top: calc(1rem + var(--lumina-adminbar)); }
+	.skip-link:focus { top: calc(1rem + var(--dns-v4-adminbar)); }
 	.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 	.no-scrollbar { scrollbar-width: none; }
 	.no-scrollbar::-webkit-scrollbar { display: none; }
@@ -90,24 +90,24 @@
 
 	/* Header */
 	.site-header { @apply relative z-40; }
-	.site-header.is-sticky { position: sticky; top: var(--lumina-adminbar); }
+	.site-header.is-sticky { position: sticky; top: var(--dns-v4-adminbar); }
 	.site-header .header-bar { @apply relative border-b border-transparent transition-[background-color,border-color,box-shadow] duration-300; }
 	.site-header.is-scrolled .header-bar { @apply border-ink/5 shadow-[0_8px_30px_-12px_rgb(var(--c-ink)/.18)]; }
 	/* The top bar scrolls away; the main bar stays pinned. */
 	@media (min-width: 1024px) {
-		.site-header.is-sticky:not(.site-header--overlay):has(.topbar) { top: calc(var(--lumina-adminbar) - 40px); }
+		.site-header.is-sticky:not(.site-header--overlay):has(.topbar) { top: calc(var(--dns-v4-adminbar) - 40px); }
 	}
 	.nav-link { @apply relative inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[15px] font-semibold text-ink/85 transition hover:text-primary aria-expanded:text-primary xl:px-4; }
 	.nav-link[aria-current="page"] { @apply text-primary; }
 	.nav-panel { @apply absolute z-50; }
 	.nav-dropdown { @apply left-1/2 top-full mt-2 w-64 -translate-x-1/2 rounded-card bg-white p-2 shadow-lift ring-1 ring-ink/5; }
-	.nav-mega { @apply inset-x-0 top-full max-h-[calc(100vh-var(--header-h)-var(--lumina-adminbar))] overflow-y-auto border-t border-ink/5 bg-white shadow-[0_30px_60px_-20px_rgb(var(--c-ink)/.25)]; }
-	.nav-panel:not([hidden]) { animation: lumina-drop .22s cubic-bezier(.2,.8,.2,1); }
+	.nav-mega { @apply inset-x-0 top-full max-h-[calc(100vh-var(--header-h)-var(--dns-v4-adminbar))] overflow-y-auto border-t border-ink/5 bg-white shadow-[0_30px_60px_-20px_rgb(var(--c-ink)/.25)]; }
+	.nav-panel:not([hidden]) { animation: dns-v4-drop .22s cubic-bezier(.2,.8,.2,1); }
 
 	/* Header language menu (globe icon → flag + name list) */
 	.lang-menu__panel { @apply absolute right-1/2 top-full z-50 mt-3 min-w-[13rem] translate-x-1/2 rounded-card border border-ink/10 bg-white p-2 text-ink shadow-lift; }
 	.lang-menu__panel::before { content: ""; @apply absolute -top-[7px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-ink/10 bg-white; }
-	.lang-menu__panel:not([hidden]) { animation: lumina-drop .22s cubic-bezier(.2,.8,.2,1); }
+	.lang-menu__panel:not([hidden]) { animation: dns-v4-drop .22s cubic-bezier(.2,.8,.2,1); }
 	.lang-menu__item { @apply flex items-center gap-3 rounded-btn px-3 py-2.5 text-[15px] font-medium transition hover:bg-ink/5; }
 	.lang-menu__item.is-active { @apply font-semibold; }
 	.lang-menu__flag { @apply h-4 w-6 shrink-0 object-cover shadow-[0_0_0_1px_rgb(0_0_0/.08)]; }
@@ -116,7 +116,7 @@
 	/* Overlay (transparent) header */
 	/* top:auto keeps the overlay header at its static spot (below the promo bar); it pins once scrolled. */
 	.site-header--overlay, .site-header--overlay.is-sticky { position: absolute; left: 0; right: 0; top: auto; }
-	.site-header--overlay.is-sticky.is-scrolled { position: fixed; top: var(--lumina-adminbar); animation: lumina-drop .3s ease; }
+	.site-header--overlay.is-sticky.is-scrolled { position: fixed; top: var(--dns-v4-adminbar); animation: dns-v4-drop .3s ease; }
 	@media (min-width: 1024px) { .site-header--overlay.is-sticky.is-scrolled .topbar { display: none; } }
 	.site-header--overlay .logo-light { @apply hidden; }
 	.site-header--overlay:not(.is-scrolled) .logo-default { @apply hidden; }
@@ -125,10 +125,10 @@
 	.site-header--overlay:not(.is-scrolled) .icon-btn { @apply text-white hover:bg-white/10 hover:text-white; }
 	.site-header--overlay.is-scrolled .header-bar { @apply bg-white/95 backdrop-blur-md; }
 	.site-header--overlay .nav-dropdown .nav-link { @apply text-ink; }
-	.lumina-logo-invert { filter: brightness(0) invert(1); }
+	.dns-v4-logo-invert { filter: brightness(0) invert(1); }
 	/* !important: WooCommerce's legacy page CSS resets img height on cart/checkout/account. */
-	.lumina-logo .lumina-logo__img { height: calc(var(--logo-h, 44px) * .78) !important; width: auto !important; max-width: 44vw !important; }
-	@media (min-width: 640px) { .lumina-logo .lumina-logo__img { height: var(--logo-h, 44px) !important; max-width: 260px !important; } }
+	.dns-v4-logo .dns-v4-logo__img { height: calc(var(--logo-h, 44px) * .78) !important; width: auto !important; max-width: 44vw !important; }
+	@media (min-width: 640px) { .dns-v4-logo .dns-v4-logo__img { height: var(--logo-h, 44px) !important; max-width: 260px !important; } }
 
 	/* Drawers / modals */
 	.drawer { @apply fixed inset-0 z-[70]; }
@@ -139,13 +139,13 @@
 	.drawer.is-open .drawer__backdrop { @apply opacity-100; }
 	.drawer.is-open .drawer__panel { @apply translate-x-0; }
 	.modal { @apply fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-6; }
-	.modal__panel { animation: lumina-rise .35s cubic-bezier(.2,.8,.2,1); }
+	.modal__panel { animation: dns-v4-rise .35s cubic-bezier(.2,.8,.2,1); }
 	.search-overlay { @apply fixed inset-0 z-[80]; }
-	.search-overlay > div:last-child { animation: lumina-drop .25s cubic-bezier(.2,.8,.2,1); }
+	.search-overlay > div:last-child { animation: dns-v4-drop .25s cubic-bezier(.2,.8,.2,1); }
 	.lightbox { @apply fixed inset-0 z-[90] grid place-items-center bg-ink/95 p-4; }
 	/* Full-screen layers start below the WP toolbar so their close buttons stay reachable. */
-	.drawer, .modal, .search-overlay, .lightbox { top: var(--lumina-adminbar); }
-	.toast { @apply fixed bottom-24 left-1/2 z-[95] flex -translate-x-1/2 items-center gap-3 rounded-full bg-ink px-5 py-3 text-sm font-medium text-white shadow-2xl lg:bottom-8; animation: lumina-rise .3s ease; }
+	.drawer, .modal, .search-overlay, .lightbox { top: var(--dns-v4-adminbar); }
+	.toast { @apply fixed bottom-24 left-1/2 z-[95] flex -translate-x-1/2 items-center gap-3 rounded-full bg-ink px-5 py-3 text-sm font-medium text-white shadow-2xl lg:bottom-8; animation: dns-v4-rise .3s ease; }
 
 	/* Mobile action bar + floating quote */
 	.mobile-bar { @apply fixed inset-x-0 bottom-0 z-[60] grid grid-cols-[1fr_1.6fr_1fr] items-center gap-2 border-t border-ink/10 bg-white/95 px-3 pt-2 backdrop-blur-md transition-transform duration-300; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
@@ -178,7 +178,7 @@
 	/* Quiz */
 	.quiz-option { @apply flex w-full items-center gap-4 rounded-card border-2 border-ink/10 bg-white p-4 text-ink transition hover:-translate-y-0.5 hover:border-primary hover:shadow-soft; }
 	.quiz-option.is-active { @apply border-primary bg-primary/5; }
-	.quiz-step:not([hidden]) { animation: lumina-fade .35s ease; }
+	.quiz-step:not([hidden]) { animation: dns-v4-fade .35s ease; }
 
 	/* Filters / pagination */
 	.filter-link { @apply flex items-center justify-between rounded-btn px-3 py-2 text-[15px] text-ink/75 transition hover:bg-surface hover:text-ink; }
@@ -193,31 +193,31 @@
 	.footer-link { @apply text-white/70 transition hover:text-white; }
 
 	/* Hero entrance: pure CSS so it never delays first paint / LCP. */
-	.hero-in { animation: lumina-rise .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0ms); }
+	.hero-in { animation: dns-v4-rise .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0ms); }
 
 	/* Reveal on scroll */
 	.js .reveal { @apply translate-y-5 opacity-0 transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)]; transition-delay: var(--d, 0ms); }
 	.js .reveal.is-in { @apply translate-y-0 opacity-100; }
 
 	/* Long-form content */
-	.prose-lumina { @apply text-[17px] leading-[1.75] text-ink/80; }
-	.prose-lumina > * + * { @apply mt-5; }
-	.prose-lumina h2 { @apply mt-12 font-display text-3xl leading-tight text-ink; }
-	.prose-lumina h3 { @apply mt-10 font-display text-2xl leading-snug text-ink; }
-	.prose-lumina h4 { @apply mt-8 text-lg font-semibold text-ink; }
-	.prose-lumina a { @apply font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary; }
-	.prose-lumina ul { @apply list-disc pl-6 marker:text-primary; }
-	.prose-lumina ol { @apply list-decimal pl-6 marker:text-primary; }
-	.prose-lumina li + li { @apply mt-2; }
-	.prose-lumina blockquote { @apply border-l-4 border-accent pl-6 font-display text-xl italic text-ink; }
-	.prose-lumina img, .prose-lumina figure { @apply rounded-card; }
-	.prose-lumina figcaption { @apply mt-2 text-center text-sm text-ink/50; }
-	.prose-lumina table { @apply w-full text-left text-[15px]; }
-	.prose-lumina th, .prose-lumina td { @apply border-b border-ink/10 px-3 py-2.5; }
-	.prose-lumina strong { @apply font-semibold text-ink; }
-	.prose-lumina .wp-block-button__link { @apply btn btn-primary no-underline; }
-	.prose-lumina .alignwide { @apply lg:-mx-24; }
-	.prose-lumina .alignfull { @apply relative left-1/2 w-screen max-w-none -translate-x-1/2; }
+	.prose-dns-v4 { @apply text-[17px] leading-[1.75] text-ink/80; }
+	.prose-dns-v4 > * + * { @apply mt-5; }
+	.prose-dns-v4 h2 { @apply mt-12 font-display text-3xl leading-tight text-ink; }
+	.prose-dns-v4 h3 { @apply mt-10 font-display text-2xl leading-snug text-ink; }
+	.prose-dns-v4 h4 { @apply mt-8 text-lg font-semibold text-ink; }
+	.prose-dns-v4 a { @apply font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary; }
+	.prose-dns-v4 ul { @apply list-disc pl-6 marker:text-primary; }
+	.prose-dns-v4 ol { @apply list-decimal pl-6 marker:text-primary; }
+	.prose-dns-v4 li + li { @apply mt-2; }
+	.prose-dns-v4 blockquote { @apply border-l-4 border-accent pl-6 font-display text-xl italic text-ink; }
+	.prose-dns-v4 img, .prose-dns-v4 figure { @apply rounded-card; }
+	.prose-dns-v4 figcaption { @apply mt-2 text-center text-sm text-ink/50; }
+	.prose-dns-v4 table { @apply w-full text-left text-[15px]; }
+	.prose-dns-v4 th, .prose-dns-v4 td { @apply border-b border-ink/10 px-3 py-2.5; }
+	.prose-dns-v4 strong { @apply font-semibold text-ink; }
+	.prose-dns-v4 .wp-block-button__link { @apply btn btn-primary no-underline; }
+	.prose-dns-v4 .alignwide { @apply lg:-mx-24; }
+	.prose-dns-v4 .alignfull { @apply relative left-1/2 w-screen max-w-none -translate-x-1/2; }
 	.prose-full > * + * { @apply mt-0; }
 	.not-prose a { @apply chip no-underline; }
 	.comment-list, .comments ol { @apply list-none p-0; }
@@ -285,7 +285,7 @@
 	.woocommerce-checkout #customer_details .col-2 { @apply mt-8; }
 	.woocommerce-checkout #order_review_heading { @apply hidden; }
 	.woocommerce-checkout #order_review { @apply rounded-card bg-surface p-6 lg:sticky lg:self-start; }
-	@media (min-width: 1024px) { .cart-collaterals .cart_totals, .woocommerce-checkout #order_review { top: calc(7rem + var(--lumina-adminbar)); } }
+	@media (min-width: 1024px) { .cart-collaterals .cart_totals, .woocommerce-checkout #order_review { top: calc(7rem + var(--dns-v4-adminbar)); } }
 	.woocommerce-checkout #order_review::before { content: "Your order"; @apply mb-5 block font-display text-2xl text-ink; }
 	.woocommerce-checkout .shop_table { @apply bg-white; }
 	.woocommerce-checkout-payment { @apply mt-6; }
@@ -311,17 +311,17 @@
 	.wc-legacy-form .button { @apply btn btn-accent w-full; }
 
 	/* Gravity Forms */
-	.lumina-gf .gform_wrapper.gravity-theme .gfield_label { @apply text-[13px] font-semibold text-ink/75; }
-	.lumina-gf .gform_wrapper.gravity-theme input[type=text], .lumina-gf .gform_wrapper.gravity-theme input[type=email], .lumina-gf .gform_wrapper.gravity-theme input[type=tel], .lumina-gf .gform_wrapper.gravity-theme input[type=number], .lumina-gf .gform_wrapper.gravity-theme select, .lumina-gf .gform_wrapper.gravity-theme textarea { @apply input; }
-	.lumina-gf .gform_wrapper .gform_button, .lumina-gf .gform_wrapper .gform_next_button, .lumina-gf .gform_wrapper .gform_previous_button { @apply btn btn-accent; }
-	.lumina-gf .gform_wrapper .gform_previous_button { @apply btn-outline; }
-	.lumina-gf .gf_progressbar_percentage { background: rgb(var(--c-primary)) !important; }
+	.dns-v4-gf .gform_wrapper.gravity-theme .gfield_label { @apply text-[13px] font-semibold text-ink/75; }
+	.dns-v4-gf .gform_wrapper.gravity-theme input[type=text], .dns-v4-gf .gform_wrapper.gravity-theme input[type=email], .dns-v4-gf .gform_wrapper.gravity-theme input[type=tel], .dns-v4-gf .gform_wrapper.gravity-theme input[type=number], .dns-v4-gf .gform_wrapper.gravity-theme select, .dns-v4-gf .gform_wrapper.gravity-theme textarea { @apply input; }
+	.dns-v4-gf .gform_wrapper .gform_button, .dns-v4-gf .gform_wrapper .gform_next_button, .dns-v4-gf .gform_wrapper .gform_previous_button { @apply btn btn-accent; }
+	.dns-v4-gf .gform_wrapper .gform_previous_button { @apply btn-outline; }
+	.dns-v4-gf .gf_progressbar_percentage { background: rgb(var(--c-primary)) !important; }
 }
 
 /* Keyframes use the standalone `translate` property so they compose with Tailwind's transform utilities (e.g. -translate-x-1/2). */
 /* -------------------------------------------------------------------------
  * Dark mode
- * Colors flip through CSS variables (lumina_mode_tokens()); these rules only
+ * Colors flip through CSS variables (dns_v4_mode_tokens()); these rules only
  * cover what variables can't express on their own.
  * ---------------------------------------------------------------------- */
 html.dark body { background-color: rgb(var(--c-page)); }
@@ -341,10 +341,10 @@ html.dark .product-card__media .save-btn { background-color: rgb(255 255 255 / .
 html.dark .product-card__media .save-btn.is-saved { color: rgb(var(--c-accent)); }
 
 /* Logo: use the dark-background logo if one is set, otherwise show it in white. */
-.lumina-logo__img--dark { display: none; }
-html.dark .lumina-logo__img--has-dark { display: none; }
-html.dark .lumina-logo__img--dark { display: block; }
-html.dark .lumina-logo__img--auto { filter: brightness(0) invert(1); }
+.dns-v4-logo__img--dark { display: none; }
+html.dark .dns-v4-logo__img--has-dark { display: none; }
+html.dark .dns-v4-logo__img--dark { display: block; }
+html.dark .dns-v4-logo__img--auto { filter: brightness(0) invert(1); }
 
 /* Shadows read as haze on dark; deepen them. */
 html.dark .shadow-soft { box-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 10px 30px -12px rgb(0 0 0 / .6); }
@@ -356,7 +356,7 @@ html.dark .wc-page table, html.dark .wc-page table td, html.dark .wc-page table 
 html.dark .wc-page #payment, html.dark .wc-page #payment div.payment_box { background: rgb(var(--c-card)) !important; color: rgb(var(--c-text)); }
 html.dark .wc-page #payment div.payment_box::before { border-bottom-color: rgb(var(--c-card)) !important; }
 html.dark .select2-dropdown, html.dark .select2-results__option { background: rgb(var(--c-card)); color: rgb(var(--c-text)); }
-html.dark .lumina-gf .gform_wrapper, html.dark .lumina-gf .gfield_label, html.dark .lumina-gf legend { color: rgb(var(--c-text)) !important; }
+html.dark .dns-v4-gf .gform_wrapper, html.dark .dns-v4-gf .gfield_label, html.dark .dns-v4-gf legend { color: rgb(var(--c-text)) !important; }
 
 /* Mode switch: smooth cross-fade only while toggling. */
 html.mode-switching *, html.mode-switching *::before, html.mode-switching *::after { transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease !important; }
@@ -364,6 +364,6 @@ html.mode-switching *, html.mode-switching *::before, html.mode-switching *::aft
 html.dark .mode-toggle .icon-sun { display: block; }
 html.dark .mode-toggle .icon-moon { display: none; }
 
-@keyframes lumina-drop { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
-@keyframes lumina-rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
-@keyframes lumina-fade { from { opacity: 0; translate: 12px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes dns-v4-drop { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
+@keyframes dns-v4-rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
+@keyframes dns-v4-fade { from { opacity: 0; translate: 12px 0; } to { opacity: 1; translate: 0 0; } }
