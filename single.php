@@ -40,7 +40,7 @@ while ( have_posts() ) :
 				<?php wp_link_pages(); ?>
 				<?php the_tags( '<div class="not-prose mt-10 flex flex-wrap gap-2">', '', '</div>' ); ?>
 			</div>
-			<aside class="lg:sticky lg:top-28 lg:self-start">
+			<aside class="lg:sticky lg:top-[calc(7rem+var(--lumina-adminbar))] lg:self-start">
 				<div class="rounded-card bg-ink p-7 text-white">
 					<p class="eyebrow text-accent"><?php esc_html_e( 'Talk to an expert', 'lumina' ); ?></p>
 					<p class="mt-3 font-display text-2xl leading-tight"><?php esc_html_e( 'Questions about your backyard, budget or model?', 'lumina' ); ?></p>

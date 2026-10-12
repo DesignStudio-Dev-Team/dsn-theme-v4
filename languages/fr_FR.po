@@ -596,7 +596,11 @@ msgstr "Réponses au quiz"
 msgid "Form"
 msgstr "Formulaire"
 
-#: inc/leads.php:29 template-parts/header/language-switcher.php:20
+#: template-parts/header/language-switcher.php:24
+msgid "Choose language"
+msgstr "Choisir la langue"
+
+#: inc/leads.php:29 template-parts/header/language-switcher.php:23
 msgid "Language"
 msgstr "Langue"
 

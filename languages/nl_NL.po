@@ -596,7 +596,11 @@ msgstr "Quizantwoorden"
 msgid "Form"
 msgstr "Formulier"
 
-#: inc/leads.php:29 template-parts/header/language-switcher.php:20
+#: template-parts/header/language-switcher.php:24
+msgid "Choose language"
+msgstr "Taal kiezen"
+
+#: inc/leads.php:29 template-parts/header/language-switcher.php:23
 msgid "Language"
 msgstr "Taal"
 

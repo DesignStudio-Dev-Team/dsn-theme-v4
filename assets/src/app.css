@@ -18,8 +18,13 @@
 		--radius: 14px;
 		--radius-btn: 10px;
 		--header-h: 116px;
+		--lumina-adminbar: 0px;
 	}
-	html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 110px; }
+	/* WP toolbar height for logged-in users: fixed 32px/46px, scrolls away (position:absolute) at <=600px. */
+	:root:has(body.admin-bar) { --lumina-adminbar: 32px; }
+	@media (max-width: 782px) { :root:has(body.admin-bar) { --lumina-adminbar: 46px; } }
+	@media (max-width: 600px) { :root:has(body.admin-bar) { --lumina-adminbar: 0px; } }
+	html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(110px + var(--lumina-adminbar)); }
 	body { @apply bg-white font-body text-[16px] leading-normal text-ink; text-rendering: optimizeLegibility; }
 	h1, h2, h3, h4 { @apply font-display font-medium; font-optical-sizing: auto; }
 	::selection { @apply bg-primary/20 text-ink; }
@@ -40,7 +45,8 @@
 	.container-x { @apply mx-auto w-full max-w-container px-4 sm:px-6 lg:px-8; }
 	.section { @apply py-16 sm:py-20 lg:py-28; }
 	.eyebrow { @apply text-xs font-bold uppercase tracking-[.2em]; }
-	.skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-btn focus:bg-ink focus:px-4 focus:py-2 focus:text-white; }
+	.skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:z-[100] focus:rounded-btn focus:bg-ink focus:px-4 focus:py-2 focus:text-white; }
+	.skip-link:focus { top: calc(1rem + var(--lumina-adminbar)); }
 	.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 	.no-scrollbar { scrollbar-width: none; }
 	.no-scrollbar::-webkit-scrollbar { display: none; }
@@ -84,27 +90,33 @@
 
 	/* Header */
 	.site-header { @apply relative z-40; }
-	.site-header.is-sticky { @apply sticky top-0; }
+	.site-header.is-sticky { position: sticky; top: var(--lumina-adminbar); }
 	.site-header .header-bar { @apply relative border-b border-transparent transition-[background-color,border-color,box-shadow] duration-300; }
 	.site-header.is-scrolled .header-bar { @apply border-ink/5 shadow-[0_8px_30px_-12px_rgb(var(--c-ink)/.18)]; }
 	/* The top bar scrolls away; the main bar stays pinned. */
 	@media (min-width: 1024px) {
-		.site-header.is-sticky:not(.site-header--overlay):has(.topbar) { top: -40px; }
-		.admin-bar .site-header.is-sticky:not(.site-header--overlay):has(.topbar) { top: -8px; }
+		.site-header.is-sticky:not(.site-header--overlay):has(.topbar) { top: calc(var(--lumina-adminbar) - 40px); }
 	}
 	.nav-link { @apply relative inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[15px] font-semibold text-ink/85 transition hover:text-primary aria-expanded:text-primary xl:px-4; }
 	.nav-link[aria-current="page"] { @apply text-primary; }
 	.nav-panel { @apply absolute z-50; }
 	.nav-dropdown { @apply left-1/2 top-full mt-2 w-64 -translate-x-1/2 rounded-card bg-white p-2 shadow-lift ring-1 ring-ink/5; }
-	.nav-mega { @apply inset-x-0 top-full max-h-[calc(100vh-var(--header-h))] overflow-y-auto border-t border-ink/5 bg-white shadow-[0_30px_60px_-20px_rgb(var(--c-ink)/.25)]; }
+	.nav-mega { @apply inset-x-0 top-full max-h-[calc(100vh-var(--header-h)-var(--lumina-adminbar))] overflow-y-auto border-t border-ink/5 bg-white shadow-[0_30px_60px_-20px_rgb(var(--c-ink)/.25)]; }
 	.nav-panel:not([hidden]) { animation: lumina-drop .22s cubic-bezier(.2,.8,.2,1); }
+
+	/* Header language menu (globe icon → flag + name list) */
+	.lang-menu__panel { @apply absolute right-1/2 top-full z-50 mt-3 min-w-[13rem] translate-x-1/2 rounded-card border border-ink/10 bg-white p-2 text-ink shadow-lift; }
+	.lang-menu__panel::before { content: ""; @apply absolute -top-[7px] left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-l border-t border-ink/10 bg-white; }
+	.lang-menu__panel:not([hidden]) { animation: lumina-drop .22s cubic-bezier(.2,.8,.2,1); }
+	.lang-menu__item { @apply flex items-center gap-3 rounded-btn px-3 py-2.5 text-[15px] font-medium transition hover:bg-ink/5; }
+	.lang-menu__item.is-active { @apply font-semibold; }
+	.lang-menu__flag { @apply h-4 w-6 shrink-0 object-cover shadow-[0_0_0_1px_rgb(0_0_0/.08)]; }
 	.link-underline { @apply bg-[linear-gradient(currentColor,currentColor)] bg-[length:0_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 group-hover/l:bg-[length:100%_1px]; }
 
 	/* Overlay (transparent) header */
 	/* top:auto keeps the overlay header at its static spot (below the promo bar); it pins once scrolled. */
 	.site-header--overlay, .site-header--overlay.is-sticky { position: absolute; left: 0; right: 0; top: auto; }
-	.site-header--overlay.is-sticky.is-scrolled { position: fixed; top: 0; animation: lumina-drop .3s ease; }
-	.admin-bar .site-header--overlay.is-sticky.is-scrolled { top: 32px; }
+	.site-header--overlay.is-sticky.is-scrolled { position: fixed; top: var(--lumina-adminbar); animation: lumina-drop .3s ease; }
 	@media (min-width: 1024px) { .site-header--overlay.is-sticky.is-scrolled .topbar { display: none; } }
 	.site-header--overlay .logo-light { @apply hidden; }
 	.site-header--overlay:not(.is-scrolled) .logo-default { @apply hidden; }
@@ -117,8 +129,6 @@
 	/* !important: WooCommerce's legacy page CSS resets img height on cart/checkout/account. */
 	.lumina-logo .lumina-logo__img { height: calc(var(--logo-h, 44px) * .78) !important; width: auto !important; max-width: 44vw !important; }
 	@media (min-width: 640px) { .lumina-logo .lumina-logo__img { height: var(--logo-h, 44px) !important; max-width: 260px !important; } }
-	.admin-bar .site-header.is-sticky { top: 32px; }
-	@media (max-width: 782px) { .admin-bar .site-header.is-sticky { top: 0; } }
 
 	/* Drawers / modals */
 	.drawer { @apply fixed inset-0 z-[70]; }
@@ -133,6 +143,8 @@
 	.search-overlay { @apply fixed inset-0 z-[80]; }
 	.search-overlay > div:last-child { animation: lumina-drop .25s cubic-bezier(.2,.8,.2,1); }
 	.lightbox { @apply fixed inset-0 z-[90] grid place-items-center bg-ink/95 p-4; }
+	/* Full-screen layers start below the WP toolbar so their close buttons stay reachable. */
+	.drawer, .modal, .search-overlay, .lightbox { top: var(--lumina-adminbar); }
 	.toast { @apply fixed bottom-24 left-1/2 z-[95] flex -translate-x-1/2 items-center gap-3 rounded-full bg-ink px-5 py-3 text-sm font-medium text-white shadow-2xl lg:bottom-8; animation: lumina-rise .3s ease; }
 
 	/* Mobile action bar + floating quote */
@@ -252,7 +264,7 @@
 	.shop_table .coupon label { @apply sr-only; }
 	.shop_table .coupon .input-text { @apply w-44; }
 	.shop_table .actions > .button { @apply sm:float-right; }
-	.cart-collaterals .cart_totals { @apply rounded-card bg-surface p-6 lg:sticky lg:top-28; }
+	.cart-collaterals .cart_totals { @apply rounded-card bg-surface p-6 lg:sticky; }
 	.cart-collaterals .cart_totals h2 { @apply mb-4 font-display text-2xl text-ink; }
 	.cart_totals .shop_table { @apply ring-0; }
 	.cart_totals .shop_table th, .cart_totals .shop_table td { @apply bg-transparent px-0 normal-case tracking-normal; }
@@ -272,7 +284,8 @@
 	.woocommerce-checkout #customer_details .col-1, .woocommerce-checkout #customer_details .col-2 { @apply w-full; }
 	.woocommerce-checkout #customer_details .col-2 { @apply mt-8; }
 	.woocommerce-checkout #order_review_heading { @apply hidden; }
-	.woocommerce-checkout #order_review { @apply rounded-card bg-surface p-6 lg:sticky lg:top-28 lg:self-start; }
+	.woocommerce-checkout #order_review { @apply rounded-card bg-surface p-6 lg:sticky lg:self-start; }
+	@media (min-width: 1024px) { .cart-collaterals .cart_totals, .woocommerce-checkout #order_review { top: calc(7rem + var(--lumina-adminbar)); } }
 	.woocommerce-checkout #order_review::before { content: "Your order"; @apply mb-5 block font-display text-2xl text-ink; }
 	.woocommerce-checkout .shop_table { @apply bg-white; }
 	.woocommerce-checkout-payment { @apply mt-6; }

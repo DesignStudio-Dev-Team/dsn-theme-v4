@@ -206,6 +206,33 @@
 	} );
 
 	/* ------------------------------------------------------------------
+	 * Header language menu
+	 * ---------------------------------------------------------------- */
+	const closeLang = ( except ) => {
+		$$( '[data-lang-menu]' ).forEach( ( m ) => {
+			if ( m === except ) {
+				return;
+			}
+			const btn = $( '[data-lang-toggle]', m );
+			btn.setAttribute( 'aria-expanded', 'false' );
+			document.getElementById( btn.getAttribute( 'aria-controls' ) ).hidden = true;
+		} );
+	};
+	on( document, 'click', ( e ) => {
+		const btn = e.target.closest( '[data-lang-toggle]' );
+		if ( ! btn ) {
+			if ( ! e.target.closest( '[data-lang-menu]' ) ) {
+				closeLang();
+			}
+			return;
+		}
+		const open = btn.getAttribute( 'aria-expanded' ) !== 'true';
+		closeLang( btn.closest( '[data-lang-menu]' ) );
+		btn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		document.getElementById( btn.getAttribute( 'aria-controls' ) ).hidden = ! open;
+	} );
+
+	/* ------------------------------------------------------------------
 	 * Drawers (menu, quote, cart, filters) with focus handling
 	 * ---------------------------------------------------------------- */
 	let lastFocus = null;
@@ -267,6 +294,7 @@
 	on( document, 'keydown', ( e ) => {
 		if ( e.key === 'Escape' ) {
 			closeNav();
+			closeLang();
 			$$( '.drawer.is-open' ).forEach( ( d ) => closeDrawer( d ) );
 			closeSearch();
 			closeModal();

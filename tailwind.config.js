@@ -5,7 +5,7 @@ const rgb = ( v ) => `rgb(var(${ v }) / <alpha-value>)`;
 
 module.exports = {
 	content: [ './*.php', './inc/**/*.php', './template-parts/**/*.php', './page-templates/**/*.php', './woocommerce/**/*.php', './assets/js/app.js' ],
-	safelist: [ 'is-scrolled', 'is-open', 'is-active', 'is-saved', 'lg:grid-cols-2', 'lg:grid-cols-3', 'lg:grid-cols-4' ],
+	safelist: [ 'admin-bar', 'is-scrolled', 'is-open', 'is-active', 'is-saved', 'lg:grid-cols-2', 'lg:grid-cols-3', 'lg:grid-cols-4' ],
 	theme: {
 		extend: {
 			colors: {

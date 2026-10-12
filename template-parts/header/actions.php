@@ -10,6 +10,7 @@ $lumina_cta = isset( $args['cta'] ) ? $args['cta'] : true;
 ?>
 <div class="flex items-center gap-1 sm:gap-2">
 	<?php get_template_part( 'template-parts/header/mode-toggle', null, array( 'class' => 'icon-btn hidden sm:grid' ) ); ?>
+	<?php get_template_part( 'template-parts/header/language-switcher', null, array( 'style' => 'dropdown', 'class' => 'hidden sm:block' ) ); ?>
 	<button type="button" class="icon-btn" data-search-open aria-label="<?php esc_attr_e( 'Search', 'lumina' ); ?>"><?php lumina_the_icon( 'search' ); ?></button>
 	<a href="<?php echo esc_url( home_url( '/wishlist/' ) ); ?>" class="icon-btn relative hidden sm:grid" aria-label="<?php esc_attr_e( 'Saved items', 'lumina' ); ?>">
 		<?php lumina_the_icon( 'heart' ); ?>
