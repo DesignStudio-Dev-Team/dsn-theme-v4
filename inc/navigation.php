@@ -177,45 +177,45 @@ function dns_v4_nav_auto() {
 		$hs   = dns_v4_cat( 'hot-spring-spas' );
 		if ( $hs ) {
 			$cols[] = array(
-				'title'    => sprintf( /* translators: %s: brand / category name */ __( '%s Collections', 'dns-v4' ), html_entity_decode( $hs->name ) ),
+				'title'    => sprintf( /* translators: %s: brand / category name */ __( '%s Collections', 'dns-theme-v4' ), html_entity_decode( $hs->name ) ),
 				'url'      => get_term_link( $hs ),
-				'children' => array_merge( dns_v4_cat_children_items( 'hot-spring-spas' ), array( array( 'title' => __( 'View all models', 'dns-v4' ), 'url' => get_term_link( $hs ), 'children' => array(), 'more' => true ) ) ),
+				'children' => array_merge( dns_v4_cat_children_items( 'hot-spring-spas' ), array( array( 'title' => __( 'View all models', 'dns-theme-v4' ), 'url' => get_term_link( $hs ), 'children' => array(), 'more' => true ) ) ),
 			);
 		}
 		$val = dns_v4_cat_children_items( 'hot-tub-value' );
 		$fm  = dns_v4_cat( 'floor-models' );
 		if ( $fm ) {
-			$val[] = array( 'title' => __( 'Floor & showroom models', 'dns-v4' ), 'url' => get_term_link( $fm ), 'children' => array() );
+			$val[] = array( 'title' => __( 'Floor & showroom models', 'dns-theme-v4' ), 'url' => get_term_link( $fm ), 'children' => array() );
 		}
 		if ( $val ) {
-			$cols[] = array( 'title' => __( 'Shop by price level', 'dns-v4' ), 'url' => '', 'children' => $val );
+			$cols[] = array( 'title' => __( 'Shop by price level', 'dns-theme-v4' ), 'url' => '', 'children' => $val );
 		}
 		$help   = array(
-			array( 'title' => __( 'Hot tub finder quiz', 'dns-v4' ), 'url' => $front . '#finder', 'children' => array() ),
-			array( 'title' => __( 'Book a private wet test', 'dns-v4' ), 'url' => '#quote', 'quote' => __( 'Wet test', 'dns-v4' ), 'children' => array() ),
-			array( 'title' => __( 'Financing options', 'dns-v4' ), 'url' => $front . '#financing', 'children' => array() ),
+			array( 'title' => __( 'Hot tub finder quiz', 'dns-theme-v4' ), 'url' => $front . '#finder', 'children' => array() ),
+			array( 'title' => __( 'Book a private wet test', 'dns-theme-v4' ), 'url' => '#quote', 'quote' => __( 'Wet test', 'dns-theme-v4' ), 'children' => array() ),
+			array( 'title' => __( 'Financing options', 'dns-theme-v4' ), 'url' => $front . '#financing', 'children' => array() ),
 		);
 		$hs101  = dns_v4_term( 'hot-tub-101', 'category' );
 		if ( $hs101 ) {
-			$help[] = array( 'title' => __( 'Hot Tub 101 guides', 'dns-v4' ), 'url' => get_category_link( $hs101 ), 'children' => array() );
+			$help[] = array( 'title' => __( 'Hot Tub 101 guides', 'dns-theme-v4' ), 'url' => get_category_link( $hs101 ), 'children' => array() );
 		}
-		$cols[] = array( 'title' => __( 'Buying help', 'dns-v4' ), 'url' => '', 'children' => $help );
+		$cols[] = array( 'title' => __( 'Buying help', 'dns-theme-v4' ), 'url' => '', 'children' => $help );
 
 		$tree[] = array(
-			'title'    => __( 'Hot Tubs', 'dns-v4' ),
+			'title'    => __( 'Hot Tubs', 'dns-theme-v4' ),
 			'url'      => get_term_link( $hs ? $hs : $tubs ),
 			'children' => $cols,
 			'feature'  => array(
 				'image' => dns_v4_opt( 'hero_image' ),
-				'title' => __( 'Feel it before you buy', 'dns-v4' ),
-				'text'  => __( 'Book a private 30-minute wet test at our showroom.', 'dns-v4' ),
-				'cta'   => __( 'Book a wet test', 'dns-v4' ),
+				'title' => __( 'Feel it before you buy', 'dns-theme-v4' ),
+				'text'  => __( 'Book a private 30-minute wet test at our showroom.', 'dns-theme-v4' ),
+				'cta'   => __( 'Book a wet test', 'dns-theme-v4' ),
 			),
 		);
 	}
 
 	// Saunas / cold plunge / swim spa interest pages.
-	foreach ( array( 'Swim Spa' => __( 'Swim Spas', 'dns-v4' ), 'Sauna' => __( 'Saunas', 'dns-v4' ), 'Plunge' => __( 'Cold Plunge', 'dns-v4' ) ) as $needle => $label ) {
+	foreach ( array( 'Swim Spa' => __( 'Swim Spas', 'dns-theme-v4' ), 'Sauna' => __( 'Saunas', 'dns-theme-v4' ), 'Plunge' => __( 'Cold Plunge', 'dns-theme-v4' ) ) as $needle => $label ) {
 		$page = dns_v4_find_page( $needle );
 		if ( $page ) {
 			$tree[] = array( 'title' => $label, 'url' => get_permalink( $page ), 'children' => array() );
@@ -242,14 +242,14 @@ function dns_v4_nav_auto() {
 	if ( $store ) {
 		$estore = dns_v4_page( 'e-store' );
 		$tree[] = array(
-			'title'    => __( 'Water Care & Shop', 'dns-v4' ),
+			'title'    => __( 'Water Care & Shop', 'dns-theme-v4' ),
 			'url'      => $estore ? get_permalink( $estore ) : get_permalink( wc_get_page_id( 'shop' ) ),
 			'children' => $store,
 			'feature'  => array(
 				'image' => 0,
-				'title' => __( 'Free in-store water testing', 'dns-v4' ),
-				'text'  => __( 'Bring a sample — we’ll tell you exactly what your spa needs.', 'dns-v4' ),
-				'cta'   => __( 'Shop water care', 'dns-v4' ),
+				'title' => __( 'Free in-store water testing', 'dns-theme-v4' ),
+				'text'  => __( 'Bring a sample — we’ll tell you exactly what your spa needs.', 'dns-theme-v4' ),
+				'cta'   => __( 'Shop water care', 'dns-theme-v4' ),
 				'url'   => $estore ? get_permalink( $estore ) : get_permalink( wc_get_page_id( 'shop' ) ),
 			),
 		);
@@ -258,12 +258,12 @@ function dns_v4_nav_auto() {
 	// Journal.
 	$blog = (int) get_option( 'page_for_posts' );
 	if ( $blog ) {
-		$tree[] = array( 'title' => __( 'Journal', 'dns-v4' ), 'url' => get_permalink( $blog ), 'children' => array() );
+		$tree[] = array( 'title' => __( 'Journal', 'dns-theme-v4' ), 'url' => get_permalink( $blog ), 'children' => array() );
 	}
 
 	// Visit / contact.
 	$contact = dns_v4_page( 'contact' );
-	$tree[]  = array( 'title' => __( 'Visit Us', 'dns-v4' ), 'url' => $contact ? get_permalink( $contact ) : $front . '#showrooms', 'children' => array() );
+	$tree[]  = array( 'title' => __( 'Visit Us', 'dns-theme-v4' ), 'url' => $contact ? get_permalink( $contact ) : $front . '#showrooms', 'children' => array() );
 
 	return $tree;
 }
@@ -330,7 +330,7 @@ function dns_v4_nav_desktop( $items, $tone = 'dark' ) {
 				echo '<li><a ' . dns_v4_nav_href( $child ) . ' class="block rounded-btn px-4 py-2.5 text-[15px] text-ink/80 hover:bg-surface hover:text-primary">' . esc_html( $child['title'] ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			if ( ! empty( $item['url'] ) && '#' !== $item['url'] ) {
-				echo '<li class="mt-1 border-t border-ink/10 pt-1"><a href="' . esc_url( $item['url'] ) . '" class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-primary">' . esc_html__( 'View all', 'dns-v4' ) . dns_v4_icon( 'arrow', 'h-4 w-4' ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '<li class="mt-1 border-t border-ink/10 pt-1"><a href="' . esc_url( $item['url'] ) . '" class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-primary">' . esc_html__( 'View all', 'dns-theme-v4' ) . dns_v4_icon( 'arrow', 'h-4 w-4' ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			echo '</ul></div>';
 		}
@@ -415,7 +415,7 @@ function dns_v4_nav_mobile( $items ) {
 				}
 			}
 			if ( ! empty( $item['url'] ) && '#' !== $item['url'] ) {
-				echo '<a href="' . esc_url( $item['url'] ) . '" class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">' . esc_html( sprintf( /* translators: %s: menu section, e.g. "Hot Tubs" */ __( 'View all %s', 'dns-v4' ), $item['title'] ) ) . dns_v4_icon( 'arrow', 'h-4 w-4' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '<a href="' . esc_url( $item['url'] ) . '" class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary">' . esc_html( sprintf( /* translators: %s: menu section, e.g. "Hot Tubs" */ __( 'View all %s', 'dns-theme-v4' ), $item['title'] ) ) . dns_v4_icon( 'arrow', 'h-4 w-4' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			echo '</div>';
 		}

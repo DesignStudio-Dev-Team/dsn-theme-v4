@@ -21,7 +21,7 @@ while ( have_posts() ) :
 						<a class="text-primary hover:text-accent" href="<?php echo esc_url( get_category_link( $dns_v4_cat[0] ) ); ?>"><?php echo esc_html( $dns_v4_cat[0]->name ); ?></a><span aria-hidden="true">·</span>
 					<?php endif; ?>
 					<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time><span aria-hidden="true">·</span>
-					<span><?php echo esc_html( sprintf( /* translators: %d minutes */ __( '%d min read', 'dns-v4' ), $dns_v4_mins ) ); ?></span>
+					<span><?php echo esc_html( sprintf( /* translators: %d minutes */ __( '%d min read', 'dns-theme-v4' ), $dns_v4_mins ) ); ?></span>
 				</p>
 				<h1 class="mt-4 font-display text-4xl leading-[1.08] tracking-tight text-ink text-balance sm:text-5xl lg:text-[3.6rem]"><?php the_title(); ?></h1>
 			</div>
@@ -42,16 +42,16 @@ while ( have_posts() ) :
 			</div>
 			<aside class="lg:sticky lg:top-[calc(7rem+var(--dns-v4-adminbar))] lg:self-start">
 				<div class="rounded-card bg-ink p-7 text-white">
-					<p class="eyebrow text-accent"><?php esc_html_e( 'Talk to an expert', 'dns-v4' ); ?></p>
-					<p class="mt-3 font-display text-2xl leading-tight"><?php esc_html_e( 'Questions about your backyard, budget or model?', 'dns-v4' ); ?></p>
-					<p class="mt-3 text-sm text-white/70"><?php esc_html_e( 'Get honest answers and today’s pricing — usually within the hour.', 'dns-v4' ); ?></p>
+					<p class="eyebrow text-accent"><?php esc_html_e( 'Talk to an expert', 'dns-theme-v4' ); ?></p>
+					<p class="mt-3 font-display text-2xl leading-tight"><?php esc_html_e( 'Questions about your backyard, budget or model?', 'dns-theme-v4' ); ?></p>
+					<p class="mt-3 text-sm text-white/70"><?php esc_html_e( 'Get honest answers and today’s pricing — usually within the hour.', 'dns-theme-v4' ); ?></p>
 					<?php echo dns_v4_quote_button( dns_v4_opt( 'quote_label' ), 'btn btn-accent mt-6 w-full', array( 'source' => 'article-sidebar' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php if ( dns_v4_opt( 'phone' ) ) : ?>
 						<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="btn btn-ghost-light mt-2 w-full" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4' ); ?><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a>
 					<?php endif; ?>
 				</div>
 				<a href="<?php echo esc_url( home_url( '/#finder' ) ); ?>" class="mt-4 flex items-center justify-between gap-3 rounded-card border border-ink/10 p-5 transition hover:border-primary/40 hover:shadow-soft">
-					<span><span class="block font-semibold text-ink"><?php esc_html_e( 'Hot tub finder', 'dns-v4' ); ?></span><span class="text-sm text-ink/55"><?php esc_html_e( 'Your perfect match in 60 seconds', 'dns-v4' ); ?></span></span>
+					<span><span class="block font-semibold text-ink"><?php esc_html_e( 'Hot tub finder', 'dns-theme-v4' ); ?></span><span class="text-sm text-ink/55"><?php esc_html_e( 'Your perfect match in 60 seconds', 'dns-theme-v4' ); ?></span></span>
 					<?php dns_v4_the_icon( 'arrow', 'h-5 w-5 text-primary' ); ?>
 				</a>
 				<?php if ( is_active_sidebar( 'sidebar-blog' ) ) : ?>
@@ -67,7 +67,7 @@ while ( have_posts() ) :
 		?>
 		<section class="section bg-surface">
 			<div class="container-x">
-				<h2 class="font-display text-3xl text-ink sm:text-4xl"><?php esc_html_e( 'Keep reading', 'dns-v4' ); ?></h2>
+				<h2 class="font-display text-3xl text-ink sm:text-4xl"><?php esc_html_e( 'Keep reading', 'dns-theme-v4' ); ?></h2>
 				<div class="mt-10 grid gap-6 md:grid-cols-3">
 					<?php
 					global $post;

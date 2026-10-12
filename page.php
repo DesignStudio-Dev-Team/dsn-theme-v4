@@ -18,20 +18,20 @@ while ( have_posts() ) :
 			<div class="container-x py-10 sm:py-14">
 				<?php if ( is_checkout() ) : ?>
 					<ol class="mb-6 flex items-center gap-3 text-sm font-semibold text-ink/45">
-						<li><a class="hover:text-primary" href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php esc_html_e( 'Cart', 'dns-v4' ); ?></a></li>
+						<li><a class="hover:text-primary" href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php esc_html_e( 'Cart', 'dns-theme-v4' ); ?></a></li>
 						<li aria-hidden="true">→</li>
-						<li class="text-ink"><?php esc_html_e( 'Details & payment', 'dns-v4' ); ?></li>
+						<li class="text-ink"><?php esc_html_e( 'Details & payment', 'dns-theme-v4' ); ?></li>
 						<li aria-hidden="true">→</li>
-						<li><?php esc_html_e( 'Confirmation', 'dns-v4' ); ?></li>
+						<li><?php esc_html_e( 'Confirmation', 'dns-theme-v4' ); ?></li>
 					</ol>
 				<?php endif; ?>
 				<h1 class="font-display text-4xl tracking-tight text-ink sm:text-5xl"><?php the_title(); ?></h1>
 				<?php if ( is_cart() || is_checkout() ) : ?>
 					<p class="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink/60">
-						<span class="inline-flex items-center gap-2"><?php dns_v4_the_icon( 'shield', 'h-4 w-4 text-primary' ); ?><?php esc_html_e( 'Secure, encrypted checkout', 'dns-v4' ); ?></span>
-						<span class="inline-flex items-center gap-2"><?php dns_v4_the_icon( 'truck', 'h-4 w-4 text-primary' ); ?><?php esc_html_e( 'Fast local delivery or in-store pickup', 'dns-v4' ); ?></span>
+						<span class="inline-flex items-center gap-2"><?php dns_v4_the_icon( 'shield', 'h-4 w-4 text-primary' ); ?><?php esc_html_e( 'Secure, encrypted checkout', 'dns-theme-v4' ); ?></span>
+						<span class="inline-flex items-center gap-2"><?php dns_v4_the_icon( 'truck', 'h-4 w-4 text-primary' ); ?><?php esc_html_e( 'Fast local delivery or in-store pickup', 'dns-theme-v4' ); ?></span>
 						<?php if ( dns_v4_opt( 'phone' ) ) : ?>
-							<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="inline-flex items-center gap-2 hover:text-primary"><?php dns_v4_the_icon( 'phone', 'h-4 w-4 text-primary' ); ?><?php echo esc_html( sprintf( /* translators: %s phone */ __( 'Questions? %s', 'dns-v4' ), dns_v4_opt( 'phone' ) ) ); ?></a>
+							<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="inline-flex items-center gap-2 hover:text-primary"><?php dns_v4_the_icon( 'phone', 'h-4 w-4 text-primary' ); ?><?php echo esc_html( sprintf( /* translators: %s phone */ __( 'Questions? %s', 'dns-theme-v4' ), dns_v4_opt( 'phone' ) ) ); ?></a>
 						<?php endif; ?>
 					</p>
 				<?php endif; ?>

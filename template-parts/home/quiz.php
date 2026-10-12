@@ -11,41 +11,41 @@ defined( 'ABSPATH' ) || exit;
 $dns_v4_steps = array(
 	array(
 		'key'      => 'use',
-		'question' => __( 'How will you use it most?', 'dns-v4' ),
+		'question' => __( 'How will you use it most?', 'dns-theme-v4' ),
 		'options'  => array(
-			array( 'label' => __( 'Unwind & sleep better', 'dns-v4' ), 'icon' => 'leaf', 'collection' => 'highlife-collection' ),
-			array( 'label' => __( 'Soothe sore muscles', 'dns-v4' ), 'icon' => 'flame', 'collection' => 'highlife-collection' ),
-			array( 'label' => __( 'Family time & entertaining', 'dns-v4' ), 'icon' => 'users', 'collection' => 'limelight-collection' ),
-			array( 'label' => __( 'Simple plug-and-play soak', 'dns-v4' ), 'icon' => 'sparkle', 'collection' => 'freeflow-collection' ),
+			array( 'label' => __( 'Unwind & sleep better', 'dns-theme-v4' ), 'icon' => 'leaf', 'collection' => 'highlife-collection' ),
+			array( 'label' => __( 'Soothe sore muscles', 'dns-theme-v4' ), 'icon' => 'flame', 'collection' => 'highlife-collection' ),
+			array( 'label' => __( 'Family time & entertaining', 'dns-theme-v4' ), 'icon' => 'users', 'collection' => 'limelight-collection' ),
+			array( 'label' => __( 'Simple plug-and-play soak', 'dns-theme-v4' ), 'icon' => 'sparkle', 'collection' => 'freeflow-collection' ),
 		),
 	),
 	array(
 		'key'      => 'seats',
-		'question' => __( 'How many people will usually soak?', 'dns-v4' ),
+		'question' => __( 'How many people will usually soak?', 'dns-theme-v4' ),
 		'options'  => array(
-			array( 'label' => __( '2–3 people', 'dns-v4' ), 'icon' => 'user' ),
-			array( 'label' => __( '4–5 people', 'dns-v4' ), 'icon' => 'users' ),
-			array( 'label' => __( '6–7+ people', 'dns-v4' ), 'icon' => 'users' ),
+			array( 'label' => __( '2–3 people', 'dns-theme-v4' ), 'icon' => 'user' ),
+			array( 'label' => __( '4–5 people', 'dns-theme-v4' ), 'icon' => 'users' ),
+			array( 'label' => __( '6–7+ people', 'dns-theme-v4' ), 'icon' => 'users' ),
 		),
 	),
 	array(
 		'key'      => 'level',
-		'question' => __( 'What matters most to you?', 'dns-v4' ),
+		'question' => __( 'What matters most to you?', 'dns-theme-v4' ),
 		'options'  => array(
-			array( 'label' => __( 'Best value — essential comfort', 'dns-v4' ), 'icon' => 'dollar', 'tier' => 'value' ),
-			array( 'label' => __( 'Great features for the price', 'dns-v4' ), 'icon' => 'check', 'tier' => 'advanced' ),
-			array( 'label' => __( 'Premium jets & efficiency', 'dns-v4' ), 'icon' => 'star', 'tier' => 'premium' ),
-			array( 'label' => __( 'Only the very best', 'dns-v4' ), 'icon' => 'sparkle', 'tier' => 'luxury' ),
+			array( 'label' => __( 'Best value — essential comfort', 'dns-theme-v4' ), 'icon' => 'dollar', 'tier' => 'value' ),
+			array( 'label' => __( 'Great features for the price', 'dns-theme-v4' ), 'icon' => 'check', 'tier' => 'advanced' ),
+			array( 'label' => __( 'Premium jets & efficiency', 'dns-theme-v4' ), 'icon' => 'star', 'tier' => 'premium' ),
+			array( 'label' => __( 'Only the very best', 'dns-theme-v4' ), 'icon' => 'sparkle', 'tier' => 'luxury' ),
 		),
 	),
 	array(
 		'key'      => 'timeline',
-		'question' => __( 'When would you like to be soaking?', 'dns-v4' ),
+		'question' => __( 'When would you like to be soaking?', 'dns-theme-v4' ),
 		'options'  => array(
-			array( 'label' => __( 'As soon as possible', 'dns-v4' ), 'icon' => 'flame' ),
-			array( 'label' => __( 'In the next 1–3 months', 'dns-v4' ), 'icon' => 'calendar' ),
-			array( 'label' => __( 'Later this year', 'dns-v4' ), 'icon' => 'calendar' ),
-			array( 'label' => __( 'Just researching', 'dns-v4' ), 'icon' => 'search' ),
+			array( 'label' => __( 'As soon as possible', 'dns-theme-v4' ), 'icon' => 'flame' ),
+			array( 'label' => __( 'In the next 1–3 months', 'dns-theme-v4' ), 'icon' => 'calendar' ),
+			array( 'label' => __( 'Later this year', 'dns-theme-v4' ), 'icon' => 'calendar' ),
+			array( 'label' => __( 'Just researching', 'dns-theme-v4' ), 'icon' => 'search' ),
 		),
 	),
 );
@@ -55,9 +55,9 @@ $dns_v4_total = count( $dns_v4_steps ) + 1;
 	<div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,rgb(var(--c-primary)/.55),transparent_55%),radial-gradient(ellipse_at_top_right,rgb(var(--c-accent)/.18),transparent_50%)]"></div>
 	<div class="container-x grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
 		<div class="lg:pt-6">
-			<?php dns_v4_section_heading( __( 'Hot tub finder', 'dns-v4' ), dns_v4_opt( 'quiz_title' ), dns_v4_opt( 'quiz_text' ), 'left', true ); ?>
+			<?php dns_v4_section_heading( __( 'Hot tub finder', 'dns-theme-v4' ), dns_v4_opt( 'quiz_title' ), dns_v4_opt( 'quiz_text' ), 'left', true ); ?>
 			<ul class="reveal mt-8 space-y-3 text-white/75">
-				<?php foreach ( array( __( 'Personal model matches', 'dns-v4' ), __( 'Today’s pricing & promotions', 'dns-v4' ), __( 'No obligation — ever', 'dns-v4' ) ) as $dns_v4_b ) : ?>
+				<?php foreach ( array( __( 'Personal model matches', 'dns-theme-v4' ), __( 'Today’s pricing & promotions', 'dns-theme-v4' ), __( 'No obligation — ever', 'dns-theme-v4' ) ) as $dns_v4_b ) : ?>
 					<li class="flex items-center gap-3"><?php dns_v4_the_icon( 'check', 'h-5 w-5 text-accent', 2.5 ); ?><?php echo esc_html( $dns_v4_b ); ?></li>
 				<?php endforeach; ?>
 			</ul>
@@ -65,8 +65,8 @@ $dns_v4_total = count( $dns_v4_steps ) + 1;
 
 		<div class="reveal quiz rounded-card bg-white p-6 text-ink shadow-2xl sm:p-9" data-quiz style="--d:120ms">
 			<div class="flex items-center justify-between text-sm text-ink/55">
-				<span data-quiz-counter><?php echo esc_html( sprintf( /* translators: 1: step, 2: total */ __( 'Step %1$d of %2$d', 'dns-v4' ), 1, $dns_v4_total ) ); ?></span>
-				<button type="button" class="font-semibold text-primary disabled:invisible" data-quiz-back disabled>← <?php esc_html_e( 'Back', 'dns-v4' ); ?></button>
+				<span data-quiz-counter><?php echo esc_html( sprintf( /* translators: 1: step, 2: total */ __( 'Step %1$d of %2$d', 'dns-theme-v4' ), 1, $dns_v4_total ) ); ?></span>
+				<button type="button" class="font-semibold text-primary disabled:invisible" data-quiz-back disabled>← <?php esc_html_e( 'Back', 'dns-theme-v4' ); ?></button>
 			</div>
 			<div class="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/10"><div class="h-full rounded-full bg-accent transition-all duration-500" style="width:<?php echo esc_attr( 100 / $dns_v4_total ); ?>%" data-quiz-bar></div></div>
 
@@ -85,21 +85,21 @@ $dns_v4_total = count( $dns_v4_steps ) + 1;
 			<?php endforeach; ?>
 
 			<div class="quiz-step mt-8" data-quiz-step="<?php echo esc_attr( count( $dns_v4_steps ) ); ?>" hidden>
-				<p class="font-display text-2xl leading-tight sm:text-3xl"><?php esc_html_e( 'Your matches are ready!', 'dns-v4' ); ?></p>
-				<p class="mt-2 text-ink/60"><?php esc_html_e( 'Where should we send your personalized picks and pricing?', 'dns-v4' ); ?></p>
+				<p class="font-display text-2xl leading-tight sm:text-3xl"><?php esc_html_e( 'Your matches are ready!', 'dns-theme-v4' ); ?></p>
+				<p class="mt-2 text-ink/60"><?php esc_html_e( 'Where should we send your personalized picks and pricing?', 'dns-theme-v4' ); ?></p>
 				<div class="mt-6" data-quiz-form>
-					<?php dns_v4_lead_form( array( 'source' => 'quiz', 'compact' => true, 'button' => __( 'Show my matches', 'dns-v4' ), 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); ?>
+					<?php dns_v4_lead_form( array( 'source' => 'quiz', 'compact' => true, 'button' => __( 'Show my matches', 'dns-theme-v4' ), 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); ?>
 				</div>
-				<button type="button" class="mt-4 text-sm text-ink/45 underline-offset-4 hover:underline" data-quiz-skip><?php esc_html_e( 'Just show me the results', 'dns-v4' ); ?></button>
+				<button type="button" class="mt-4 text-sm text-ink/45 underline-offset-4 hover:underline" data-quiz-skip><?php esc_html_e( 'Just show me the results', 'dns-theme-v4' ); ?></button>
 			</div>
 
 			<div class="mt-8" data-quiz-results hidden>
-				<p class="eyebrow text-primary"><?php esc_html_e( 'Recommended for you', 'dns-v4' ); ?></p>
-				<p class="mt-2 font-display text-2xl sm:text-3xl"><?php esc_html_e( 'Models that fit your life', 'dns-v4' ); ?></p>
+				<p class="eyebrow text-primary"><?php esc_html_e( 'Recommended for you', 'dns-theme-v4' ); ?></p>
+				<p class="mt-2 font-display text-2xl sm:text-3xl"><?php esc_html_e( 'Models that fit your life', 'dns-theme-v4' ); ?></p>
 				<div class="mt-6 grid gap-4 sm:grid-cols-3" data-quiz-list></div>
 				<div class="mt-6 flex flex-col gap-3 sm:flex-row">
-					<?php echo dns_v4_quote_button( __( 'Book a wet test', 'dns-v4' ), 'btn btn-accent flex-1', array( 'source' => 'quiz-results', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<button type="button" class="btn btn-outline" data-quiz-restart><?php esc_html_e( 'Start over', 'dns-v4' ); ?></button>
+					<?php echo dns_v4_quote_button( __( 'Book a wet test', 'dns-theme-v4' ), 'btn btn-accent flex-1', array( 'source' => 'quiz-results', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<button type="button" class="btn btn-outline" data-quiz-restart><?php esc_html_e( 'Start over', 'dns-theme-v4' ); ?></button>
 				</div>
 			</div>
 		</div>

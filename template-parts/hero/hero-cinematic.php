@@ -32,7 +32,7 @@ foreach ( array( 'highlife-collection', 'limelight-collection', 'hot-spot-collec
 				<?php foreach ( $dns_v4_links as $dns_v4_i => $dns_v4_t ) : ?>
 					<a href="<?php echo esc_url( get_term_link( $dns_v4_t ) ); ?>" class="group flex items-center justify-between gap-3 border-white/10 px-2 py-5 text-white sm:px-5 <?php echo $dns_v4_i % 2 ? 'border-l' : ''; ?> <?php echo $dns_v4_i > 1 ? 'border-t lg:border-t-0' : ''; ?> <?php echo 2 === $dns_v4_i ? 'lg:border-l' : ''; ?>">
 						<span>
-							<span class="block text-[11px] uppercase tracking-[.2em] text-white/55"><?php echo esc_html( sprintf( /* translators: %d count */ _n( '%d model', '%d models', $dns_v4_t->count, 'dns-v4' ), $dns_v4_t->count ) ); ?></span>
+							<span class="block text-[11px] uppercase tracking-[.2em] text-white/55"><?php echo esc_html( sprintf( /* translators: %d count */ _n( '%d model', '%d models', $dns_v4_t->count, 'dns-theme-v4' ), $dns_v4_t->count ) ); ?></span>
 							<span class="mt-1 block font-display text-lg sm:text-xl"><?php echo esc_html( html_entity_decode( $dns_v4_t->name ) ); ?></span>
 						</span>
 						<span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/25 transition group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent"><?php dns_v4_the_icon( 'arrow', 'h-4 w-4' ); ?></span>

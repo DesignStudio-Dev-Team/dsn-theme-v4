@@ -28,7 +28,7 @@ $dns_v4_img = (int) dns_v4_opt( 'offer_image' );
 				<p class="mt-4 max-w-lg text-lg text-white/80"><?php echo esc_html( dns_v4_opt( 'offer_text' ) ); ?></p>
 				<?php if ( $dns_v4_end ) : ?>
 					<div class="mt-8 flex gap-3" data-countdown="<?php echo esc_attr( $dns_v4_end ); ?>T23:59:59">
-						<?php foreach ( array( 'd' => __( 'Days', 'dns-v4' ), 'h' => __( 'Hrs', 'dns-v4' ), 'm' => __( 'Min', 'dns-v4' ), 's' => __( 'Sec', 'dns-v4' ) ) as $dns_v4_k => $dns_v4_l ) : ?>
+						<?php foreach ( array( 'd' => __( 'Days', 'dns-theme-v4' ), 'h' => __( 'Hrs', 'dns-theme-v4' ), 'm' => __( 'Min', 'dns-theme-v4' ), 's' => __( 'Sec', 'dns-theme-v4' ) ) as $dns_v4_k => $dns_v4_l ) : ?>
 							<div class="min-w-[68px] rounded-btn bg-ink/25 px-3 py-2.5 text-center backdrop-blur">
 								<span class="block font-display text-3xl tabular-nums" data-cd="<?php echo esc_attr( $dns_v4_k ); ?>">00</span>
 								<span class="text-[10px] uppercase tracking-[.2em] text-white/70"><?php echo esc_html( $dns_v4_l ); ?></span>
@@ -37,10 +37,10 @@ $dns_v4_img = (int) dns_v4_opt( 'offer_image' );
 					</div>
 				<?php endif; ?>
 				<div class="mt-8 flex flex-col gap-3 sm:flex-row">
-					<?php echo dns_v4_quote_button( __( 'Claim event pricing', 'dns-v4' ), 'btn btn-accent btn-lg', array( 'source' => 'offer', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo dns_v4_quote_button( __( 'Claim event pricing', 'dns-theme-v4' ), 'btn btn-accent btn-lg', array( 'source' => 'offer', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php $dns_v4_fm = dns_v4_cat( 'floor-models' ); ?>
 					<?php if ( $dns_v4_fm ) : ?>
-						<a href="<?php echo esc_url( get_term_link( $dns_v4_fm ) ); ?>" class="btn btn-ghost-light btn-lg"><?php esc_html_e( 'See floor models', 'dns-v4' ); ?></a>
+						<a href="<?php echo esc_url( get_term_link( $dns_v4_fm ) ); ?>" class="btn btn-ghost-light btn-lg"><?php esc_html_e( 'See floor models', 'dns-theme-v4' ); ?></a>
 					<?php endif; ?>
 				</div>
 			</div>

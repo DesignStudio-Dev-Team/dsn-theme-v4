@@ -16,121 +16,121 @@ function dns_v4_options_schema() {
 	$c = dns_v4_choices();
 	return array(
 		'layouts' => array(
-			'label'  => __( 'Layouts', 'dns-v4' ),
+			'label'  => __( 'Layouts', 'dns-theme-v4' ),
 			'fields' => array(
-				'header_layout'  => array( 'type' => 'cards', 'label' => __( 'Header', 'dns-v4' ), 'options' => $c['header_layout'] ),
-				'hero_layout'    => array( 'type' => 'cards', 'label' => __( 'Homepage hero', 'dns-v4' ), 'options' => $c['hero_layout'] ),
-				'card_style'     => array( 'type' => 'cards', 'label' => __( 'Product cards', 'dns-v4' ), 'options' => $c['card_style'] ),
-				'shop_layout'    => array( 'type' => 'cards', 'label' => __( 'Shop & category pages', 'dns-v4' ), 'options' => $c['shop_layout'] ),
-				'product_layout' => array( 'type' => 'cards', 'label' => __( 'Product page', 'dns-v4' ), 'options' => $c['product_layout'] ),
-				'footer_layout'  => array( 'type' => 'cards', 'label' => __( 'Footer', 'dns-v4' ), 'options' => $c['footer_layout'] ),
-				'blog_layout'    => array( 'type' => 'cards', 'label' => __( 'Blog', 'dns-v4' ), 'options' => $c['blog_layout'] ),
-				'nav_source'     => array( 'type' => 'select', 'label' => __( 'Main navigation', 'dns-v4' ), 'options' => $c['nav_source'] ),
-				'header_sticky'  => array( 'type' => 'checkbox', 'label' => __( 'Sticky header', 'dns-v4' ) ),
-				'topbar'         => array( 'type' => 'checkbox', 'label' => __( 'Top bar with phone & address', 'dns-v4' ) ),
-				'announcements'  => array( 'type' => 'checkbox', 'label' => __( 'Show promotion bars (uses your existing notification bars)', 'dns-v4' ) ),
+				'header_layout'  => array( 'type' => 'cards', 'label' => __( 'Header', 'dns-theme-v4' ), 'options' => $c['header_layout'] ),
+				'hero_layout'    => array( 'type' => 'cards', 'label' => __( 'Homepage hero', 'dns-theme-v4' ), 'options' => $c['hero_layout'] ),
+				'card_style'     => array( 'type' => 'cards', 'label' => __( 'Product cards', 'dns-theme-v4' ), 'options' => $c['card_style'] ),
+				'shop_layout'    => array( 'type' => 'cards', 'label' => __( 'Shop & category pages', 'dns-theme-v4' ), 'options' => $c['shop_layout'] ),
+				'product_layout' => array( 'type' => 'cards', 'label' => __( 'Product page', 'dns-theme-v4' ), 'options' => $c['product_layout'] ),
+				'footer_layout'  => array( 'type' => 'cards', 'label' => __( 'Footer', 'dns-theme-v4' ), 'options' => $c['footer_layout'] ),
+				'blog_layout'    => array( 'type' => 'cards', 'label' => __( 'Blog', 'dns-theme-v4' ), 'options' => $c['blog_layout'] ),
+				'nav_source'     => array( 'type' => 'select', 'label' => __( 'Main navigation', 'dns-theme-v4' ), 'options' => $c['nav_source'] ),
+				'header_sticky'  => array( 'type' => 'checkbox', 'label' => __( 'Sticky header', 'dns-theme-v4' ) ),
+				'topbar'         => array( 'type' => 'checkbox', 'label' => __( 'Top bar with phone & address', 'dns-theme-v4' ) ),
+				'announcements'  => array( 'type' => 'checkbox', 'label' => __( 'Show promotion bars (uses your existing notification bars)', 'dns-theme-v4' ) ),
 			),
 		),
 		'design'  => array(
-			'label'  => __( 'Design', 'dns-v4' ),
+			'label'  => __( 'Design', 'dns-theme-v4' ),
 			'fields' => array(
-				'color_mode'    => array( 'type' => 'cards', 'label' => __( 'Color mode', 'dns-v4' ), 'options' => $c['color_mode'] ),
-				'mode_toggle'   => array( 'type' => 'checkbox', 'label' => __( 'Let visitors switch light / dark (sun & moon button, remembered per visitor)', 'dns-v4' ) ),
-				'palette'       => array( 'type' => 'palette', 'label' => __( 'Color palette (each has a matching dark version)', 'dns-v4' ), 'options' => $c['palette'] ),
-				'color_primary' => array( 'type' => 'color', 'label' => __( 'Custom: primary', 'dns-v4' ) ),
-				'color_accent'  => array( 'type' => 'color', 'label' => __( 'Custom: accent (buttons)', 'dns-v4' ) ),
-				'color_ink'     => array( 'type' => 'color', 'label' => __( 'Custom: ink (text & dark sections)', 'dns-v4' ) ),
-				'color_surface' => array( 'type' => 'color', 'label' => __( 'Custom: surface (tinted sections)', 'dns-v4' ) ),
-				'font_pair'     => array( 'type' => 'select', 'label' => __( 'Typography', 'dns-v4' ), 'options' => $c['font_pair'] ),
-				'radius'        => array( 'type' => 'select', 'label' => __( 'Corner style', 'dns-v4' ), 'options' => $c['radius'] ),
-				'logo_id'       => array( 'type' => 'media', 'label' => __( 'Logo', 'dns-v4' ) ),
-				'logo_light_id' => array( 'type' => 'media', 'label' => __( 'Logo for dark backgrounds (optional — otherwise the logo is shown in white)', 'dns-v4' ) ),
-				'logo_height'   => array( 'type' => 'number', 'label' => __( 'Logo height (px)', 'dns-v4' ) ),
+				'color_mode'    => array( 'type' => 'cards', 'label' => __( 'Color mode', 'dns-theme-v4' ), 'options' => $c['color_mode'] ),
+				'mode_toggle'   => array( 'type' => 'checkbox', 'label' => __( 'Let visitors switch light / dark (sun & moon button, remembered per visitor)', 'dns-theme-v4' ) ),
+				'palette'       => array( 'type' => 'palette', 'label' => __( 'Color palette (each has a matching dark version)', 'dns-theme-v4' ), 'options' => $c['palette'] ),
+				'color_primary' => array( 'type' => 'color', 'label' => __( 'Custom: primary', 'dns-theme-v4' ) ),
+				'color_accent'  => array( 'type' => 'color', 'label' => __( 'Custom: accent (buttons)', 'dns-theme-v4' ) ),
+				'color_ink'     => array( 'type' => 'color', 'label' => __( 'Custom: ink (text & dark sections)', 'dns-theme-v4' ) ),
+				'color_surface' => array( 'type' => 'color', 'label' => __( 'Custom: surface (tinted sections)', 'dns-theme-v4' ) ),
+				'font_pair'     => array( 'type' => 'select', 'label' => __( 'Typography', 'dns-theme-v4' ), 'options' => $c['font_pair'] ),
+				'radius'        => array( 'type' => 'select', 'label' => __( 'Corner style', 'dns-theme-v4' ), 'options' => $c['radius'] ),
+				'logo_id'       => array( 'type' => 'media', 'label' => __( 'Logo', 'dns-theme-v4' ) ),
+				'logo_light_id' => array( 'type' => 'media', 'label' => __( 'Logo for dark backgrounds (optional — otherwise the logo is shown in white)', 'dns-theme-v4' ) ),
+				'logo_height'   => array( 'type' => 'number', 'label' => __( 'Logo height (px)', 'dns-theme-v4' ) ),
 			),
 		),
 		'home'    => array(
-			'label'  => __( 'Homepage', 'dns-v4' ),
+			'label'  => __( 'Homepage', 'dns-theme-v4' ),
 			'fields' => array(
-				'home_order'      => array( 'type' => 'sections', 'label' => __( 'Sections — drag order & visibility', 'dns-v4' ) ),
-				'hero_eyebrow'    => array( 'type' => 'text', 'label' => __( 'Hero eyebrow', 'dns-v4' ) ),
-				'hero_title'      => array( 'type' => 'text', 'label' => __( 'Hero headline', 'dns-v4' ) ),
-				'hero_subtitle'   => array( 'type' => 'textarea', 'label' => __( 'Hero subtitle', 'dns-v4' ) ),
-				'hero_cta_text'   => array( 'type' => 'text', 'label' => __( 'Primary button (opens quote form)', 'dns-v4' ) ),
-				'hero_cta2_text'  => array( 'type' => 'text', 'label' => __( 'Secondary button', 'dns-v4' ) ),
-				'hero_cta2_link'  => array( 'type' => 'text', 'label' => __( 'Secondary button link', 'dns-v4' ) ),
-				'hero_media_type' => array( 'type' => 'select', 'label' => __( 'Hero media', 'dns-v4' ), 'options' => array( 'image' => __( 'Image', 'dns-v4' ), 'video' => __( 'Video', 'dns-v4' ) ) ),
-				'hero_image'      => array( 'type' => 'media', 'label' => __( 'Hero image (also video poster)', 'dns-v4' ) ),
-				'hero_video'      => array( 'type' => 'media', 'label' => __( 'Hero video', 'dns-v4' ) ),
-				'hero_form_title' => array( 'type' => 'text', 'label' => __( 'Split hero: form title', 'dns-v4' ) ),
-				'hero_form_text'  => array( 'type' => 'text', 'label' => __( 'Split hero: form intro', 'dns-v4' ) ),
-				'hero_slides'     => array( 'type' => 'repeater', 'label' => __( 'Editorial / showcase tiles', 'dns-v4' ), 'rows' => 4, 'sub' => array( 'image' => 'media', 'title' => 'text', 'link' => 'text' ) ),
-				'trust_items'     => array( 'type' => 'repeater', 'label' => __( 'Trust bar', 'dns-v4' ), 'rows' => 4, 'sub' => array( 'icon' => 'icon', 'text' => 'text' ) ),
-				'why_title'       => array( 'type' => 'text', 'label' => __( 'Why us: headline', 'dns-v4' ) ),
-				'why_text'        => array( 'type' => 'textarea', 'label' => __( 'Why us: intro', 'dns-v4' ) ),
-				'why_items'       => array( 'type' => 'repeater', 'label' => __( 'Why us: reasons', 'dns-v4' ), 'rows' => 4, 'sub' => array( 'icon' => 'icon', 'title' => 'text', 'text' => 'text' ) ),
-				'offer_eyebrow'   => array( 'type' => 'text', 'label' => __( 'Offer: eyebrow', 'dns-v4' ) ),
-				'offer_title'     => array( 'type' => 'text', 'label' => __( 'Offer: headline', 'dns-v4' ) ),
-				'offer_text'      => array( 'type' => 'textarea', 'label' => __( 'Offer: text', 'dns-v4' ) ),
-				'offer_end'       => array( 'type' => 'date', 'label' => __( 'Offer: countdown end date (optional)', 'dns-v4' ) ),
-				'offer_image'     => array( 'type' => 'media', 'label' => __( 'Offer: image', 'dns-v4' ) ),
-				'testimonials'    => array( 'type' => 'repeater', 'label' => __( 'Testimonials — replace the samples with your real customer reviews', 'dns-v4' ), 'rows' => 6, 'sub' => array( 'quote' => 'textarea', 'name' => 'text', 'meta' => 'text' ) ),
-				'cta_title'       => array( 'type' => 'text', 'label' => __( 'Final CTA: headline', 'dns-v4' ) ),
-				'cta_text'        => array( 'type' => 'textarea', 'label' => __( 'Final CTA: text', 'dns-v4' ) ),
+				'home_order'      => array( 'type' => 'sections', 'label' => __( 'Sections — drag order & visibility', 'dns-theme-v4' ) ),
+				'hero_eyebrow'    => array( 'type' => 'text', 'label' => __( 'Hero eyebrow', 'dns-theme-v4' ) ),
+				'hero_title'      => array( 'type' => 'text', 'label' => __( 'Hero headline', 'dns-theme-v4' ) ),
+				'hero_subtitle'   => array( 'type' => 'textarea', 'label' => __( 'Hero subtitle', 'dns-theme-v4' ) ),
+				'hero_cta_text'   => array( 'type' => 'text', 'label' => __( 'Primary button (opens quote form)', 'dns-theme-v4' ) ),
+				'hero_cta2_text'  => array( 'type' => 'text', 'label' => __( 'Secondary button', 'dns-theme-v4' ) ),
+				'hero_cta2_link'  => array( 'type' => 'text', 'label' => __( 'Secondary button link', 'dns-theme-v4' ) ),
+				'hero_media_type' => array( 'type' => 'select', 'label' => __( 'Hero media', 'dns-theme-v4' ), 'options' => array( 'image' => __( 'Image', 'dns-theme-v4' ), 'video' => __( 'Video', 'dns-theme-v4' ) ) ),
+				'hero_image'      => array( 'type' => 'media', 'label' => __( 'Hero image (also video poster)', 'dns-theme-v4' ) ),
+				'hero_video'      => array( 'type' => 'media', 'label' => __( 'Hero video', 'dns-theme-v4' ) ),
+				'hero_form_title' => array( 'type' => 'text', 'label' => __( 'Split hero: form title', 'dns-theme-v4' ) ),
+				'hero_form_text'  => array( 'type' => 'text', 'label' => __( 'Split hero: form intro', 'dns-theme-v4' ) ),
+				'hero_slides'     => array( 'type' => 'repeater', 'label' => __( 'Editorial / showcase tiles', 'dns-theme-v4' ), 'rows' => 4, 'sub' => array( 'image' => 'media', 'title' => 'text', 'link' => 'text' ) ),
+				'trust_items'     => array( 'type' => 'repeater', 'label' => __( 'Trust bar', 'dns-theme-v4' ), 'rows' => 4, 'sub' => array( 'icon' => 'icon', 'text' => 'text' ) ),
+				'why_title'       => array( 'type' => 'text', 'label' => __( 'Why us: headline', 'dns-theme-v4' ) ),
+				'why_text'        => array( 'type' => 'textarea', 'label' => __( 'Why us: intro', 'dns-theme-v4' ) ),
+				'why_items'       => array( 'type' => 'repeater', 'label' => __( 'Why us: reasons', 'dns-theme-v4' ), 'rows' => 4, 'sub' => array( 'icon' => 'icon', 'title' => 'text', 'text' => 'text' ) ),
+				'offer_eyebrow'   => array( 'type' => 'text', 'label' => __( 'Offer: eyebrow', 'dns-theme-v4' ) ),
+				'offer_title'     => array( 'type' => 'text', 'label' => __( 'Offer: headline', 'dns-theme-v4' ) ),
+				'offer_text'      => array( 'type' => 'textarea', 'label' => __( 'Offer: text', 'dns-theme-v4' ) ),
+				'offer_end'       => array( 'type' => 'date', 'label' => __( 'Offer: countdown end date (optional)', 'dns-theme-v4' ) ),
+				'offer_image'     => array( 'type' => 'media', 'label' => __( 'Offer: image', 'dns-theme-v4' ) ),
+				'testimonials'    => array( 'type' => 'repeater', 'label' => __( 'Testimonials — replace the samples with your real customer reviews', 'dns-theme-v4' ), 'rows' => 6, 'sub' => array( 'quote' => 'textarea', 'name' => 'text', 'meta' => 'text' ) ),
+				'cta_title'       => array( 'type' => 'text', 'label' => __( 'Final CTA: headline', 'dns-theme-v4' ) ),
+				'cta_text'        => array( 'type' => 'textarea', 'label' => __( 'Final CTA: text', 'dns-theme-v4' ) ),
 			),
 		),
 		'leads'   => array(
-			'label'  => __( 'Lead Generation', 'dns-v4' ),
+			'label'  => __( 'Lead Generation', 'dns-theme-v4' ),
 			'fields' => array(
-				'lead_form_mode'    => array( 'type' => 'select', 'label' => __( 'Quote form', 'dns-v4' ), 'options' => $c['lead_form_mode'] ),
-				'gravity_shortcode' => array( 'type' => 'text', 'label' => __( 'Gravity Forms shortcode (when selected above)', 'dns-v4' ) ),
-				'lead_email_to'     => array( 'type' => 'text', 'label' => __( 'Send lead alerts to (comma-separated emails)', 'dns-v4' ) ),
-				'lead_webhook'      => array( 'type' => 'url', 'label' => __( 'CRM webhook URL (optional — JSON POST for every lead)', 'dns-v4' ) ),
-				'quote_label'       => array( 'type' => 'text', 'label' => __( 'Quote button label', 'dns-v4' ) ),
-				'lead_interests'    => array( 'type' => 'textarea', 'label' => __( 'Interest options (one per line)', 'dns-v4' ) ),
-				'lead_thanks'       => array( 'type' => 'textarea', 'label' => __( 'Thank-you message', 'dns-v4' ) ),
-				'lead_consent'      => array( 'type' => 'text', 'label' => __( 'Consent note under forms', 'dns-v4' ) ),
-				'sticky_mobile_bar' => array( 'type' => 'checkbox', 'label' => __( 'Sticky mobile action bar (Call · Quote · Visit)', 'dns-v4' ) ),
-				'floating_quote'    => array( 'type' => 'checkbox', 'label' => __( 'Floating “Get my price” button on desktop', 'dns-v4' ) ),
-				'exit_popup'        => array( 'type' => 'checkbox', 'label' => __( 'Exit-intent offer popup', 'dns-v4' ) ),
-				'exit_title'        => array( 'type' => 'text', 'label' => __( 'Exit offer: headline', 'dns-v4' ) ),
-				'exit_text'         => array( 'type' => 'textarea', 'label' => __( 'Exit offer: text', 'dns-v4' ) ),
-				'exit_button'       => array( 'type' => 'text', 'label' => __( 'Exit offer: button', 'dns-v4' ) ),
-				'exit_image'        => array( 'type' => 'media', 'label' => __( 'Exit offer: image', 'dns-v4' ) ),
-				'quiz_title'        => array( 'type' => 'text', 'label' => __( 'Hot tub finder: headline', 'dns-v4' ) ),
-				'quiz_text'         => array( 'type' => 'textarea', 'label' => __( 'Hot tub finder: intro', 'dns-v4' ) ),
-				'financing_enabled' => array( 'type' => 'checkbox', 'label' => __( 'Show financing estimates', 'dns-v4' ) ),
-				'financing_title'   => array( 'type' => 'text', 'label' => __( 'Financing: headline', 'dns-v4' ) ),
-				'financing_text'    => array( 'type' => 'textarea', 'label' => __( 'Financing: text', 'dns-v4' ) ),
-				'financing_apr'     => array( 'type' => 'text', 'label' => __( 'Financing APR (%)', 'dns-v4' ) ),
-				'financing_months'  => array( 'type' => 'number', 'label' => __( 'Financing term (months)', 'dns-v4' ) ),
-				'financing_price'   => array( 'type' => 'number', 'label' => __( 'Calculator starting price', 'dns-v4' ) ),
-				'financing_disclaimer' => array( 'type' => 'text', 'label' => __( 'Financing disclaimer', 'dns-v4' ) ),
+				'lead_form_mode'    => array( 'type' => 'select', 'label' => __( 'Quote form', 'dns-theme-v4' ), 'options' => $c['lead_form_mode'] ),
+				'gravity_shortcode' => array( 'type' => 'text', 'label' => __( 'Gravity Forms shortcode (when selected above)', 'dns-theme-v4' ) ),
+				'lead_email_to'     => array( 'type' => 'text', 'label' => __( 'Send lead alerts to (comma-separated emails)', 'dns-theme-v4' ) ),
+				'lead_webhook'      => array( 'type' => 'url', 'label' => __( 'CRM webhook URL (optional — JSON POST for every lead)', 'dns-theme-v4' ) ),
+				'quote_label'       => array( 'type' => 'text', 'label' => __( 'Quote button label', 'dns-theme-v4' ) ),
+				'lead_interests'    => array( 'type' => 'textarea', 'label' => __( 'Interest options (one per line)', 'dns-theme-v4' ) ),
+				'lead_thanks'       => array( 'type' => 'textarea', 'label' => __( 'Thank-you message', 'dns-theme-v4' ) ),
+				'lead_consent'      => array( 'type' => 'text', 'label' => __( 'Consent note under forms', 'dns-theme-v4' ) ),
+				'sticky_mobile_bar' => array( 'type' => 'checkbox', 'label' => __( 'Sticky mobile action bar (Call · Quote · Visit)', 'dns-theme-v4' ) ),
+				'floating_quote'    => array( 'type' => 'checkbox', 'label' => __( 'Floating “Get my price” button on desktop', 'dns-theme-v4' ) ),
+				'exit_popup'        => array( 'type' => 'checkbox', 'label' => __( 'Exit-intent offer popup', 'dns-theme-v4' ) ),
+				'exit_title'        => array( 'type' => 'text', 'label' => __( 'Exit offer: headline', 'dns-theme-v4' ) ),
+				'exit_text'         => array( 'type' => 'textarea', 'label' => __( 'Exit offer: text', 'dns-theme-v4' ) ),
+				'exit_button'       => array( 'type' => 'text', 'label' => __( 'Exit offer: button', 'dns-theme-v4' ) ),
+				'exit_image'        => array( 'type' => 'media', 'label' => __( 'Exit offer: image', 'dns-theme-v4' ) ),
+				'quiz_title'        => array( 'type' => 'text', 'label' => __( 'Hot tub finder: headline', 'dns-theme-v4' ) ),
+				'quiz_text'         => array( 'type' => 'textarea', 'label' => __( 'Hot tub finder: intro', 'dns-theme-v4' ) ),
+				'financing_enabled' => array( 'type' => 'checkbox', 'label' => __( 'Show financing estimates', 'dns-theme-v4' ) ),
+				'financing_title'   => array( 'type' => 'text', 'label' => __( 'Financing: headline', 'dns-theme-v4' ) ),
+				'financing_text'    => array( 'type' => 'textarea', 'label' => __( 'Financing: text', 'dns-theme-v4' ) ),
+				'financing_apr'     => array( 'type' => 'text', 'label' => __( 'Financing APR (%)', 'dns-theme-v4' ) ),
+				'financing_months'  => array( 'type' => 'number', 'label' => __( 'Financing term (months)', 'dns-theme-v4' ) ),
+				'financing_price'   => array( 'type' => 'number', 'label' => __( 'Calculator starting price', 'dns-theme-v4' ) ),
+				'financing_disclaimer' => array( 'type' => 'text', 'label' => __( 'Financing disclaimer', 'dns-theme-v4' ) ),
 			),
 		),
 		'store'   => array(
-			'label'  => __( 'Store', 'dns-v4' ),
+			'label'  => __( 'Store', 'dns-theme-v4' ),
 			'fields' => array(
-				'quote_unpriced'      => array( 'type' => 'checkbox', 'label' => __( 'Products without a price are sold by quote (show “Get My Price” instead of Add to cart)', 'dns-v4' ) ),
-				'mini_cart'           => array( 'type' => 'checkbox', 'label' => __( 'Slide-out cart drawer', 'dns-v4' ) ),
-				'free_ship_threshold' => array( 'type' => 'number', 'label' => __( 'Free-shipping progress bar threshold ($, 0 = off)', 'dns-v4' ) ),
-				'shop_per_page'       => array( 'type' => 'number', 'label' => __( 'Products per page', 'dns-v4' ) ),
+				'quote_unpriced'      => array( 'type' => 'checkbox', 'label' => __( 'Products without a price are sold by quote (show “Get My Price” instead of Add to cart)', 'dns-theme-v4' ) ),
+				'mini_cart'           => array( 'type' => 'checkbox', 'label' => __( 'Slide-out cart drawer', 'dns-theme-v4' ) ),
+				'free_ship_threshold' => array( 'type' => 'number', 'label' => __( 'Free-shipping progress bar threshold ($, 0 = off)', 'dns-theme-v4' ) ),
+				'shop_per_page'       => array( 'type' => 'number', 'label' => __( 'Products per page', 'dns-theme-v4' ) ),
 			),
 		),
 		'contact' => array(
-			'label'  => __( 'Contact', 'dns-v4' ),
+			'label'  => __( 'Contact', 'dns-theme-v4' ),
 			'fields' => array(
-				'phone'            => array( 'type' => 'text', 'label' => __( 'Phone', 'dns-v4' ) ),
-				'email'            => array( 'type' => 'text', 'label' => __( 'Email', 'dns-v4' ) ),
-				'address_line1'    => array( 'type' => 'text', 'label' => __( 'Address line 1', 'dns-v4' ) ),
-				'address_line2'    => array( 'type' => 'text', 'label' => __( 'Address line 2', 'dns-v4' ) ),
-				'map_url'          => array( 'type' => 'url', 'label' => __( 'Directions link (blank = Google Maps search)', 'dns-v4' ) ),
-				'hours'            => array( 'type' => 'textarea', 'label' => __( 'Showroom hours', 'dns-v4' ) ),
-				'footer_tagline'   => array( 'type' => 'textarea', 'label' => __( 'Footer tagline', 'dns-v4' ) ),
+				'phone'            => array( 'type' => 'text', 'label' => __( 'Phone', 'dns-theme-v4' ) ),
+				'email'            => array( 'type' => 'text', 'label' => __( 'Email', 'dns-theme-v4' ) ),
+				'address_line1'    => array( 'type' => 'text', 'label' => __( 'Address line 1', 'dns-theme-v4' ) ),
+				'address_line2'    => array( 'type' => 'text', 'label' => __( 'Address line 2', 'dns-theme-v4' ) ),
+				'map_url'          => array( 'type' => 'url', 'label' => __( 'Directions link (blank = Google Maps search)', 'dns-theme-v4' ) ),
+				'hours'            => array( 'type' => 'textarea', 'label' => __( 'Showroom hours', 'dns-theme-v4' ) ),
+				'footer_tagline'   => array( 'type' => 'textarea', 'label' => __( 'Footer tagline', 'dns-theme-v4' ) ),
 				'social_facebook'  => array( 'type' => 'url', 'label' => 'Facebook' ),
 				'social_instagram' => array( 'type' => 'url', 'label' => 'Instagram' ),
 				'social_youtube'   => array( 'type' => 'url', 'label' => 'YouTube' ),
 				'social_pinterest' => array( 'type' => 'url', 'label' => 'Pinterest' ),
-				'social_google'    => array( 'type' => 'url', 'label' => __( 'Google Business', 'dns-v4' ) ),
+				'social_google'    => array( 'type' => 'url', 'label' => __( 'Google Business', 'dns-theme-v4' ) ),
 			),
 		),
 	);
@@ -139,7 +139,7 @@ function dns_v4_options_schema() {
 add_action(
 	'admin_menu',
 	function () {
-		add_theme_page( __( 'DesignStudio v4 Options', 'dns-v4' ), __( 'DesignStudio v4 Options', 'dns-v4' ), 'edit_theme_options', 'dns-v4-options', 'dns_v4_render_options_page' );
+		add_theme_page( __( 'DesignStudio v4 Options', 'dns-theme-v4' ), __( 'DesignStudio v4 Options', 'dns-theme-v4' ), 'edit_theme_options', 'dns-v4-options', 'dns_v4_render_options_page' );
 	}
 );
 
@@ -251,12 +251,12 @@ function dns_v4_render_options_page() {
 	<div class="wrap dns-v4-admin">
 		<header class="dns-v4-admin__head">
 			<div>
-				<h1><?php esc_html_e( 'DesignStudio v4 Options', 'dns-v4' ); ?></h1>
-				<p><?php esc_html_e( 'Choose layouts and design, tune lead capture, and manage homepage content. Changes apply instantly across the site.', 'dns-v4' ); ?></p>
+				<h1><?php esc_html_e( 'DesignStudio v4 Options', 'dns-theme-v4' ); ?></h1>
+				<p><?php esc_html_e( 'Choose layouts and design, tune lead capture, and manage homepage content. Changes apply instantly across the site.', 'dns-theme-v4' ); ?></p>
 			</div>
 			<div class="dns-v4-admin__links">
-				<a class="button" href="<?php echo esc_url( admin_url( 'edit.php?post_type=dns_v4_lead' ) ); ?>"><?php esc_html_e( 'Leads inbox', 'dns-v4' ); ?></a>
-				<a class="button" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank"><?php esc_html_e( 'View site', 'dns-v4' ); ?></a>
+				<a class="button" href="<?php echo esc_url( admin_url( 'edit.php?post_type=dns_v4_lead' ) ); ?>"><?php esc_html_e( 'Leads inbox', 'dns-theme-v4' ); ?></a>
+				<a class="button" href="<?php echo esc_url( home_url( '/' ) ); ?>" target="_blank"><?php esc_html_e( 'View site', 'dns-theme-v4' ); ?></a>
 			</div>
 		</header>
 
@@ -267,11 +267,11 @@ function dns_v4_render_options_page() {
 					<?php
 					printf(
 						/* translators: %s: name of the site's default language */
-						esc_html__( 'Enter text here in %s, the site’s default language. Translate it in WPML → String Translation (domain “admin_texts_dns_v4_options”). Sample text you haven’t changed is translated automatically.', 'dns-v4' ),
+						esc_html__( 'Enter text here in %s, the site’s default language. Translate it in WPML → String Translation (domain “admin_texts_dns_v4_options”). Sample text you haven’t changed is translated automatically.', 'dns-theme-v4' ),
 						'<strong>' . esc_html( isset( $dns_v4_langs[ dns_v4_default_lang() ] ) ? $dns_v4_langs[ dns_v4_default_lang() ]['name'] : dns_v4_default_lang() ) . '</strong>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					);
 					?>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=wpml-string-translation/menu/string-translation.php&context=admin_texts_dns_v4_options' ) ); ?>"><?php esc_html_e( 'Translate options text', 'dns-v4' ); ?></a>
+					<a href="<?php echo esc_url( admin_url( 'admin.php?page=wpml-string-translation/menu/string-translation.php&context=admin_texts_dns_v4_options' ) ); ?>"><?php esc_html_e( 'Translate options text', 'dns-theme-v4' ); ?></a>
 				</p>
 			</div>
 		<?php endif; ?>
@@ -294,7 +294,7 @@ function dns_v4_render_options_page() {
 				</section>
 			<?php endforeach; ?>
 
-			<div class="dns-v4-save"><?php submit_button( __( 'Save changes', 'dns-v4' ), 'primary large', 'submit', false ); ?></div>
+			<div class="dns-v4-save"><?php submit_button( __( 'Save changes', 'dns-theme-v4' ), 'primary large', 'submit', false ); ?></div>
 		</form>
 	</div>
 	<?php
@@ -394,7 +394,7 @@ function dns_v4_render_option_field( $key, $f ) {
 			foreach ( $order as $s ) {
 				echo '<li draggable="true" data-key="' . esc_attr( $s ) . '"><span class="dns-v4-sections__grip" aria-hidden="true">⋮⋮</span>';
 				echo '<label><input type="checkbox" name="dns_v4_options[home_enabled][]" value="' . esc_attr( $s ) . '"' . ( in_array( $s, $disabled, true ) ? '' : ' checked' ) . '> ' . esc_html( $sections[ $s ] ) . '</label>';
-				echo '<span class="dns-v4-sections__btns"><button type="button" class="button-link" data-move="-1" aria-label="' . esc_attr__( 'Move up', 'dns-v4' ) . '">↑</button><button type="button" class="button-link" data-move="1" aria-label="' . esc_attr__( 'Move down', 'dns-v4' ) . '">↓</button></span></li>';
+				echo '<span class="dns-v4-sections__btns"><button type="button" class="button-link" data-move="-1" aria-label="' . esc_attr__( 'Move up', 'dns-theme-v4' ) . '">↑</button><button type="button" class="button-link" data-move="1" aria-label="' . esc_attr__( 'Move down', 'dns-theme-v4' ) . '">↓</button></span></li>';
 			}
 			echo '</ol>';
 			break;
@@ -447,5 +447,5 @@ function dns_v4_admin_media_input( $name, $id ) {
 	}
 	echo '<span class="dns-v4-media" data-media><input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $id ? $id : '' ) . '" data-media-input>';
 	echo '<span class="dns-v4-media__preview" data-media-preview>' . ( $url ? '<img src="' . esc_url( $url ) . '" alt="">' : '' ) . '</span>';
-	echo '<button type="button" class="button" data-media-pick>' . esc_html__( 'Choose', 'dns-v4' ) . '</button><button type="button" class="button-link" data-media-clear>' . esc_html__( 'Remove', 'dns-v4' ) . '</button></span>';
+	echo '<button type="button" class="button" data-media-pick>' . esc_html__( 'Choose', 'dns-theme-v4' ) . '</button><button type="button" class="button-link" data-media-clear>' . esc_html__( 'Remove', 'dns-theme-v4' ) . '</button></span>';
 }

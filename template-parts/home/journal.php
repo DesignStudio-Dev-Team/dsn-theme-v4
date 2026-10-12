@@ -15,9 +15,9 @@ $dns_v4_blog = get_option( 'page_for_posts' );
 <section class="section bg-surface">
 	<div class="container-x">
 		<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-			<?php dns_v4_section_heading( __( 'The journal', 'dns-v4' ), __( 'Buying guides & ownership tips.', 'dns-v4' ), '', 'left' ); ?>
+			<?php dns_v4_section_heading( __( 'The journal', 'dns-theme-v4' ), __( 'Buying guides & ownership tips.', 'dns-theme-v4' ), '', 'left' ); ?>
 			<?php if ( $dns_v4_blog ) : ?>
-				<a href="<?php echo esc_url( get_permalink( $dns_v4_blog ) ); ?>" class="btn btn-outline reveal self-start lg:self-auto"><?php esc_html_e( 'All articles', 'dns-v4' ); ?><?php dns_v4_the_icon( 'arrow', 'h-4 w-4' ); ?></a>
+				<a href="<?php echo esc_url( get_permalink( $dns_v4_blog ) ); ?>" class="btn btn-outline reveal self-start lg:self-auto"><?php esc_html_e( 'All articles', 'dns-theme-v4' ); ?><?php dns_v4_the_icon( 'arrow', 'h-4 w-4' ); ?></a>
 			<?php endif; ?>
 		</div>
 		<div class="mt-12 grid gap-6 md:grid-cols-3">

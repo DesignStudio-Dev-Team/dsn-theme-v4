@@ -37,12 +37,12 @@ if ( ! have_posts() ) {
 			?>
 			<div class="reveal flex flex-col justify-between rounded-card bg-ink p-7 text-white">
 				<div>
-					<p class="eyebrow text-accent"><?php esc_html_e( 'Shopping for a hot tub?', 'dns-v4' ); ?></p>
-					<p class="mt-3 font-display text-2xl leading-tight"><?php esc_html_e( 'Get honest advice and today’s pricing from a local expert.', 'dns-v4' ); ?></p>
+					<p class="eyebrow text-accent"><?php esc_html_e( 'Shopping for a hot tub?', 'dns-theme-v4' ); ?></p>
+					<p class="mt-3 font-display text-2xl leading-tight"><?php esc_html_e( 'Get honest advice and today’s pricing from a local expert.', 'dns-theme-v4' ); ?></p>
 				</div>
 				<div class="mt-6 grid gap-2">
 					<?php echo dns_v4_quote_button( dns_v4_opt( 'quote_label' ), 'btn btn-accent w-full', array( 'source' => 'blog-feed' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<a href="<?php echo esc_url( home_url( '/#finder' ) ); ?>" class="btn btn-ghost-light w-full"><?php esc_html_e( 'Take the 60-second quiz', 'dns-v4' ); ?></a>
+					<a href="<?php echo esc_url( home_url( '/#finder' ) ); ?>" class="btn btn-ghost-light w-full"><?php esc_html_e( 'Take the 60-second quiz', 'dns-theme-v4' ); ?></a>
 				</div>
 			</div>
 			<?php
@@ -55,8 +55,8 @@ if ( ! have_posts() ) {
 the_posts_pagination(
 	array(
 		'mid_size'  => 1,
-		'prev_text' => dns_v4_icon( 'arrow-l', 'h-4 w-4' ) . '<span class="sr-only">' . __( 'Previous', 'dns-v4' ) . '</span>',
-		'next_text' => '<span class="sr-only">' . __( 'Next', 'dns-v4' ) . '</span>' . dns_v4_icon( 'arrow', 'h-4 w-4' ),
+		'prev_text' => dns_v4_icon( 'arrow-l', 'h-4 w-4' ) . '<span class="sr-only">' . __( 'Previous', 'dns-theme-v4' ) . '</span>',
+		'next_text' => '<span class="sr-only">' . __( 'Next', 'dns-theme-v4' ) . '</span>' . dns_v4_icon( 'arrow', 'h-4 w-4' ),
 		'class'     => 'pager mt-16',
 	)
 );

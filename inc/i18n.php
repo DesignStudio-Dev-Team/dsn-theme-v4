@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 add_filter(
 	'load_textdomain_mofile',
 	function ( $mofile, $domain ) {
-		if ( 'dns-v4' !== $domain || is_readable( $mofile ) || is_readable( substr( $mofile, 0, -3 ) . '.l10n.php' ) ) {
+		if ( 'dns-theme-v4' !== $domain || is_readable( $mofile ) || is_readable( substr( $mofile, 0, -3 ) . '.l10n.php' ) ) {
 			return $mofile;
 		}
 		$fallbacks = array(
@@ -278,7 +278,7 @@ function dns_v4_lang_key( $key ) {
  * @return string
  */
 function dns_v4_l10n_key( $key ) {
-	$mo = apply_filters( 'load_textdomain_mofile', DNS_V4_DIR . '/languages/' . determine_locale() . '.mo', 'dns-v4' );
+	$mo = apply_filters( 'load_textdomain_mofile', DNS_V4_DIR . '/languages/' . determine_locale() . '.mo', 'dns-theme-v4' );
 	return dns_v4_lang_key( $key ) . ( is_readable( $mo ) ? '_' . filemtime( $mo ) : '' );
 }
 

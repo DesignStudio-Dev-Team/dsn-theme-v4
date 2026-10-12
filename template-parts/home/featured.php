@@ -20,12 +20,12 @@ foreach ( $dns_v4_tubs as $dns_v4_p ) {
 ?>
 <section class="section bg-white" data-filter-group>
 	<div class="container-x">
-		<?php dns_v4_section_heading( __( 'Featured models', 'dns-v4' ), __( 'Find the one that feels like yours.', 'dns-v4' ), __( 'Every model is on display at our showroom — book a private wet test to feel the difference.', 'dns-v4' ) ); ?>
+		<?php dns_v4_section_heading( __( 'Featured models', 'dns-theme-v4' ), __( 'Find the one that feels like yours.', 'dns-theme-v4' ), __( 'Every model is on display at our showroom — book a private wet test to feel the difference.', 'dns-theme-v4' ) ); ?>
 
 		<?php if ( count( $dns_v4_groups ) > 1 ) : ?>
 			<div class="reveal mt-10 flex justify-center">
-				<div class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4" role="tablist" aria-label="<?php esc_attr_e( 'Filter by collection', 'dns-v4' ); ?>">
-					<button type="button" class="tab" role="tab" aria-selected="true" data-filter="all"><?php esc_html_e( 'All', 'dns-v4' ); ?></button>
+				<div class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4" role="tablist" aria-label="<?php esc_attr_e( 'Filter by collection', 'dns-theme-v4' ); ?>">
+					<button type="button" class="tab" role="tab" aria-selected="true" data-filter="all"><?php esc_html_e( 'All', 'dns-theme-v4' ); ?></button>
 					<?php foreach ( $dns_v4_groups as $dns_v4_k => $dns_v4_l ) : ?>
 						<button type="button" class="tab" role="tab" aria-selected="false" data-filter="<?php echo esc_attr( $dns_v4_k ); ?>"><?php echo esc_html( $dns_v4_l ); ?></button>
 					<?php endforeach; ?>
@@ -45,8 +45,8 @@ foreach ( $dns_v4_tubs as $dns_v4_p ) {
 			<div class="mt-6 flex items-center justify-between gap-4">
 				<div class="h-1 flex-1 overflow-hidden rounded-full bg-ink/10"><div class="h-full w-1/4 rounded-full bg-primary transition-[transform,width] duration-300" data-carousel-progress></div></div>
 				<div class="flex gap-2">
-					<button type="button" class="icon-btn border border-ink/15" data-carousel-prev aria-label="<?php esc_attr_e( 'Previous', 'dns-v4' ); ?>"><?php dns_v4_the_icon( 'arrow-l' ); ?></button>
-					<button type="button" class="icon-btn border border-ink/15" data-carousel-next aria-label="<?php esc_attr_e( 'Next', 'dns-v4' ); ?>"><?php dns_v4_the_icon( 'arrow' ); ?></button>
+					<button type="button" class="icon-btn border border-ink/15" data-carousel-prev aria-label="<?php esc_attr_e( 'Previous', 'dns-theme-v4' ); ?>"><?php dns_v4_the_icon( 'arrow-l' ); ?></button>
+					<button type="button" class="icon-btn border border-ink/15" data-carousel-next aria-label="<?php esc_attr_e( 'Next', 'dns-theme-v4' ); ?>"><?php dns_v4_the_icon( 'arrow' ); ?></button>
 				</div>
 			</div>
 		</div>

@@ -79,7 +79,7 @@ WPML decides which languages the site has. The theme follows it:
 - **Leads:** interest and timeline are stored in the default language, and the visitor's language is recorded. Each recipient gets alert emails in their profile language.
 - **Language switcher:** in the top bar and the mobile menu (`template-parts/header/language-switcher.php`). It's hidden when only one language is active.
 
-After changing theme strings, regenerate `languages/dns-v4.pot` (e.g. `wp i18n make-pot . languages/dns-v4.pot --domain=dns-v4`). Then update the `.po` files (Poedit or `msgmerge`) and recompile the `.mo` files.
+After changing theme strings, regenerate `languages/dns-theme-v4.pot` (e.g. `wp i18n make-pot . languages/dns-theme-v4.pot --domain=dns-theme-v4`). Then update the `.po` files (Poedit or `msgmerge`) and recompile the `.mo` files.
 
 ## Development
 

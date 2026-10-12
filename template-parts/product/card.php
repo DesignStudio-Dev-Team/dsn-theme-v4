@@ -22,10 +22,10 @@ $dns_v4_quote = dns_v4_is_quote_product( $dns_v4_p );
 $dns_v4_meta  = dns_v4_tub_meta( $dns_v4_id );
 $dns_v4_badge = get_post_meta( $dns_v4_id, '_dns_v4_badge', true );
 if ( ! $dns_v4_badge && $dns_v4_p->is_on_sale() ) {
-	$dns_v4_badge = __( 'Sale', 'dns-v4' );
+	$dns_v4_badge = __( 'Sale', 'dns-theme-v4' );
 }
 if ( ! $dns_v4_badge && dns_v4_has_term( 'floor-models', $dns_v4_id ) ) {
-	$dns_v4_badge = __( 'Floor model', 'dns-v4' );
+	$dns_v4_badge = __( 'Floor model', 'dns-theme-v4' );
 }
 $dns_v4_img_id = $dns_v4_p->get_image_id();
 $dns_v4_cats   = wc_get_product_category_list( $dns_v4_id );
@@ -47,7 +47,7 @@ $dns_v4_sub    = $dns_v4_meta['collection'] ? $dns_v4_meta['collection'] : wp_st
 		<?php elseif ( $dns_v4_meta['tier'] ) : ?>
 			<span class="badge absolute left-3 top-3"><?php echo esc_html( $dns_v4_meta['tier'] ); ?></span>
 		<?php endif; ?>
-		<button type="button" class="save-btn absolute right-3 top-3" data-save="<?php echo esc_attr( $dns_v4_id ); ?>" aria-pressed="false" aria-label="<?php echo esc_attr( sprintf( /* translators: %s product */ __( 'Save %s', 'dns-v4' ), $dns_v4_p->get_name() ) ); ?>"><?php dns_v4_the_icon( 'heart', 'h-[18px] w-[18px]' ); ?></button>
+		<button type="button" class="save-btn absolute right-3 top-3" data-save="<?php echo esc_attr( $dns_v4_id ); ?>" aria-pressed="false" aria-label="<?php echo esc_attr( sprintf( /* translators: %s product */ __( 'Save %s', 'dns-theme-v4' ), $dns_v4_p->get_name() ) ); ?>"><?php dns_v4_the_icon( 'heart', 'h-[18px] w-[18px]' ); ?></button>
 	</div>
 
 	<div class="product-card__body flex flex-1 flex-col">
@@ -62,12 +62,12 @@ $dns_v4_sub    = $dns_v4_meta['collection'] ? $dns_v4_meta['collection'] : wp_st
 		</div>
 		<div class="relative z-10 mt-4 flex gap-2">
 			<?php if ( $dns_v4_quote ) : ?>
-				<?php echo dns_v4_quote_button( __( 'Get price', 'dns-v4' ), 'btn btn-accent btn-sm min-w-0 flex-1 px-3', array( 'product' => $dns_v4_p->get_name(), 'image' => $dns_v4_img_id ? wp_get_attachment_image_url( $dns_v4_img_id, 'thumbnail' ) : '', 'interest' => dns_v4_interest( 'Hot Tubs' ), 'source' => 'product-card' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<a href="<?php echo esc_url( $dns_v4_p->get_permalink() ); ?>" class="btn btn-outline btn-sm hidden sm:inline-flex"><?php esc_html_e( 'Details', 'dns-v4' ); ?></a>
+				<?php echo dns_v4_quote_button( __( 'Get price', 'dns-theme-v4' ), 'btn btn-accent btn-sm min-w-0 flex-1 px-3', array( 'product' => $dns_v4_p->get_name(), 'image' => $dns_v4_img_id ? wp_get_attachment_image_url( $dns_v4_img_id, 'thumbnail' ) : '', 'interest' => dns_v4_interest( 'Hot Tubs' ), 'source' => 'product-card' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<a href="<?php echo esc_url( $dns_v4_p->get_permalink() ); ?>" class="btn btn-outline btn-sm hidden sm:inline-flex"><?php esc_html_e( 'Details', 'dns-theme-v4' ); ?></a>
 			<?php elseif ( $dns_v4_p->is_purchasable() && $dns_v4_p->is_in_stock() && $dns_v4_p->is_type( 'simple' ) ) : ?>
-				<a href="<?php echo esc_url( $dns_v4_p->add_to_cart_url() ); ?>" class="btn btn-primary btn-sm min-w-0 flex-1 px-3" data-add-to-cart="<?php echo esc_attr( $dns_v4_id ); ?>" rel="nofollow"><?php dns_v4_the_icon( 'plus', 'h-4 w-4', 2.25 ); ?><span><?php esc_html_e( 'Add to cart', 'dns-v4' ); ?></span></a>
+				<a href="<?php echo esc_url( $dns_v4_p->add_to_cart_url() ); ?>" class="btn btn-primary btn-sm min-w-0 flex-1 px-3" data-add-to-cart="<?php echo esc_attr( $dns_v4_id ); ?>" rel="nofollow"><?php dns_v4_the_icon( 'plus', 'h-4 w-4', 2.25 ); ?><span><?php esc_html_e( 'Add to cart', 'dns-theme-v4' ); ?></span></a>
 			<?php else : ?>
-				<a href="<?php echo esc_url( $dns_v4_p->get_permalink() ); ?>" class="btn btn-outline btn-sm flex-1"><?php echo esc_html( $dns_v4_p->is_in_stock() ? __( 'View options', 'dns-v4' ) : __( 'Out of stock', 'dns-v4' ) ); ?></a>
+				<a href="<?php echo esc_url( $dns_v4_p->get_permalink() ); ?>" class="btn btn-outline btn-sm flex-1"><?php echo esc_html( $dns_v4_p->is_in_stock() ? __( 'View options', 'dns-theme-v4' ) : __( 'Out of stock', 'dns-theme-v4' ) ); ?></a>
 			<?php endif; ?>
 		</div>
 	</div>

@@ -37,9 +37,9 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 					'hover:text-accent',
 					array_filter(
 						array(
-							__( 'Financing', 'dns-v4' ) => home_url( '/#financing' ),
-							__( 'Service', 'dns-v4' )   => home_url( '/#showrooms' ),
-							__( 'Journal', 'dns-v4' )   => get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : '',
+							__( 'Financing', 'dns-theme-v4' ) => home_url( '/#financing' ),
+							__( 'Service', 'dns-theme-v4' )   => home_url( '/#showrooms' ),
+							__( 'Journal', 'dns-theme-v4' )   => get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : '',
 						)
 					)
 				);

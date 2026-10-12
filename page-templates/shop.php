@@ -24,8 +24,8 @@ while ( have_posts() ) :
 		'template-parts/content/page-hero',
 		null,
 		array(
-			'eyebrow' => __( 'Shop online', 'dns-v4' ),
-			'text'    => ( $dns_v4_intro && false === stripos( $dns_v4_intro, 'template' ) ) ? $dns_v4_intro : __( 'Water care, covers, steps and accessories — the same products our service team trusts. Fast local delivery or free in-store pickup.', 'dns-v4' ),
+			'eyebrow' => __( 'Shop online', 'dns-theme-v4' ),
+			'text'    => ( $dns_v4_intro && false === stripos( $dns_v4_intro, 'template' ) ) ? $dns_v4_intro : __( 'Water care, covers, steps and accessories — the same products our service team trusts. Fast local delivery or free in-store pickup.', 'dns-theme-v4' ),
 		)
 	);
 
@@ -40,7 +40,7 @@ while ( have_posts() ) :
 						<a href="<?php echo esc_url( get_term_link( $dns_v4_t ) ); ?>" class="reveal group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-card bg-surface p-5 ring-1 ring-ink/5 sm:aspect-[4/3]" style="--d:<?php echo (int) $dns_v4_i * 70; ?>ms">
 							<?php echo dns_v4_img( dns_v4_term_image( $dns_v4_t ), 'dns-v4-card', array( 'class' => 'absolute inset-0 h-full w-full object-contain p-6 pb-16 transition duration-500 group-hover:scale-105', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<span class="relative flex items-end justify-between gap-2">
-								<span><span class="block font-display text-xl text-ink"><?php echo esc_html( html_entity_decode( $dns_v4_t->name ) ); ?></span><span class="text-sm text-ink/55"><?php echo esc_html( sprintf( /* translators: %d count */ _n( '%d product', '%d products', $dns_v4_t->count, 'dns-v4' ), $dns_v4_t->count ) ); ?></span></span>
+								<span><span class="block font-display text-xl text-ink"><?php echo esc_html( html_entity_decode( $dns_v4_t->name ) ); ?></span><span class="text-sm text-ink/55"><?php echo esc_html( sprintf( /* translators: %d count */ _n( '%d product', '%d products', $dns_v4_t->count, 'dns-theme-v4' ), $dns_v4_t->count ) ); ?></span></span>
 								<span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-ink shadow transition group-hover:bg-accent group-hover:text-on-accent"><?php dns_v4_the_icon( 'arrow', 'h-4 w-4' ); ?></span>
 							</span>
 						</a>
@@ -58,7 +58,7 @@ while ( have_posts() ) :
 			?>
 			<section class="section pb-0">
 				<div class="container-x">
-					<h2 class="font-display text-3xl text-ink sm:text-4xl"><?php esc_html_e( 'Staff picks', 'dns-v4' ); ?></h2>
+					<h2 class="font-display text-3xl text-ink sm:text-4xl"><?php esc_html_e( 'Staff picks', 'dns-theme-v4' ); ?></h2>
 					<ul class="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
 						<?php foreach ( $dns_v4_fp as $dns_v4_p ) : ?>
 							<li class="reveal"><?php get_template_part( 'template-parts/product/card', null, array( 'product' => $dns_v4_p ) ); ?></li>
@@ -87,8 +87,8 @@ while ( have_posts() ) :
 		<section class="section">
 			<div class="container-x">
 				<div class="flex items-end justify-between gap-4">
-					<h2 class="font-display text-3xl text-ink sm:text-4xl"><?php esc_html_e( 'All products', 'dns-v4' ); ?></h2>
-					<a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>" class="text-sm font-semibold text-primary hover:text-accent"><?php esc_html_e( 'Filter & sort', 'dns-v4' ); ?> →</a>
+					<h2 class="font-display text-3xl text-ink sm:text-4xl"><?php esc_html_e( 'All products', 'dns-theme-v4' ); ?></h2>
+					<a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>" class="text-sm font-semibold text-primary hover:text-accent"><?php esc_html_e( 'Filter & sort', 'dns-theme-v4' ); ?> →</a>
 				</div>
 				<ul class="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
 					<?php

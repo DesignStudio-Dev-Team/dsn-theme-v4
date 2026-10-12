@@ -50,7 +50,7 @@ function dns_v4_rest_lead( WP_REST_Request $req ) {
 	$key   = 'dns_v4_rl_' . md5( $ip );
 	$count = (int) get_transient( $key );
 	if ( $count >= 6 ) {
-		return new WP_Error( 'dns_v4_rate', __( 'Too many requests. Please call us instead.', 'dns-v4' ), array( 'status' => 429 ) );
+		return new WP_Error( 'dns_v4_rate', __( 'Too many requests. Please call us instead.', 'dns-theme-v4' ), array( 'status' => 429 ) );
 	}
 	set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS );
 
@@ -88,12 +88,12 @@ function dns_v4_rest_lead( WP_REST_Request $req ) {
 		$errors[] = is_email( $data['email'] ) ? 'phone' : 'email';
 	}
 	if ( $errors ) {
-		return new WP_Error( 'dns_v4_invalid', __( 'Please add your name and an email or phone number.', 'dns-v4' ), array( 'status' => 422, 'fields' => $errors ) );
+		return new WP_Error( 'dns_v4_invalid', __( 'Please add your name and an email or phone number.', 'dns-theme-v4' ), array( 'status' => 422, 'fields' => $errors ) );
 	}
 
 	$id = dns_v4_save_lead( $data );
 	if ( is_wp_error( $id ) ) {
-		return new WP_Error( 'dns_v4_save', __( 'We couldn’t save your request. Please call us.', 'dns-v4' ), array( 'status' => 500 ) );
+		return new WP_Error( 'dns_v4_save', __( 'We couldn’t save your request. Please call us.', 'dns-theme-v4' ), array( 'status' => 500 ) );
 	}
 
 	return rest_ensure_response( array( 'ok' => true, 'message' => dns_v4_opt( 'lead_thanks' ) ) );
