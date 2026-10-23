@@ -407,28 +407,257 @@
 	} );
 
 	/* ------------------------------------------------------------------
-	 * Announcement bar (rotate + dismiss for the session)
+	 * Notification bars (Appearance → Notification Bars).
+	 * Copied unchanged from the DSN Showcase V4 theme (assets/js/main.js).
 	 * ---------------------------------------------------------------- */
-	const announce = $( '[data-announce]' );
-	if ( announce ) {
-		if ( session.get( 'dns_v4_announce' ) === 'closed' ) {
-			announce.hidden = true;
-		}
-		const items = $$( '[data-announce-item]', announce );
-		let idx = 0;
-		if ( items.length > 1 ) {
-			setInterval( () => {
-				items[ idx ].classList.add( 'hidden' );
-				idx = ( idx + 1 ) % items.length;
-				items[ idx ].classList.remove( 'hidden' );
-			}, 5000 );
-		}
-		on( $( '[data-announce-close]', announce ), 'click', () => {
-			announce.hidden = true;
-			session.set( 'dns_v4_announce', 'closed' );
-			setHeaderVars();
+	/**
+	 * The shared dismiss button (Theme Options → Notifications → "Visitors
+	 * Can Dismiss") — one click hides the WHOLE group of bars together,
+	 * since with 2+ bars cycling in the slider there's no single bar left
+	 * on screen to dismiss individually once it's moved on. The "was this
+	 * already dismissed?" check on page load happens inline, in
+	 * template-parts/header/notification-bars.php — before this file
+	 * (enqueued in the footer) even loads — so a previously-dismissed group
+	 * never flashes visible for a moment. This only handles the click.
+	 */
+	function initNotificationBars() {
+		document.addEventListener( 'click', function ( e ) {
+			var closeBtn = e.target.closest( '[data-notification-close]' );
+			if ( ! closeBtn ) {
+				return;
+			}
+			var group = closeBtn.closest( '[data-notification-group]' );
+			if ( ! group ) {
+				return;
+			}
+			group.style.display = 'none';
+
+			var id = group.getAttribute( 'data-notification-group-id' );
+			if ( ! id ) {
+				return;
+			}
+			try {
+				var remember = group.getAttribute( 'data-notification-storage' );
+				var storage = 'session' === remember ? window.sessionStorage : window.localStorage;
+				storage.setItem( 'dsn-notifications-dismissed-' + id, '1' );
+			} catch ( err ) {
+				// Private browsing / storage disabled — the group still
+				// closes for this page view, it just won't stay dismissed
+				// on the next one.
+			}
 		} );
 	}
+
+	/**
+	 * Notification bars, 2+ active at once (Theme Options → Notifications):
+	 * a simple auto-advancing carousel — one bar visible at a time instead
+	 * of stacking every active bar — with prev/next arrows, pausing while
+	 * hovered/focused. Switching slides shows/hides them outright (rather
+	 * than a single continuous sliding track) specifically so each bar can
+	 * play its OWN configured entrance animation (Theme Options →
+	 * Notifications → "Entrance Animation" — top/bottom/left/right all
+	 * being live options is exactly why a shared horizontal track wouldn't
+	 * work here) every time it becomes current, replayed via a reflow
+	 * trick since simply re-showing an element doesn't reliably restart a
+	 * CSS animation in every browser.
+	 *
+	 * All slides share one height (matchHeights()) — set from whichever
+	 * bar is naturally tallest — so switching between a bar with a button
+	 * and one without doesn't visibly jump.
+	 */
+	function initNotificationSlider() {
+		var group = document.querySelector( '[data-notification-slider]' );
+		if ( ! group ) {
+			return;
+		}
+
+		var slides = Array.prototype.slice.call( group.querySelectorAll( '[data-notification-slide]' ) );
+		var prevBtn = group.querySelector( '[data-notification-slider-prev]' );
+		var nextBtn = group.querySelector( '[data-notification-slider-next]' );
+
+		if ( slides.length < 2 ) {
+			return;
+		}
+
+		var reduceMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		var AUTO_MS = 6000;
+		var current = 0;
+		var timer = null;
+
+		// Pulls a hidden slide fully out of layout flow to measure its
+		// natural (unconstrained) height without it ever visibly affecting
+		// the currently-shown slide — each is measured on its own, restored
+		// immediately after, never more than one at a time. Clears any
+		// min-height a previous matchHeights() call already applied first —
+		// otherwise re-measuring an already-stretched bar would use that
+		// stretched height as the new baseline, ratcheting taller forever
+		// each time matchHeights() re-runs (e.g. on window resize).
+		function measureHeight( slide ) {
+			var bar = slide.querySelector( '[data-notification-bar]' );
+			if ( bar ) {
+				bar.style.minHeight = '';
+			}
+			if ( slide === slides[ current ] ) {
+				return slide.offsetHeight;
+			}
+			var prev = { display: slide.style.display, position: slide.style.position, visibility: slide.style.visibility };
+			slide.style.position = 'absolute';
+			slide.style.visibility = 'hidden';
+			slide.style.display = 'block';
+			var height = slide.offsetHeight;
+			slide.style.display = prev.display;
+			slide.style.position = prev.position;
+			slide.style.visibility = prev.visibility;
+			return height;
+		}
+
+		// Sets min-height on the group (so the slider's own box reserves
+		// enough room) AND on every individual bar (so whichever one is
+		// actually showing fills that room with its own background/content,
+		// vertically centered via the flex classes on .dsn-notification-bar,
+		// instead of leaving a gap of the group's own background below a
+		// naturally-shorter bar).
+		function matchHeights() {
+			var max = 0;
+			slides.forEach( function ( slide ) {
+				max = Math.max( max, measureHeight( slide ) );
+			} );
+			group.style.minHeight = max + 'px';
+			slides.forEach( function ( slide ) {
+				var bar = slide.querySelector( '[data-notification-bar]' );
+				if ( bar ) {
+					bar.style.minHeight = max + 'px';
+				}
+			} );
+		}
+
+		function restartAnimation( slide ) {
+			var bar = slide.querySelector( '[data-notification-bar]' );
+			if ( ! bar ) {
+				return;
+			}
+			bar.style.animation = 'none';
+			void bar.offsetWidth; // Force a reflow so re-clearing `animation` below actually restarts it.
+			bar.style.animation = '';
+		}
+
+		function showSlide( index ) {
+			slides.forEach( function ( slide, i ) {
+				slide.style.display = i === index ? '' : 'none';
+			} );
+			restartAnimation( slides[ index ] );
+		}
+
+		function goTo( index ) {
+			current = ( ( index % slides.length ) + slides.length ) % slides.length;
+			showSlide( current );
+		}
+
+		function next() {
+			goTo( current + 1 );
+		}
+
+		function prev() {
+			goTo( current - 1 );
+		}
+
+		function stopAuto() {
+			if ( timer ) {
+				window.clearInterval( timer );
+				timer = null;
+			}
+		}
+
+		function startAuto() {
+			stopAuto();
+			if ( ! reduceMotion ) {
+				timer = window.setInterval( next, AUTO_MS );
+			}
+		}
+
+		if ( prevBtn ) {
+			prevBtn.addEventListener( 'click', function () {
+				prev();
+				startAuto();
+			} );
+		}
+		if ( nextBtn ) {
+			nextBtn.addEventListener( 'click', function () {
+				next();
+				startAuto();
+			} );
+		}
+		group.addEventListener( 'mouseenter', stopAuto );
+		group.addEventListener( 'mouseleave', startAuto );
+		group.addEventListener( 'focusin', stopAuto );
+		group.addEventListener( 'focusout', startAuto );
+
+		var resizeTimer = null;
+		window.addEventListener( 'resize', function () {
+			window.clearTimeout( resizeTimer );
+			resizeTimer = window.setTimeout( matchHeights, 150 );
+		} );
+
+		matchHeights();
+		startAuto();
+	}
+
+	/**
+	 * Top-bar promotion bar (DesignStudio v4 Options → Layouts → Promotion bar): one
+	 * message visible at a time, advancing on the configured timer. Pauses on
+	 * hover/focus; with prefers-reduced-motion it leaves the first one showing.
+	 */
+	function initPromoBar() {
+		const bar = $( '[data-promo-bar]' );
+		if ( ! bar ) {
+			return;
+		}
+		const slides = $$( '[data-promo-slide]', bar );
+		if ( slides.length < 2 ) {
+			return;
+		}
+		const reduce = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+		const interval = parseInt( bar.getAttribute( 'data-promo-interval' ), 10 ) || 5000;
+		let current = 0;
+		let timer = null;
+		const goTo = ( i ) => {
+			const next = ( ( i % slides.length ) + slides.length ) % slides.length;
+			if ( next === current ) {
+				return;
+			}
+			const out = slides[ current ];
+			out.classList.remove( 'is-active' );
+			out.classList.add( 'is-leaving' );
+			window.setTimeout( () => out.classList.remove( 'is-leaving' ), 400 );
+			slides[ next ].classList.add( 'is-active' );
+			current = next;
+		};
+		const stop = () => {
+			window.clearInterval( timer );
+			timer = null;
+		};
+		const start = () => {
+			stop();
+			if ( ! reduce ) {
+				timer = window.setInterval( () => goTo( current + 1 ), interval );
+			}
+		};
+		on( bar, 'mouseenter', stop );
+		on( bar, 'mouseleave', start );
+		on( bar, 'focusin', stop );
+		on( bar, 'focusout', start );
+		start();
+	}
+
+	[ initNotificationBars, initNotificationSlider, initPromoBar ].forEach( ( fn ) => {
+		try {
+			fn();
+		} catch ( err ) {
+			if ( window.console ) {
+				window.console.error( 'DesignStudio v4: ' + fn.name + '() failed:', err );
+			}
+		}
+	} );
 
 	/* ------------------------------------------------------------------
 	 * UTM / attribution capture (first touch, per session)
@@ -576,6 +805,280 @@
 				label.textContent = orig;
 			}
 		}
+	} );
+
+	/* ------------------------------------------------------------------
+	 * Gravity Forms, rendered natively (inc/gravity-forms.php)
+	 * Pages, conditional logic and validation in vanilla JS; submission
+	 * goes through GFAPI::submit_form() via dns-v4/v1/gf/{id}.
+	 * Matching mirrors Gravity Forms: case-insensitive, and a hidden field
+	 * counts as empty for other fields' rules.
+	 * ---------------------------------------------------------------- */
+	$$( '[data-gfn]' ).forEach( ( root ) => {
+		let cfg;
+		try {
+			cfg = JSON.parse( root.dataset.gfn );
+		} catch ( e ) {
+			return;
+		}
+		const form = $( '[data-gfn-form]', root );
+		const pages = $$( '[data-gfn-page]', form );
+		const t = cfg.i18n || {};
+		const fieldEls = $$( '.gfn-field[data-gfn-field]', form );
+		const byId = {};
+		fieldEls.forEach( ( el ) => ( byId[ el.dataset.gfnField ] = el ) );
+		let current = 0;
+
+		$$( '[data-gfn-url]', form ).forEach( ( i ) => ( i.value = window.location.href ) );
+
+		const pageSkipped = ( el ) => {
+			const p = el.closest( '[data-gfn-page]' );
+			return !! p && p.dataset.gfnSkip === '1';
+		};
+		const valueOf = ( fid ) => {
+			const el = byId[ fid ];
+			if ( el && ( el.hidden || pageSkipped( el ) ) ) {
+				return '';
+			}
+			const named = $$( `[name="input_${ fid }"], [name^="input_${ fid }_"]`, form );
+			if ( named.some( ( n ) => n.type === 'checkbox' ) ) {
+				return named.filter( ( n ) => n.checked ).map( ( n ) => n.value );
+			}
+			const radio = named.filter( ( n ) => n.type === 'radio' );
+			if ( radio.length ) {
+				const picked = radio.find( ( n ) => n.checked );
+				return picked ? picked.value : '';
+			}
+			return named.length ? named[ 0 ].value : '';
+		};
+		const match = ( val, op, target ) => {
+			const a = String( val == null ? '' : val ).toLowerCase();
+			const b = String( target == null ? '' : target ).toLowerCase();
+			switch ( op ) {
+				case 'is':
+					return a === b;
+				case 'isnot':
+					return a !== b;
+				case '>':
+					return parseFloat( a ) > parseFloat( b );
+				case '<':
+					return parseFloat( a ) < parseFloat( b );
+				case 'contains':
+					return a.indexOf( b ) !== -1;
+				case 'starts_with':
+					return a.indexOf( b ) === 0;
+				case 'ends_with':
+					return b.length <= a.length && a.slice( a.length - b.length ) === b;
+			}
+			return false;
+		};
+		const ruleOk = ( r ) => {
+			const v = valueOf( String( r.fieldId ).split( '.' )[ 0 ] );
+			if ( Array.isArray( v ) ) {
+				// Checkbox: "is" = any checked choice matches; "is not" = none does.
+				return r.operator === 'isnot' ? ! v.some( ( x ) => match( x, 'is', r.value ) ) : v.some( ( x ) => match( x, r.operator, r.value ) );
+			}
+			return match( v, r.operator, r.value );
+		};
+		const visibleBy = ( cl ) => {
+			if ( ! cl || ! cl.rules || ! cl.rules.length ) {
+				return true;
+			}
+			const results = cl.rules.map( ruleOk );
+			const hit = cl.logicType === 'any' ? results.some( Boolean ) : results.every( Boolean );
+			return cl.actionType === 'hide' ? ! hit : hit;
+		};
+		const visiblePages = () => pages.map( ( p, i ) => i ).filter( ( i ) => pages[ i ].dataset.gfnSkip !== '1' );
+		const updateNav = () => {
+			const vis = visiblePages();
+			const pos = Math.max( 0, vis.indexOf( current ) );
+			const isLast = pos === vis.length - 1;
+			const page = pages[ current ];
+			const next = $( '[data-gfn-next]', page );
+			const submit = $( '[data-gfn-submit]', page );
+			if ( next ) {
+				next.hidden = isLast;
+			}
+			if ( submit ) {
+				submit.hidden = ! isLast;
+			}
+			const step = $( '[data-gfn-step]', form );
+			if ( step ) {
+				step.textContent = ( t.step || '%1$s / %2$s' ).replace( '%1$s', pos + 1 ).replace( '%2$s', vis.length );
+				$( '[data-gfn-bar]', form ).style.width = ( ( pos + 1 ) / vis.length ) * 100 + '%';
+			}
+		};
+		const applyLogic = () => {
+			// Two passes so rules that depend on other conditional fields settle.
+			for ( let pass = 0; pass < 2; pass++ ) {
+				fieldEls.forEach( ( el ) => {
+					let show = true;
+					if ( el.dataset.cl ) {
+						try {
+							show = visibleBy( JSON.parse( el.dataset.cl ) );
+						} catch ( e ) {}
+					}
+					// Fields inside a hidden section are hidden too (as in Gravity Forms).
+					if ( show && el.dataset.section && byId[ el.dataset.section ] ) {
+						show = ! byId[ el.dataset.section ].hidden;
+					}
+					el.hidden = ! show;
+				} );
+				pages.forEach( ( p, i ) => {
+					p.dataset.gfnSkip = i && ! visibleBy( ( cfg.pages[ i ] || {} ).cl ) ? '1' : '0';
+				} );
+			}
+			updateNav();
+		};
+		const showPage = ( i ) => {
+			pages.forEach( ( p, k ) => ( p.hidden = k !== i ) );
+			current = i;
+			updateNav();
+			const top = root.getBoundingClientRect().top;
+			if ( top < 80 || top > window.innerHeight ) {
+				root.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+			}
+			const first = $( 'input:not([type=hidden]), select, textarea', pages[ i ] );
+			if ( first ) {
+				first.focus( { preventScroll: true } );
+			}
+		};
+		const setError = ( el, msg ) => {
+			const box = $( '[data-gfn-error]', el );
+			el.classList.toggle( 'is-invalid', !! msg );
+			if ( box ) {
+				box.textContent = msg || '';
+				box.hidden = ! msg;
+			}
+		};
+		const validatePage = ( page ) => {
+			let firstBad = null;
+			$$( '.gfn-field', page ).forEach( ( el ) => {
+				if ( el.hidden ) {
+					setError( el, '' );
+					return;
+				}
+				const inputs = $$( 'input:not([type=hidden]), select, textarea', el );
+				let msg = '';
+				if ( el.classList.contains( 'is-required' ) ) {
+					const choice = inputs.filter( ( i ) => i.type === 'checkbox' || i.type === 'radio' );
+					const empty = choice.length ? ! choice.some( ( i ) => i.checked ) : inputs.some( ( i ) => ! i.value.trim() );
+					if ( empty ) {
+						msg = t.required;
+					}
+				}
+				if ( ! msg && el.dataset.type === 'email' ) {
+					const mails = inputs.filter( ( i ) => i.type === 'email' );
+					if ( mails.some( ( i ) => i.value && ! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( i.value.trim() ) ) ) {
+						msg = t.email;
+					} else if ( mails.length > 1 && mails[ 0 ].value.trim().toLowerCase() !== mails[ 1 ].value.trim().toLowerCase() ) {
+						msg = t.match;
+					}
+				}
+				setError( el, msg );
+				if ( msg && ! firstBad ) {
+					firstBad = el;
+				}
+			} );
+			if ( firstBad ) {
+				const i = $( 'input:not([type=hidden]), select, textarea', firstBad );
+				if ( i ) {
+					i.focus();
+				}
+			}
+			return ! firstBad;
+		};
+
+		on( form, 'change', applyLogic );
+		on( form, 'input', ( e ) => {
+			const el = e.target.closest( '.gfn-field.is-invalid' );
+			if ( el ) {
+				setError( el, '' );
+			}
+			if ( e.target.type !== 'checkbox' && e.target.type !== 'radio' ) {
+				applyLogic();
+			}
+		} );
+		on( form, 'click', ( e ) => {
+			if ( e.target.closest( '[data-gfn-next]' ) && validatePage( pages[ current ] ) ) {
+				const vis = visiblePages();
+				showPage( vis[ vis.indexOf( current ) + 1 ] );
+			}
+			if ( e.target.closest( '[data-gfn-prev]' ) ) {
+				const vis = visiblePages();
+				showPage( vis[ Math.max( 0, vis.indexOf( current ) - 1 ) ] );
+			}
+		} );
+		on( form, 'submit', async ( e ) => {
+			e.preventDefault();
+			if ( ! validatePage( pages[ current ] ) ) {
+				return;
+			}
+			const alertBox = $( '[data-gfn-alert]', form );
+			const btn = $( '[data-gfn-submit]', pages[ current ] );
+			const label = $( '[data-gfn-submit-label]', btn );
+			const orig = label.textContent;
+			alertBox.hidden = true;
+			btn.disabled = true;
+			label.textContent = t.sending;
+
+			const values = {};
+			$$( 'input[name^="input_"], select[name^="input_"], textarea[name^="input_"]', form ).forEach( ( i ) => {
+				if ( ( i.type === 'checkbox' || i.type === 'radio' ) && ! i.checked ) {
+					return;
+				}
+				values[ i.name ] = i.value;
+			} );
+			try {
+				const res = await fetch( `${ L.rest }gf/${ cfg.formId }`, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify( { values, page: window.location.href, dns_v4_hp: ( $( '[name="dns_v4_hp"]', form ) || {} ).value || '' } ),
+				} );
+				const json = await res.json().catch( () => ( {} ) );
+				if ( ! res.ok ) {
+					throw new Error( json.message || t.network );
+				}
+				if ( ! json.is_valid ) {
+					let firstPage = null;
+					Object.keys( json.messages || {} ).forEach( ( fid ) => {
+						const el = byId[ fid ];
+						if ( el ) {
+							setError( el, json.messages[ fid ] );
+							const p = pages.indexOf( el.closest( '[data-gfn-page]' ) );
+							firstPage = firstPage === null ? p : Math.min( firstPage, p );
+						}
+					} );
+					if ( firstPage !== null && firstPage !== current ) {
+						showPage( firstPage );
+					}
+					alertBox.textContent = t.error;
+					alertBox.hidden = false;
+					return;
+				}
+				store.set( 'dns_v4_lead', Date.now() );
+				track( 'generate_lead', { source: `gravity-form-${ cfg.formId }` } );
+				const c = json.confirmation || {};
+				if ( c.type === 'redirect' && c.url ) {
+					window.location.href = c.url;
+					return;
+				}
+				const box = $( '[data-gfn-confirmation]', root );
+				box.innerHTML = c.message || '';
+				form.hidden = true;
+				box.hidden = false;
+				box.focus( { preventScroll: true } );
+				box.scrollIntoView( { behavior: 'smooth', block: 'nearest' } );
+			} catch ( ex ) {
+				alertBox.textContent = ex.message || t.network;
+				alertBox.hidden = false;
+			} finally {
+				btn.disabled = false;
+				label.textContent = orig;
+			}
+		} );
+
+		applyLogic();
 	} );
 
 	/* ------------------------------------------------------------------
@@ -732,6 +1235,8 @@
 
 	/* ------------------------------------------------------------------
 	 * Financing calculator
+	 * Config (products, terms, default APR, scheduled rate events) comes
+	 * from the component's data-finance-config, so the block is portable.
 	 * ---------------------------------------------------------------- */
 	const wholeMoney = ( value ) => {
 		try {
@@ -741,21 +1246,124 @@
 		}
 	};
 	$$( '[data-finance]' ).forEach( ( f ) => {
-		const price = $( '[data-finance-price]', f );
-		const priceOut = $( '[data-finance-price-out]', f );
-		const out = $( '[data-finance-out]', f );
-		const calc = () => {
-			const p = Number( price.value );
-			const termEl = $( '[data-finance-term]:checked', f );
-			const n = termEl ? Number( termEl.value ) : L.months || 120;
-			const r = ( L.apr || 0 ) / 100 / 12;
-			const m = r > 0 ? ( p * r ) / ( 1 - Math.pow( 1 + r, -n ) ) : p / n;
-			priceOut.textContent = wholeMoney( p );
-			out.textContent = wholeMoney( Math.round( m ) );
-			price.style.background = `linear-gradient(90deg, rgb(var(--c-primary)) ${ ( ( p - price.min ) / ( price.max - price.min ) ) * 100 }%, rgb(var(--c-ink) / .1) 0)`;
+		let cfg;
+		try {
+			cfg = JSON.parse( f.dataset.financeConfig );
+		} catch ( e ) {
+			return;
+		}
+		const t = cfg.i18n || {};
+		// Function replacers: amounts like "$12,000" must not be read as replacement patterns.
+		const fmt = ( s, ...a ) => a.reduce( ( str, v, i ) => str.replace( `%${ i + 1 }$s`, () => v ).replace( '%s', () => v ), s || '' );
+		const amount = $( '[data-finance-amount]', f );
+		const amountText = $( '[data-finance-amount-text]', f );
+		const term = $( '[data-finance-term]', f );
+		const tabs = $$( '[data-finance-product]', f );
+		const cta = $( '[data-quote][data-source="financing"]', f.closest( 'section' ) || document );
+		const usd = ( v, d = 0 ) => {
+			try {
+				return new Intl.NumberFormat( L.locale || 'en-US', { style: 'currency', currency: cfg.currency || 'USD', maximumFractionDigits: d, minimumFractionDigits: d } ).format( v );
+			} catch ( e ) {
+				return '$' + Number( v ).toFixed( d );
+			}
 		};
-		on( f, 'input', calc );
-		on( f, 'change', calc );
+		const pct = ( v ) => ( Math.round( v * 100 ) / 100 ).toString() + '%';
+		const dateLabel = ( ymd ) => {
+			const [ y, m, d ] = ymd.split( '-' ).map( Number );
+			return new Date( y, m - 1, d ).toLocaleDateString( L.locale || 'en-US', { month: 'short', day: 'numeric' } );
+		};
+		// Visitor's own date, so a cached page still switches rates on time.
+		const today = ( () => {
+			const n = new Date();
+			return `${ n.getFullYear() }-${ String( n.getMonth() + 1 ).padStart( 2, '0' ) }-${ String( n.getDate() ).padStart( 2, '0' ) }`;
+		} )();
+		const activeRules = ( cfg.rules || [] ).filter( ( r ) => today >= r.start && today <= r.end );
+		const rateFor = ( months ) => {
+			const rule = activeRules.find( ( r ) => ! r.max_term || months <= r.max_term );
+			return rule ? { apr: rule.apr, rule } : { apr: cfg.apr, rule: null };
+		};
+		const termLabel = ( m ) => ( m % 12 === 0 ? ( m === 12 ? t.year : fmt( t.years, m / 12 ) ) : fmt( t.months, m ) );
+		let product = cfg.products[ 0 ];
+
+		const paint = ( range ) => {
+			const p = ( ( range.value - range.min ) / ( range.max - range.min || 1 ) ) * 100;
+			range.style.background = `linear-gradient(90deg, rgb(var(--c-primary)) ${ p }%, var(--range-track) ${ p }%)`;
+		};
+		const calc = () => {
+			const a = Number( amount.value );
+			const months = cfg.terms[ Number( term.value ) ] || cfg.defaultTerm;
+			const { apr, rule } = rateFor( months );
+			const r = apr / 100 / 12;
+			const m = r > 0 ? ( a * r ) / ( 1 - Math.pow( 1 + r, -months ) ) : a / months;
+
+			if ( document.activeElement !== amountText ) {
+				amountText.value = Math.round( a ).toLocaleString( 'en-US' );
+			}
+			$( '[data-finance-term-out]', f ).textContent = termLabel( months );
+			$( '[data-finance-out]', f ).textContent = usd( Math.round( m ) );
+			$( '[data-finance-day]', f ).textContent = fmt( t.perDay, usd( ( m * 12 ) / 365, 2 ) );
+			$( '[data-finance-rate]', f ).textContent = fmt( t.at, pct( apr ), months );
+
+			// Active rate event: show it, or say which terms qualify.
+			const promo = $( '[data-finance-promo]', f );
+			const best = activeRules[ 0 ];
+			let msg = '';
+			if ( rule ) {
+				msg = fmt( t.promo, rule.label ? `${ pct( rule.apr ) } APR · ${ rule.label }` : `${ pct( rule.apr ) } APR`, dateLabel( rule.end ) );
+			} else if ( best && best.max_term ) {
+				msg = fmt( t.promoTerm, pct( best.apr ), best.max_term );
+			}
+			$( '[data-finance-promo-text]', f ).textContent = msg;
+			promo.classList.toggle( 'hidden', ! msg );
+			promo.classList.toggle( 'flex', !! msg );
+
+			paint( amount );
+			paint( term );
+
+			// The quote form receives the estimate, so sales knows what the buyer is planning.
+			if ( cta ) {
+				cta.dataset.product = fmt( t.lead, product.label, usd( a ), months, usd( Math.round( m ) ) );
+				cta.dataset.interest = product.interest;
+			}
+		};
+
+		const selectProduct = ( i ) => {
+			product = cfg.products[ i ] || cfg.products[ 0 ];
+			amount.min = product.min;
+			amount.max = product.max;
+			amount.step = product.step;
+			amount.value = product.default;
+			$( '[data-finance-min]', f ).textContent = usd( product.min );
+			$( '[data-finance-max]', f ).textContent = usd( product.max );
+			tabs.forEach( ( b ) => b.setAttribute( 'aria-selected', Number( b.dataset.financeProduct ) === i ? 'true' : 'false' ) );
+			calc();
+		};
+
+		tabs.forEach( ( b ) =>
+			on( b, 'click', () => {
+				selectProduct( Number( b.dataset.financeProduct ) );
+				track( 'dns_v4_finance_product', { product: product.label } );
+			} )
+		);
+		on( amount, 'input', calc );
+		on( term, 'input', calc );
+		// Typed amounts are clamped to the product's range on commit.
+		const commitTyped = () => {
+			const v = Number( amountText.value.replace( /[^\d.]/g, '' ) );
+			if ( v ) {
+				amount.value = Math.min( product.max, Math.max( product.min, v ) );
+			}
+			amountText.value = Math.round( Number( amount.value ) ).toLocaleString( 'en-US' );
+			calc();
+		};
+		on( amountText, 'change', commitTyped );
+		on( amountText, 'blur', commitTyped );
+		on( amountText, 'keydown', ( e ) => {
+			if ( e.key === 'Enter' ) {
+				e.preventDefault();
+				commitTyped();
+			}
+		} );
 		calc();
 	} );
 
@@ -1069,6 +1677,43 @@
 	 * Saved items (hearts) — stored in this browser
 	 * ---------------------------------------------------------------- */
 	const getSaved = () => ( store.get( 'dns_v4_saved', [] ) || [] ).map( Number ).filter( Boolean );
+	/**
+	 * Name of the product a heart button belongs to (card title, or the page title on a product page).
+	 */
+	const productNameFor = ( btn ) => {
+		const scope = btn.closest( '.product-card, article, li' );
+		const el = ( scope && $( 'h2, h3', scope ) ) || ( ! scope && $( 'h1' ) );
+		return el ? el.textContent.trim() : '';
+	};
+	/**
+	 * Ask before a product leaves the saved items. Resolves true to remove it.
+	 * Uses the theme's <dialog> (focus is trapped and Esc cancels); falls back to confirm().
+	 */
+	const confirmUnsave = ( name ) => {
+		const dlg = $( '[data-wishlist-confirm]' );
+		const text = dlg && $( '[data-wishlist-confirm-text]', dlg );
+		if ( ! dlg || typeof dlg.showModal !== 'function' ) {
+			return Promise.resolve( window.confirm( ( text && text.dataset.fallback ) || 'Remove this product from your saved items?' ) );
+		}
+		text.textContent = name && text.dataset.template ? text.dataset.template.replace( '%s', name ) : text.dataset.fallback;
+		return new Promise( ( resolve ) => {
+			const onClose = () => {
+				dlg.removeEventListener( 'close', onClose );
+				dlg.removeEventListener( 'click', onBackdrop );
+				resolve( dlg.returnValue === 'remove' );
+			};
+			// A click on the backdrop (the dialog element itself, outside its box) cancels.
+			const onBackdrop = ( ev ) => {
+				if ( ev.target === dlg ) {
+					dlg.close( 'cancel' );
+				}
+			};
+			dlg.returnValue = 'cancel';
+			dlg.addEventListener( 'close', onClose );
+			dlg.addEventListener( 'click', onBackdrop );
+			dlg.showModal();
+		} );
+	};
 	const paintSaved = () => {
 		const saved = getSaved();
 		$$( '[data-save]' ).forEach( ( b ) => {
@@ -1088,18 +1733,32 @@
 		}
 		e.preventDefault();
 		const id = Number( b.dataset.save );
-		let saved = getSaved();
-		saved = saved.includes( id ) ? saved.filter( ( x ) => x !== id ) : saved.concat( id );
-		store.set( 'dns_v4_saved', saved );
-		paintSaved();
-		if ( saved.includes( id ) ) {
-			toast( i18n.saved );
-			track( 'add_to_wishlist', { product_id: id } );
-		}
-		if ( $( '[data-saved-list]' ) ) {
-			renderSaved();
+		const apply = () => {
+			let saved = getSaved();
+			const wasSaved = saved.includes( id );
+			saved = wasSaved ? saved.filter( ( x ) => x !== id ) : saved.concat( id );
+			store.set( 'dns_v4_saved', saved );
+			paintSaved();
+			if ( ! wasSaved ) {
+				toast( i18n.saved );
+				track( 'add_to_wishlist', { product_id: id } );
+			} else if ( i18n.unsaved ) {
+				toast( i18n.unsaved );
+			}
+			if ( $( '[data-saved-list]' ) ) {
+				renderSaved();
+			}
+		};
+		// Saving is instant; removing a saved product asks first.
+		if ( getSaved().includes( id ) ) {
+			confirmUnsave( productNameFor( b ) ).then( ( ok ) => ok && apply() );
+		} else {
+			apply();
 		}
 	} );
+	// Shared with assets/js/blog-hub.js (saved articles use the same toast and confirmation).
+	L.toast = toast;
+	L.confirmUnsave = confirmUnsave;
 	const renderSaved = async () => {
 		const list = $( '[data-saved-list]' );
 		if ( ! list ) {

@@ -31,6 +31,26 @@ function dns_v4_legacy( $key, $default = '' ) {
 }
 
 /**
+ * Promotion messages saved by the previous theme (rows of message + link;
+ * very old installs stored plain strings).
+ *
+ * @return array[]
+ */
+function dns_v4_legacy_promo_messages() {
+	$rows = array();
+	foreach ( (array) dns_v4_legacy( 'promo_messages', array() ) as $row ) {
+		$message = trim( (string) ( is_array( $row ) ? ( isset( $row['message'] ) ? $row['message'] : '' ) : $row ) );
+		if ( '' !== $message ) {
+			$rows[] = array(
+				'message' => $message,
+				'link'    => is_array( $row ) && isset( $row['link'] ) ? (string) $row['link'] : '',
+			);
+		}
+	}
+	return $rows;
+}
+
+/**
  * First notification bar message from the legacy options (used as the default
  * homepage offer headline so it matches the site's live promotion).
  *
@@ -190,6 +210,9 @@ function dns_v4_defaults() {
 		'header_sticky'       => 1,
 		'topbar'              => 1,
 		'announcements'       => 1,
+		'promo_bar_enabled'   => (int) dns_v4_legacy( 'promo_bar_enabled', 0 ),
+		'promo_bar_interval'  => max( 2, (int) dns_v4_legacy( 'promo_bar_interval', 5 ) ),
+		'promo_messages'      => dns_v4_legacy_promo_messages(),
 		'nav_source'          => 'auto',
 		'hero_layout'         => 'split',
 		'card_style'          => 'elevated',
@@ -253,17 +276,23 @@ function dns_v4_defaults() {
 		'cta_title'           => __( 'Ready to feel the difference?', 'dns-theme-v4' ),
 		'cta_text'            => __( 'Get pricing, current promotions and a free backyard consultation. No pressure — just straight answers.', 'dns-theme-v4' ),
 
-		// Financing.
+		// Financing (see inc/financing.php).
 		'financing_enabled'   => 1,
+		'financing_eyebrow'   => __( 'Invest in your wellbeing', 'dns-theme-v4' ),
+		'financing_title'     => __( 'Invest in wellness. Invest in the people you love.', 'dns-theme-v4' ),
+		'financing_text'      => __( 'Deeper sleep, less stress, soothing hydrotherapy for tired muscles — and more unplugged time together. Choose what you’d like to finance and see how it can fit your monthly budget.', 'dns-theme-v4' ),
+		'financing_benefits'  => __( "Melt away stress and sleep more soundly\nEase sore muscles and joints with warm hydrotherapy\nMake more screen-free time for family and friends", 'dns-theme-v4' ),
+		'financing_cta'       => __( 'See my payment options', 'dns-theme-v4' ),
+		'financing_products'  => dns_v4_finance_default_products(),
+		'financing_terms'     => '12, 24, 36, 48, 60, 72',
+		'financing_default_term' => 60,
 		'financing_apr'       => '7.99',
-		'financing_months'    => 120,
-		'financing_price'     => 12000,
-		'financing_title'     => __( 'Own it for less than a night out.', 'dns-theme-v4' ),
-		'financing_text'      => __( 'Flexible financing with approved credit. Estimate your monthly payment, then ask us about pre-qualification — it only takes a few minutes.', 'dns-theme-v4' ),
-		'financing_disclaimer' => __( 'Estimate only. Subject to credit approval; rates and terms vary.', 'dns-theme-v4' ),
+		'financing_rules'     => array(),
+		'financing_disclaimer' => __( 'Estimate for illustration only. Actual rate, term and payment depend on credit approval and lender terms. Taxes, delivery and installation not included.', 'dns-theme-v4' ),
 
 		// Lead generation.
 		'lead_form_mode'      => 'native',
+		'gf_native'           => 1,
 		'gravity_shortcode'   => dns_v4_legacy( 'hero_overlay_shortcode', '' ),
 		'lead_email_to'       => get_option( 'admin_email' ),
 		'lead_webhook'        => '',
@@ -322,6 +351,11 @@ function dns_v4_source_defaults() {
  * @return mixed
  */
 function dns_v4_opt( $key ) {
+	// Homepage content lives on the homepage itself (inc/admin/home-meta.php).
+	$home = dns_v4_home_meta();
+	if ( array_key_exists( $key, $home ) && in_array( $key, dns_v4_home_keys(), true ) ) {
+		return dns_v4_localize_default( $key, $home[ $key ] );
+	}
 	static $cache = array();
 	$lang = dns_v4_lang_key( 'opts' );
 	if ( ! isset( $cache[ $lang ] ) ) {
@@ -392,6 +426,86 @@ function dns_v4_localize_default( $key, $value ) {
 		return $value;
 	};
 	return $swap( $value, $source[ $key ], $current[ $key ] );
+}
+
+/**
+ * The page set as the site's homepage (0 when the homepage shows posts).
+ *
+ * @return int
+ */
+function dns_v4_home_page_id() {
+	return 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
+}
+
+/**
+ * Option keys edited on the homepage's edit screen.
+ *
+ * @return string[]
+ */
+function dns_v4_home_keys() {
+	return array(
+		'home_order', 'home_disabled',
+		'hero_eyebrow', 'hero_title', 'hero_subtitle', 'hero_cta_text', 'hero_cta2_text', 'hero_cta2_link',
+		'hero_media_type', 'hero_image', 'hero_video', 'hero_form_title', 'hero_form_text', 'hero_slides',
+		'trust_items', 'why_title', 'why_text', 'why_items',
+		'offer_eyebrow', 'offer_title', 'offer_text', 'offer_end', 'offer_image',
+		'testimonials', 'cta_title', 'cta_text',
+	);
+}
+
+/**
+ * Saved homepage content (`_dns_v4_home` meta on the homepage). Keys that
+ * haven't been saved there yet fall through to DesignStudio v4 Options / defaults.
+ *
+ * @return array
+ */
+function dns_v4_home_meta() {
+	static $meta = null;
+	if ( null === $meta ) {
+		$id   = dns_v4_home_page_id();
+		$meta = $id ? get_post_meta( $id, '_dns_v4_home', true ) : array();
+		$meta = is_array( $meta ) ? $meta : array();
+	}
+	return $meta;
+}
+
+/**
+ * Is this page the homepage (or, with WPML, a translation of it)?
+ *
+ * @param int $post_id Page ID.
+ * @return bool
+ */
+function dns_v4_is_home_page( $post_id ) {
+	$post_id = (int) $post_id;
+	$front   = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
+	if ( ! $post_id || ! $front ) {
+		return false;
+	}
+	if ( $post_id === $front ) {
+		return true;
+	}
+	if ( ! dns_v4_is_multilingual() ) {
+		return false;
+	}
+	$default = dns_v4_default_lang();
+	$source  = (int) apply_filters( 'wpml_object_id', $post_id, 'page', false, $default );
+	return $source && $source === (int) apply_filters( 'wpml_object_id', $front, 'page', false, $default );
+}
+
+/**
+ * A homepage field as the homepage box should show it: what is saved on that
+ * page, otherwise the theme default in the site's default language.
+ *
+ * @param string $key Field key.
+ * @return mixed
+ */
+function dns_v4_home_source( $key ) {
+	$id   = (int) get_the_ID();
+	$meta = $id ? get_post_meta( $id, '_dns_v4_home', true ) : array();
+	if ( is_array( $meta ) && array_key_exists( $key, $meta ) ) {
+		return $meta[ $key ];
+	}
+	return dns_v4_opt_source( $key );
 }
 
 /**

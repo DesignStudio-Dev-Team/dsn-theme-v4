@@ -1,0 +1,443 @@
+.dsn-options-wrap .dsn-tabs {
+	margin-bottom: 0;
+}
+.dsn-options-wrap .dsn-tab-panel {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-top: none;
+	padding: 20px 20px 4px;
+}
+.dsn-options-wrap h3 {
+	margin-top: 0;
+}
+
+/* Typography tab — live preview cell, kept up to date by
+   initTypographyPreview() in admin-options.js as the row's dropdowns
+   change. min-width keeps a one-word heading from collapsing the column;
+   overflow-wrap keeps a long custom line-height/size label from
+   overflowing it in the other direction. */
+.dsn-typo-preview {
+	display: block;
+	min-width: 160px;
+	max-width: 280px;
+	overflow-wrap: break-word;
+	color: #1d2327;
+}
+
+/* Font Family selects — sample-text preview next to each one, live-updated
+   by initFontFamilyPreview() in admin-options.js. */
+.dsn-font-preview {
+	display: inline-block;
+	margin-left: 12px;
+	font-size: 18px;
+	color: #1d2327;
+}
+
+/* Day/time hours repeater — used in Theme Options and the Location meta box. */
+.dsn-hours-repeater-rows {
+	margin-bottom: 8px;
+}
+.dsn-hours-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+.dsn-hours-row .dsn-hours-day {
+	max-width: 160px;
+}
+.dsn-hours-row .dsn-hours-time {
+	flex: 1;
+	max-width: 280px;
+}
+.dsn-hours-row .dsn-hours-remove {
+	color: #b32d2e;
+	font-size: 18px;
+	line-height: 1;
+	padding: 4px 8px;
+	background: none;
+	border: none;
+	cursor: pointer;
+}
+.dsn-hours-row .dsn-hours-remove:hover {
+	color: #841e1e;
+}
+
+/* Hero slider repeater — image picker + title + link, in Theme Options. */
+.dsn-slide-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+.dsn-slide-row .dsn-slide-title {
+	max-width: 200px;
+}
+.dsn-slide-row .dsn-slide-link {
+	flex: 1;
+	max-width: 280px;
+}
+.dsn-slide-row .dsn-slide-remove {
+	color: #b32d2e;
+	font-size: 18px;
+	line-height: 1;
+	padding: 4px 8px;
+	background: none;
+	border: none;
+	cursor: pointer;
+}
+.dsn-slide-row .dsn-slide-remove:hover {
+	color: #841e1e;
+}
+
+/* Social Links repeater — Theme Options → General. */
+.dsn-social-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+.dsn-social-row .dsn-social-network {
+	max-width: 180px;
+}
+.dsn-social-row .dsn-social-url {
+	flex: 1;
+	max-width: 320px;
+}
+.dsn-social-row .dsn-social-remove {
+	color: #b32d2e;
+	font-size: 18px;
+	line-height: 1;
+	padding: 4px 8px;
+	background: none;
+	border: none;
+	cursor: pointer;
+}
+.dsn-social-row .dsn-social-remove:hover {
+	color: #841e1e;
+}
+
+/* Promotional messages repeater — Theme Options → General → Promotional
+   Message Bar. */
+.dsn-promo-message-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+.dsn-promo-message-row .dsn-promo-message-text {
+	flex: 1;
+	max-width: 360px;
+}
+.dsn-promo-message-row .dsn-promo-message-link {
+	flex: 1;
+	max-width: 280px;
+}
+.dsn-promo-message-row .dsn-promo-message-remove {
+	color: #b32d2e;
+	font-size: 18px;
+	line-height: 1;
+	padding: 4px 8px;
+	background: none;
+	border: none;
+	cursor: pointer;
+}
+.dsn-promo-message-row .dsn-promo-message-remove:hover {
+	color: #841e1e;
+}
+
+/* Per-menu-item images repeater — Appearance → Menus, each item's Media field. */
+.dsn-menu-image-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+.dsn-menu-image-row .dsn-menu-image-row-remove {
+	color: #b32d2e;
+	font-size: 18px;
+	line-height: 1;
+	padding: 4px 8px;
+	background: none;
+	border: none;
+	cursor: pointer;
+}
+.dsn-menu-image-row .dsn-menu-image-row-remove:hover {
+	color: #841e1e;
+}
+
+/* Color fields — native <input type="color"> swatch + hex text input,
+   in place of WordPress's jQuery-based wp-color-picker widget. */
+.dsn-color-field-wrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+.dsn-color-swatch {
+	width: 36px;
+	height: 32px;
+	padding: 2px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	cursor: pointer;
+	background: none;
+}
+.dsn-color-field {
+	font-family: Consolas, Monaco, monospace;
+}
+
+/* Notification bar edit page, in Theme Options → Notifications → Edit
+   (inc/notification-edit-page.php). */
+
+/* Live styled preview strip (dsn_render_notification_fields()), kept in
+   sync by initNotificationPreview() in admin-options.js. */
+/* Notification bars LIST (Theme Options → Notifications), one row per
+   bar — dsn_render_notification_list_table() in
+   inc/notification-edit-page.php. */
+.dsn-notification-status {
+	display: inline-block;
+	border-radius: 3px;
+	padding: 2px 8px;
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+.dsn-notification-status-active {
+	background: #d5f5e3;
+	color: #1e7e42;
+}
+.dsn-notification-status-scheduled {
+	background: #fdf0d5;
+	color: #9a6700;
+}
+.dsn-notification-status-inactive {
+	background: #f0f0f1;
+	color: #646970;
+}
+.dsn-notification-delete-link {
+	color: #b32d2e;
+}
+.dsn-notification-delete-link:hover {
+	color: #841e1e;
+}
+
+.dsn-notification-bar-preview {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	text-align: center;
+	border-radius: 3px;
+	padding: 10px 14px;
+	margin-bottom: 10px;
+}
+.dsn-notification-bar-preview-link {
+	text-decoration: underline;
+	font-weight: 600;
+	white-space: nowrap;
+}
+.dsn-notification-bar-preview-button {
+	display: inline-flex;
+	align-items: center;
+	border-radius: 9999px;
+	padding: 4px 14px;
+	font-weight: 600;
+	white-space: nowrap;
+	color: #fff;
+}
+
+/* Drag-to-reorder handle (initDragReorder() in admin-options.js) — the
+   Location repeater's own. */
+.dsn-location-row-drag-handle {
+	cursor: grab;
+	color: #8c8f94;
+	font-size: 18px;
+	line-height: 1;
+	padding: 0 2px;
+	user-select: none;
+}
+.dsn-repeater-row-dragging {
+	opacity: 0.4;
+}
+
+/* Background Type radio group (dsn_get_notification_bg_types()) — plain
+   inline choices rather than a <select>, since there are only 4 and it's
+   nicer to see all of them (and which is picked) without opening a
+   dropdown. Toggled sub-fields: initNotificationBgTypeToggle() in
+   admin-options.js. */
+.dsn-notification-bg-type-choices {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+}
+.dsn-notification-bg-type-choices label {
+	font-weight: 400;
+}
+.dsn-notification-color-preset {
+	display: block;
+	margin-bottom: 6px;
+	max-width: 220px;
+}
+
+/* Same patterns as assets/css/style.css's .dsn-notif-texture-* — kept
+   duplicated (not shared) since this file and that one compile/serve
+   separately; this copy is only ever seen in the live preview strip
+   above, on whichever base Background Color is currently set. */
+.dsn-notification-bar-preview.dsn-notif-texture-dots {
+	background-image: radial-gradient( rgba( 255, 255, 255, 0.28 ) 1px, transparent 1.5px );
+	background-size: 13px 13px;
+}
+.dsn-notification-bar-preview.dsn-notif-texture-diagonal {
+	background-image: repeating-linear-gradient( 45deg, rgba( 255, 255, 255, 0.16 ) 0, rgba( 255, 255, 255, 0.16 ) 2px, transparent 2px, transparent 10px );
+}
+.dsn-notification-bar-preview.dsn-notif-texture-grid {
+	background-image:
+		linear-gradient( rgba( 255, 255, 255, 0.16 ) 1px, transparent 1px ),
+		linear-gradient( 90deg, rgba( 255, 255, 255, 0.16 ) 1px, transparent 1px );
+	background-size: 16px 16px;
+}
+.dsn-notification-bar-preview.dsn-notif-texture-waves {
+	background-image: repeating-radial-gradient( circle at 0 0, transparent 0, rgba( 255, 255, 255, 0.14 ) 9px, transparent 10px );
+	background-size: 20px 20px;
+}
+
+/* Collapsible body (Locations repeater only, now — the Notification
+   repeater's own equivalent went away with the repeater itself; see
+   inc/notification-edit-page.php). */
+.dsn-location-row-details {
+	border-top: 1px solid #e2e2e5;
+	margin-top: 4px;
+	padding-top: 8px;
+}
+.dsn-location-row-summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	cursor: pointer;
+	list-style: none;
+	font-weight: 600;
+	color: #3c434a;
+	padding: 2px 0;
+}
+.dsn-location-row-summary::-webkit-details-marker {
+	display: none;
+}
+.dsn-location-row-summary-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.dsn-accordion-chevron {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	color: #8c8f94;
+	transition: transform 150ms ease;
+}
+.dsn-location-row-details[open] > .dsn-location-row-summary .dsn-accordion-chevron {
+	transform: rotate(180deg);
+}
+.dsn-location-row-body {
+	padding-top: 10px;
+}
+
+/* Locations repeater, in Theme Options. Each row nests its own hours
+   repeater (.dsn-hours-repeater), styled separately above. */
+.dsn-location-repeater-rows {
+	margin-bottom: 8px;
+}
+.dsn-location-row {
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 12px 14px;
+	margin-bottom: 12px;
+	background: #fbfbfc;
+}
+.dsn-location-row-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 8px;
+}
+.dsn-location-row-header input {
+	flex: 1;
+	max-width: 320px;
+}
+.dsn-location-row-header .dsn-location-remove {
+	margin-left: auto;
+	color: #b32d2e;
+	background: none;
+	border: none;
+	cursor: pointer;
+}
+.dsn-location-row-header .dsn-location-remove:hover {
+	color: #841e1e;
+}
+.dsn-location-field-label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 4px;
+}
+.dsn-location-row-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 12px;
+	margin-bottom: 12px;
+}
+.dsn-location-row-grid input {
+	width: 100%;
+}
+
+/* Shop page "Shop Settings" meta box — Categories Grid / Featured
+   Products pickers (dsn_shop_render_picker() in inc/shop-page-meta.php).
+   Reordering reuses the same .dsn-repeater-row-dragging state as the
+   Notification/Location repeaters above. */
+.dsn-shop-picker-rows {
+	max-width: 480px;
+}
+.dsn-shop-picker-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 6px;
+}
+.dsn-shop-picker-row select {
+	flex: 1;
+	max-width: 380px;
+}
+.dsn-shop-picker-drag-handle {
+	cursor: grab;
+	color: #787c82;
+	user-select: none;
+}
+.dsn-shop-picker-row.dsn-repeater-row-dragging {
+	opacity: 0.5;
+}
+
+/* Product "Specifications" repeater, on the Product edit screen. */
+.dsn-specs-repeater-rows {
+	margin-bottom: 8px;
+}
+.dsn-specs-row {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+.dsn-specs-row input {
+	flex: 1;
+	max-width: 320px;
+}
+.dsn-specs-row .dsn-specs-remove {
+	color: #b32d2e;
+	background: none;
+	border: none;
+	cursor: pointer;
+	white-space: nowrap;
+}
+.dsn-specs-row .dsn-specs-remove:hover {
+	color: #841e1e;
+}

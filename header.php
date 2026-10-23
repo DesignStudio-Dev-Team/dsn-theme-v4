@@ -24,7 +24,8 @@ if ( $dns_v4_landing ) {
 	get_template_part( 'template-parts/header/header', 'landing' );
 } else {
 	if ( dns_v4_opt( 'announcements' ) ) {
-		get_template_part( 'template-parts/header/announcement' );
+		// DesignStudio v4 Options → Notification Bars (inc/notifications/).
+		get_template_part( 'template-parts/header/notification-bars' );
 	}
 	$dns_v4_layout = dns_v4_opt( 'header_layout' );
 	get_template_part( 'template-parts/header/header', in_array( $dns_v4_layout, array( 'classic', 'centered', 'overlay' ), true ) ? $dns_v4_layout : 'classic' );

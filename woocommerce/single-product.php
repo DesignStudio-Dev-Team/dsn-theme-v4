@@ -134,7 +134,7 @@ while ( have_posts() ) :
 							</div>
 							<?php if ( dns_v4_opt( 'financing_enabled' ) ) : ?>
 								<a href="<?php echo esc_url( home_url( '/#financing' ) ); ?>" class="mt-4 flex items-center justify-between gap-3 rounded-btn bg-surface px-4 py-3 text-sm">
-									<span class="flex items-center gap-2 text-ink/75"><?php dns_v4_the_icon( 'dollar', 'h-4 w-4 text-primary' ); ?><?php esc_html_e( 'Flexible financing with approved credit', 'dns-theme-v4' ); ?></span>
+									<span class="flex items-center gap-2 text-ink/75"><?php dns_v4_the_icon( 'dollar', 'h-4 w-4 text-primary' ); ?><?php esc_html_e( 'Make wellness affordable — estimate your monthly payment', 'dns-theme-v4' ); ?></span>
 									<span class="font-semibold text-primary"><?php esc_html_e( 'Estimate', 'dns-theme-v4' ); ?> →</span>
 								</a>
 							<?php endif; ?>

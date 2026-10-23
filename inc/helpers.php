@@ -52,6 +52,47 @@ function dns_v4_tel( $phone = null ) {
 }
 
 /**
+ * Slides for the top-bar promotion bar: each promotion message, then the
+ * address and the opening hours (the latter two only if set).
+ *
+ * @return array[] Each: icon, text, link ('' when not clickable).
+ */
+function dns_v4_promo_slides() {
+	$slides = array();
+	foreach ( (array) dns_v4_opt( 'promo_messages' ) as $row ) {
+		$message = trim( (string) ( isset( $row['message'] ) ? $row['message'] : '' ) );
+		if ( '' !== $message ) {
+			$slides[] = array(
+				'icon' => 'gift',
+				'text' => $message,
+				'link' => isset( $row['link'] ) ? trim( (string) $row['link'] ) : '',
+			);
+		}
+	}
+	if ( ! $slides ) {
+		return array();
+	}
+	$address = trim( dns_v4_opt( 'address_line1' ) . ', ' . dns_v4_opt( 'address_line2' ), ', ' );
+	if ( '' !== $address ) {
+		$slides[] = array(
+			'icon' => 'pin',
+			'text' => $address,
+			'link' => dns_v4_map_url(),
+		);
+	}
+	$hours = array_filter( array_map( 'trim', explode( "
+", (string) dns_v4_opt( 'hours' ) ) ) );
+	if ( $hours ) {
+		$slides[] = array(
+			'icon' => 'clock',
+			'text' => implode( ' • ', $hours ),
+			'link' => '',
+		);
+	}
+	return $slides;
+}
+
+/**
  * Directions URL for the main showroom.
  *
  * @return string
@@ -397,19 +438,6 @@ function dns_v4_money( $amount ) {
 		return html_entity_decode( wp_strip_all_tags( wc_price( $amount, array( 'decimals' => 0 ) ) ), ENT_QUOTES, 'UTF-8' );
 	}
 	return '$' . number_format_i18n( $amount );
-}
-
-/**
- * Monthly payment estimate.
- *
- * @param float $price Price.
- * @return float
- */
-function dns_v4_monthly( $price ) {
-	$apr    = (float) dns_v4_opt( 'financing_apr' );
-	$months = max( 1, (int) dns_v4_opt( 'financing_months' ) );
-	$r      = $apr / 100 / 12;
-	return $r > 0 ? $price * $r / ( 1 - pow( 1 + $r, -$months ) ) : $price / $months;
 }
 
 /**

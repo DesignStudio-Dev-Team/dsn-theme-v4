@@ -4,7 +4,7 @@ A premium WordPress + WooCommerce theme for hot tub, swim spa and sauna dealers.
 
 ## Using your existing data
 
-The theme reads the site's existing `dsn_options`: logo, phone, address, hero video and image, hero tiles, promotion bars and their dates, showrooms, social links and Gravity Forms shortcodes. Nothing needs to be entered again. Anything you save in **Appearance → DesignStudio v4 Options** replaces the old value.
+The theme reads the site's existing `dsn_options`: logo, phone, address, hero video and image, hero tiles, promotion bars and their dates, showrooms, social links and Gravity Forms shortcodes. Nothing needs to be entered again. Anything you save in **DesignStudio v4 Options** replaces the old value.
 
 Existing page templates keep their file names and `_dsn_*` fields:
 
@@ -16,7 +16,7 @@ Existing page templates keep their file names and `_dsn_*` fields:
 
 Pages that use these templates render without being reassigned, and editors still get their meta boxes.
 
-## Layout & design options (Appearance → DesignStudio v4 Options)
+## Layout & design options (DesignStudio v4 Options)
 
 | Area | Choices |
 |---|---|
@@ -34,8 +34,33 @@ Pages that use these templates render without being reassigned, and editors stil
 | Corners | Soft · Round/pill · Sharp |
 | Navigation | Smart (built from product categories) · WordPress menu |
 
+## Homepage content
+
+The homepage's text, images, section order, trust bar, why-us items, offer banner, testimonials and final call to action are edited on the homepage itself: open the page set under **Settings → Reading → Homepage** (e.g. *Pages → Home*) and use the **Homepage content** box below the editor. Values are stored as `_dns_v4_home` meta on that page (`inc/admin/home-meta.php`). Fields not saved there yet fall back to the defaults. Layout and design choices (hero layout, header, colors, fonts) stay in **DesignStudio v4 Options → Settings**.
+
+## FAQs
+
+**FAQs** in the admin menu is a custom post type (`dsn_faq`) with **FAQ Categories**. Each FAQ has the *question* (title), a **Short answer** (box above the editor) and a **long answer** (the main editor).
+
+- **Front end:** `/faqs/` lists every FAQ grouped by category, with live search, a topic sidebar (chips on mobile), expand/collapse, copy-link and `#faq-123` deep links. Each category has its own page (`/faqs/category/<slug>/`) and each FAQ its own page (`/faq/<slug>/`) with related questions.
+- **Lead generation:** every FAQ has an "Ask our team" button that opens the quote drawer (source `faq`), and every FAQ page ends with the lead form and phone number.
+- **SEO:** each FAQ page outputs `FAQPage` structured data.
+- **Shortcode:** `[dns_v4_faqs category="buyer" limit="6" title="Buyer questions"]` embeds FAQs on any page.
+- **Starter content:** the 7 categories from the planning sheet and 25 sample FAQs are created once, only when no FAQ exists. Edit or delete them freely.
+
+Code: `inc/faq.php`, `inc/faq-sample-data.php`, `template-parts/faq/*`, `archive-dsn_faq.php`, `taxonomy-dsn_faq_category.php`, `single-dsn_faq.php`, `assets/js/faq.js`.
+
+## Blog landing page
+
+The **Blog Landing** page template is an editorial hub: a hero with instant search suggestions, a playlist of the 5 newest articles that rotates by itself (pauses on hover, has previous/next/pause buttons and swipe), a category bar with a "More" menu, sorting, grid/list view, **saved articles** and numbered pagination. Removing a saved article asks for confirmation first.
+
+- **Works without JavaScript:** categories and pagination are real links and the list is server-rendered, with `CollectionPage` structured data, `rel=prev/next` and the first image preloaded. `assets/js/blog-hub.js` adds the interactivity.
+- **Fields on the page:** *Intro text* and *Posts per page* (default 12, max 24) in the "Blog Landing" box below the editor.
+- **Code:** `page-templates/blog-landing.php`, `template-parts/blog/hub-card.php`, `inc/blog-hub.php` (data, SEO, REST: `dns-v4/v1/blog` and `dns-v4/v1/blog/suggest`), `assets/js/blog-hub.js`. The layout is Tailwind utilities from the theme's design tokens; there is no separate stylesheet.
+
 ## Lead generation
 
+- **Promotion bar.** The top bar can rotate through promotion messages (each with an optional link), followed by your address and hours, one at a time, pausing on hover. Set it up under **DesignStudio v4 Options → Layouts → Promotion bar** (on/off, seconds per message, up to 6 messages). It reads the previous theme's saved promotion messages until you save your own. Desktop only, like the top bar.
 - **Quote drawer.** Any "Get My Price" button opens it. It fills in the product and interest automatically.
 - **Hot Tub Finder quiz.** It's on the homepage at `#finder`, and there's also a *Hot Tub Finder* page template. It matches answers to collections and price levels and collects the lead before showing results.
 - **Exit-intent offer.** On desktop it opens when the cursor leaves the window. On mobile it opens after about 40 seconds when the visitor scrolls back up. Each visitor sees it at most once per 7 days, and not at all after they become a lead.
@@ -54,6 +79,36 @@ Pages that use these templates render without being reassigned, and editors stil
 - The cart shows a free-shipping progress bar.
 - Saved items (hearts) appear on the Wishlist page.
 - WooCommerce's jQuery scripts are removed from every page except the classic cart, checkout and account pages, which WooCommerce itself needs them for.
+
+## Financing calculator
+
+Settings are in **DesignStudio v4 Options → Financing**.
+
+- **Product tabs:** "What would you like to finance?" Each tab (Hot Tub, Swim Spa, Sauna, Cold Plunge, or anything else) sets its own *Amount financed* range, starting value and step.
+- **Term slider:** runs across the terms you list. The default is 12–72 months.
+- **Default APR, plus scheduled rate events:** for example, 0% APR from Mar 1 to Mar 30. An event can be limited to terms up to N months. Rates switch automatically on the visitor's date, so cached pages stay correct.
+- **Wellness-led copy and benefit bullets:** the dealer can edit all of it.
+- **"See my payment options" button:** opens the quote form with the estimate attached, e.g. *Swim Spa financing: $40,000 over 72 months (est. $701/mo)*.
+- **Shortcode:** use `[dns_v4_financing]` on any page, post or page builder. `title`, `text` and `eyebrow` attributes override the copy.
+
+The module lives in `inc/financing.php` + `template-parts/home/financing.php`, plus the "Financing calculator" section of `assets/js/app.js`. It reads its whole config from a `data-finance-config` attribute, so it can be ported to other themes as a self-contained block.
+
+## Gravity Forms without jQuery
+
+Gravity Forms' own front end runs on jQuery: page navigation, conditional logic, AJAX submission and its inline `onclick` handlers. When **Lead Generation → Render Gravity Forms without jQuery** is on (the default), DesignStudio v4 takes over:
+
+- **Rendering:** DesignStudio v4 draws `[gravityform]` shortcodes and Gravity Forms blocks itself. The markup and JS are vanilla, see `inc/gravity-forms.php` and the "Gravity Forms, rendered natively" section of `assets/js/app.js`.
+- **Submission:** forms go through `GFAPI::submit_form()`. Gravity Forms still does the validation, entries, notifications, add-on feeds and confirmations, exactly as configured.
+- **Behaviour that matches Gravity Forms:**
+  - Multi-page forms, including the progress bar.
+  - Conditional logic, with GF's rules: matching ignores case, a hidden field counts as empty, and hidden sections and pages hide their fields.
+  - Choice-to-input mapping by key.
+  - Dynamic population and merge-tag defaults such as `{date_mdy}`.
+  - Admin-only fields stay off the page.
+  - Column layouts.
+- **Assets:** Gravity Forms' scripts and theme CSS are kept off the page.
+- **Leads inbox:** each submission is also copied into the Leads inbox, without a second email.
+- **Automatic fallback:** forms that use features the renderer doesn't support get Gravity Forms' own output, and jQuery loads on those pages only. Those features are file upload, CAPTCHA, pricing and calculations, "Other" choices on radio buttons, save & continue, login-required, scheduled and entry-limited forms.
 
 ## Light / dark mode
 
