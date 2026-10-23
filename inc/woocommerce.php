@@ -13,6 +13,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// WooCommerce's own theme stylesheets (woocommerce-layout / -smallscreen /
+// -general) fight the theme's layout with floats and fixed widths; DesignStudio v4
+// styles cart, checkout and account itself (assets/src/app.css).
+add_filter( 'woocommerce_enqueue_styles', '__return_empty_array' );
+
 // Products per page.
 add_filter(
 	'loop_shop_per_page',

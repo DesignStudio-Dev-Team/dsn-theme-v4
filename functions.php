@@ -15,12 +15,16 @@ require DNS_V4_DIR . '/inc/i18n.php';
 require DNS_V4_DIR . '/inc/options.php';
 require DNS_V4_DIR . '/inc/helpers.php';
 require DNS_V4_DIR . '/inc/icons.php';
+require DNS_V4_DIR . '/inc/notifications/notifications.php';
 require DNS_V4_DIR . '/inc/setup.php';
 require DNS_V4_DIR . '/inc/assets.php';
 require DNS_V4_DIR . '/inc/navigation.php';
 require DNS_V4_DIR . '/inc/leads.php';
 require DNS_V4_DIR . '/inc/rest.php';
+require DNS_V4_DIR . '/inc/financing.php';
+require DNS_V4_DIR . '/inc/gravity-forms.php';
 require DNS_V4_DIR . '/inc/meta-boxes.php';
+require DNS_V4_DIR . '/inc/faq.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require DNS_V4_DIR . '/inc/woocommerce.php';
@@ -28,4 +32,5 @@ if ( class_exists( 'WooCommerce' ) ) {
 
 if ( is_admin() ) {
 	require DNS_V4_DIR . '/inc/admin/options-page.php';
+	require DNS_V4_DIR . '/inc/admin/home-meta.php';
 }

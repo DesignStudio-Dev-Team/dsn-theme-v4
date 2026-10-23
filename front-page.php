@@ -1,7 +1,7 @@
 <?php
 /**
- * Homepage: selected hero layout + sections in the order chosen in
- * Appearance → DesignStudio v4 Options → Homepage.
+ * Homepage: hero layout from DesignStudio v4 Options → Settings, then the sections
+ * in the order chosen in the homepage's "Homepage content" box (Pages → Home).
  *
  * @package DNS_V4
  */

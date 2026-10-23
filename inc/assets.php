@@ -119,8 +119,6 @@ function dns_v4_js_config() {
 		'shopUrl'    => $wc ? get_permalink( wc_get_page_id( 'shop' ) ) : home_url( '/' ),
 		'miniCart'   => (bool) dns_v4_opt( 'mini_cart' ) && $wc && ! dns_v4_needs_wc_scripts(),
 		'freeShip'   => (float) dns_v4_opt( 'free_ship_threshold' ),
-		'apr'        => (float) dns_v4_opt( 'financing_apr' ),
-		'months'     => (int) dns_v4_opt( 'financing_months' ),
 		'exitPopup'  => (bool) dns_v4_opt( 'exit_popup' ) && ! is_admin() && ! ( $wc && ( is_cart() || is_checkout() ) ),
 		'currency'   => $wc ? get_woocommerce_currency() : 'USD',
 		'locale'     => str_replace( '_', '-', get_locale() ),

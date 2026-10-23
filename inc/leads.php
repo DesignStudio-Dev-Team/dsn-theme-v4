@@ -87,6 +87,12 @@ function dns_v4_save_lead( $data ) {
 
 	// Email + CRM hand-off run after the visitor's response is sent (where the
 	// server supports it), so a slow mail server never slows the form down.
+	// Mirrored Gravity Forms entries skip this: Gravity Forms already notified and ran its feeds.
+	if ( apply_filters( 'dns_v4_skip_lead_email', false, $data ) ) {
+		do_action( 'dns_v4_lead_saved', $id, $data );
+		return $id;
+	}
+
 	add_action(
 		'shutdown',
 		function () use ( $id, $data ) {
