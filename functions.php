@@ -25,6 +25,7 @@ require DNS_V4_DIR . '/inc/financing.php';
 require DNS_V4_DIR . '/inc/gravity-forms.php';
 require DNS_V4_DIR . '/inc/meta-boxes.php';
 require DNS_V4_DIR . '/inc/faq.php';
+require DNS_V4_DIR . '/inc/blog-hub.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require DNS_V4_DIR . '/inc/woocommerce.php';

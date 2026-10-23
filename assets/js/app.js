@@ -1677,6 +1677,43 @@
 	 * Saved items (hearts) — stored in this browser
 	 * ---------------------------------------------------------------- */
 	const getSaved = () => ( store.get( 'dns_v4_saved', [] ) || [] ).map( Number ).filter( Boolean );
+	/**
+	 * Name of the product a heart button belongs to (card title, or the page title on a product page).
+	 */
+	const productNameFor = ( btn ) => {
+		const scope = btn.closest( '.product-card, article, li' );
+		const el = ( scope && $( 'h2, h3', scope ) ) || ( ! scope && $( 'h1' ) );
+		return el ? el.textContent.trim() : '';
+	};
+	/**
+	 * Ask before a product leaves the saved items. Resolves true to remove it.
+	 * Uses the theme's <dialog> (focus is trapped and Esc cancels); falls back to confirm().
+	 */
+	const confirmUnsave = ( name ) => {
+		const dlg = $( '[data-wishlist-confirm]' );
+		const text = dlg && $( '[data-wishlist-confirm-text]', dlg );
+		if ( ! dlg || typeof dlg.showModal !== 'function' ) {
+			return Promise.resolve( window.confirm( ( text && text.dataset.fallback ) || 'Remove this product from your saved items?' ) );
+		}
+		text.textContent = name && text.dataset.template ? text.dataset.template.replace( '%s', name ) : text.dataset.fallback;
+		return new Promise( ( resolve ) => {
+			const onClose = () => {
+				dlg.removeEventListener( 'close', onClose );
+				dlg.removeEventListener( 'click', onBackdrop );
+				resolve( dlg.returnValue === 'remove' );
+			};
+			// A click on the backdrop (the dialog element itself, outside its box) cancels.
+			const onBackdrop = ( ev ) => {
+				if ( ev.target === dlg ) {
+					dlg.close( 'cancel' );
+				}
+			};
+			dlg.returnValue = 'cancel';
+			dlg.addEventListener( 'close', onClose );
+			dlg.addEventListener( 'click', onBackdrop );
+			dlg.showModal();
+		} );
+	};
 	const paintSaved = () => {
 		const saved = getSaved();
 		$$( '[data-save]' ).forEach( ( b ) => {
@@ -1696,18 +1733,32 @@
 		}
 		e.preventDefault();
 		const id = Number( b.dataset.save );
-		let saved = getSaved();
-		saved = saved.includes( id ) ? saved.filter( ( x ) => x !== id ) : saved.concat( id );
-		store.set( 'dns_v4_saved', saved );
-		paintSaved();
-		if ( saved.includes( id ) ) {
-			toast( i18n.saved );
-			track( 'add_to_wishlist', { product_id: id } );
-		}
-		if ( $( '[data-saved-list]' ) ) {
-			renderSaved();
+		const apply = () => {
+			let saved = getSaved();
+			const wasSaved = saved.includes( id );
+			saved = wasSaved ? saved.filter( ( x ) => x !== id ) : saved.concat( id );
+			store.set( 'dns_v4_saved', saved );
+			paintSaved();
+			if ( ! wasSaved ) {
+				toast( i18n.saved );
+				track( 'add_to_wishlist', { product_id: id } );
+			} else if ( i18n.unsaved ) {
+				toast( i18n.unsaved );
+			}
+			if ( $( '[data-saved-list]' ) ) {
+				renderSaved();
+			}
+		};
+		// Saving is instant; removing a saved product asks first.
+		if ( getSaved().includes( id ) ) {
+			confirmUnsave( productNameFor( b ) ).then( ( ok ) => ok && apply() );
+		} else {
+			apply();
 		}
 	} );
+	// Shared with assets/js/blog-hub.js (saved articles use the same toast and confirmation).
+	L.toast = toast;
+	L.confirmUnsave = confirmUnsave;
 	const renderSaved = async () => {
 		const list = $( '[data-saved-list]' );
 		if ( ! list ) {

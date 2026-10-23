@@ -16,6 +16,123 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: dns-theme-v4\n"
 
+msgid "%1$d of %2$d"
+msgstr "%1$d van %2$d"
+
+msgid "%d articles"
+msgstr "%d artikelen"
+
+msgid "%d saved"
+msgstr "%d opgeslagen"
+
+msgid "1 article"
+msgstr "1 artikel"
+
+msgid "Article"
+msgstr "Artikel"
+
+msgid "Blog categories"
+msgstr "Blogcategorieën"
+
+msgid "Blog pages"
+msgstr "Blogpagina’s"
+
+msgid "Buying guides, water care how-tos and backyard inspiration from our hot tub experts."
+msgstr "Koopgidsen, tips voor waterverzorging en inspiratie voor je achtertuin van onze experts."
+
+msgid "Choose article"
+msgstr "Kies een artikel"
+
+msgid "Copy link: %s"
+msgstr "Link kopiëren: %s"
+
+msgid "Grid view"
+msgstr "Rasterweergave"
+
+msgid "Latest articles"
+msgstr "Laatste artikelen"
+
+msgid "Layout"
+msgstr "Weergave"
+
+msgid "Link copied"
+msgstr "Link gekopieerd"
+
+msgid "List view"
+msgstr "Lijstweergave"
+
+msgid "More"
+msgstr "Meer"
+
+msgid "Newest first"
+msgstr "Nieuwste eerst"
+
+msgid "Next article"
+msgstr "Volgend artikel"
+
+msgid "No matching articles"
+msgstr "Geen overeenkomende artikelen"
+
+msgid "Nothing here yet."
+msgstr "Hier is nog niets."
+
+msgid "Oldest first"
+msgstr "Oudste eerst"
+
+msgid "Page %d"
+msgstr "Pagina %d"
+
+msgid "Pause auto-rotate"
+msgstr "Automatisch wisselen pauzeren"
+
+msgid "Previous article"
+msgstr "Vorig artikel"
+
+msgid "Reset filters"
+msgstr "Filters resetten"
+
+msgid "Resume auto-rotate"
+msgstr "Automatisch wisselen hervatten"
+
+msgid "Save for later"
+msgstr "Bewaren voor later"
+
+msgid "Save for later: %s"
+msgstr "Bewaren voor later: %s"
+
+msgid "Search articles"
+msgstr "Artikelen zoeken"
+
+msgid "Search the blog"
+msgstr "Zoeken in de blog"
+
+msgid "Share"
+msgstr "Delen"
+
+msgid "Sort articles"
+msgstr "Artikelen sorteren"
+
+msgid "This article will be removed from your saved items."
+msgstr "Dit artikel wordt verwijderd uit je opgeslagen items."
+
+msgid "Remove from saved items?"
+msgstr "Verwijderen uit opgeslagen items?"
+
+msgid "“%s” will be removed from your saved items."
+msgstr "“%s” wordt verwijderd uit je opgeslagen items."
+
+msgid "This product will be removed from your saved items."
+msgstr "Dit product wordt verwijderd uit je opgeslagen items."
+
+msgid "Keep it"
+msgstr "Bewaren"
+
+msgid "Yes, remove"
+msgstr "Ja, verwijderen"
+
+msgid "Removed from saved items"
+msgstr "Verwijderd uit opgeslagen items"
+
 #: 404.php:14
 msgid "This page drifted away."
 msgstr "Deze pagina is weggedreven."
@@ -588,36 +705,36 @@ msgstr "Vul de gemarkeerde velden in."
 msgid "Saved"
 msgstr "Opgeslagen"
 
-#: inc/assets.php:140 template-parts/header/mode-toggle.php:16
+#: inc/assets.php:141 template-parts/header/mode-toggle.php:16
 msgid "Switch to dark mode"
 msgstr "Overschakelen naar donkere modus"
 
-#: inc/assets.php:141
+#: inc/assets.php:142
 msgid "Switch to light mode"
 msgstr "Overschakelen naar lichte modus"
 
-#: inc/assets.php:142
+#: inc/assets.php:143
 msgid "Request pricing"
 msgstr "Prijs aanvragen"
 
-#: inc/assets.php:143 inc/woocommerce.php:107
+#: inc/assets.php:144 inc/woocommerce.php:107
 msgid "Request today’s price"
 msgstr "Vraag de prijs van vandaag aan"
 
-#: inc/assets.php:144
+#: inc/assets.php:145
 msgid "Shop now"
 msgstr "Nu shoppen"
 
-#: inc/assets.php:145 woocommerce/single-product.php:153
+#: inc/assets.php:146 woocommerce/single-product.php:153
 msgid "Quantity"
 msgstr "Aantal"
 
-#: inc/assets.php:146 template-parts/product/card.php:68
+#: inc/assets.php:147 template-parts/product/card.php:68
 #: woocommerce/single-product.php:156
 msgid "Add to cart"
 msgstr "In winkelwagen"
 
-#: inc/assets.php:147 template-parts/hero/hero-showcase.php:38
+#: inc/assets.php:148 template-parts/hero/hero-showcase.php:38
 #: template-parts/product/card.php:65
 msgid "Get price"
 msgstr "Prijs aanvragen"
@@ -814,12 +931,6 @@ msgstr ""
 
 #: inc/gravity-forms.php:176
 msgid "Submit"
-msgstr ""
-
-#. translators: %d page
-#: inc/gravity-forms.php:202
-#, php-format
-msgid "Page %d"
 msgstr ""
 
 #: inc/gravity-forms.php:416
@@ -2473,10 +2584,6 @@ msgstr ""
 
 #: template-parts/faq/item.php:54
 msgid "Copy link"
-msgstr ""
-
-#: template-parts/faq/item.php:54
-msgid "Link copied"
 msgstr ""
 
 #: template-parts/footer/bottom.php:12

@@ -14,7 +14,7 @@ while ( have_posts() ) :
 	$dns_v4_term  = $dns_v4_terms && ! is_wp_error( $dns_v4_terms ) ? $dns_v4_terms[0] : null;
 	$dns_v4_long  = dns_v4_faq_long();
 	?>
-	<main id="main-content" class="dns-v4-faq">
+	<div class="dns-v4-faq">
 		<section class="relative isolate overflow-hidden bg-surface">
 			<div class="pointer-events-none absolute -right-32 -top-32 -z-10 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.14),transparent_65%)]"></div>
 			<div class="container-x py-12 sm:py-16">
@@ -97,7 +97,7 @@ while ( have_posts() ) :
 		?>
 
 		<?php get_template_part( 'template-parts/faq/cta' ); ?>
-	</main>
+	</div>
 	<?php
 endwhile;
 get_footer();

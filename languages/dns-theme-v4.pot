@@ -1,11 +1,11 @@
 # Copyright (C) 2026 DesignStudio
 # This file is distributed under the GNU General Public License v2 or later.
-# 
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: DesignStudio v4 1.0.0\n"
-"Report-Msgid-Bugs-To: https://designstudio.com\n"
-"POT-Creation-Date: 2026-10-23 12:00-0400\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-23 23:28+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -584,42 +584,59 @@ msgstr ""
 msgid "Please fill in the highlighted fields."
 msgstr ""
 
-#: inc/assets.php:139
+#: inc/assets.php:139 page-templates/blog-landing.php:150
 msgid "Saved"
 msgstr ""
 
-#: inc/assets.php:140 template-parts/header/mode-toggle.php:16
+#: inc/assets.php:140
+msgid "Removed from saved items"
+msgstr ""
+
+#: inc/assets.php:141 template-parts/header/mode-toggle.php:16
 msgid "Switch to dark mode"
 msgstr ""
 
-#: inc/assets.php:141
+#: inc/assets.php:142
 msgid "Switch to light mode"
 msgstr ""
 
-#: inc/assets.php:142
+#: inc/assets.php:143
 msgid "Request pricing"
 msgstr ""
 
-#: inc/assets.php:143 inc/woocommerce.php:107
+#: inc/assets.php:144 inc/woocommerce.php:107
 msgid "Request today’s price"
 msgstr ""
 
-#: inc/assets.php:144
+#: inc/assets.php:145
 msgid "Shop now"
 msgstr ""
 
-#: inc/assets.php:145 woocommerce/single-product.php:153
+#: inc/assets.php:146 woocommerce/single-product.php:153
 msgid "Quantity"
 msgstr ""
 
-#: inc/assets.php:146 template-parts/product/card.php:68
+#: inc/assets.php:147 template-parts/product/card.php:68
 #: woocommerce/single-product.php:156
 msgid "Add to cart"
 msgstr ""
 
-#: inc/assets.php:147 template-parts/hero/hero-showcase.php:38
+#: inc/assets.php:148 template-parts/hero/hero-showcase.php:38
 #: template-parts/product/card.php:65
 msgid "Get price"
+msgstr ""
+
+#: inc/blog-hub.php:75
+msgid "Buying guides, water care how-tos and backyard inspiration from our hot tub experts."
+msgstr ""
+
+#. translators: %d: page number
+#. translators: %d page
+#. translators: %d: page number
+#: inc/blog-hub.php:186 inc/gravity-forms.php:202
+#: page-templates/blog-landing.php:37
+#, php-format
+msgid "Page %d"
 msgstr ""
 
 #: inc/faq.php:33 inc/faq.php:43 single-dsn_faq.php:22
@@ -774,13 +791,15 @@ msgstr ""
 msgid "%1$s financing: %2$s over %3$s months (est. %4$s/mo)"
 msgstr ""
 
-#: inc/gravity-forms.php:146 template-parts/content/posts-loop.php:59
+#: inc/gravity-forms.php:146 page-templates/blog-landing.php:172
+#: page-templates/blog-landing.php:187 template-parts/content/posts-loop.php:59
 #: template-parts/hero/hero-showcase.php:50 template-parts/home/featured.php:49
 #: woocommerce/single-product.php:257
 msgid "Next"
 msgstr ""
 
-#: inc/gravity-forms.php:149 template-parts/content/posts-loop.php:58
+#: inc/gravity-forms.php:149 page-templates/blog-landing.php:172
+#: page-templates/blog-landing.php:186 template-parts/content/posts-loop.php:58
 #: template-parts/hero/hero-showcase.php:44 template-parts/home/featured.php:48
 #: woocommerce/single-product.php:256
 msgid "Previous"
@@ -814,12 +833,6 @@ msgstr ""
 
 #: inc/gravity-forms.php:176
 msgid "Submit"
-msgstr ""
-
-#. translators: %d page
-#: inc/gravity-forms.php:202
-#, php-format
-msgid "Page %d"
 msgstr ""
 
 #: inc/gravity-forms.php:416
@@ -947,7 +960,7 @@ msgstr ""
 msgid "Open in Leads inbox"
 msgstr ""
 
-#: inc/leads.php:207
+#: inc/leads.php:207 template-parts/blog/hub-card.php:36
 msgid "New"
 msgstr ""
 
@@ -2141,7 +2154,7 @@ msgstr ""
 msgid "or as low as %s/mo"
 msgstr ""
 
-#: index.php:19 page-templates/blog-landing.php:21
+#: index.php:19 page-templates/blog-landing.php:33
 #: template-parts/home/journal.php:18
 msgid "The journal"
 msgstr ""
@@ -2154,17 +2167,151 @@ msgstr ""
 msgid "Categories"
 msgstr ""
 
-#: index.php:29 page-templates/blog-landing.php:36
+#: index.php:29 page-templates/blog-landing.php:131
 #: template-parts/home/featured.php:28 woocommerce/archive-product.php:60
 msgid "All"
 msgstr ""
 
-#: page-templates/blog-landing.php:23
-msgid "Buying guides, water care how-tos and backyard inspiration."
+#: page-templates/blog-landing.php:25
+msgid "This article will be removed from your saved items."
 msgstr ""
 
-#: page-templates/blog-landing.php:35
-msgid "Topics"
+#: page-templates/blog-landing.php:44
+msgid "Search the blog"
+msgstr ""
+
+#: page-templates/blog-landing.php:47
+msgid "Search articles"
+msgstr ""
+
+#: page-templates/blog-landing.php:49 search.php:20 search.php:28
+#: template-parts/header/actions.php:14
+#: template-parts/header/mobile-drawer.php:19
+#: template-parts/header/search.php:17 template-parts/header/search.php:21
+msgid "Search"
+msgstr ""
+
+#: page-templates/blog-landing.php:51
+msgid "No matching articles"
+msgstr ""
+
+#: page-templates/blog-landing.php:61 page-templates/blog-landing.php:62
+msgid "Latest articles"
+msgstr ""
+
+#. translators: 1: slide number, 2: total slides
+#: page-templates/blog-landing.php:70
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#. translators: %d: minutes
+#. translators: %d minutes
+#. translators: %d: minutes
+#. translators: %d minutes
+#: page-templates/blog-landing.php:88 single.php:24
+#: template-parts/blog/hub-card.php:48 template-parts/content/card.php:26
+#, php-format
+msgid "%d min read"
+msgstr ""
+
+#: page-templates/blog-landing.php:88
+msgid "Article"
+msgstr ""
+
+#: page-templates/blog-landing.php:98
+msgid "Previous article"
+msgstr ""
+
+#: page-templates/blog-landing.php:99
+msgid "Pause auto-rotate"
+msgstr ""
+
+#: page-templates/blog-landing.php:99
+msgid "Resume auto-rotate"
+msgstr ""
+
+#: page-templates/blog-landing.php:103
+msgid "Next article"
+msgstr ""
+
+#: page-templates/blog-landing.php:107
+msgid "Choose article"
+msgstr ""
+
+#: page-templates/blog-landing.php:124 template-parts/home/journal.php:20
+msgid "All articles"
+msgstr ""
+
+#: page-templates/blog-landing.php:124 single.php:70
+msgid "Keep reading"
+msgstr ""
+
+#: page-templates/blog-landing.php:125
+#, php-format
+msgid "%d articles"
+msgstr ""
+
+#: page-templates/blog-landing.php:125
+#, php-format
+msgid "%d saved"
+msgstr ""
+
+#: page-templates/blog-landing.php:125
+msgid "1 article"
+msgstr ""
+
+#: page-templates/blog-landing.php:125
+#: template-parts/product/cart-drawer.php:22
+msgid "Loading…"
+msgstr ""
+
+#: page-templates/blog-landing.php:130
+msgid "Blog categories"
+msgstr ""
+
+#: page-templates/blog-landing.php:135
+msgid "More"
+msgstr ""
+
+#: page-templates/blog-landing.php:140
+msgid "Sort articles"
+msgstr ""
+
+#: page-templates/blog-landing.php:142
+msgid "Newest first"
+msgstr ""
+
+#: page-templates/blog-landing.php:143
+msgid "Oldest first"
+msgstr ""
+
+#: page-templates/blog-landing.php:145
+msgid "Layout"
+msgstr ""
+
+#: page-templates/blog-landing.php:146
+msgid "Grid view"
+msgstr ""
+
+#: page-templates/blog-landing.php:147
+msgid "List view"
+msgstr ""
+
+#: page-templates/blog-landing.php:167
+msgid "Nothing here yet."
+msgstr ""
+
+#: page-templates/blog-landing.php:168
+msgid "Reset filters"
+msgstr ""
+
+#: page-templates/blog-landing.php:172
+msgid "Blog pages"
+msgstr ""
+
+#: page-templates/blog-landing.php:198 template-parts/footer/bottom.php:20
+msgid "Back to top"
 msgstr ""
 
 #: page-templates/contact.php:12
@@ -2275,12 +2422,6 @@ msgstr ""
 msgid "Results for “%s”"
 msgstr ""
 
-#: search.php:20 search.php:28 template-parts/header/actions.php:14
-#: template-parts/header/mobile-drawer.php:19
-#: template-parts/header/search.php:17 template-parts/header/search.php:21
-msgid "Search"
-msgstr ""
-
 #: search.php:34
 msgid "Products"
 msgstr ""
@@ -2311,12 +2452,6 @@ msgstr ""
 msgid "Related questions"
 msgstr ""
 
-#. translators: %d minutes
-#: single.php:24 template-parts/content/card.php:26
-#, php-format
-msgid "%d min read"
-msgstr ""
-
 #: single.php:45
 msgid "Talk to an expert"
 msgstr ""
@@ -2338,8 +2473,28 @@ msgstr ""
 msgid "Your perfect match in 60 seconds"
 msgstr ""
 
-#: single.php:70
-msgid "Keep reading"
+#: template-parts/blog/hub-card.php:39
+msgid "Save for later"
+msgstr ""
+
+#. translators: %s: article title
+#: template-parts/blog/hub-card.php:39
+#, php-format
+msgid "Save for later: %s"
+msgstr ""
+
+#. translators: %s: article title
+#: template-parts/blog/hub-card.php:40
+#, php-format
+msgid "Copy link: %s"
+msgstr ""
+
+#: template-parts/blog/hub-card.php:40 template-parts/faq/item.php:54
+msgid "Link copied"
+msgstr ""
+
+#: template-parts/blog/hub-card.php:40
+msgid "Share"
 msgstr ""
 
 #: template-parts/content/none.php:12
@@ -2475,10 +2630,6 @@ msgstr ""
 msgid "Copy link"
 msgstr ""
 
-#: template-parts/faq/item.php:54
-msgid "Link copied"
-msgstr ""
-
 #: template-parts/footer/bottom.php:12
 msgid "All rights reserved."
 msgstr ""
@@ -2489,10 +2640,6 @@ msgstr ""
 
 #: template-parts/footer/bottom.php:18 template-parts/footer/columns.php:37
 msgid "Shop"
-msgstr ""
-
-#: template-parts/footer/bottom.php:20
-msgid "Back to top"
 msgstr ""
 
 #: template-parts/footer/columns.php:43
@@ -2733,10 +2880,6 @@ msgstr ""
 
 #: template-parts/home/journal.php:18
 msgid "Buying guides & ownership tips."
-msgstr ""
-
-#: template-parts/home/journal.php:20
-msgid "All articles"
 msgstr ""
 
 #: template-parts/home/offer.php:31
@@ -3087,10 +3230,6 @@ msgstr ""
 msgid "Close cart"
 msgstr ""
 
-#: template-parts/product/cart-drawer.php:22
-msgid "Loading…"
-msgstr ""
-
 #: template-parts/product/cart-drawer.php:26
 msgid "Subtotal"
 msgstr ""
@@ -3149,6 +3288,28 @@ msgstr ""
 
 #: template-parts/product/filters.php:71
 msgid "Our team will point you to exactly the right product."
+msgstr ""
+
+#: template-parts/product/wishlist-confirm.php:14
+msgid "Remove from saved items?"
+msgstr ""
+
+#: template-parts/product/wishlist-confirm.php:16
+msgid "This product will be removed from your saved items."
+msgstr ""
+
+#. translators: %s: product name.
+#: template-parts/product/wishlist-confirm.php:16
+#, php-format
+msgid "“%s” will be removed from your saved items."
+msgstr ""
+
+#: template-parts/product/wishlist-confirm.php:18
+msgid "Keep it"
+msgstr ""
+
+#: template-parts/product/wishlist-confirm.php:19
+msgid "Yes, remove"
 msgstr ""
 
 #: woocommerce/archive-product.php:30

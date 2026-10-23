@@ -137,6 +137,7 @@ function dns_v4_js_config() {
 			'viewAll'    => __( 'View all results', 'dns-theme-v4' ),
 			'required'   => __( 'Please fill in the highlighted fields.', 'dns-theme-v4' ),
 			'saved'      => __( 'Saved', 'dns-theme-v4' ),
+			'unsaved'    => __( 'Removed from saved items', 'dns-theme-v4' ),
 			'toDark'     => __( 'Switch to dark mode', 'dns-theme-v4' ),
 			'toLight'    => __( 'Switch to light mode', 'dns-theme-v4' ),
 			'requestPricing' => __( 'Request pricing', 'dns-theme-v4' ),

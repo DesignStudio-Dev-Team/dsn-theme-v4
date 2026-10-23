@@ -16,6 +16,105 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Domain: dns-theme-v4\n"
 
+msgid "%1$d of %2$d"
+msgstr "%1$d sur %2$d"
+
+msgid "%d articles"
+msgstr "%d articles"
+
+msgid "%d saved"
+msgstr "%d enregistrés"
+
+msgid "1 article"
+msgstr "1 article"
+
+msgid "Article"
+msgstr "Article"
+
+msgid "Blog categories"
+msgstr "Catégories du blog"
+
+msgid "Blog pages"
+msgstr "Pages du blog"
+
+msgid "Buying guides, water care how-tos and backyard inspiration from our hot tub experts."
+msgstr "Guides d’achat, conseils d’entretien de l’eau et inspiration pour votre jardin, par nos experts en spas."
+
+msgid "Choose article"
+msgstr "Choisir un article"
+
+msgid "Copy link: %s"
+msgstr "Copier le lien : %s"
+
+msgid "Grid view"
+msgstr "Vue en grille"
+
+msgid "Latest articles"
+msgstr "Derniers articles"
+
+msgid "Layout"
+msgstr "Affichage"
+
+msgid "Link copied"
+msgstr "Lien copié"
+
+msgid "List view"
+msgstr "Vue en liste"
+
+msgid "More"
+msgstr "Plus"
+
+msgid "Newest first"
+msgstr "Plus récents d’abord"
+
+msgid "Next article"
+msgstr "Article suivant"
+
+msgid "No matching articles"
+msgstr "Aucun article correspondant"
+
+msgid "Nothing here yet."
+msgstr "Rien ici pour l’instant."
+
+msgid "Oldest first"
+msgstr "Plus anciens d’abord"
+
+msgid "Page %d"
+msgstr "Page %d"
+
+msgid "Pause auto-rotate"
+msgstr "Mettre en pause le défilement automatique"
+
+msgid "Previous article"
+msgstr "Article précédent"
+
+msgid "Reset filters"
+msgstr "Réinitialiser les filtres"
+
+msgid "Resume auto-rotate"
+msgstr "Reprendre le défilement automatique"
+
+msgid "Save for later"
+msgstr "Enregistrer pour plus tard"
+
+msgid "Save for later: %s"
+msgstr "Enregistrer pour plus tard : %s"
+
+msgid "Search articles"
+msgstr "Rechercher des articles"
+
+msgid "Search the blog"
+msgstr "Rechercher dans le blog"
+
+msgid "Share"
+msgstr "Partager"
+
+msgid "Sort articles"
+msgstr "Trier les articles"
+
+msgid "This article will be removed from your saved items."
+msgstr "Cet article sera retiré de vos éléments enregistrés."
+
 #: 404.php:14
 msgid "This page drifted away."
 msgstr "Cette page s’est égarée."
@@ -584,40 +683,44 @@ msgstr "Voir tous les résultats"
 msgid "Please fill in the highlighted fields."
 msgstr "Veuillez remplir les champs en surbrillance."
 
-#: inc/assets.php:139
+#: inc/assets.php:139 page-templates/blog-landing.php:150
 msgid "Saved"
 msgstr "Enregistré"
 
-#: inc/assets.php:140 template-parts/header/mode-toggle.php:16
+#: inc/assets.php:140
+msgid "Removed from saved items"
+msgstr "Retiré des articles enregistrés"
+
+#: inc/assets.php:141 template-parts/header/mode-toggle.php:16
 msgid "Switch to dark mode"
 msgstr "Passer en mode sombre"
 
-#: inc/assets.php:141
+#: inc/assets.php:142
 msgid "Switch to light mode"
 msgstr "Passer en mode clair"
 
-#: inc/assets.php:142
+#: inc/assets.php:143
 msgid "Request pricing"
 msgstr "Demander un prix"
 
-#: inc/assets.php:143 inc/woocommerce.php:107
+#: inc/assets.php:144 inc/woocommerce.php:107
 msgid "Request today’s price"
 msgstr "Demander le prix du jour"
 
-#: inc/assets.php:144
+#: inc/assets.php:145
 msgid "Shop now"
 msgstr "Acheter"
 
-#: inc/assets.php:145 woocommerce/single-product.php:153
+#: inc/assets.php:146 woocommerce/single-product.php:153
 msgid "Quantity"
 msgstr "Quantité"
 
-#: inc/assets.php:146 template-parts/product/card.php:68
+#: inc/assets.php:147 template-parts/product/card.php:68
 #: woocommerce/single-product.php:156
 msgid "Add to cart"
 msgstr "Ajouter au panier"
 
-#: inc/assets.php:147 template-parts/hero/hero-showcase.php:38
+#: inc/assets.php:148 template-parts/hero/hero-showcase.php:38
 #: template-parts/product/card.php:65
 msgid "Get price"
 msgstr "Obtenir le prix"
@@ -774,13 +877,15 @@ msgstr ""
 msgid "%1$s financing: %2$s over %3$s months (est. %4$s/mo)"
 msgstr ""
 
-#: inc/gravity-forms.php:146 template-parts/content/posts-loop.php:59
+#: inc/gravity-forms.php:146 page-templates/blog-landing.php:172
+#: page-templates/blog-landing.php:187 template-parts/content/posts-loop.php:59
 #: template-parts/hero/hero-showcase.php:50 template-parts/home/featured.php:49
 #: woocommerce/single-product.php:257
 msgid "Next"
 msgstr "Suivant"
 
-#: inc/gravity-forms.php:149 template-parts/content/posts-loop.php:58
+#: inc/gravity-forms.php:149 page-templates/blog-landing.php:172
+#: page-templates/blog-landing.php:186 template-parts/content/posts-loop.php:58
 #: template-parts/hero/hero-showcase.php:44 template-parts/home/featured.php:48
 #: woocommerce/single-product.php:256
 msgid "Previous"
@@ -814,12 +919,6 @@ msgstr ""
 
 #: inc/gravity-forms.php:176
 msgid "Submit"
-msgstr ""
-
-#. translators: %d page
-#: inc/gravity-forms.php:202
-#, php-format
-msgid "Page %d"
 msgstr ""
 
 #: inc/gravity-forms.php:416
@@ -947,7 +1046,7 @@ msgstr "Nouveau prospect du site web"
 msgid "Open in Leads inbox"
 msgstr "Ouvrir dans la Boîte des prospects"
 
-#: inc/leads.php:207
+#: inc/leads.php:207 template-parts/blog/hub-card.php:36
 msgid "New"
 msgstr "Nouveau"
 
@@ -2141,7 +2240,7 @@ msgstr "Appelez pour le prix du jour"
 msgid "or as low as %s/mo"
 msgstr "ou à partir de %s/mois"
 
-#: index.php:19 page-templates/blog-landing.php:21
+#: index.php:19 page-templates/blog-landing.php:33
 #: template-parts/home/journal.php:18
 msgid "The journal"
 msgstr "Le Journal"
@@ -2154,18 +2253,44 @@ msgstr "Guides d’achat, conseils d’entretien de l’eau et inspiration pour 
 msgid "Categories"
 msgstr "Catégories"
 
-#: index.php:29 page-templates/blog-landing.php:36
+#: index.php:29 page-templates/blog-landing.php:131
 #: template-parts/home/featured.php:28 woocommerce/archive-product.php:60
 msgid "All"
 msgstr "Tout"
 
-#: page-templates/blog-landing.php:23
-msgid "Buying guides, water care how-tos and backyard inspiration."
-msgstr "Guides d’achat, conseils d’entretien de l’eau et inspiration pour votre jardin."
+#: page-templates/blog-landing.php:49 search.php:20 search.php:28
+#: template-parts/header/actions.php:14
+#: template-parts/header/mobile-drawer.php:19
+#: template-parts/header/search.php:17 template-parts/header/search.php:21
+msgid "Search"
+msgstr "Rechercher"
 
-#: page-templates/blog-landing.php:35
-msgid "Topics"
-msgstr "Sujets"
+#. translators: %d: minutes
+#. translators: %d minutes
+#. translators: %d: minutes
+#. translators: %d minutes
+#: page-templates/blog-landing.php:88 single.php:24
+#: template-parts/blog/hub-card.php:48 template-parts/content/card.php:26
+#, php-format
+msgid "%d min read"
+msgstr "%d min de lecture"
+
+#: page-templates/blog-landing.php:124 template-parts/home/journal.php:20
+msgid "All articles"
+msgstr "Tous les articles"
+
+#: page-templates/blog-landing.php:124 single.php:70
+msgid "Keep reading"
+msgstr "Lire la suite"
+
+#: page-templates/blog-landing.php:125
+#: template-parts/product/cart-drawer.php:22
+msgid "Loading…"
+msgstr "Chargement…"
+
+#: page-templates/blog-landing.php:198 template-parts/footer/bottom.php:20
+msgid "Back to top"
+msgstr "Retour en haut"
 
 #: page-templates/contact.php:12
 msgid "Questions, pricing, service or a wet-test booking — reach out and a real person will reply fast."
@@ -2275,12 +2400,6 @@ msgstr "Des questions ? %s"
 msgid "Results for “%s”"
 msgstr "Résultats pour « %s »"
 
-#: search.php:20 search.php:28 template-parts/header/actions.php:14
-#: template-parts/header/mobile-drawer.php:19
-#: template-parts/header/search.php:17 template-parts/header/search.php:21
-msgid "Search"
-msgstr "Rechercher"
-
 #: search.php:34
 msgid "Products"
 msgstr "Produits"
@@ -2311,12 +2430,6 @@ msgstr ""
 msgid "Related questions"
 msgstr ""
 
-#. translators: %d minutes
-#: single.php:24 template-parts/content/card.php:26
-#, php-format
-msgid "%d min read"
-msgstr "%d min de lecture"
-
 #: single.php:45
 msgid "Talk to an expert"
 msgstr "Parler à un expert"
@@ -2337,10 +2450,6 @@ msgstr "Assistant de choix de spa"
 #: single.php:54
 msgid "Your perfect match in 60 seconds"
 msgstr "Votre spa idéal en 60 secondes"
-
-#: single.php:70
-msgid "Keep reading"
-msgstr "Lire la suite"
 
 #: template-parts/content/none.php:12
 msgid "Nothing here yet"
@@ -2475,10 +2584,6 @@ msgstr ""
 msgid "Copy link"
 msgstr ""
 
-#: template-parts/faq/item.php:54
-msgid "Link copied"
-msgstr ""
-
 #: template-parts/footer/bottom.php:12
 msgid "All rights reserved."
 msgstr "Tous droits réservés."
@@ -2490,10 +2595,6 @@ msgstr "Confidentialité"
 #: template-parts/footer/bottom.php:18 template-parts/footer/columns.php:37
 msgid "Shop"
 msgstr "Boutique"
-
-#: template-parts/footer/bottom.php:20
-msgid "Back to top"
-msgstr "Retour en haut"
 
 #: template-parts/footer/columns.php:43
 msgid "Help & Info"
@@ -2734,10 +2835,6 @@ msgstr "mois"
 #: template-parts/home/journal.php:18
 msgid "Buying guides & ownership tips."
 msgstr "Guides d’achat et conseils de propriétaires."
-
-#: template-parts/home/journal.php:20
-msgid "All articles"
-msgstr "Tous les articles"
 
 #: template-parts/home/offer.php:31
 msgid "Days"
@@ -3087,10 +3184,6 @@ msgstr "Votre panier"
 msgid "Close cart"
 msgstr "Fermer le panier"
 
-#: template-parts/product/cart-drawer.php:22
-msgid "Loading…"
-msgstr "Chargement…"
-
 #: template-parts/product/cart-drawer.php:26
 msgid "Subtotal"
 msgstr "Sous-total"
@@ -3150,6 +3243,28 @@ msgstr "Besoin d’aide ?"
 #: template-parts/product/filters.php:71
 msgid "Our team will point you to exactly the right product."
 msgstr "Notre équipe vous orientera vers le produit qu’il vous faut."
+
+#: template-parts/product/wishlist-confirm.php:14
+msgid "Remove from saved items?"
+msgstr "Retirer des articles enregistrés ?"
+
+#: template-parts/product/wishlist-confirm.php:16
+msgid "This product will be removed from your saved items."
+msgstr "Ce produit sera retiré de vos articles enregistrés."
+
+#. translators: %s: product name.
+#: template-parts/product/wishlist-confirm.php:16
+#, php-format
+msgid "“%s” will be removed from your saved items."
+msgstr "« %s » sera retiré de vos articles enregistrés."
+
+#: template-parts/product/wishlist-confirm.php:18
+msgid "Keep it"
+msgstr "Le garder"
+
+#: template-parts/product/wishlist-confirm.php:19
+msgid "Yes, remove"
+msgstr "Oui, retirer"
 
 #: woocommerce/archive-product.php:30
 msgid "Every model is on our showroom floor, filled and hot. Compare, save your favorites, and request today’s price — we reply within the hour."

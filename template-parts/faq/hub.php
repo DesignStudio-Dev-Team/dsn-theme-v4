@@ -37,7 +37,7 @@ $dns_v4_intro = ( $dns_v4_term && $dns_v4_term->description )
 	? $dns_v4_term->description
 	: __( 'Straight answers from our hot tub experts. Get the quick answer in seconds, or open the full answer when you want the detail.', 'dns-theme-v4' );
 ?>
-<main id="main-content" class="dns-v4-faq" data-faq-root>
+<div class="dns-v4-faq" data-faq-root>
 
 	<section class="relative isolate overflow-hidden bg-surface">
 		<div class="pointer-events-none absolute -right-32 -top-32 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.16),transparent_65%)]"></div>
@@ -134,4 +134,4 @@ $dns_v4_intro = ( $dns_v4_term && $dns_v4_term->description )
 	</section>
 
 	<?php get_template_part( 'template-parts/faq/cta' ); ?>
-</main>
+</div>
