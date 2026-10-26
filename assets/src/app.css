@@ -150,11 +150,6 @@
 	/* Mobile action bar + floating quote */
 	.mobile-bar { @apply fixed inset-x-0 bottom-0 z-[60] grid grid-cols-[1fr_1.6fr_1fr] items-center gap-2 border-t border-ink/10 bg-white/95 px-3 pt-2 backdrop-blur-md transition-transform duration-300; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
 	.mobile-bar.is-hidden { @apply translate-y-full; }
-	/* Fewer than three items (no phone and/or no address): one full-width button, or button + one item. */
-	.mobile-bar--0 { @apply grid-cols-1; }
-	.mobile-bar--1 { @apply grid-cols-[1.6fr_1fr]; }
-	.mobile-bar--1:has(> a:first-child) { @apply grid-cols-[1fr_1.6fr]; }
-	.mobile-bar__cta > span { @apply whitespace-nowrap; }
 	.mobile-bar__item { @apply flex flex-col items-center gap-0.5 py-1 text-[11px] font-semibold text-ink/70; }
 	.mobile-bar__cta { @apply flex h-12 items-center justify-center gap-2 rounded-btn bg-accent text-sm font-bold text-on-accent shadow-[0_8px_20px_-8px_rgb(var(--c-accent)/.7)]; }
 	.has-mobile-bar { @apply pb-[76px] lg:pb-0; }
