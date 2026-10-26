@@ -196,6 +196,7 @@ function dns_v4_defaults() {
 		'email'               => dns_v4_legacy( 'email', get_option( 'admin_email' ) ),
 		'address_line1'       => dns_v4_legacy( 'address_line1', '' ),
 		'address_line2'       => dns_v4_legacy( 'address_line2', '' ),
+		'locations'           => (array) dns_v4_legacy( 'locations', array() ),
 		'hours'               => implode( "\n", array( __( 'Mon–Fri 10am – 7pm', 'dns-theme-v4' ), __( 'Sat 10am – 5pm', 'dns-theme-v4' ), __( 'Sun 12pm – 4pm', 'dns-theme-v4' ) ) ),
 		'map_url'             => '',
 		'footer_tagline'      => dns_v4_legacy( 'footer_tagline', '' ),

@@ -155,6 +155,14 @@
 			<key name="quiz_text" />
 			<key name="hours" />
 			<key name="footer_tagline" />
+			<key name="locations">
+				<key name="*">
+					<key name="name" />
+					<key name="street" />
+					<key name="city" />
+					<key name="state" />
+				</key>
+			</key>
 			<key name="address_line1" />
 			<key name="address_line2" />
 		</key>

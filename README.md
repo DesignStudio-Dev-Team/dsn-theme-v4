@@ -50,6 +50,14 @@ The homepage's text, images, section order, trust bar, why-us items, offer banne
 
 Code: `inc/faq.php`, `inc/faq-sample-data.php`, `template-parts/faq/*`, `archive-dsn_faq.php`, `taxonomy-dsn_faq_category.php`, `single-dsn_faq.php`, `assets/js/faq.js`.
 
+## Editing contact details and footer addresses
+
+Everything is under **DesignStudio v4 Options → Contact**: phone, email, the **main address** (top bar, footer columns and search results), showroom hours, the footer tagline, social links, and **Showrooms**, a list of up to 8 locations (name, street, city, state, ZIP, phone, optional directions link; add and remove rows with **+ Add showroom** and the × button) shown in the footer's address cards and the home page "Visit" section. With two or more showrooms the footer shows a card for each; with none it uses the main address. Showrooms saved by the previous theme appear here already filled in.
+
+## Admin: repeaters and the Financing tab
+
+Lists in the options screen (promotion messages, showrooms, financing product tabs and scheduled rate events) are real repeaters: **+ Add** a row, **×** to remove it, with a labelled field per column and a maximum per list. The Financing tab is split into sections: Show financing, What visitors read, What can be financed, and Terms and rates. Code: `dns_v4_admin_repeater_row()` and the schema in `inc/admin/options-page.php`, behaviour in `assets/js/admin.js`.
+
 ## Single post
 
 Built on the knowledge-base article pattern (`single.php`):

@@ -113,7 +113,7 @@ function dns_v4_map_url() {
  */
 function dns_v4_locations() {
 	$out = array();
-	foreach ( (array) dns_v4_legacy( 'locations', array() ) as $loc ) {
+	foreach ( (array) dns_v4_opt( 'locations' ) as $loc ) {
 		if ( empty( $loc['name'] ) ) {
 			continue;
 		}

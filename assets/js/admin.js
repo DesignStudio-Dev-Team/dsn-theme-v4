@@ -23,6 +23,55 @@
 		} );
 	} );
 
+	// Repeaters you can add to and remove from (promotion messages, showrooms,
+	// financing product tabs and rate events).
+	document.querySelectorAll( '[data-repeater]' ).forEach( ( rep ) => {
+		const rows = rep.querySelector( '[data-repeater-rows]' );
+		const tpl = rep.querySelector( '[data-repeater-template]' );
+		const addBtn = rep.querySelector( '[data-repeater-add]' );
+		const limit = rep.querySelector( '[data-repeater-limit]' );
+		const max = parseInt( rep.dataset.max, 10 ) || 99;
+		let next = parseInt( rep.dataset.next, 10 ) || rows.children.length;
+
+		const sync = () => {
+			const full = rows.children.length >= max;
+			addBtn.disabled = full;
+			if ( limit ) {
+				limit.hidden = ! full;
+			}
+		};
+
+		addBtn.addEventListener( 'click', () => {
+			if ( rows.children.length >= max ) {
+				return;
+			}
+			// Each new row gets a fresh index so its field names never collide.
+			const html = tpl.innerHTML.split( '__i__' ).join( String( next++ ) );
+			rows.insertAdjacentHTML( 'beforeend', html );
+			const first = rows.lastElementChild.querySelector( 'input, select, textarea' );
+			if ( first ) {
+				first.focus();
+			}
+			sync();
+		} );
+
+		rep.addEventListener( 'click', ( e ) => {
+			const btn = e.target.closest( '[data-repeater-remove]' );
+			if ( ! btn ) {
+				return;
+			}
+			const row = btn.closest( '[data-repeater-row]' );
+			if ( rows.children.length > 1 ) {
+				row.remove();
+			} else {
+				// The last row is cleared, not removed, so there is always one to fill in.
+				row.querySelectorAll( 'input, textarea' ).forEach( ( el ) => ( el.value = '' ) );
+			}
+			sync();
+		} );
+		sync();
+	} );
+
 	// Media pickers.
 	document.addEventListener( 'click', ( e ) => {
 		const pick = e.target.closest( '[data-media-pick]' );
