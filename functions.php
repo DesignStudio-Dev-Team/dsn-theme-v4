@@ -17,6 +17,7 @@ require DNS_V4_DIR . '/inc/helpers.php';
 require DNS_V4_DIR . '/inc/icons.php';
 require DNS_V4_DIR . '/inc/notifications/notifications.php';
 require DNS_V4_DIR . '/inc/setup.php';
+require DNS_V4_DIR . '/inc/classic-editor.php';
 require DNS_V4_DIR . '/inc/assets.php';
 require DNS_V4_DIR . '/inc/navigation.php';
 require DNS_V4_DIR . '/inc/leads.php';
@@ -26,6 +27,7 @@ require DNS_V4_DIR . '/inc/gravity-forms.php';
 require DNS_V4_DIR . '/inc/meta-boxes.php';
 require DNS_V4_DIR . '/inc/faq.php';
 require DNS_V4_DIR . '/inc/blog-hub.php';
+require DNS_V4_DIR . '/inc/post-toc.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require DNS_V4_DIR . '/inc/woocommerce.php';

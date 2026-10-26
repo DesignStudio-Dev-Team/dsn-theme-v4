@@ -195,12 +195,3 @@ add_filter(
 	10,
 	2
 );
-
-// Editor gets the same fonts & tokens.
-add_action(
-	'enqueue_block_editor_assets',
-	function () {
-		$fonts = dns_v4_fonts();
-		wp_enqueue_style( 'dns-v4-editor-fonts', 'https://fonts.googleapis.com/css2?' . $fonts['google'] . '&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
-	}
-);

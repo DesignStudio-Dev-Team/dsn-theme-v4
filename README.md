@@ -50,13 +50,32 @@ The homepage's text, images, section order, trust bar, why-us items, offer banne
 
 Code: `inc/faq.php`, `inc/faq-sample-data.php`, `template-parts/faq/*`, `archive-dsn_faq.php`, `taxonomy-dsn_faq_category.php`, `single-dsn_faq.php`, `assets/js/faq.js`.
 
+## Single post
+
+Built on the knowledge-base article pattern (`single.php`):
+
+- **Left column:** the author (photo, name, site name, city), three round buttons (**save** for later, **about this article**, **share**) and a sticky **Sections** list made from the post's H2s that highlights the section you are reading. Removing a saved article asks first.
+- **Main column:** large title, rule, bold lead (the post's **excerpt**, if one is written), rule, featured image, the article (19px text, widow-free paragraphs), tags and comments.
+- **Right column** (wide screens): the "Talk to an expert" card, hot tub finder and the blog widgets; under the article on narrower screens.
+- **Phones:** the Sections list becomes a bar pinned under the header with previous/next buttons and a reading-progress line.
+- The H2s get anchor IDs on the server, so the links work without JavaScript and can be shared. Posts with fewer than two H2s show no Sections.
+
+Code: `single.php`, `inc/post-toc.php`, `assets/js/post-toc.js`.
+
+## Classic editor (no plugin)
+
+The theme switches WordPress to the **classic editor** for every post type and for the Widgets screen, with no plugin (`inc/classic-editor.php`). The visual editor uses the theme's fonts and colors (`assets/css/editor-style.css` plus the active palette), and opens on the Visual tab. Pages that were built with blocks keep rendering and keep their block styles; pages without blocks no longer load the block stylesheets.
+
+The long-text fields on the **Two Columns** and **Interest in Forms** templates (left/right text, intro and form intro) are visual (WYSIWYG) editors with a media button; the saved HTML is cleaned with WordPress's post filter. Existing plain-text values keep working.
+
 ## Blog landing page
 
 The **Blog Landing** page template is an editorial hub: a hero with instant search suggestions, a playlist of the 5 newest articles that rotates by itself (pauses on hover, has previous/next/pause buttons and swipe), a category bar with a "More" menu, sorting, grid/list view, **saved articles** and numbered pagination. Removing a saved article asks for confirmation first.
 
 - **Works without JavaScript:** categories and pagination are real links and the list is server-rendered, with `CollectionPage` structured data, `rel=prev/next` and the first image preloaded. `assets/js/blog-hub.js` adds the interactivity.
 - **Fields on the page:** *Intro text* and *Posts per page* (default 12, max 24) in the "Blog Landing" box below the editor.
-- **Code:** `page-templates/blog-landing.php`, `template-parts/blog/hub-card.php`, `inc/blog-hub.php` (data, SEO, REST: `dns-v4/v1/blog` and `dns-v4/v1/blog/suggest`), `assets/js/blog-hub.js`. The layout is Tailwind utilities from the theme's design tokens; there is no separate stylesheet.
+- **Category pages** (`category.php`) use the same design, scoped to the category: its name and description in the hero, that category's newest articles in the playlist (skipped when there are 5 or fewer), the category highlighted in the filter row, and "All" going back to the blog page. Switching category, searching and sorting work in place; Reset returns to the category.
+- **Code:** `page-templates/blog-landing.php`, `category.php`, `template-parts/blog/hub.php` (shared markup), `template-parts/blog/hub-card.php`, `inc/blog-hub.php` (data, SEO, REST: `dns-v4/v1/blog` and `dns-v4/v1/blog/suggest`), `assets/js/blog-hub.js`. The layout is Tailwind utilities from the theme's design tokens; there is no separate stylesheet.
 
 ## Lead generation
 
