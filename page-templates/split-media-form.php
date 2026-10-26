@@ -36,18 +36,7 @@ while ( have_posts() ) :
 	<section class="relative bg-surface">
 		<div class="container-x grid gap-10 py-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-14 lg:py-16">
 			<div>
-				<div class="relative aspect-[4/3] overflow-hidden rounded-card bg-ink shadow-lift lg:aspect-[5/4]">
-					<?php if ( 'video' === $dns_v4_type && $dns_v4_video ) : ?>
-						<video class="absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" <?php echo $dns_v4_image ? 'poster="' . esc_url( wp_get_attachment_image_url( $dns_v4_image, 'large' ) ) . '"' : ''; ?>><source src="<?php echo esc_url( wp_get_attachment_url( $dns_v4_video ) ); ?>" type="<?php echo esc_attr( get_post_mime_type( $dns_v4_video ) ); ?>"></video>
-					<?php else : ?>
-						<?php echo dns_v4_img( $dns_v4_image, 'large', array( 'class' => 'absolute inset-0 h-full w-full object-cover', 'loading' => 'eager', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<?php endif; ?>
-					<div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"></div>
-					<?php if ( $dns_v4_logo ) : ?>
-						<div class="absolute bottom-5 left-5 rounded-btn bg-[#fff]/95 px-4 py-3 shadow-lg"><?php echo dns_v4_img( $dns_v4_logo, 'medium', array( 'class' => 'h-8 w-auto', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-					<?php endif; ?>
-				</div>
-				<div class="mt-10">
+				<div>
 					<?php if ( function_exists( 'woocommerce_breadcrumb' ) ) : ?>
 						<div class="mb-4"><?php woocommerce_breadcrumb(); ?></div>
 					<?php endif; ?>
@@ -56,6 +45,17 @@ while ( have_posts() ) :
 						<div class="prose-dns-v4 mt-6 max-w-2xl"><?php echo wp_kses_post( wpautop( $dns_v4_intro ) ); ?></div>
 					<?php endif; ?>
 					<div class="prose-dns-v4 mt-6 max-w-2xl"><?php the_content(); ?></div>
+					<div class="relative mt-8 aspect-[4/3] overflow-hidden rounded-card bg-ink shadow-lift lg:aspect-[5/4]">
+						<?php if ( 'video' === $dns_v4_type && $dns_v4_video ) : ?>
+							<video class="absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline preload="metadata" <?php echo $dns_v4_image ? 'poster="' . esc_url( wp_get_attachment_image_url( $dns_v4_image, 'large' ) ) . '"' : ''; ?>><source src="<?php echo esc_url( wp_get_attachment_url( $dns_v4_video ) ); ?>" type="<?php echo esc_attr( get_post_mime_type( $dns_v4_video ) ); ?>"></video>
+						<?php else : ?>
+							<?php echo dns_v4_img( $dns_v4_image, 'large', array( 'class' => 'absolute inset-0 h-full w-full object-cover', 'loading' => 'eager', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php endif; ?>
+						<div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"></div>
+						<?php if ( $dns_v4_logo ) : ?>
+							<div class="absolute bottom-5 left-5 rounded-btn bg-[#fff]/95 px-4 py-3 shadow-lg"><?php echo dns_v4_img( $dns_v4_logo, 'medium', array( 'class' => 'h-8 w-auto', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+						<?php endif; ?>
+					</div>
 					<ul class="mt-8 grid gap-4 sm:grid-cols-3">
 						<?php foreach ( array_slice( (array) dns_v4_opt( 'trust_items' ), 0, 3 ) as $dns_v4_t ) : ?>
 							<li class="flex items-center gap-3 rounded-card bg-white p-4 text-sm font-semibold text-ink ring-1 ring-ink/5"><?php dns_v4_the_icon( $dns_v4_t['icon'], 'h-5 w-5 shrink-0 text-primary' ); ?><?php echo esc_html( $dns_v4_t['text'] ); ?></li>
@@ -67,7 +67,7 @@ while ( have_posts() ) :
 				<div class="rounded-card bg-white p-6 shadow-lift ring-1 ring-ink/5 sm:p-8">
 					<p class="eyebrow text-primary"><?php esc_html_e( 'Free consultation', 'dns-theme-v4' ); ?></p>
 					<h2 class="mt-2 font-display text-3xl leading-tight text-ink"><?php echo esc_html( $dns_v4_head ? $dns_v4_head : dns_v4_opt( 'hero_form_title' ) ); ?></h2>
-					<p class="mt-2 text-ink/60"><?php echo esc_html( $dns_v4_text ? $dns_v4_text : dns_v4_opt( 'hero_form_text' ) ); ?></p>
+					<div class="mt-2 space-y-3 text-ink/60 [&_a]:font-medium [&_a]:text-primary [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5"><?php echo $dns_v4_text ? wp_kses_post( wpautop( $dns_v4_text ) ) : '<p>' . esc_html( dns_v4_opt( 'hero_form_text' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 					<div class="mt-6">
 						<?php
 						// A form chosen on the page (e.g. a brand lead-routing Gravity Form) always wins.

@@ -26,9 +26,9 @@ function dns_v4_meta_groups() {
 				'_dsn_split_image'           => array( 'type' => 'media', 'label' => __( 'Image', 'dns-theme-v4' ) ),
 				'_dsn_split_video'           => array( 'type' => 'media', 'label' => __( 'Video (mp4 / webm)', 'dns-theme-v4' ) ),
 				'_dsn_split_logo'            => array( 'type' => 'media', 'label' => __( 'Brand logo over media', 'dns-theme-v4' ) ),
-				'_dsn_split_left_text'       => array( 'type' => 'textarea', 'label' => __( 'Intro text (under media)', 'dns-theme-v4' ) ),
+				'_dsn_split_left_text'       => array( 'type' => 'editor', 'label' => __( 'Intro text (under media)', 'dns-theme-v4' ) ),
 				'_dsn_split_right_heading'   => array( 'type' => 'text', 'label' => __( 'Form heading', 'dns-theme-v4' ) ),
-				'_dsn_split_right_text'      => array( 'type' => 'textarea', 'label' => __( 'Form intro', 'dns-theme-v4' ) ),
+				'_dsn_split_right_text'      => array( 'type' => 'editor', 'label' => __( 'Form intro', 'dns-theme-v4' ), 'rows' => 5 ),
 				'_dsn_split_right_shortcode' => array( 'type' => 'text', 'label' => __( 'Form shortcode (blank = DesignStudio v4 quick form)', 'dns-theme-v4' ) ),
 			),
 		),
@@ -39,11 +39,11 @@ function dns_v4_meta_groups() {
 				'_dsn_two_col_title_align'     => array( 'type' => 'select', 'label' => __( 'Title alignment', 'dns-theme-v4' ), 'options' => $align ),
 				'_dsn_two_col_1_heading'       => array( 'type' => 'text', 'label' => __( 'Left heading', 'dns-theme-v4' ) ),
 				'_dsn_two_col_1_heading_align' => array( 'type' => 'select', 'label' => __( 'Left heading alignment', 'dns-theme-v4' ), 'options' => $align ),
-				'_dsn_two_col_1_text'          => array( 'type' => 'textarea', 'label' => __( 'Left text (HTML allowed)', 'dns-theme-v4' ) ),
+				'_dsn_two_col_1_text'          => array( 'type' => 'editor', 'label' => __( 'Left text', 'dns-theme-v4' ) ),
 				'_dsn_two_col_1_image'         => array( 'type' => 'media', 'label' => __( 'Left image', 'dns-theme-v4' ) ),
 				'_dsn_two_col_2_heading'       => array( 'type' => 'text', 'label' => __( 'Right heading', 'dns-theme-v4' ) ),
 				'_dsn_two_col_2_heading_align' => array( 'type' => 'select', 'label' => __( 'Right heading alignment', 'dns-theme-v4' ), 'options' => $align ),
-				'_dsn_two_col_2_text'          => array( 'type' => 'textarea', 'label' => __( 'Right text (HTML allowed)', 'dns-theme-v4' ) ),
+				'_dsn_two_col_2_text'          => array( 'type' => 'editor', 'label' => __( 'Right text', 'dns-theme-v4' ) ),
 				'_dsn_two_col_2_image'         => array( 'type' => 'media', 'label' => __( 'Right image', 'dns-theme-v4' ) ),
 			),
 		),
@@ -114,6 +114,23 @@ add_action(
 function dns_v4_meta_field( $post_id, $key, $f ) {
 	$v    = get_post_meta( $post_id, $key, true );
 	$name = 'dns_v4_meta[' . $key . ']';
+	if ( 'editor' === $f['type'] ) {
+		echo '<div class="dns-v4-meta__row dns-v4-meta__row--editor"><p><strong>' . esc_html( $f['label'] ) . '</strong></p>';
+		wp_editor(
+			(string) $v,
+			'dns_v4_ed_' . preg_replace( '/[^a-z0-9_]/', '', strtolower( $key ) ),
+			array(
+				'textarea_name' => $name,
+				'textarea_rows' => isset( $f['rows'] ) ? (int) $f['rows'] : 9,
+				'media_buttons' => true,
+				'wpautop'       => true,
+				'tinymce'       => array( 'toolbar1' => 'formatselect,bold,italic,underline,bullist,numlist,blockquote,alignleft,aligncenter,alignright,link,unlink,hr,removeformat,undo,redo', 'toolbar2' => '' ),
+				'quicktags'     => true,
+			)
+		);
+		echo '</div>';
+		return;
+	}
 	echo '<p class="dns-v4-meta__row"><label><strong>' . esc_html( $f['label'] ) . '</strong><br>';
 	switch ( $f['type'] ) {
 		case 'textarea':
@@ -174,6 +191,7 @@ add_action(
 			$raw = isset( $in[ $key ] ) ? $in[ $key ] : '';
 			switch ( $f['type'] ) {
 				case 'textarea':
+				case 'editor':
 					$val = wp_kses_post( $raw );
 					break;
 				case 'media':
@@ -259,6 +277,6 @@ add_action(
 		}
 		wp_enqueue_media();
 		wp_enqueue_script( 'dns-v4-admin', DNS_V4_URI . '/assets/js/admin.js', array(), DNS_V4_VERSION, true );
-		wp_add_inline_style( 'common', '.dns-v4-media{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dns-v4-media__preview img{max-height:60px;max-width:120px;border-radius:4px;display:block}' );
+		wp_add_inline_style( 'common', '.dns-v4-meta__row--editor{margin:16px 0}.dns-v4-meta__row--editor p{margin-bottom:6px}.dns-v4-media{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dns-v4-media__preview img{max-height:60px;max-width:120px;border-radius:4px;display:block}' );
 	}
 );

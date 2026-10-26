@@ -161,7 +161,9 @@
 	const listTitle = $( '[data-hub-list-title]' );
 	const originalGrid = grid.innerHTML;
 	const originalPager = pager.innerHTML;
-	let state = { cat: '', q: '', order: 'desc', saved: false };
+	// A category page starts scoped to its own category.
+	const startCat = root.dataset.cat || '';
+	let state = { cat: startCat, q: '', order: 'desc', saved: false };
 	let page = 1;
 	let seq = 0;
 
@@ -296,7 +298,7 @@
 		}
 		return out.join( '' );
 	};
-	const isDefault = () => ! state.cat && ! state.q && ! state.saved && state.order === 'desc';
+	const isDefault = () => state.cat === startCat && ! state.q && ! state.saved && state.order === 'desc';
 
 	const refresh = ( keepPage ) => {
 		if ( ! keepPage ) {
@@ -305,7 +307,7 @@
 		const mine = ++seq;
 		// While filtering, the newest-articles playlist steps out of the way.
 		if ( feature ) {
-			feature.hidden = !! ( state.cat || state.q || state.saved );
+			feature.hidden = !! ( state.cat !== startCat || state.q || state.saved );
 		}
 		if ( isDefault() ) {
 			grid.innerHTML = originalGrid;
@@ -392,7 +394,15 @@
 			}
 		}
 		cut = Math.max( cut, 1 );
-		allChips.slice( cut ).forEach( ( c ) => panel.appendChild( c ) );
+		const hidden = allChips.slice( cut );
+		// Keep the active category in the visible row, not tucked inside "More".
+		const act = hidden.find( ( c ) => c.classList.contains( 'chip--active' ) );
+		if ( act ) {
+			const swap = allChips[ cut - 1 ];
+			chipBox.insertBefore( act, swap );
+			hidden.splice( hidden.indexOf( act ), 1, swap );
+		}
+		hidden.forEach( ( c ) => panel.appendChild( c ) );
 		syncMore();
 	};
 	on( moreChip, 'click', ( e ) => {
@@ -471,11 +481,11 @@
 	const input = $( '[data-hub-q]' );
 	on( $( '[data-hub-reset]' ), 'click', ( e ) => {
 		e.preventDefault();
-		state = { cat: '', q: '', order: 'desc', saved: false };
+		state = { cat: startCat, q: '', order: 'desc', saved: false };
 		$( '[data-hub-sort]' ).value = 'desc';
 		input.value = '';
 		savedBtn.setAttribute( 'aria-pressed', 'false' );
-		setActiveChip( allChips[ 0 ] );
+		setActiveChip( allChips.find( ( c ) => ( c.dataset.cat || '' ) === startCat ) || allChips[ 0 ] );
 		refresh();
 	} );
 

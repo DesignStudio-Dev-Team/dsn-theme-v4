@@ -16,7 +16,6 @@ add_action(
 		add_theme_support( 'post-thumbnails' );
 		add_theme_support( 'automatic-feed-links' );
 		add_theme_support( 'responsive-embeds' );
-		add_theme_support( 'align-wide' );
 		add_theme_support( 'custom-logo', array( 'flex-width' => true, 'flex-height' => true ) );
 		add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
 		add_theme_support( 'woocommerce', array( 'thumbnail_image_width' => 600, 'single_image_width' => 1200 ) );

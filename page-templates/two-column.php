@@ -31,14 +31,14 @@ while ( have_posts() ) :
 					$dns_v4_im = (int) get_post_meta( $dns_v4_id, "_dsn_two_col_{$dns_v4_c}_image", true );
 					?>
 					<div class="reveal" style="--d:<?php echo (int) ( $dns_v4_c - 1 ) * 100; ?>ms">
-						<?php if ( $dns_v4_im ) : ?>
-							<div class="aspect-[4/3] overflow-hidden rounded-card bg-ink/5"><?php echo dns_v4_img( $dns_v4_im, 'large', array( 'class' => 'h-full w-full object-cover', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-						<?php endif; ?>
 						<?php if ( $dns_v4_h ) : ?>
-							<h2 class="mt-8 font-display text-3xl text-ink <?php echo esc_attr( in_array( $dns_v4_ha, array( 'center', 'right' ), true ) ? 'text-' . $dns_v4_ha : 'text-left' ); ?>"><?php echo esc_html( $dns_v4_h ); ?></h2>
+							<h2 class="font-display text-3xl text-ink <?php echo esc_attr( in_array( $dns_v4_ha, array( 'center', 'right' ), true ) ? 'text-' . $dns_v4_ha : 'text-left' ); ?>"><?php echo esc_html( $dns_v4_h ); ?></h2>
 						<?php endif; ?>
 						<?php if ( $dns_v4_t ) : ?>
 							<div class="prose-dns-v4 mt-4"><?php echo wp_kses_post( wpautop( $dns_v4_t ) ); ?></div>
+						<?php endif; ?>
+						<?php if ( $dns_v4_im ) : ?>
+							<div class="mt-8 aspect-[4/3] overflow-hidden rounded-card bg-ink/5"><?php echo dns_v4_img( $dns_v4_im, 'large', array( 'class' => 'h-full w-full object-cover', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 						<?php endif; ?>
 					</div>
 				<?php endforeach; ?>

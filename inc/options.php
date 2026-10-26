@@ -209,6 +209,7 @@ function dns_v4_defaults() {
 		'header_layout'       => 'classic',
 		'header_sticky'       => 1,
 		'topbar'              => 1,
+		'topbar_social'       => 1,
 		'announcements'       => 1,
 		'promo_bar_enabled'   => (int) dns_v4_legacy( 'promo_bar_enabled', 0 ),
 		'promo_bar_interval'  => max( 2, (int) dns_v4_legacy( 'promo_bar_interval', 5 ) ),

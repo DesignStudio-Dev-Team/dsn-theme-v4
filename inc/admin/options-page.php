@@ -28,6 +28,7 @@ function dns_v4_options_schema() {
 				'nav_source'     => array( 'type' => 'select', 'label' => __( 'Main navigation', 'dns-theme-v4' ), 'options' => $c['nav_source'] ),
 				'header_sticky'  => array( 'type' => 'checkbox', 'label' => __( 'Sticky header', 'dns-theme-v4' ) ),
 				'topbar'         => array( 'type' => 'checkbox', 'label' => __( 'Top bar with phone & address', 'dns-theme-v4' ) ),
+				'topbar_social'  => array( 'type' => 'checkbox', 'label' => __( 'Show social icons in the top bar', 'dns-theme-v4' ) ),
 				'promo_bar_enabled'  => array( 'type' => 'checkbox', 'label' => __( 'Rotating promotion bar in the top bar — the messages below take turns on the left, followed by your address and hours', 'dns-theme-v4' ) ),
 				'promo_bar_interval' => array( 'type' => 'number', 'label' => __( 'Promotion bar: seconds each message stays (2–60)', 'dns-theme-v4' ) ),
 				'promo_messages'     => array( 'type' => 'repeater', 'label' => __( 'Promotion messages (e.g. “Free delivery on every spa this month”). The link is optional and makes the message clickable.', 'dns-theme-v4' ), 'rows' => 6, 'sub' => array( 'message' => 'text:Message', 'link' => 'url:Optional link — https://…' ) ),

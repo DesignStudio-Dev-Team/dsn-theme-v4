@@ -22,7 +22,31 @@ defined( 'ABSPATH' ) || exit;
  * @return bool
  */
 function dns_v4_blog_hub_is_active() {
-	return is_page_template( 'page-templates/blog-landing.php' );
+	return is_page_template( 'page-templates/blog-landing.php' ) || is_category();
+}
+
+/**
+ * The main blog hub page (a page using the Blog Landing template, else the
+ * posts page, else the homepage) — where "All" and "All articles" point.
+ *
+ * @return string
+ */
+function dns_v4_blog_home_url() {
+	static $url = null;
+	if ( null === $url ) {
+		$pages = get_posts(
+			array(
+				'post_type'        => 'page',
+				'post_status'      => 'publish',
+				'numberposts'      => 1,
+				'meta_key'         => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value'       => 'page-templates/blog-landing.php', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+				'suppress_filters' => false,
+			)
+		);
+		$url   = $pages ? get_permalink( $pages[0] ) : ( get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/' ) );
+	}
+	return $url;
 }
 
 /**
@@ -60,51 +84,78 @@ function dns_v4_blog_hub_data() {
 		return $d;
 	}
 
-	$page_id = get_queried_object_id();
-	$per     = (int) get_post_meta( $page_id, '_dsn_blog_landing_per_page', true );
-	$per     = $per >= 3 ? min( 24, $per ) : 12;
-	$top_n   = 5;
-	$paged   = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
+	$term   = is_category() ? get_queried_object() : null; // A category page scopes everything to that category.
+	$scope  = $term ? array( 'cat' => (int) $term->term_id ) : array();
+	$top_n  = 5;
+	$paged  = max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) );
 
-	// The legacy intro field describes the template to editors; only use it once it has been rewritten.
-	$intro = trim( (string) get_post_meta( $page_id, '_dsn_blog_landing_intro', true ) );
-	if ( '' === $intro || false !== stripos( $intro, 'template' ) ) {
-		$intro = trim( wp_strip_all_tags( get_post_field( 'post_content', $page_id ) ) );
-	}
-	if ( '' === $intro ) {
-		$intro = __( 'Buying guides, water care how-tos and backyard inspiration from our hot tub experts.', 'dns-theme-v4' );
+	if ( $term ) {
+		$page_id = 0;
+		$per     = 12;
+		$title   = $term->name;
+		$page_url = get_category_link( $term );
+		$intro   = trim( wp_strip_all_tags( category_description( $term ) ) );
+		if ( '' === $intro ) {
+			/* translators: %s: category name */
+			$intro = sprintf( __( 'Articles, guides and advice about %s from our hot tub experts.', 'dns-theme-v4' ), $term->name );
+		}
+	} else {
+		$page_id  = get_queried_object_id();
+		$per      = (int) get_post_meta( $page_id, '_dsn_blog_landing_per_page', true );
+		$per      = $per >= 3 ? min( 24, $per ) : 12;
+		$title    = get_the_title( $page_id );
+		$page_url = get_permalink( $page_id );
+		// The legacy intro field describes the template to editors; only use it once it has been rewritten.
+		$intro = trim( (string) get_post_meta( $page_id, '_dsn_blog_landing_intro', true ) );
+		if ( '' === $intro || false !== stripos( $intro, 'template' ) ) {
+			$intro = trim( wp_strip_all_tags( get_post_field( 'post_content', $page_id ) ) );
+		}
+		if ( '' === $intro ) {
+			$intro = __( 'Buying guides, water care how-tos and backyard inspiration from our hot tub experts.', 'dns-theme-v4' );
+		}
 	}
 
 	$count       = new WP_Query(
-		array(
-			'post_type'           => 'post',
-			'post_status'         => 'publish',
-			'posts_per_page'      => 1,
-			'fields'              => 'ids',
-			'ignore_sticky_posts' => true,
+		array_merge(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'posts_per_page'      => 1,
+				'fields'              => 'ids',
+				'ignore_sticky_posts' => true,
+			),
+			$scope
 		)
 	);
 	$total_posts = (int) $count->found_posts;
+	if ( $total_posts <= $top_n ) {
+		$top_n = 0; // Too few posts for a playlist: list them all.
+	}
 	$total_pages = max( 1, (int) ceil( max( 0, $total_posts - $top_n ) / $per ) );
 	$paged       = min( $paged, $total_pages );
 
 	$top_posts = array();
-	if ( 1 === $paged ) {
+	if ( 1 === $paged && $top_n > 0 ) {
 		$top_posts = get_posts(
-			array(
-				'numberposts'         => $top_n,
-				'post_type'           => 'post',
-				'post_status'         => 'publish',
-				'ignore_sticky_posts' => true,
-				'suppress_filters'    => false, // Keep WPML's language filter.
+			array_merge(
+				array(
+					'numberposts'         => $top_n,
+					'post_type'           => 'post',
+					'post_status'         => 'publish',
+					'ignore_sticky_posts' => true,
+					'suppress_filters'    => false, // Keep WPML's language filter.
+				),
+				$scope
 			)
 		);
 	}
 
 	$d = array(
 		'page_id'     => $page_id,
-		'page_url'    => get_permalink( $page_id ),
-		'title'       => get_the_title( $page_id ),
+		'page_url'    => $page_url,
+		'home_url'    => dns_v4_blog_home_url(),
+		'cat_slug'    => $term ? $term->slug : '',
+		'title'       => $title,
 		'intro'       => $intro,
 		'per_page'    => $per,
 		'top_n'       => $top_n,
@@ -113,13 +164,16 @@ function dns_v4_blog_hub_data() {
 		'total_pages' => $total_pages,
 		'top_posts'   => $top_posts,
 		'grid_query'  => new WP_Query(
-			array(
-				'post_type'           => 'post',
-				'post_status'         => 'publish',
-				'posts_per_page'      => $per,
-				'offset'              => $top_n + ( $paged - 1 ) * $per,
-				'ignore_sticky_posts' => true,
-				'no_found_rows'       => true,
+			array_merge(
+				array(
+					'post_type'           => 'post',
+					'post_status'         => 'publish',
+					'posts_per_page'      => $per,
+					'offset'              => $top_n + ( $paged - 1 ) * $per,
+					'ignore_sticky_posts' => true,
+					'no_found_rows'       => true,
+				),
+				$scope
 			)
 		),
 		'cats'        => get_categories(

@@ -60,7 +60,7 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 					)
 				);
 				?>
-				<?php foreach ( dns_v4_socials() as $dns_v4_net => $dns_v4_url ) : ?>
+				<?php foreach ( dns_v4_opt( 'topbar_social' ) ? dns_v4_socials() : array() as $dns_v4_net => $dns_v4_url ) : ?>
 					<li class="hidden xl:block"><a href="<?php echo esc_url( $dns_v4_url ); ?>" target="_blank" rel="noopener" class="hover:text-accent" aria-label="<?php echo esc_attr( ucfirst( $dns_v4_net ) ); ?>"><?php dns_v4_the_icon( $dns_v4_net, 'h-3.5 w-3.5' ); ?></a></li>
 				<?php endforeach; ?>
 			</ul>
