@@ -39,6 +39,12 @@ Pages that use these templates render without being reassigned, and editors stil
 
 The homepage's text, images, section order, trust bar, why-us items, offer banner, testimonials and final call to action are edited on the homepage itself: open the page set under **Settings → Reading → Homepage** (e.g. *Pages → Home*) and use the **Homepage content** box below the editor. Values are stored as `_dns_v4_home` meta on that page (`inc/admin/home-meta.php`). Fields not saved there yet fall back to the defaults. Layout and design choices (hero layout, header, colors, fonts) stay in **DesignStudio v4 Options → Settings**.
 
+**Limited-time offer banner** (Homepage content → Limited-time offer):
+
+- **Text:** eyebrow, headline, text, countdown end date and image.
+- **Main button:** its text and link. Leave the link blank (or `#quote`) to open the quote form.
+- **Second button:** its text and link. Leave the link blank to use your Floor Models category; leave the text blank to hide the button.
+
 **Split + lead form hero:**
 
 - **Video and image as produced:** there is no darkening layer over the video or image. Only a slim fade at the top keeps the transparent header's white menu readable.
@@ -79,7 +85,7 @@ Set **DesignStudio v4 Options → Layouts → Main navigation** to *WordPress me
 - **Mobile menu:** a drill-down. Tapping an item with children shows just its children, with a "Back" link to return one level. It follows however deep the menu goes. Without JavaScript every level is listed in turn.
 - **Small laptops (1024–1279px):** the header tightens slightly (smaller menu text, gaps, logo and icons), so the logo, the full menu, the icons and the quote button fit on one line. If a long menu still doesn't fit at any desktop width, the header shows the ☰ menu button and the slide-in menu instead of running off the screen.
 - **Keyboard:** ↓ opens a menu and moves into it. ↑ / ↓ move between links, ← / → jump between mega menu columns, and Esc closes the menu.
-- **Top bar menus:** assign menus to **Top bar — left** (after the phone and address) and **Top bar — right** (replaces the default Financing / Service / Journal links). An item with children opens a small dropdown on hover, keyboard focus or tap.
+- **Top bar menus:** assign menus to **Top bar — left** (after the phone and address) and **Top bar — right** (replaces the default Financing / Service / Blog links). An item with children opens a small dropdown on hover, keyboard focus or tap.
 - **Footer menus:** **Footer — Quick links**, **Footer — Shop**, and **Footer — Legal links**, which replaces the Privacy / Shop links in the bottom bar.
 - Links left as `#` are not shown in the top bar and footer. In the main menu they work as headings.
 - These options use the same settings as the DSN Showcase theme, so menus built there keep their logos, sliders, videos and buttons.

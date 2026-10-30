@@ -264,10 +264,10 @@ function dns_v4_nav_auto() {
 		);
 	}
 
-	// Journal.
+	// Blog.
 	$blog = (int) get_option( 'page_for_posts' );
 	if ( $blog ) {
-		$tree[] = array( 'title' => __( 'Journal', 'dns-theme-v4' ), 'url' => get_permalink( $blog ), 'children' => array() );
+		$tree[] = array( 'title' => __( 'Blog', 'dns-theme-v4' ), 'url' => get_permalink( $blog ), 'children' => array() );
 	}
 
 	// Visit / contact.

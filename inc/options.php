@@ -162,7 +162,7 @@ function dns_v4_home_sections() {
 		'financing'    => __( 'Financing calculator', 'dns-theme-v4' ),
 		'testimonials' => __( 'Testimonials', 'dns-theme-v4' ),
 		'showrooms'    => __( 'Showrooms / visit us', 'dns-theme-v4' ),
-		'journal'      => __( 'Latest from the journal', 'dns-theme-v4' ),
+		'journal'      => __( 'Latest from the blog', 'dns-theme-v4' ),
 		'cta'          => __( 'Final call to action', 'dns-theme-v4' ),
 	);
 }
@@ -276,6 +276,10 @@ function dns_v4_defaults() {
 		'offer_text'          => __( 'Event pricing on select showroom and floor models. Lock in your price with a no-obligation quote before it ends.', 'dns-theme-v4' ),
 		'offer_end'           => '',
 		'offer_image'         => (int) dns_v4_legacy( 'hero_right_image', 0 ),
+		'offer_cta_text'      => __( 'Claim event pricing', 'dns-theme-v4' ),
+		'offer_cta_link'      => '',
+		'offer_cta2_text'     => __( 'See floor models', 'dns-theme-v4' ),
+		'offer_cta2_link'     => '',
 		'testimonials'        => array(
 			array( 'quote' => __( 'They let us wet-test three models before we picked one. Delivery crew was in and out in an hour and the water has been perfect ever since.', 'dns-theme-v4' ), 'name' => __( 'The Andersons', 'dns-theme-v4' ), 'meta' => __( 'Highlife® Envoy owners', 'dns-theme-v4' ) ),
 			array( 'quote' => __( 'No pressure at all. They asked how we’d actually use it and pointed us to a smaller, cheaper tub that fits us perfectly.', 'dns-theme-v4' ), 'name' => __( 'Megan R.', 'dns-theme-v4' ), 'meta' => __( 'Hot Spot® Relay owner', 'dns-theme-v4' ) ),
@@ -457,6 +461,7 @@ function dns_v4_home_keys() {
 		'hero_media_type', 'hero_image', 'hero_video', 'hero_form_title', 'hero_form_text', 'hero_slides',
 		'trust_items', 'why_title', 'why_text', 'why_items',
 		'offer_eyebrow', 'offer_title', 'offer_text', 'offer_end', 'offer_image',
+		'offer_cta_text', 'offer_cta_link', 'offer_cta2_text', 'offer_cta2_link',
 		'testimonials', 'cta_title', 'cta_text',
 	);
 }

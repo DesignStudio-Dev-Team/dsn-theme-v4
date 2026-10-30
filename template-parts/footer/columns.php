@@ -50,7 +50,7 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 						array(
 							__( 'Hot tub finder', 'dns-theme-v4' ) => home_url( '/#finder' ),
 							__( 'Financing', 'dns-theme-v4' )      => home_url( '/#financing' ),
-							__( 'Journal', 'dns-theme-v4' )        => $dns_v4_blog ? get_permalink( $dns_v4_blog ) : '',
+							__( 'Blog', 'dns-theme-v4' )           => $dns_v4_blog ? get_permalink( $dns_v4_blog ) : '',
 							__( 'My account', 'dns-theme-v4' )     => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : '',
 						)
 					)

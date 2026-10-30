@@ -16,21 +16,24 @@ defined( 'ABSPATH' ) || exit;
 $dns_v4_d     = dns_v4_blog_hub_data();
 $dns_v4_top   = $dns_v4_d['top_posts'];
 $dns_v4_btn   = 'grid h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-soft transition hover:scale-105';
-$dns_v4_glow  = 'pointer-events-none absolute -z-10 rounded-full';
+$dns_v4_glow  = 'absolute rounded-full';
 $dns_v4_pagin = 'mt-12 flex flex-wrap justify-center gap-1.5 [&_.page-numbers]:inline-flex [&_.page-numbers]:min-h-[2.6rem] [&_.page-numbers]:min-w-[2.6rem] [&_.page-numbers]:items-center [&_.page-numbers]:justify-center [&_.page-numbers]:gap-1 [&_.page-numbers]:rounded-btn [&_.page-numbers]:border [&_.page-numbers]:border-ink/15 [&_.page-numbers]:bg-white [&_.page-numbers]:px-3 [&_.page-numbers]:text-sm [&_.page-numbers]:font-semibold [&_.page-numbers]:text-ink [&_a.page-numbers:hover]:border-primary [&_a.page-numbers:hover]:text-primary [&_.page-numbers.current]:border-ink [&_.page-numbers.current]:bg-ink [&_.page-numbers.current]:text-white [&_.dots]:border-transparent [&_.dots]:bg-transparent';
 ?>
 <div id="hub" data-hub data-site="<?php echo esc_attr( home_url( '/' ) ); ?>" data-per="<?php echo (int) $dns_v4_d['per_page']; ?>" data-cat="<?php echo esc_attr( $dns_v4_d['cat_slug'] ); ?>" data-confirm="<?php esc_attr_e( 'This article will be removed from your saved items.', 'dns-theme-v4' ); ?>">
 
 	<!-- Hero: headline, intro and instant search -->
-	<header class="relative isolate overflow-hidden bg-ink text-white">
-		<div class="<?php echo esc_attr( $dns_v4_glow ); ?> -right-24 -top-32 h-[520px] w-[520px] bg-[radial-gradient(circle,rgb(var(--c-accent)/.35),transparent_65%)]"></div>
-		<div class="<?php echo esc_attr( $dns_v4_glow ); ?> -bottom-40 -left-24 h-[460px] w-[460px] bg-[radial-gradient(circle,rgb(var(--c-primary)/.45),transparent_65%)]"></div>
-		<div class="container-x grid grid-cols-[minmax(0,1fr)] gap-8 pb-28 pt-12 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
+	<?php // Only the glow layer clips; the hero itself doesn't, so the search suggestions can open over the playlist below. ?>
+	<header class="relative bg-ink text-white">
+		<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+			<div class="<?php echo esc_attr( $dns_v4_glow ); ?> -right-24 -top-32 h-[520px] w-[520px] bg-[radial-gradient(circle,rgb(var(--c-accent)/.35),transparent_65%)]"></div>
+			<div class="<?php echo esc_attr( $dns_v4_glow ); ?> -bottom-40 -left-24 h-[460px] w-[460px] bg-[radial-gradient(circle,rgb(var(--c-primary)/.45),transparent_65%)]"></div>
+		</div>
+		<div class="container-x relative grid grid-cols-[minmax(0,1fr)] gap-8 pb-28 pt-12 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
 			<div>
 				<?php if ( $dns_v4_d['cat_slug'] ) : ?>
 					<a class="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:underline" href="<?php echo esc_url( $dns_v4_d['home_url'] ); ?>"><?php dns_v4_the_icon( 'arrow-l', 'h-4 w-4' ); ?><?php esc_html_e( 'All articles', 'dns-theme-v4' ); ?></a>
 				<?php endif; ?>
-				<p class="eyebrow flex items-center gap-2 text-white"><span class="h-2 w-2 rounded-full bg-accent"></span><?php echo $dns_v4_d['cat_slug'] ? esc_html__( 'Category', 'dns-theme-v4' ) : esc_html__( 'The journal', 'dns-theme-v4' ); ?></p>
+				<p class="eyebrow flex items-center gap-2 text-white"><span class="h-2 w-2 rounded-full bg-accent"></span><?php echo $dns_v4_d['cat_slug'] ? esc_html__( 'Category', 'dns-theme-v4' ) : esc_html__( 'The blog', 'dns-theme-v4' ); ?></p>
 				<h1 class="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
 					<?php echo esc_html( $dns_v4_d['title'] ); ?>
 					<?php if ( $dns_v4_d['paged'] > 1 ) : ?>
@@ -40,7 +43,7 @@ $dns_v4_pagin = 'mt-12 flex flex-wrap justify-center gap-1.5 [&_.page-numbers]:i
 				<p class="mt-4 max-w-[52ch] text-lg leading-relaxed text-white/85 text-pretty"><?php echo dns_v4_nbsp_tail( $dns_v4_d['intro'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></p>
 			</div>
 
-			<form class="relative" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" data-hub-search-form>
+			<form class="relative z-30" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" data-hub-search-form>
 				<label class="mb-2 block text-sm font-semibold text-white" for="hub-q"><?php esc_html_e( 'Search the blog', 'dns-theme-v4' ); ?></label>
 				<div class="flex items-center gap-2 rounded-full bg-white p-1.5 pl-5 shadow-lift focus-within:ring-4 focus-within:ring-accent/40">
 					<?php dns_v4_the_icon( 'search', 'h-[18px] w-[18px] shrink-0 text-primary' ); ?>

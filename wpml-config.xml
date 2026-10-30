@@ -143,6 +143,10 @@
 			<key name="offer_eyebrow" />
 			<key name="offer_title" />
 			<key name="offer_text" />
+			<key name="offer_cta_text" />
+			<key name="offer_cta_link" />
+			<key name="offer_cta2_text" />
+			<key name="offer_cta2_link" />
 			<key name="testimonials">
 				<key name="*">
 					<key name="quote" />
