@@ -107,6 +107,10 @@ function dns_v4_choices() {
 			'grid'     => __( 'Grid', 'dns-theme-v4' ),
 			'list'     => __( 'List', 'dns-theme-v4' ),
 		),
+		'faq_landing'    => array(
+			'concierge' => __( 'Concierge — a guided, chat-style answer finder + product cards', 'dns-theme-v4' ),
+			'explorer'  => __( 'Explorer — instant answers, product tabs, popular questions', 'dns-theme-v4' ),
+		),
 		'palette'        => array(
 			'brand'     => __( 'Brand — your site colors', 'dns-theme-v4' ),
 			'midnight'  => __( 'Midnight Luxe — navy & champagne gold', 'dns-theme-v4' ),
@@ -222,6 +226,8 @@ function dns_v4_defaults() {
 		'product_layout'      => 'sticky',
 		'footer_layout'       => 'mega',
 		'blog_layout'         => 'magazine',
+		'blog_author'         => 1,
+		'faq_landing'         => 'concierge',
 
 		// Design.
 		'palette'             => 'brand',
@@ -235,9 +241,9 @@ function dns_v4_defaults() {
 		'color_surface'       => dns_v4_legacy( 'color_bg', '#f5f7f3' ),
 
 		// Hero.
-		'hero_eyebrow'        => __( 'Minnesota’s wet-test hot tub showroom', 'dns-theme-v4' ),
+		'hero_eyebrow'        => __( 'Your local hot tub showroom', 'dns-theme-v4' ),
 		'hero_title'          => __( 'Your private resort, delivered to the backyard.', 'dns-theme-v4' ),
-		'hero_subtitle'       => dns_v4_legacy( 'hero_subtitle', __( 'Wet-test real spas in our showroom and get delivery, setup, and water care built into every purchase.', 'dns-theme-v4' ) ),
+		'hero_subtitle'       => dns_v4_legacy( 'hero_subtitle', __( 'Try real spas in our showroom and get delivery, setup, and water care built into every purchase.', 'dns-theme-v4' ) ),
 		'hero_cta_text'       => __( 'Get My Price', 'dns-theme-v4' ),
 		'hero_cta2_text'      => __( 'Find My Hot Tub', 'dns-theme-v4' ),
 		'hero_cta2_link'      => '#finder',
@@ -612,15 +618,18 @@ function dns_v4_mix( $hex, $target, $amount ) {
  * so every palette (including Custom) gets a matching dark theme.
  *
  * Tokens: text, deep (dark sections), line (borders), card (bg-white),
- * page (body), surface (tinted bands), primary-text (links/eyebrows).
+ * page (body), surface (tinted bands), primary-text (links/eyebrows),
+ * action-text (text links in the accent "action" color, adjusted until it is
+ * readable on the card background).
  *
  * @return array{light:array,dark:array}
  */
 function dns_v4_mode_tokens() {
-	$p     = dns_v4_palette();
-	$ink   = dns_v4_hex_to_rgb( $p['ink'] );
-	$black = array( 0, 0, 0 );
-	$white = array( 255, 255, 255 );
+	$p         = dns_v4_palette();
+	$ink       = dns_v4_hex_to_rgb( $p['ink'] );
+	$black     = array( 0, 0, 0 );
+	$white     = array( 255, 255, 255 );
+	$dark_card = dns_v4_mix( $p['ink'], $white, 0.06 );
 	return array(
 		'light' => array(
 			'text'         => $ink,
@@ -630,15 +639,42 @@ function dns_v4_mode_tokens() {
 			'page'         => $white,
 			'surface'      => dns_v4_hex_to_rgb( $p['surface'] ),
 			'primary-text' => dns_v4_hex_to_rgb( $p['primary'] ),
+			'action-text'  => dns_v4_readable( $p['accent'], $white, $ink ),
 		),
 		'dark'  => array(
 			'text'         => dns_v4_mix( $p['surface'], $white, 0.5 ),
 			'deep'         => dns_v4_mix( $p['ink'], $black, 0.55 ),
 			'line'         => $white,
-			'card'         => dns_v4_mix( $p['ink'], $white, 0.06 ),
+			'card'         => $dark_card,
 			'page'         => dns_v4_mix( $p['ink'], $black, 0.38 ),
 			'surface'      => dns_v4_mix( $p['ink'], $black, 0.18 ),
 			'primary-text' => dns_v4_mix( $p['primary'], $white, 0.5 ),
+			'action-text'  => dns_v4_readable( $p['accent'], $dark_card, $white ),
 		),
 	);
+}
+
+/**
+ * A color mixed toward $toward in small steps until it reaches a 4.5:1
+ * contrast ratio (WCAG AA for text) on $bg.
+ *
+ * @param string $hex    Base color.
+ * @param int[]  $bg     Background RGB.
+ * @param int[]  $toward RGB to mix toward (ink on light, white on dark).
+ * @return int[] RGB.
+ */
+function dns_v4_readable( $hex, $bg, $toward ) {
+	$lum = function ( $rgb ) {
+		return dns_v4_luminance( vsprintf( '%02x%02x%02x', $rgb ) );
+	};
+	$bg_lum = $lum( $bg );
+	for ( $amount = 0; $amount <= 1; $amount += 0.05 ) {
+		$rgb   = dns_v4_mix( $hex, $toward, $amount );
+		$l     = $lum( $rgb );
+		$ratio = ( max( $l, $bg_lum ) + 0.05 ) / ( min( $l, $bg_lum ) + 0.05 );
+		if ( $ratio >= 4.5 ) {
+			return $rgb;
+		}
+	}
+	return $toward;
 }

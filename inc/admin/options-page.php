@@ -25,6 +25,8 @@ function dns_v4_options_schema() {
 				'product_layout' => array( 'type' => 'cards', 'label' => __( 'Product page', 'dns-theme-v4' ), 'options' => $c['product_layout'] ),
 				'footer_layout'  => array( 'type' => 'cards', 'label' => __( 'Footer', 'dns-theme-v4' ), 'options' => $c['footer_layout'] ),
 				'blog_layout'    => array( 'type' => 'cards', 'label' => __( 'Blog', 'dns-theme-v4' ), 'options' => $c['blog_layout'] ),
+				'faq_landing'    => array( 'type' => 'cards', 'label' => __( 'FAQ landing page (/faqs/) — preview either with ?faq_layout=concierge or ?faq_layout=explorer. A page using the “FAQs” template can choose its own layout.', 'dns-theme-v4' ), 'options' => $c['faq_landing'] ),
+				'blog_author'    => array( 'type' => 'checkbox', 'label' => __( 'Show the author on blog posts and FAQs (each blog post can override this in its “Author” box; when off, no FAQ shows its author)', 'dns-theme-v4' ) ),
 				'nav_source'     => array( 'type' => 'select', 'label' => __( 'Main navigation', 'dns-theme-v4' ), 'options' => $c['nav_source'] ),
 				'header_sticky'  => array( 'type' => 'checkbox', 'label' => __( 'Sticky header', 'dns-theme-v4' ) ),
 				'topbar'         => array( 'type' => 'checkbox', 'label' => __( 'Top bar with phone & address', 'dns-theme-v4' ) ),

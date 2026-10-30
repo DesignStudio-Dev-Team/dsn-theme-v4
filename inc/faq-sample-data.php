@@ -1,11 +1,14 @@
 <?php
 /**
- * Starter FAQ content: the 7 categories from the FAQ planning sheet, each
- * with a few FAQs that have a short answer (the quick answer) and a long
- * answer (the detailed answer, stored as the post content).
+ * Starter FAQ content, as product lines (top-level FAQ categories) with their
+ * topics (child categories): Hot Tubs carries the 7 topics from the FAQ
+ * planning sheet; Swim Spas, Saunas and Cold Plunge get a starter set; and
+ * Company holds the dealer's own questions (hours, returns, privacy…), shown
+ * on the FAQ landing page. Each FAQ has a quick answer (`s`) and an answer
+ * (`l`, the post content).
  *
- * Imported once by dsn_faq_seed() (inc/faq.php). Edit or delete them freely
- * under FAQs in the admin; they are only created if no FAQ exists yet.
+ * Imported by dns_v4_faq_seed() (inc/faq.php). Edit or delete them freely
+ * under FAQs in the admin.
  *
  * @package DNS_V4
  */
@@ -14,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-return array(
+$dns_v4_hot_tub_topics = array(
 	array(
 		'name' => 'Hot Tub Buyer Questions',
 		'slug' => 'buyer',
@@ -186,6 +189,227 @@ return array(
 				'q' => 'How do I close down my hot tub for the season?',
 				's' => 'Drain it fully, blow out the plumbing lines, dry the shell and cover it securely.',
 				'l' => '<p>Turn off the power, drain the tub, clean the filter, open all drains and jets, and use a wet-dry vacuum to remove standing water from the lines. Wipe the shell dry and secure the cover. Many owners simply keep the tub running all year, which is easier and keeps the equipment healthy.</p>',
+			),
+		),
+	),
+);
+
+return array(
+	array(
+		'name'   => 'Hot Tubs',
+		'slug'   => 'hot-tubs',
+		'desc'   => 'Buying, installing, caring for and enjoying a hot tub.',
+		'topics' => $dns_v4_hot_tub_topics,
+	),
+	array(
+		'name'   => 'Swim Spas',
+		'slug'   => 'swim-spas',
+		'desc'   => 'Swimming, exercise and relaxation in one backyard pool.',
+		'topics' => array(
+			array(
+				'name' => 'Swim Spa Buyer Questions',
+				'slug' => 'swim-spa-buyer',
+				'desc' => 'Sizes, current systems and what a swim spa costs.',
+				'faqs' => array(
+					array(
+						'q' => 'What is a swim spa?',
+						's' => 'A swim spa is a long, deep pool with a powerful current, so you can swim in place, exercise and soak in one compact unit.',
+						'l' => '<p>Most swim spas are 12 to 20 feet long. Jets or propellers create a current you swim against, so you never reach the wall. Many models add hydrotherapy seats, so the same unit works as a hot tub.</p><p>Because they hold less water than a pool, they heat faster and cost less to run, and they can be used year-round.</p>',
+					),
+					array(
+						'q' => 'How much does a swim spa cost?',
+						's' => 'Most swim spas cost between $20,000 and $50,000 installed, depending on length, current system and features.',
+						'l' => '<p>Length and the type of current system drive most of the price. Also budget for a reinforced pad, electrical work, delivery (often with a crane) and a cover lifter.</p><p>Financing spreads the cost into a monthly payment, and our team can give you a full installed price for your yard.</p>',
+					),
+				),
+			),
+			array(
+				'name' => 'Swim Spa Installation Questions',
+				'slug' => 'swim-spa-installation',
+				'desc' => 'Site preparation, delivery and power.',
+				'faqs' => array(
+					array(
+						'q' => 'What kind of base does a swim spa need?',
+						's' => 'A level, reinforced concrete pad sized for the full weight of the filled swim spa, which can exceed 20,000 pounds.',
+						'l' => '<p>Most installations use a concrete pad at least 4 to 6 inches thick. Some owners set the swim spa partly or fully in-ground, which needs drainage and service access around the cabinet.</p><p>We review your site before delivery and give your contractor the exact specifications.</p>',
+					),
+					array(
+						'q' => 'How is a swim spa delivered?',
+						's' => 'Usually by truck and crane, which lifts it over the house or fence and sets it on the pad.',
+						'l' => '<p>Because of their length, swim spas rarely fit through a side yard. A crane lift is common and usually takes under an hour. We plan the route, the crane position and any permits with you ahead of time.</p>',
+					),
+				),
+			),
+			array(
+				'name' => 'Swim Spa Ownership Questions',
+				'slug' => 'swim-spa-ownership',
+				'desc' => 'Running costs, care and everyday use.',
+				'faqs' => array(
+					array(
+						'q' => 'How much does it cost to run a swim spa?',
+						's' => 'Many owners spend roughly $50 to $100 a month on electricity, depending on climate, size and how often it is used.',
+						'l' => '<p>A tight-fitting insulated cover and good cabinet insulation make the biggest difference. Lowering the temperature slightly between uses also cuts costs.</p>',
+					),
+					array(
+						'q' => 'Can I use a swim spa in the winter?',
+						's' => 'Yes. Swim spas are heated and insulated for year-round use.',
+						'l' => '<p>Keep the cover on when not in use, clear heavy snow from the lid and keep the water level up. Many owners find winter swims and soaks the highlight of the year.</p>',
+					),
+				),
+			),
+		),
+	),
+	array(
+		'name'   => 'Saunas',
+		'slug'   => 'saunas',
+		'desc'   => 'Traditional and infrared saunas for home wellness.',
+		'topics' => array(
+			array(
+				'name' => 'Sauna Buyer Questions',
+				'slug' => 'sauna-buyer',
+				'desc' => 'Traditional or infrared, sizes and costs.',
+				'faqs' => array(
+					array(
+						'q' => 'What is the difference between a traditional and an infrared sauna?',
+						's' => 'A traditional sauna heats the air with a stove; an infrared sauna warms your body directly with infrared panels at a lower air temperature.',
+						'l' => '<p>Traditional saunas run hotter, typically 150 to 195°F, and let you pour water on the stones for steam. Infrared saunas run around 120 to 140°F and feel gentler, which some people find easier to stay in longer.</p><p>Try both in our showroom to find the heat you prefer.</p>',
+					),
+					array(
+						'q' => 'How much does a home sauna cost?',
+						's' => 'Home saunas typically range from about $3,000 for a compact model to $15,000 or more for a large outdoor sauna.',
+						'l' => '<p>Size, indoor or outdoor use, the type of wood and the heater all affect the price. Outdoor barrel and cabin saunas also need a level base and an electrical connection.</p>',
+					),
+				),
+			),
+			array(
+				'name' => 'Sauna Installation & Use Questions',
+				'slug' => 'sauna-installation-use',
+				'desc' => 'Where to put a sauna and how to use it.',
+				'faqs' => array(
+					array(
+						'q' => 'Can I put a sauna indoors?',
+						's' => 'Yes. Many saunas are designed for basements, garages or spare rooms; you need a level floor and the right electrical supply.',
+						'l' => '<p>Infrared saunas often plug into a standard dedicated circuit, while traditional saunas usually need a 240V circuit installed by an electrician. Good ventilation keeps the room around the sauna dry.</p>',
+					),
+					array(
+						'q' => 'How long should a sauna session last?',
+						's' => 'Most people enjoy 10 to 20 minutes per session; start shorter and listen to your body.',
+						'l' => '<p>Drink water before and after, cool down between rounds and leave if you feel dizzy or unwell. If you have a medical condition or are pregnant, ask your doctor before using a sauna.</p>',
+					),
+				),
+			),
+			array(
+				'name' => 'Sauna Care Questions',
+				'slug' => 'sauna-care',
+				'desc' => 'Cleaning and looking after your sauna.',
+				'faqs' => array(
+					array(
+						'q' => 'How do I clean my sauna?',
+						's' => 'Wipe the benches after use, sit on a towel, and scrub the wood lightly with water and mild soap every few weeks.',
+						'l' => '<p>Avoid harsh chemicals and varnish on the benches. Leave the door open after a session so the wood dries, and lightly sand any stains once a year.</p>',
+					),
+					array(
+						'q' => 'How long does a sauna last?',
+						's' => 'A well-kept sauna often lasts 15 to 20 years or more.',
+						'l' => '<p>Quality wood, a covered location for outdoor models and a dry interior between uses add years to its life. Heaters and controls can be serviced or replaced if needed.</p>',
+					),
+				),
+			),
+		),
+	),
+	array(
+		'name'   => 'Cold Plunge',
+		'slug'   => 'cold-plunge',
+		'desc'   => 'Cold water immersion tubs and how to use them.',
+		'topics' => array(
+			array(
+				'name' => 'Cold Plunge Buyer Questions',
+				'slug' => 'cold-plunge-buyer',
+				'desc' => 'Choosing a cold plunge and what it costs.',
+				'faqs' => array(
+					array(
+						'q' => 'What is a cold plunge?',
+						's' => 'A cold plunge is a small tub that keeps water chilled, typically between 37 and 60°F, for short cold-water immersion.',
+						'l' => '<p>A built-in chiller keeps the water at the temperature you set, and a filter and sanitizer keep it clean, so you don’t need bags of ice. Many owners pair a cold plunge with a hot tub or sauna for hot-cold contrast.</p>',
+					),
+					array(
+						'q' => 'How much does a cold plunge cost?',
+						's' => 'Cold plunges with a built-in chiller typically cost between $4,000 and $12,000.',
+						'l' => '<p>Price depends on the size, how cold the chiller can go, insulation and whether it is rated for outdoor use. We can help you compare models in our showroom.</p>',
+					),
+				),
+			),
+			array(
+				'name' => 'Cold Plunge Use & Safety Questions',
+				'slug' => 'cold-plunge-use-safety',
+				'desc' => 'How long, how cold and staying safe.',
+				'faqs' => array(
+					array(
+						'q' => 'How long should I stay in a cold plunge?',
+						's' => 'Beginners usually start with 1 to 3 minutes and build up slowly; there is no need to stay in long.',
+						'l' => '<p>Start with warmer water, around 55 to 60°F, and shorter sessions. Breathe slowly, get out if you feel numb or dizzy, and warm up gradually afterward.</p><p>If you have a heart condition, high blood pressure or another medical condition, talk to your doctor before cold plunging.</p>',
+					),
+					array(
+						'q' => 'Can I use a cold plunge with a hot tub or sauna?',
+						's' => 'Yes. Many owners alternate between heat and a short cold plunge, often called contrast therapy.',
+						'l' => '<p>A common routine is 10 to 15 minutes of heat followed by 1 to 3 minutes of cold, repeated a few times. Keep sessions comfortable and stay hydrated.</p>',
+					),
+				),
+			),
+			array(
+				'name' => 'Cold Plunge Care Questions',
+				'slug' => 'cold-plunge-care',
+				'desc' => 'Keeping the water clean and the chiller running.',
+				'faqs' => array(
+					array(
+						'q' => 'How often do I change the water in a cold plunge?',
+						's' => 'With filtration and sanitizing, most owners change the water every 1 to 3 months.',
+						'l' => '<p>Rinse off before plunging, keep the cover on, clean the filter regularly and test the water weekly. Cold water slows bacteria growth, but it still needs sanitizing.</p>',
+					),
+					array(
+						'q' => 'Does a cold plunge need an electrical outlet?',
+						's' => 'Yes. The chiller and filter need power, usually a standard dedicated outlet with GFCI protection.',
+						'l' => '<p>Check the model’s requirements before delivery. Outdoor installations should use a weather-rated outlet placed a safe distance from the water.</p>',
+					),
+				),
+			),
+		),
+	),
+	// The dealer's own questions: shown on the FAQ landing page, not as a card.
+	array(
+		'name' => 'Company Questions',
+		'slug' => 'company',
+		'desc' => 'Questions about our store, our policies and how we work.',
+		'faqs' => array(
+			array(
+				'q' => 'What are your store hours?',
+				's' => 'Our showroom hours are shown at the top and bottom of every page, and we are happy to book a private appointment outside them.',
+				'l' => '<p>Hours can change on holidays and during events, so call ahead if you are making a special trip. You can also book a wet test or a private showroom visit at a time that suits you.</p>',
+			),
+			array(
+				'q' => 'What is your return policy?',
+				's' => 'Unused accessories and water care products in their original packaging can usually be returned with a receipt; spas and saunas are covered by their sale agreement.',
+				'l' => '<p>Contact us before returning an item so we can confirm it is eligible. Large products such as hot tubs, swim spas, saunas and cold plunges are often special-ordered, so the terms in your sale agreement apply.</p>',
+			),
+			array(
+				'q' => 'How do you use my personal information?',
+				's' => 'We only use the details you share to answer your request and serve you as a customer. We never sell your information.',
+				'l' => '<p>Our full privacy policy explains what we collect, why and how to ask us to update or delete your details. It is linked at the bottom of every page.</p>',
+			),
+			array(
+				'q' => 'Do you offer financing?',
+				's' => 'Yes. We offer financing options to qualified buyers, and you can estimate your monthly payment on our website.',
+				'l' => '<p>Use the financing calculator to see an estimated payment, then ask our team for current rates and promotions. Approval and terms depend on the lender.</p>',
+			),
+			array(
+				'q' => 'Which areas do you deliver to?',
+				's' => 'We deliver and install throughout our local service area; contact us with your ZIP code to confirm.',
+				'l' => '<p>Delivery outside our usual area may be possible for an extra fee. Our team will confirm the delivery route, timing and any site preparation needed.</p>',
+			),
+			array(
+				'q' => 'Do you service what you sell?',
+				's' => 'Yes. Our service team handles warranty work, repairs and maintenance for the products we sell.',
+				'l' => '<p>Request service through our website or by phone. Have your model and serial number handy so we can bring the right parts.</p>',
 			),
 		),
 	),

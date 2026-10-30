@@ -12,7 +12,7 @@ $dns_v4_overlay = dns_v4_header_is_overlay();
 <header class="site-header <?php echo $dns_v4_overlay ? 'site-header--overlay' : ''; ?> <?php echo dns_v4_opt( 'header_sticky' ) ? 'is-sticky' : ''; ?>" data-header <?php echo $dns_v4_overlay ? 'data-overlay' : ''; ?>>
 	<?php get_template_part( 'template-parts/header/topbar', null, array( 'tone' => $dns_v4_overlay ? 'light' : 'dark' ) ); ?>
 	<div class="header-bar <?php echo $dns_v4_overlay ? '' : 'bg-white/95 backdrop-blur-md'; ?>">
-		<div class="container-x flex h-[80px] items-center justify-between gap-6">
+		<div class="container-x flex h-[80px] items-center justify-between gap-6 lg:max-xl:gap-3">
 			<span class="logo-default"><?php dns_v4_logo(); ?></span>
 			<?php if ( $dns_v4_overlay ) : ?>
 				<span class="logo-light"><?php dns_v4_logo( 'light' ); ?></span>

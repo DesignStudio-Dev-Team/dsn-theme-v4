@@ -66,7 +66,8 @@ WordPress + WooCommerce theme for hot tub / swim spa / sauna dealers. Tailwind C
 ## CSS / design system (Tailwind 3)
 
 - Templates use Tailwind utilities directly; reusable components live in `@layer components` in `assets/src/app.css` (`.container-x`, `.section`, `.eyebrow`, `.btn` + `.btn-accent|primary|outline|ghost-light|sm|lg`, `.icon-btn`, `.chip`/`.chip--active`, `.tab`, `.badge`, `.input`, `.field`, `.choice`, `.drawer`, `.modal`, `.toast`, `.reveal`…). Styles for WooCommerce / Gravity Forms markup go **outside** `@layer` (Tailwind can't see that markup). No new standalone stylesheets for features.
-- Only use the token colors: `primary`, `accent`, `ink`, `surface`, `white`, `on-accent` with opacity modifiers (`text-ink/60`, `border-ink/15`, `bg-ink/5`). Colors are `--c-*` RGB-channel variables generated per palette in `dns_v4_css_variables()` / `dns_v4_mode_tokens()`.
+- Text links use the action color: `text-action hover:underline` (the accent, auto-adjusted to 4.5:1 contrast per mode via `dns_v4_readable()`; never `text-accent` for text).
+- Only use the token colors: `primary`, `accent`, `ink`, `surface`, `white`, `on-accent`, `action` (text only) with opacity modifiers (`text-ink/60`, `border-ink/15`, `bg-ink/5`). Colors are `--c-*` RGB-channel variables generated per palette in `dns_v4_css_variables()` / `dns_v4_mode_tokens()`.
 - **Never write `dark:` variants.** `text-ink`, `border-ink`, `bg-white`, `bg-surface` are mode-aware; `bg-ink` is the deep "dark section" in both modes (use `text-white` on it). Buttons on accent use `text-on-accent`.
 - Radii: `rounded-card` / `rounded-btn` (driven by the Corner style option), not raw `rounded-xl`. Shadows: `shadow-soft`, `shadow-lift`. Fonts: `font-display` for headings, `font-body` for text. Width: `max-w-container` via `.container-x`.
 - Section pattern: `<section class="section bg-…"><div class="container-x …">`, headings via `dns_v4_section_heading( $eyebrow, $title, $text, $align, $dark )`.
@@ -86,6 +87,8 @@ WordPress + WooCommerce theme for hot tub / swim spa / sauna dealers. Tailwind C
 - Server config/strings come from `window.DnsV4` (`dns_v4_js_config()` in `inc/assets.php`); add new user-facing JS strings to its `i18n` array — never hard-code English in JS.
 - Network: `fetch()` to `DnsV4.rest` (theme REST) or `DnsV4.storeApi` (WooCommerce Store API with `storeNonce`).
 - Progressive enhancement: pages render and links/pagination work without JS; JS adds interactivity.
+- Minimise JavaScript for content (AEO): expanders are native `<details>/<summary>` with all answer text in the HTML; search forms are real GET forms (`?q=`) filtered on the server, and JS only enhances them.
+- Heading navigation: H2 anchors are added server-side with `dns_v4_toc_build()`; reuse the `single.php` Sections markup + `assets/js/post-toc.js` (`data-post-side`, `data-toc-link`, `data-post-toc`) rather than writing a new TOC.
 
 ## Enqueuing & performance
 
@@ -96,7 +99,8 @@ WordPress + WooCommerce theme for hot tub / swim spa / sauna dealers. Tailwind C
 ## Content & data
 
 - Reuse existing data first (legacy `dsn_options`, `_dsn_*` meta) as defaults so dealers never re-enter content.
-- Sample/starter content is seeded once, guarded by an option flag (`dns_v4_faq_seeded`); rewrite flushes are flag-guarded too (`dns_v4_faq_rewrite`).
+- Sample/starter content is seeded once, guarded by a versioned option flag (`dns_v4_faq_seeded`: each structural change adds a step that upgrades existing sites without touching dealer-written content); rewrite flushes are flag-guarded too (`dns_v4_faq_rewrite`).
+- FAQ categories are two levels: product lines (top level) → topics; the top-level `company` slug holds dealer-specific FAQs. Use `dns_v4_faq_lines()`, `dns_v4_faq_topics()`, `dns_v4_faq_line_of()`, `dns_v4_faq_group()`.
 - Admin lists are repeaters (`dns_v4_admin_repeater_row()` + `[data-repeater]` in `admin.js`) with a max row count and labelled fields.
 - Editor is classic (`inc/classic-editor.php`); long text fields are `wp_editor` WYSIWYG, saved via `wp_kses_post`.
 

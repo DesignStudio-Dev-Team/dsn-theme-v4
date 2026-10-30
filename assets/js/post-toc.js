@@ -1,7 +1,8 @@
 /**
- * Single post (single.php): the left-column actions and the Sections navigation.
+ * Single post (single.php) and single FAQ (single-dsn_faq.php): the
+ * left-column actions and the Sections navigation.
  *
- * - Save / About this article / Share buttons.
+ * - Save / Copy link / Share buttons.
  * - Sections: highlights the section being read in the sticky list (desktop)
  *   and the pinned bar (phones), jumps to sections, previous/next buttons and
  *   the reading-progress line.
@@ -25,7 +26,7 @@
 	const say = ( msg ) => L.toast && msg && L.toast( msg );
 
 	/* ------------------------------------------------------------------
-	 * Actions: save, about, share
+	 * Actions: save, copy link, share
 	 * ---------------------------------------------------------------- */
 	const KEY = 'dns_v4_blog_saved:' + ( side.dataset.site || window.location.origin );
 	const postId = parseInt( side.dataset.postId, 10 );
@@ -67,13 +68,16 @@
 		} );
 	}
 
-	const infoBtn = $( '[data-post-info-btn]', side );
-	const info = $( '[data-post-info]', side );
-	if ( infoBtn && info ) {
-		infoBtn.addEventListener( 'click', () => {
-			const open = info.hidden;
-			info.hidden = ! open;
-			infoBtn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+	// Copy link (single FAQs).
+	const copyBtn = $( '[data-post-copy]', side );
+	if ( copyBtn ) {
+		copyBtn.addEventListener( 'click', () => {
+			const url = copyBtn.dataset.url;
+			if ( navigator.clipboard && navigator.clipboard.writeText ) {
+				navigator.clipboard.writeText( url ).then( () => say( copyBtn.dataset.copied ), () => say( url ) );
+			} else {
+				say( url );
+			}
 		} );
 	}
 

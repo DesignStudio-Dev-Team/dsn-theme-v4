@@ -1,5 +1,6 @@
 /**
- * Theme admin — tabs, media pickers, homepage section ordering.
+ * Theme admin — tabs, media pickers (single, multiple, image or video),
+ * menu item media type, homepage section ordering.
  * Vanilla JS; the media picker uses WordPress core's wp.media API.
  */
 ( function () {
@@ -91,20 +92,44 @@
 		if ( ! window.wp || ! window.wp.media ) {
 			return;
 		}
-		const frame = window.wp.media( { multiple: false } );
+		// data-media-type="image|video" limits the library; data-media-multiple
+		// stores several IDs comma separated (menu item sliders).
+		const type = wrap.getAttribute( 'data-media-type' );
+		const multiple = wrap.hasAttribute( 'data-media-multiple' );
+		const frame = window.wp.media( type ? { multiple, library: { type } } : { multiple } );
 		frame.on( 'select', () => {
-			const a = frame.state().get( 'selection' ).first().toJSON();
-			input.value = a.id;
-			const src = ( a.sizes && ( a.sizes.thumbnail || a.sizes.medium || a.sizes.full ) || {} ).url || a.icon;
+			const picked = frame.state().get( 'selection' ).toJSON();
+			const files = multiple ? picked : picked.slice( 0, 1 );
+			input.value = files.map( ( a ) => a.id ).join( ',' );
 			preview.innerHTML = '';
-			if ( src ) {
-				const img = document.createElement( 'img' );
-				img.src = src;
-				img.alt = '';
-				preview.appendChild( img );
-			}
+			files.forEach( ( a ) => {
+				const src = ( a.sizes && ( a.sizes.thumbnail || a.sizes.medium || a.sizes.full ) || {} ).url;
+				if ( src ) {
+					const img = document.createElement( 'img' );
+					img.src = src;
+					img.alt = '';
+					preview.appendChild( img );
+				} else {
+					const name = document.createElement( 'span' );
+					name.className = 'dns-v4-media__file';
+					name.textContent = a.filename || a.title || '';
+					preview.appendChild( name );
+				}
+			} );
 		} );
 		frame.open();
+	} );
+
+	// Menu item media type (Appearance → Menus): show the matching picker.
+	document.addEventListener( 'change', ( e ) => {
+		const radio = e.target.closest( '[data-menu-media-type]' );
+		if ( ! radio ) {
+			return;
+		}
+		const box = radio.closest( '[data-menu-fields]' );
+		box.querySelectorAll( '[data-menu-media-row]' ).forEach( ( row ) => {
+			row.hidden = row.getAttribute( 'data-menu-media-row' ) !== radio.value;
+		} );
 	} );
 
 	// Homepage section ordering (drag + up/down buttons).

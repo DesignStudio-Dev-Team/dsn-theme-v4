@@ -219,11 +219,10 @@ add_action(
 				'url'           => get_permalink( $p ),
 				'datePublished' => get_the_date( 'c', $p ),
 				'dateModified'  => get_the_modified_date( 'c', $p ),
-				'author'        => array(
-					'@type' => 'Person',
-					'name'  => get_the_author_meta( 'display_name', $p->post_author ),
-				),
 			);
+			if ( dns_v4_post_show_author( $p ) ) {
+				$entry['author'] = dns_v4_author_schema( $p->post_author );
+			}
 			$img   = get_the_post_thumbnail_url( $p, 'large' );
 			if ( $img ) {
 				$entry['image'] = $img;

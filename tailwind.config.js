@@ -18,7 +18,8 @@ module.exports = {
 			// Light/dark mode: the same utility classes resolve to mode-aware
 			// tokens (see dns_v4_mode_tokens()). `bg-ink` stays a deep section
 			// color in both modes while `text-ink` / `border-ink` flip.
-			textColor: { ink: rgb( '--c-text' ), primary: rgb( '--c-primary-text' ) },
+			// `text-action`: text links in the accent (action) color, kept readable.
+			textColor: { ink: rgb( '--c-text' ), primary: rgb( '--c-primary-text' ), action: rgb( '--c-action-text' ) },
 			placeholderColor: { ink: rgb( '--c-text' ) },
 			borderColor: { ink: rgb( '--c-line' ) },
 			divideColor: { ink: rgb( '--c-line' ) },

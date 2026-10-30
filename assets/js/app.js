@@ -1,9 +1,11 @@
 /**
  * DesignStudio v4 — front-end behaviour. Vanilla JS, no jQuery, no build step.
  *
- * Modules: header, navigation, drawers, search, announcements, quote drawer,
- * lead forms, exit offer, quiz, financing, countdown, sliders & carousels,
- * gallery, Store API cart, saved items, small UI helpers.
+ * Modules: header, navigation (mega menus + keyboard, menu media, top bar
+ * dropdowns, mobile drill-down), drawers, search, announcements, quote
+ * drawer, lead forms, exit offer, hero form slide-in, quiz, financing,
+ * countdown, sliders & carousels, gallery, Store API cart, saved items,
+ * small UI helpers.
  */
 ( function () {
 	'use strict';
@@ -147,10 +149,47 @@
 	on( window, 'resize', setHeaderVars );
 	onScroll();
 
+	// Header fit: when the desktop menu (logo + links + icons) is wider than the
+	// header row, switch to the menu button and drawer instead of overflowing.
+	const headerRow = header && $( '.header-bar > .container-x', header );
+	const fitHeader = () => {
+		if ( ! headerRow ) {
+			return;
+		}
+		root.classList.remove( 'nav-overflow' );
+		const navs = $$( 'nav', headerRow ).filter( ( n ) => n.offsetParent !== null );
+		const tooWide = headerRow.scrollWidth > headerRow.clientWidth + 1 || navs.some( ( n ) => n.scrollWidth > n.clientWidth + 1 );
+		root.classList.toggle( 'nav-overflow', navs.length > 0 && tooWide );
+		setHeaderVars();
+	};
+	let fitTimer;
+	on( window, 'resize', () => {
+		clearTimeout( fitTimer );
+		fitTimer = setTimeout( fitHeader, 120 );
+	} );
+	fitHeader();
+	// Web fonts change the text width once they load.
+	if ( document.fonts && document.fonts.ready ) {
+		document.fonts.ready.then( fitHeader );
+	}
+
 	/* ------------------------------------------------------------------
 	 * Desktop navigation (click / hover / keyboard)
 	 * ---------------------------------------------------------------- */
 	const navItems = $$( '[data-nav-item]' );
+	// Menu videos (Appearance → Menus → Media → Video) only play while their panel is open.
+	const playVideos = ( panel, play ) => {
+		$$( '[data-menu-video]', panel ).forEach( ( v ) => {
+			if ( play ) {
+				const p = v.play();
+				if ( p && p.catch ) {
+					p.catch( () => {} );
+				}
+			} else {
+				v.pause();
+			}
+		} );
+	};
 	const closeNav = ( except ) => {
 		navItems.forEach( ( li ) => {
 			const btn = $( '[data-nav-toggle]', li );
@@ -159,24 +198,76 @@
 			}
 			btn.setAttribute( 'aria-expanded', 'false' );
 			const panel = document.getElementById( btn.getAttribute( 'aria-controls' ) );
-			if ( panel ) {
+			if ( panel && ! panel.hidden ) {
 				panel.hidden = true;
+				playVideos( panel, false );
 			}
 		} );
+	};
+	// A mega panel is as wide as its columns: center it under its menu item, or
+	// in the window when it's too wide for that (CSS centers it until then).
+	// Also sizes the panel's hover bridge (.nav-panel::before) to the exact gap
+	// between the menu button and the panel, measured without the open animation.
+	const placePanel = ( btn, panel ) => {
+		if ( ! panel.offsetParent ) {
+			return;
+		}
+		const box = panel.offsetParent.getBoundingClientRect();
+		const b = btn.getBoundingClientRect();
+		const top = box.top + panel.offsetTop; // offsetTop ignores the open animation's offset.
+		panel.style.setProperty( '--nav-bridge', Math.max( 8, Math.ceil( top - b.bottom ) + 2 ) + 'px' );
+		if ( ! panel.classList.contains( 'nav-mega' ) ) {
+			return;
+		}
+		panel.style.left = '';
+		panel.style.transform = '';
+		const w = panel.offsetWidth;
+		const vw = document.documentElement.clientWidth;
+		const under = b.left + b.width / 2 - w / 2;
+		// Centered under its item when that fits; a panel too wide for that is
+		// centered in the window instead, so it never hugs one edge.
+		const left = under >= 16 && under + w <= vw - 16 ? under : Math.max( 16, ( vw - w ) / 2 );
+		panel.style.left = left - box.left + 'px';
+		panel.style.transform = 'none';
+	};
+	// One shared, cancelable close timer: opening any menu cancels a pending
+	// close, so moving from one menu item to the next never shuts the new one.
+	let navCloseTimer = 0;
+	const cancelClose = () => {
+		clearTimeout( navCloseTimer );
+		navCloseTimer = 0;
+	};
+	const closeSoon = () => {
+		if ( ! navCloseTimer ) {
+			navCloseTimer = setTimeout( () => {
+				navCloseTimer = 0;
+				closeNav();
+			}, 300 );
+		}
 	};
 	const openNav = ( li ) => {
 		const btn = $( '[data-nav-toggle]', li );
 		if ( ! btn ) {
 			return;
 		}
+		cancelClose();
 		closeNav( li );
 		setHeaderVars();
 		btn.setAttribute( 'aria-expanded', 'true' );
 		const panel = document.getElementById( btn.getAttribute( 'aria-controls' ) );
 		if ( panel ) {
 			panel.hidden = false;
+			placePanel( btn, panel );
+			playVideos( panel, true );
 		}
 	};
+	on( window, 'resize', () => {
+		const btn = $( '[data-nav-toggle][aria-expanded="true"]' );
+		if ( btn ) {
+			placePanel( btn, document.getElementById( btn.getAttribute( 'aria-controls' ) ) );
+		}
+	} );
+	const panelLinks = ( panel ) => $$( 'a[href], button:not([disabled])', panel ).filter( ( a ) => a.offsetParent !== null );
 	const fine = window.matchMedia( '(hover: hover) and (pointer: fine)' );
 	navItems.forEach( ( li ) => {
 		const btn = $( '[data-nav-toggle]', li );
@@ -184,24 +275,148 @@
 			on( li, 'mouseenter', () => fine.matches && closeNav() );
 			return;
 		}
-		let timer;
+		let openTimer;
 		on( btn, 'click', () => ( btn.getAttribute( 'aria-expanded' ) === 'true' ? closeNav() : openNav( li ) ) );
 		on( li, 'mouseenter', () => {
 			if ( fine.matches ) {
-				clearTimeout( timer );
-				timer = setTimeout( () => openNav( li ), 90 );
+				cancelClose();
+				clearTimeout( openTimer );
+				openTimer = setTimeout( () => openNav( li ), 90 );
 			}
 		} );
 		on( li, 'mouseleave', () => {
 			if ( fine.matches ) {
-				clearTimeout( timer );
-				timer = setTimeout( () => closeNav(), 180 );
+				clearTimeout( openTimer );
+				// A scroll can slide the panel away from a pointer that didn't move: only a real
+				// mouse move away closes it (handled below).
+				if ( Date.now() - lastNavScroll > 250 ) {
+					closeSoon();
+				}
 			}
 		} );
+	} );
+	let lastNavScroll = 0;
+	on(
+		window,
+		'scroll',
+		() => {
+			const open = $( '[data-nav-toggle][aria-expanded="true"]' );
+			if ( open ) {
+				lastNavScroll = Date.now();
+				// The sticky header changes height when scrolled: keep the panel and its bridge aligned.
+				placePanel( open, document.getElementById( open.getAttribute( 'aria-controls' ) ) );
+			}
+		},
+		{ passive: true }
+	);
+	on( document, 'mousemove', ( e ) => {
+		const open = $( '[data-nav-toggle][aria-expanded="true"]' );
+		if ( ! open || ! fine.matches || Date.now() - lastNavScroll < 250 ) {
+			return;
+		}
+		if ( open.closest( '[data-nav-item]' ).contains( e.target ) ) {
+			cancelClose();
+		} else if ( ! e.target.closest( '[data-nav-item]' ) ) {
+			// Over another menu item, its own mouseenter takes over instead.
+			closeSoon();
+		}
 	} );
 	on( document, 'click', ( e ) => {
 		if ( ! e.target.closest( '[data-nav-item]' ) ) {
 			closeNav();
+		}
+	} );
+	// Keyboard: ↓ on a menu button opens it and enters the panel; ↑/↓ move
+	// between links, ←/→ jump between mega menu columns, Esc closes and
+	// returns to the menu button.
+	on( document, 'keydown', ( e ) => {
+		const li = e.target.closest( '[data-nav-item]' );
+		if ( ! li ) {
+			return;
+		}
+		const btn = $( '[data-nav-toggle]', li );
+		const panel = btn && document.getElementById( btn.getAttribute( 'aria-controls' ) );
+		if ( ! panel ) {
+			return;
+		}
+		if ( e.key === 'Escape' ) {
+			closeNav();
+			btn.focus();
+			return;
+		}
+		if ( e.target === btn ) {
+			if ( e.key === 'ArrowDown' ) {
+				e.preventDefault();
+				openNav( li );
+				const first = panelLinks( panel )[ 0 ];
+				if ( first ) {
+					first.focus();
+				}
+			}
+			return;
+		}
+		if ( ! panel.contains( e.target ) ) {
+			return;
+		}
+		const links = panelLinks( panel );
+		const idx = links.indexOf( e.target );
+		if ( e.key === 'ArrowDown' || e.key === 'ArrowUp' ) {
+			e.preventDefault();
+			const next = links[ idx + ( e.key === 'ArrowDown' ? 1 : -1 ) ];
+			( next || ( e.key === 'ArrowUp' ? btn : links[ idx ] ) ).focus();
+		} else if ( e.key === 'ArrowRight' || e.key === 'ArrowLeft' ) {
+			const cols = $$( '[data-mega-col]', panel );
+			const col = e.target.closest( '[data-mega-col]' );
+			const to = cols[ cols.indexOf( col ) + ( e.key === 'ArrowRight' ? 1 : -1 ) ];
+			const target = to && panelLinks( to )[ 0 ];
+			if ( target ) {
+				e.preventDefault();
+				target.focus();
+			}
+		} else if ( e.key === 'Home' || e.key === 'End' ) {
+			e.preventDefault();
+			links[ e.key === 'Home' ? 0 : links.length - 1 ].focus();
+		}
+	} );
+
+	/* ------------------------------------------------------------------
+	 * Menu media slideshows (2+ images on a menu item): crossfade
+	 * ---------------------------------------------------------------- */
+	if ( ! window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+		$$( '[data-menu-slideshow]' ).forEach( ( show ) => {
+			const slides = $$( '.menu-slide', show );
+			if ( slides.length < 2 ) {
+				return;
+			}
+			let current = 0;
+			setInterval( () => {
+				// Only advance while visible (its menu panel is open).
+				if ( show.offsetParent === null ) {
+					return;
+				}
+				slides[ current ].classList.remove( 'is-active' );
+				slides[ current ].setAttribute( 'aria-hidden', 'true' );
+				current = ( current + 1 ) % slides.length;
+				slides[ current ].classList.add( 'is-active' );
+				slides[ current ].setAttribute( 'aria-hidden', 'false' );
+			}, 3500 );
+		} );
+	}
+
+	/* ------------------------------------------------------------------
+	 * Top bar menus: dropdowns open on hover / focus (CSS); on touch the
+	 * first tap on a parent opens it instead of following the link.
+	 * ---------------------------------------------------------------- */
+	on( document, 'click', ( e ) => {
+		const parent = e.target.closest( '[data-util-menu] > [aria-haspopup]' );
+		if ( ! parent || fine.matches ) {
+			return;
+		}
+		const li = parent.parentElement;
+		if ( ! li.classList.contains( 'is-open' ) ) {
+			e.preventDefault();
+			$$( '[data-util-menu].is-open' ).forEach( ( o ) => o.classList.remove( 'is-open' ) );
+			li.classList.add( 'is-open' );
 		}
 	} );
 
@@ -334,10 +549,47 @@
 		}
 	} );
 
+	// Mobile menu drill-down: an item with children shows its own panel; the
+	// Back link returns one level. Each level is a [data-drill-panel] (all
+	// listed in turn without JavaScript).
+	const drill = $( '[data-drill]' );
+	const showPanel = ( id, focusSel ) => {
+		const target = drill && document.getElementById( id );
+		if ( ! target ) {
+			return;
+		}
+		$$( '[data-drill-panel]', drill ).forEach( ( p ) => p.classList.toggle( 'is-active', p === target ) );
+		const scroller = drill.closest( '.overflow-y-auto' );
+		if ( scroller ) {
+			scroller.scrollTop = 0;
+		}
+		const f = false === focusSel ? null : $( focusSel || '[data-drill-to]', focusSel ? drill : target );
+		if ( f ) {
+			f.focus();
+		}
+	};
+	on( drill, 'click', ( e ) => {
+		const a = e.target.closest( '[data-drill-to]' );
+		if ( ! a ) {
+			return;
+		}
+		e.preventDefault();
+		const from = a.closest( '[data-drill-panel]' );
+		// Going back: focus the item that opened the panel we're leaving.
+		const back = a.classList.contains( 'm-nav__back' );
+		showPanel( a.getAttribute( 'data-drill-to' ), back ? `[data-drill-to="${ from.id }"]` : null );
+	} );
+	// Each time the menu opens it starts at the top level.
+	on( document, 'click', ( e ) => {
+		if ( drill && e.target.closest( '[data-drawer-open="menu"]' ) ) {
+			showPanel( 'm-nav-root', false );
+		}
+	} );
+
 	// Close the mobile menu when an in-page anchor is followed.
 	on( document, 'click', ( e ) => {
 		const a = e.target.closest( '[data-drawer="menu"] a[href*="#"]' );
-		if ( a && ! a.hasAttribute( 'data-quote' ) ) {
+		if ( a && ! a.hasAttribute( 'data-quote' ) && ! a.hasAttribute( 'data-drill-to' ) ) {
 			closeDrawer( $( '[data-drawer="menu"]' ) );
 		}
 	} );
@@ -1136,6 +1388,53 @@
 			if ( e.target.closest( '[data-modal-close]' ) ) {
 				closeModal();
 			}
+		} );
+	}
+
+	/* ------------------------------------------------------------------
+	 * Hero form: slides in from the right after a few seconds (desktop)
+	 * ---------------------------------------------------------------- */
+	const heroForm = $( '[data-hero-form]' );
+	if ( heroForm ) {
+		const wide = window.matchMedia( '(min-width: 1024px)' );
+		const delay = ( parseInt( heroForm.getAttribute( 'data-hero-form' ), 10 ) || 10 ) * 1000;
+		// Slides in on every page load; nothing is remembered between loads. It only
+		// stays away on this page if it was closed or the quote form was opened.
+		let skip = false;
+		const open = () => {
+			if ( skip || ! wide.matches || heroForm.classList.contains( 'is-open' ) ) {
+				return;
+			}
+			heroForm.classList.add( 'is-open' );
+			track( 'dns_v4_hero_form_shown' );
+		};
+		// Wait until the hero is on screen, so the slide-in is actually seen.
+		const whenVisible = () => {
+			if ( ! ( 'IntersectionObserver' in window ) ) {
+				open();
+				return;
+			}
+			const io = new IntersectionObserver(
+				( entries ) => {
+					if ( entries[ 0 ].isIntersecting ) {
+						io.disconnect();
+						open();
+					}
+				},
+				{ threshold: 0.4 }
+			);
+			io.observe( heroForm.closest( '.hero' ) || heroForm );
+		};
+		setTimeout( whenVisible, delay );
+		on( document, 'click', ( e ) => {
+			if ( e.target.closest( '[data-quote]' ) ) {
+				skip = true;
+			}
+		} );
+		on( $( '[data-hero-form-close]', heroForm ), 'click', () => {
+			heroForm.classList.remove( 'is-open' );
+			skip = true;
+			track( 'dns_v4_hero_form_closed' );
 		} );
 	}
 

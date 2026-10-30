@@ -28,27 +28,91 @@ Pages that use these templates render without being reassigned, and editors stil
 | Product page | Sticky details · Stacked gallery |
 | Footer | Mega · Conversion (form band) · Minimal |
 | Blog | Magazine · Grid · List |
+| FAQ landing page | Concierge · Explorer |
 | Color mode | Light · Dark · Auto (follows each visitor's device), plus an optional sun/moon switch for visitors |
 | Palette | Brand (your colors) · Midnight Luxe · Coastal · Evergreen · Custom. Each palette gets a matching dark version automatically |
 | Typography | Luxe · Modern · Classic · Brand |
 | Corners | Soft · Round/pill · Sharp |
-| Navigation | Smart (built from product categories) · WordPress menu |
+| Navigation | Smart (built from product categories) · WordPress menu (with logos, sliders, videos and buttons — see *Menus*) |
 
 ## Homepage content
 
 The homepage's text, images, section order, trust bar, why-us items, offer banner, testimonials and final call to action are edited on the homepage itself: open the page set under **Settings → Reading → Homepage** (e.g. *Pages → Home*) and use the **Homepage content** box below the editor. Values are stored as `_dns_v4_home` meta on that page (`inc/admin/home-meta.php`). Fields not saved there yet fall back to the defaults. Layout and design choices (hero layout, header, colors, fonts) stay in **DesignStudio v4 Options → Settings**.
 
+**Split + lead form hero:**
+
+- **Video and image as produced:** there is no darkening layer over the video or image. Only a slim fade at the top keeps the transparent header's white menu readable.
+- **Text panel:** the text (eyebrow, headline, subtitle, buttons, trust points) sits in its own dark glass panel, so the rest of the footage stays uncovered.
+- **Form slide-in:** the price form is hidden at first, so the hero doesn't show the **Get My Price** button and a form at the same time. On desktop it slides in from the right after 10 seconds while the hero is on screen.
+  - It comes back on every page load: nothing is stored in the browser.
+  - The close button hides it until the next page load. It also stays away on a page where the visitor already opened the quote form.
+  - On phones it doesn't appear; the **Get My Price** button opens the quote form.
+  - Without JavaScript the form is shown from the start.
+
+Code: `template-parts/hero/hero-split.php`, the "Hero form" module in `assets/js/app.js`.
+
+## Menus
+
+Set **DesignStudio v4 Options → Layouts → Main navigation** to *WordPress menu*, then build the menu under **Appearance → Menus** and assign it to **Primary**. The layout of each top item is picked automatically:
+
+- **No children:** a plain link.
+- **One level of children:** a small dropdown.
+- **Two or more levels:** a mega menu. Each child becomes a column, and its children are the links in that column. Links can go one level deeper; those show indented under their parent link.
+  - **Width:** the panel is only as wide as its columns need and sits centered under its menu item. A 2-column menu is narrow; 5 or 6 columns spread out. Any number of columns works: when they don't fit the window, they wrap onto a second row.
+  - **Colours:** column titles are in the main text colour (black in light mode), and the links under them in the action colour. A small arrow slides in right after a link's text on hover.
+
+**Options on each menu item.** Open any item in Appearance → Menus to set these. All are optional and work together:
+
+- **Icon:** shown before the link in the footer and top bar menus (Phone, Warranty, Water Care, Financing / Deals, Reviews…).
+- **Media:** shown in mega menu columns.
+  - *Brand logo:* one image. A logo also shows next to the item in dropdowns, the top bar and the mobile menu.
+  - *Slider:* 2 or more images that fade from one to the next.
+  - *Video:* plays muted on a loop, only while the menu is open.
+- **Full width image:** the media fills the column instead of the compact size.
+- **Add a light background behind the image:** a soft frame, good for logos on white.
+- **Hide navigation title:** only works when the item has an image or video. The title moves into the image's description, so screen readers still announce it.
+- **Display as a button:** the link becomes a button, in any menu.
+- **Style as a column title:** for links inside a mega menu column. The link shows like the column's heading. Drag it below other links to start a second group in the same column.
+
+**Other menu features:**
+
+- **Mobile menu:** a drill-down. Tapping an item with children shows just its children, with a "Back" link to return one level. It follows however deep the menu goes. Without JavaScript every level is listed in turn.
+- **Small laptops (1024–1279px):** the header tightens slightly (smaller menu text, gaps, logo and icons), so the logo, the full menu, the icons and the quote button fit on one line. If a long menu still doesn't fit at any desktop width, the header shows the ☰ menu button and the slide-in menu instead of running off the screen.
+- **Keyboard:** ↓ opens a menu and moves into it. ↑ / ↓ move between links, ← / → jump between mega menu columns, and Esc closes the menu.
+- **Top bar menus:** assign menus to **Top bar — left** (after the phone and address) and **Top bar — right** (replaces the default Financing / Service / Journal links). An item with children opens a small dropdown on hover, keyboard focus or tap.
+- **Footer menus:** **Footer — Quick links**, **Footer — Shop**, and **Footer — Legal links**, which replaces the Privacy / Shop links in the bottom bar.
+- Links left as `#` are not shown in the top bar and footer. In the main menu they work as headings.
+- These options use the same settings as the DSN Showcase theme, so menus built there keep their logos, sliders, videos and buttons.
+
+Code: `inc/menu-items.php` (the options), `inc/navigation.php` (all menus), the "navigation" modules in `assets/js/app.js`.
+
 ## FAQs
 
-**FAQs** in the admin menu is a custom post type (`dsn_faq`) with **FAQ Categories**. Each FAQ has the *question* (title), a **Short answer** (box above the editor) and a **long answer** (the main editor).
+**FAQs** in the admin menu is a custom post type (`dsn_faq`) with **FAQ Categories**. Each FAQ has the *question* (title), a **Quick answer** (box above the editor) and the **answer** (the main editor).
 
-- **Front end:** `/faqs/` lists every FAQ grouped by category, with live search, a topic sidebar (chips on mobile), expand/collapse, copy-link and `#faq-123` deep links. Each category has its own page (`/faqs/category/<slug>/`) and each FAQ its own page (`/faq/<slug>/`) with related questions.
+**Categories have two levels.** The top level is your product lines (Hot Tubs, Swim Spas, Saunas, Cold Plunge…), with topics under each one (Buyer, Installation & Delivery, Care…). One more top-level category, **Company Questions** (slug `company`), holds the questions about your own business: hours, returns, privacy, delivery area and so on. To add a product line, add a top-level category and put topic categories under it.
+
+- **FAQ landing page (`/faqs/`)** comes in two layouts. Pick one under **DesignStudio v4 Options → Layouts → FAQ landing page** (sites that used the old Cards layout now get Concierge, which has the same product cards):
+  - **Concierge:** a chat-style answer finder. The visitor taps a product, then a topic, then a question, and the concierge replies with the quick answer, plus **Read the full answer** and **Ask our team** buttons and "Anything else?" follow-ups. Visitors can also type a question and get the best match, with related questions. Below the chat, **What can we help you with?** shows a card for each product line with its number of questions and topics, linking to that line's FAQ page. Last, the company questions are shown as cards with their quick answers.
+  - **Explorer:** a dark hero with **instant answers**. As a visitor types, matching questions appear under the search box with their quick answer; arrow keys and Enter pick one. Below the search are popular questions and the number of answers, products and topics. Next comes a **product explorer** with a tab for each product line, showing its topics and its 5 most-asked questions. Last are the company questions in two columns, with Call, Visit and Ask buttons.
+  - In both layouts the search box searches every FAQ and shows the results grouped by product line. Without JavaScript, the search still works, in Explorer every product panel is shown in turn, and in Concierge the chat's first choices are links to each product line's FAQ page.
+  - **Comparing:** add `?faq_layout=concierge` or `?faq_layout=explorer` to the address to preview a layout. Previews are kept out of search engines.
+- **FAQs page template (edit the texts yourself):** create a page (e.g. *FAQs*), choose the **FAQs** template and save it once. The **FAQ page texts** box then appears under the editor:
+  - The **main editor** is the intro text under the heading.
+  - Fields for the eyebrow, the heading, the products section, the company questions section and the contact band at the bottom (the contact band texts also show on the product line and single FAQ pages).
+  - **Layout** lets this page use Concierge or Explorer, or follow the site setting.
+  - Leave a field blank to keep the layout's own text. The questions themselves still come from **FAQs** in the admin menu.
+  - Once the page is published, every "All FAQs" link points to it and `/faqs/` redirects to it. If the page's slug is `faqs`, it simply shows at `/faqs/`.
+- **Product line page (`/faqs/hot-tubs/`):** every FAQ for that line, grouped by topic, with live search, a topic sidebar (chips on mobile), Expand all and `#faq-123` deep links. Each topic also has its own page (`/faqs/buyer/`). Old `/faqs/category/…` links redirect to the new addresses.
+- **Expanders:** each question opens to show only its quick answer, with two actions under it: **Read the full answer** (goes to the FAQ's own page) and an **Ask our team** button. The expanders are plain HTML (`<details>`), so the answers are in the page for search engines and AI assistants, and they open without JavaScript. Search works without JavaScript too.
+- **FAQ page (`/faq/<slug>/`):** built like a blog post. The left column has the author, **Copy link** and **Share** buttons, an **About this article** box (published and updated dates, product, topic, reading time) and a sticky **Sections** list made from the page's headings: Quick answer, The full answer, every H2 in the answer, and Related questions. On phones, Sections becomes a bar pinned under the header.
+- **Author:** each FAQ shows its author (photo, name linked to their author page, job title, site name, bio and social links in the left column — see *Author details* below), and the author is also added to the structured data. Tick **Hide the author on this FAQ** in the Quick answer box for generic answers your team didn't write. Turning off **DesignStudio v4 Options → Layouts → Show the author on blog posts and FAQs** hides the author on every FAQ as well. Change the author in the editor's Author box.
 - **Lead generation:** every FAQ has an "Ask our team" button that opens the quote drawer (source `faq`), and every FAQ page ends with the lead form and phone number.
-- **SEO:** each FAQ page outputs `FAQPage` structured data.
+- **SEO:** each FAQ page outputs `FAQPage` structured data, covering only the answers that are on that page.
 - **Shortcode:** `[dns_v4_faqs category="buyer" limit="6" title="Buyer questions"]` embeds FAQs on any page.
-- **Starter content:** the 7 categories from the planning sheet and 25 sample FAQs are created once, only when no FAQ exists. Edit or delete them freely.
+- **Starter content:** created once. A new site gets the 4 product lines with their topics and sample FAQs, plus 6 company questions. A site that already had the earlier starter set gets its 7 hot tub topics moved under **Hot Tubs**, and the other lines and the company questions are added. Starter FAQs are credited to the site's first administrator. The company answers are starter text, so rewrite them to match your business. Edit or delete any of it freely.
 
-Code: `inc/faq.php`, `inc/faq-sample-data.php`, `template-parts/faq/*`, `archive-dsn_faq.php`, `taxonomy-dsn_faq_category.php`, `single-dsn_faq.php`, `assets/js/faq.js`.
+Code: `inc/faq.php`, `inc/faq-sample-data.php`, `page-templates/faqs.php`, `template-parts/faq/*` (`landing-concierge.php`, `landing-explorer.php`, `search-results.php`, `hub.php`, `item.php`), `archive-dsn_faq.php`, `taxonomy-dsn_faq_category.php`, `single-dsn_faq.php`, `assets/js/faq.js`, `assets/js/post-toc.js`.
 
 ## Editing contact details and footer addresses
 
@@ -62,13 +126,28 @@ Lists in the options screen (promotion messages, showrooms, financing product ta
 
 Built on the knowledge-base article pattern (`single.php`):
 
-- **Left column:** the author (photo, name, site name, city), three round buttons (**save** for later, **about this article**, **share**) and a sticky **Sections** list made from the post's H2s that highlights the section you are reading. Removing a saved article asks first.
+- **Left column:** the author (photo, name, job title, site name, bio and social links — see *Author details*), two round buttons (**save** for later, with the same heart as the blog page, and **share**), the **About this article** details (published and updated dates, category, reading time) and a sticky **Sections** list made from the post's H2s that highlights the section you are reading. Removing a saved article asks first.
+- **Author:** shown on every post by default. Turn it off for all posts under **DesignStudio v4 Options → Layouts → Show the author on blog posts and FAQs** (this also hides it on every FAQ). Each post's **Author** box (in the editor sidebar) can override this: *Site setting*, *Show the author* or *Hide the author*. When the author is hidden, it is also left out of the structured data.
 - **Main column:** large title, rule, bold lead (the post's **excerpt**, if one is written), rule, featured image, the article (19px text, widow-free paragraphs), tags and comments.
 - **Right column** (wide screens): the "Talk to an expert" card, hot tub finder and the blog widgets; under the article on narrower screens.
 - **Phones:** the Sections list becomes a bar pinned under the header with previous/next buttons and a reading-progress line.
 - The H2s get anchor IDs on the server, so the links work without JavaScript and can be shared. Posts with fewer than two H2s show no Sections.
 
 Code: `single.php`, `inc/post-toc.php`, `assets/js/post-toc.js`.
+
+## Author details (from the WordPress profile)
+
+Blog posts and FAQs show their author with details from **Users → Profile**, so each team member fills them in once:
+
+- **Display name**, **Biographical Info** and **Website**: WordPress's own profile fields.
+- **Profile photo:** under **Author details**, click **Choose photo** to upload or pick a square image from the Media Library (at least 300 × 300 px). It replaces the Gravatar everywhere WordPress shows that person's picture (the author block, comments, the admin bar). **Remove** it to go back to Gravatar. Only users who can upload files see this field.
+- **Job title:** in the **Author details** section the theme adds to the profile (e.g. *Hot Tub Specialist*).
+- **Social links:** Facebook, Instagram, LinkedIn, X and YouTube profile URLs, under **Contact Info**. If an SEO plugin (e.g. Yoast) already has these links, they are used when the theme's fields are empty.
+- **Where it shows:** the author block at the top of the left column: photo, name (linked to the author page), job title, site name, the bio (a bio longer than 40 words shows its first 30 words and a **Read more** link that opens the whole bio, without JavaScript), and round buttons for each social link and the Website. On FAQs it starts with "Answered by". Empty fields are simply left out.
+- **SEO:** the same details (job title, bio, photo, website and social links, and your business) go into the author's structured data.
+- Hidden whenever the author is hidden: by the **Show the author on blog posts and FAQs** setting, a post's **Author** box or a FAQ's **Hide the author on this FAQ**.
+
+Code: `inc/authors.php`, `template-parts/content/author-box.php`.
 
 ## Classic editor (no plugin)
 

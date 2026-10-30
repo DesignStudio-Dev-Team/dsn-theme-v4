@@ -2,8 +2,10 @@
 /**
  * Single post, built on the knowledge-base article pattern:
  *
- * - left column: author block, three round action buttons (save, about this
- *   article, share) and a sticky "Sections" list built from the post's H2s;
+ * - left column: author block from the author's profile
+ *   (template-parts/content/author-box.php; DesignStudio v4 Options →
+ *   Layouts, or the post's own "Author" box), save and share buttons, the "About this
+ *   article" details and a sticky "Sections" list built from the post's H2s;
  * - main column: large title, rule, bold lead (the excerpt), rule, featured
  *   image, the article, tags and comments;
  * - right column (wide screens): "Talk to an expert" card, hot tub finder and
@@ -23,8 +25,7 @@ while ( have_posts() ) :
 	the_post();
 	$dns_v4_cat    = get_the_category();
 	$dns_v4_mins   = dns_v4_reading_time();
-	$dns_v4_author = get_the_author_meta( 'display_name' );
-	$dns_v4_city   = trim( (string) dns_v4_opt( 'address_line2' ) );
+	$dns_v4_author = dns_v4_post_show_author();
 	// The post body with an anchor ID on every H2, for the Sections navigation.
 	$dns_v4_toc   = dns_v4_toc_build( str_replace( ']]>', ']]&gt;', apply_filters( 'the_content', get_the_content() ) ) );
 	$dns_v4_items = $dns_v4_toc['items'];
@@ -37,26 +38,19 @@ while ( have_posts() ) :
 
 			<!-- Left column: author, actions, sections -->
 			<div class="md:col-span-3" data-post-side data-post-id="<?php the_ID(); ?>" data-site="<?php echo esc_attr( home_url( '/' ) ); ?>">
-				<div class="flex items-center gap-4 pb-5 md:block md:pb-6">
-					<a href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ); ?>" class="block shrink-0" tabindex="-1" aria-hidden="true">
-						<?php echo get_avatar( get_the_author_meta( 'ID' ), 128, '', '', array( 'class' => 'h-16 w-16 rounded-full object-cover ring-1 ring-ink/10 md:h-24 md:w-24' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					</a>
-					<div class="min-w-0 md:mt-4">
-						<a href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ); ?>" class="block text-xl font-semibold leading-tight text-primary hover:text-accent hover:underline"><?php echo esc_html( $dns_v4_author ); ?></a>
-						<p class="mt-1 text-[15px] leading-snug text-ink/80"><?php bloginfo( 'name' ); ?></p>
-						<?php if ( $dns_v4_city ) : ?>
-							<p class="mt-1 flex items-center gap-1.5 text-[15px] leading-snug text-ink/80"><?php echo esc_html( $dns_v4_city ); ?><?php dns_v4_the_icon( 'pin', 'h-4 w-4 shrink-0' ); ?></p>
-						<?php endif; ?>
-					</div>
-				</div>
+				<?php
+				if ( $dns_v4_author ) {
+					get_template_part( 'template-parts/content/author-box', null, array( 'user' => (int) get_the_author_meta( 'ID' ) ) );
+				}
+				?>
 
 				<div class="flex gap-3 pb-5 md:pb-6">
-					<button type="button" class="<?php echo esc_attr( $dns_v4_round ); ?> [&[aria-pressed=true]]:bg-accent [&[aria-pressed=true]_svg]:fill-current" data-post-save aria-pressed="false" aria-label="<?php esc_attr_e( 'Save this article', 'dns-theme-v4' ); ?>" title="<?php esc_attr_e( 'Save for later', 'dns-theme-v4' ); ?>" data-title="<?php echo esc_attr( get_the_title() ); ?>"><?php dns_v4_the_icon( 'star', 'h-[18px] w-[18px]', 2 ); ?></button>
-					<button type="button" class="<?php echo esc_attr( $dns_v4_round ); ?>" data-post-info-btn aria-expanded="false" aria-controls="post-info" aria-label="<?php esc_attr_e( 'About this article', 'dns-theme-v4' ); ?>" title="<?php esc_attr_e( 'About this article', 'dns-theme-v4' ); ?>"><?php dns_v4_the_icon( 'info', 'h-[18px] w-[18px]', 2 ); ?></button>
+					<button type="button" class="<?php echo esc_attr( $dns_v4_round ); ?> [&[aria-pressed=true]]:bg-accent [&[aria-pressed=true]_svg]:fill-current" data-post-save aria-pressed="false" aria-label="<?php esc_attr_e( 'Save this article', 'dns-theme-v4' ); ?>" title="<?php esc_attr_e( 'Save for later', 'dns-theme-v4' ); ?>" data-title="<?php echo esc_attr( get_the_title() ); ?>"><?php dns_v4_the_icon( 'heart', 'h-[18px] w-[18px]', 2 ); ?></button>
 					<button type="button" class="<?php echo esc_attr( $dns_v4_round ); ?>" data-post-share data-url="<?php echo esc_url( get_permalink() ); ?>" data-title="<?php echo esc_attr( get_the_title() ); ?>" data-copied="<?php esc_attr_e( 'Link copied', 'dns-theme-v4' ); ?>" aria-label="<?php esc_attr_e( 'Share this article', 'dns-theme-v4' ); ?>" title="<?php esc_attr_e( 'Share', 'dns-theme-v4' ); ?>"><?php dns_v4_the_icon( 'share', 'h-[18px] w-[18px]', 2 ); ?></button>
 				</div>
 
-				<dl id="post-info" class="mb-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-card border border-ink/10 bg-surface p-4 text-sm text-ink/80 md:mb-6" data-post-info hidden>
+				<!-- About this article -->
+				<dl class="mb-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-card border border-ink/10 bg-surface p-4 text-sm text-ink/80 md:mb-6" aria-label="<?php esc_attr_e( 'About this article', 'dns-theme-v4' ); ?>">
 					<dt class="font-semibold text-ink"><?php esc_html_e( 'Published', 'dns-theme-v4' ); ?></dt><dd><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time></dd>
 					<?php if ( get_the_modified_date( 'Ymd' ) !== get_the_date( 'Ymd' ) ) : ?>
 						<dt class="font-semibold text-ink"><?php esc_html_e( 'Updated', 'dns-theme-v4' ); ?></dt><dd><time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php echo esc_html( get_the_modified_date() ); ?></time></dd>

@@ -75,6 +75,23 @@ function dns_v4_meta_groups() {
 				'_dns_v4_landing_form'     => array( 'type' => 'text', 'label' => __( 'Form shortcode (blank = DesignStudio v4 quick form)', 'dns-theme-v4' ) ),
 			),
 		),
+		'page-templates/faqs.php'             => array(
+			'title'  => __( 'FAQ page texts — blank fields keep the layout’s own text', 'dns-theme-v4' ),
+			'fields' => array(
+				'_dns_v4_faq_layout'          => array( 'type' => 'select', 'label' => __( 'Layout', 'dns-theme-v4' ), 'options' => array_merge( array( '' => __( 'Site setting (DesignStudio v4 Options → Layouts)', 'dns-theme-v4' ) ), dns_v4_choices()['faq_landing'] ) ),
+				'_dns_v4_faq_eyebrow'         => array( 'type' => 'text', 'label' => __( 'Eyebrow (small text above the heading)', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_title'           => array( 'type' => 'text', 'label' => __( 'Heading (the main editor above is the intro text under it)', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_lines_eyebrow'   => array( 'type' => 'text', 'label' => __( 'Products section: eyebrow', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_lines_title'     => array( 'type' => 'text', 'label' => __( 'Products section: heading', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_lines_text'      => array( 'type' => 'textarea', 'label' => __( 'Products section: text', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_company_eyebrow' => array( 'type' => 'text', 'label' => __( 'Company questions: eyebrow', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_company_title'   => array( 'type' => 'text', 'label' => __( 'Company questions: heading', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_company_text'    => array( 'type' => 'textarea', 'label' => __( 'Company questions: text', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_cta_eyebrow'     => array( 'type' => 'text', 'label' => __( 'Contact band at the bottom: eyebrow (shown on every FAQ page)', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_cta_title'       => array( 'type' => 'text', 'label' => __( 'Contact band: heading', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_cta_text'        => array( 'type' => 'textarea', 'label' => __( 'Contact band: text', 'dns-theme-v4' ) ),
+			),
+		),
 	);
 }
 
@@ -278,5 +295,64 @@ add_action(
 		wp_enqueue_media();
 		wp_enqueue_script( 'dns-v4-admin', DNS_V4_URI . '/assets/js/admin.js', array(), (string) filemtime( DNS_V4_DIR . '/assets/js/admin.js' ), true );
 		wp_add_inline_style( 'common', '.dns-v4-meta__row--editor{margin:16px 0}.dns-v4-meta__row--editor p{margin-bottom:6px}.dns-v4-media{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dns-v4-media__preview img{max-height:60px;max-width:120px;border-radius:4px;display:block}' );
+	}
+);
+
+// ── Blog posts: author section ────────────────────────────────────────────────
+
+/**
+ * Show the author section on this blog post? Follows DesignStudio v4 Options
+ * → Layouts → "Show the author on blog posts" unless the post overrides it.
+ *
+ * @param int|WP_Post|null $post Post.
+ * @return bool
+ */
+function dns_v4_post_show_author( $post = null ) {
+	$post = get_post( $post );
+	if ( ! $post || ! $post->post_author ) {
+		return false;
+	}
+	$choice = get_post_meta( $post->ID, '_dns_v4_author_display', true );
+	if ( 'show' === $choice || 'hide' === $choice ) {
+		return 'show' === $choice;
+	}
+	return (bool) dns_v4_opt( 'blog_author' );
+}
+
+add_action(
+	'add_meta_boxes_post',
+	function () {
+		add_meta_box(
+			'dns_v4_author_display',
+			__( 'Author', 'dns-theme-v4' ),
+			function ( $post ) {
+				wp_nonce_field( 'dns_v4_author_display', 'dns_v4_author_nonce' );
+				$value   = get_post_meta( $post->ID, '_dns_v4_author_display', true );
+				$choices = array(
+					''     => dns_v4_opt( 'blog_author' ) ? __( 'Site setting (shown)', 'dns-theme-v4' ) : __( 'Site setting (hidden)', 'dns-theme-v4' ),
+					'show' => __( 'Show the author', 'dns-theme-v4' ),
+					'hide' => __( 'Hide the author', 'dns-theme-v4' ),
+				);
+				echo '<p><label class="screen-reader-text" for="dns-v4-author-display">' . esc_html__( 'Author section', 'dns-theme-v4' ) . '</label><select id="dns-v4-author-display" class="widefat" name="dns_v4_author_display">';
+				foreach ( $choices as $key => $label ) {
+					echo '<option value="' . esc_attr( $key ) . '"' . selected( $value, $key, false ) . '>' . esc_html( $label ) . '</option>';
+				}
+				echo '</select></p>';
+			},
+			'post',
+			'side',
+			'default'
+		);
+	}
+);
+
+add_action(
+	'save_post_post',
+	function ( $post_id ) {
+		if ( ! isset( $_POST['dns_v4_author_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['dns_v4_author_nonce'] ), 'dns_v4_author_display' ) || ! current_user_can( 'edit_post', $post_id ) || wp_is_post_revision( $post_id ) ) {
+			return;
+		}
+		$value = isset( $_POST['dns_v4_author_display'] ) ? sanitize_key( wp_unslash( $_POST['dns_v4_author_display'] ) ) : '';
+		update_post_meta( $post_id, '_dns_v4_author_display', in_array( $value, array( 'show', 'hide' ), true ) ? $value : '' );
 	}
 );

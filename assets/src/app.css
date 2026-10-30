@@ -64,6 +64,11 @@
 
 	.chip { @apply inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-ink/10 px-4 py-2 text-sm font-medium text-ink/80 transition hover:border-primary hover:text-primary; }
 	.chip--active { @apply border-ink bg-ink text-white hover:border-ink hover:text-white; }
+	/* Compact topic chips on the FAQ product cards (template-parts/faq/landing-concierge.php). */
+	.faq-topic { @apply inline-flex min-h-9 items-center gap-1.5 rounded-full border border-ink/10 bg-surface px-3 py-1.5 text-[13px] font-medium leading-tight text-ink/80 transition hover:border-current hover:bg-white hover:text-action focus-visible:border-current focus-visible:text-action; }
+	.faq-topic svg { @apply text-primary transition; }
+	.faq-topic:hover svg { @apply text-action; }
+	.faq-topic--more { @apply border-dashed bg-transparent font-semibold text-action; }
 	.tab { @apply shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold text-ink/60 transition hover:text-ink aria-selected:bg-ink aria-selected:text-white; }
 	.badge { @apply inline-flex items-center rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-ink shadow-sm ring-1 ring-ink/5; }
 	.badge-accent { @apply bg-accent text-on-accent ring-0; }
@@ -98,12 +103,36 @@
 	@media (min-width: 1024px) {
 		.site-header.is-sticky:not(.site-header--overlay):has(.topbar) { top: calc(var(--dns-v4-adminbar) - 40px); }
 	}
-	.nav-link { @apply relative inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[15px] font-semibold text-ink/85 transition hover:text-primary aria-expanded:text-primary xl:px-4; }
+	/* Labels never wrap; on small laptops (1024–1279px) links are a little tighter so the header fits. */
+	.nav-link { @apply relative inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-[15px] font-semibold text-ink/85 transition hover:text-primary aria-expanded:text-primary lg:max-xl:px-2 lg:max-xl:text-[14px] xl:px-4; }
 	.nav-link[aria-current="page"] { @apply text-primary; }
 	.nav-panel { @apply absolute z-50; }
 	.nav-dropdown { @apply left-1/2 top-full mt-2 w-64 -translate-x-1/2 rounded-card bg-white p-2 shadow-lift ring-1 ring-ink/5; }
-	.nav-mega { @apply inset-x-0 top-full max-h-[calc(100vh-var(--header-h)-var(--dns-v4-adminbar))] overflow-y-auto border-t border-ink/5 bg-white shadow-[0_30px_60px_-20px_rgb(var(--c-ink)/.25)]; }
+	/* Mega panel: as wide as its columns, centered under its item (app.js nudges it to stay on screen).
+	   Scrolling happens on the inner box so the hover bridge below isn't clipped. */
+	.nav-mega { @apply left-1/2 top-full w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-b-card border-t border-ink/5 bg-white shadow-[0_30px_60px_-20px_rgb(var(--c-ink)/.25)]; }
+	.nav-mega__body { @apply max-h-[calc(100vh-var(--header-h)-var(--dns-v4-adminbar))] overflow-auto; }
+	/* On the transparent (cinematic) header the panel floats over the hero, so every corner is rounded. */
+	.site-header--overlay:not(.is-scrolled) .nav-mega { @apply mt-2 rounded-card border-t-0; }
+	/* Hover bridge: an invisible strip over the gap between a menu item and its panel, so moving the
+	   mouse down into the panel doesn't count as leaving the menu. Its height is set by app.js. */
+	.nav-panel::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--nav-bridge, .5rem); }
 	.nav-panel:not([hidden]) { animation: dns-v4-drop .22s cubic-bezier(.2,.8,.2,1); }
+
+	/* Menu item media (inc/menu-items.php): slider and video share a 4:3 box; slides crossfade (assets/js/app.js). */
+	.menu-media-box { @apply aspect-[4/3] overflow-hidden rounded-btn object-cover; }
+	.menu-slideshow { @apply relative block; }
+	.menu-slide { @apply absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700; }
+	.menu-slide.is-active { @apply opacity-100; }
+	.menu-media-bg { @apply inline-block rounded-btn bg-surface p-2; }
+
+	/* Mobile menu drill-down: one level at a time with JavaScript, every level listed without it. */
+	.js .m-nav__panel:not(.is-active) { display: none; }
+	.js .m-nav__panel.is-active:not(:first-child) { animation: dns-v4-fade .3s cubic-bezier(.2,.8,.2,1); }
+	html:not(.js) .m-nav__panel + .m-nav__panel { @apply mt-6 border-t border-ink/10; }
+
+	/* Top bar dropdowns: open on hover / focus via utilities; a tap opens them on touch. */
+	[data-util-menu].is-open > .util-menu { display: block; }
 
 	/* Header language menu (globe icon → flag + name list) */
 	.lang-menu__panel { @apply absolute right-1/2 top-full z-50 mt-3 min-w-[13rem] translate-x-1/2 rounded-card border border-ink/10 bg-white p-2 text-ink shadow-lift; }
@@ -130,6 +159,15 @@
 	/* !important: WooCommerce's legacy page CSS resets img height on cart/checkout/account. */
 	.dns-v4-logo .dns-v4-logo__img { height: calc(var(--logo-h, 44px) * .78) !important; width: auto !important; max-width: 44vw !important; }
 	@media (min-width: 640px) { .dns-v4-logo .dns-v4-logo__img { height: var(--logo-h, 44px) !important; max-width: 260px !important; } }
+	/* Small laptops: a slightly smaller header logo leaves room for the full menu. */
+	@media (min-width: 1024px) and (max-width: 1279.98px) {
+		.site-header .dns-v4-logo .dns-v4-logo__img { height: calc(var(--logo-h, 44px) * .85) !important; max-width: 170px !important; }
+		.header-bar .icon-btn { @apply h-10 w-10; }
+	}
+	/* Safety net: when a long menu still doesn't fit on a desktop screen, app.js adds .nav-overflow
+	   and the header uses the menu button + drawer (as on tablets) instead of overflowing. */
+	.nav-overflow .header-bar nav { display: none !important; }
+	.nav-overflow .header-bar [data-drawer-open="menu"] { display: grid !important; }
 
 	/* Drawers / modals */
 	.drawer { @apply fixed inset-0 z-[70]; }
@@ -198,6 +236,11 @@
 
 	/* Hero entrance: pure CSS so it never delays first paint / LCP. */
 	.hero-in { animation: dns-v4-rise .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0ms); }
+	/* Split hero form: hidden until assets/js/app.js slides it in from the right (always shown without JS). */
+	/* Desktop keeps its space (invisible) so nothing shifts when it appears; phones never auto-show it. */
+	.js .hero-form:not(.is-open) { visibility: hidden; opacity: 0; }
+	@media (max-width: 1023.98px) { .js .hero-form:not(.is-open) { display: none; } }
+	.hero-form.is-open { animation: dns-v4-slide-in .8s cubic-bezier(.2,.8,.2,1) both; }
 
 	/* Reveal on scroll */
 	.js .reveal { @apply translate-y-5 opacity-0 transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)]; transition-delay: var(--d, 0ms); }
@@ -489,17 +532,19 @@ html.dark .mode-toggle .icon-moon { display: none; }
 @keyframes dns-v4-drop { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
 @keyframes dns-v4-rise { from { opacity: 0; translate: 0 24px; } to { opacity: 1; translate: 0 0; } }
 @keyframes dns-v4-fade { from { opacity: 0; translate: 12px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes dns-v4-slide-in { from { opacity: 0; translate: 110% 0; } to { opacity: 1; translate: 0 0; } }
 
 /* FAQs (inc/faq.php, template-parts/faq). Unlayered so Tailwind keeps it. */
 .dns-v4-faq [hidden] { display: none !important; }
-.faq-item.is-open { box-shadow: 0 0 0 1px rgb(var(--c-primary) / .5), 0 24px 48px -20px rgb(var(--c-ink) / .25); }
+/* Expanders are native <details>; [open] is their open state. */
+.faq-details[open] { box-shadow: 0 0 0 1px rgb(var(--c-primary) / .5), 0 24px 48px -20px rgb(var(--c-ink) / .25); }
+.faq-details summary::-webkit-details-marker { display: none; }
 .faq-item .faq-icon svg { transition: transform .25s ease; }
-.faq-item.is-open .faq-icon { background: rgb(var(--c-primary)); color: #fff; }
-.faq-item.is-open .faq-icon svg { transform: rotate(45deg); }
-.faq-panel:not([hidden]) { animation: dns-v4-drop .25s ease; }
-[data-faq-more][aria-expanded="true"] .faq-more-icon { transform: rotate(180deg); }
+.faq-details[open] .faq-icon { background: rgb(var(--c-primary)); color: #fff; }
+.faq-details[open] .faq-icon svg { transform: rotate(45deg); }
+.faq-details[open] .faq-panel { animation: dns-v4-drop .25s ease; }
 .faq-item mark { background: rgb(var(--c-accent) / .3); color: inherit; border-radius: 3px; padding: 0 2px; }
-.faq-item button:focus-visible, .dns-v4-faq [data-faq-clear]:focus-visible { outline: 2px solid rgb(var(--c-primary)); outline-offset: 2px; }
+.faq-details summary:focus-visible, .faq-item button:focus-visible, .dns-v4-faq [data-faq-clear]:focus-visible { outline: 2px solid rgb(var(--c-primary)); outline-offset: 2px; }
 
 /* Top-bar promotion bar (template-parts/header/topbar.php). Unlayered so Tailwind keeps it. */
 .promo-bar { position: relative; display: inline-flex; align-items: center; overflow: hidden; min-height: 1.5rem; }
@@ -507,3 +552,25 @@ html.dark .mode-toggle .icon-moon { display: none; }
 .promo-slide.is-active { position: relative; opacity: 1; transform: none; pointer-events: auto; }
 .promo-slide.is-leaving { opacity: 0; transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) { .promo-slide { transition: none; } }
+/* FAQ Explorer landing page (template-parts/faq/landing-explorer.php). */
+.faq-suggestion.is-active { background: rgb(var(--c-surface)); box-shadow: inset 3px 0 0 rgb(var(--c-accent)); }
+.faq-suggestion mark { background: rgb(var(--c-accent) / .22); color: inherit; border-radius: 3px; padding: 0 1px; }
+.faq-tabpanel:not([hidden]) { animation: dns-v4-rise .4s cubic-bezier(.2,.8,.2,1); }
+
+/* FAQ Concierge landing page (template-parts/faq/landing-concierge.php + assets/js/faq.js). */
+.cc-bot, .cc-user { display: flex; animation: dns-v4-rise .35s cubic-bezier(.2,.8,.2,1); }
+.cc-user { justify-content: flex-end; }
+.cc-bubble { @apply max-w-[88%] rounded-[1.25rem] px-4 py-3 text-[15px] leading-relaxed; }
+.cc-bot .cc-bubble { @apply rounded-tl-md bg-white text-ink shadow-soft ring-1 ring-ink/10; }
+.cc-user .cc-bubble { @apply rounded-tr-md bg-primary text-white; }
+.cc-lead { @apply block text-xs font-bold uppercase tracking-[.16em] text-primary; }
+.cc-choices { @apply flex flex-wrap gap-2 pl-1; animation: dns-v4-rise .35s cubic-bezier(.2,.8,.2,1); }
+.cc-chip { @apply inline-flex max-w-full items-center gap-2 rounded-full border border-primary/25 bg-white px-4 py-2 text-left text-sm font-semibold leading-snug text-primary transition hover:border-primary hover:bg-primary hover:text-white; }
+.cc-chip--quiet { @apply border-ink/15 text-ink/70 hover:border-ink hover:bg-ink hover:text-white; }
+.cc-choices.is-done .cc-chip { @apply pointer-events-none opacity-40; }
+.cc-choices.is-done .cc-chip.is-chosen { @apply border-primary bg-primary text-white opacity-100; }
+.cc-typing { @apply inline-flex items-center gap-1 py-4; }
+.cc-typing i { @apply h-2 w-2 rounded-full bg-ink/30; animation: cc-dot 1s infinite ease-in-out; }
+.cc-typing i:nth-child(2) { animation-delay: .15s; }
+.cc-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes cc-dot { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }

@@ -60,6 +60,36 @@
 
 		<!-- FAQs -->
 		<custom-field action="translate">_dsn_faq_short</custom-field>
+		<custom-field action="copy">_dns_v4_faq_hide_author</custom-field>
+
+		<!-- Menu item options (Appearance → Menus; keys shared with the DSN Showcase theme) -->
+		<custom-field action="copy">_dsn_menu_media_type</custom-field>
+		<custom-field action="copy">_dsn_menu_images</custom-field>
+		<custom-field action="copy">_dsn_menu_image</custom-field>
+		<custom-field action="copy">_dsn_menu_video</custom-field>
+		<custom-field action="copy">_dsn_menu_image_full_width</custom-field>
+		<custom-field action="copy">_dsn_menu_image_bg</custom-field>
+		<custom-field action="copy">_dsn_menu_hide_title</custom-field>
+		<custom-field action="copy">_dsn_menu_is_button</custom-field>
+		<custom-field action="copy">_dsn_menu_is_column_title</custom-field>
+		<custom-field action="copy">_dsn_icon</custom-field>
+
+		<!-- FAQs page template -->
+		<custom-field action="copy">_dns_v4_faq_layout</custom-field>
+		<custom-field action="translate">_dns_v4_faq_eyebrow</custom-field>
+		<custom-field action="translate">_dns_v4_faq_title</custom-field>
+		<custom-field action="translate">_dns_v4_faq_lines_eyebrow</custom-field>
+		<custom-field action="translate">_dns_v4_faq_lines_title</custom-field>
+		<custom-field action="translate">_dns_v4_faq_lines_text</custom-field>
+		<custom-field action="translate">_dns_v4_faq_company_eyebrow</custom-field>
+		<custom-field action="translate">_dns_v4_faq_company_title</custom-field>
+		<custom-field action="translate">_dns_v4_faq_company_text</custom-field>
+		<custom-field action="translate">_dns_v4_faq_cta_eyebrow</custom-field>
+		<custom-field action="translate">_dns_v4_faq_cta_title</custom-field>
+		<custom-field action="translate">_dns_v4_faq_cta_text</custom-field>
+
+		<!-- Blog posts: author section (site setting / show / hide) -->
+		<custom-field action="copy">_dns_v4_author_display</custom-field>
 
 		<!-- Homepage content box: each language's homepage keeps its own copy, started from the original. -->
 		<custom-field action="copy-once">_dns_v4_home</custom-field>
