@@ -1,6 +1,6 @@
 <?php
 /**
- * FAQ category page.
+ * FAQ category page: a product line (FAQs grouped by topic) or one topic.
  *
  * @package DNS_V4
  */

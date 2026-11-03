@@ -1,6 +1,7 @@
 <?php
 /**
- * Utility top bar: phone, showroom, hours, secondary links.
+ * Utility top bar: phone, showroom, hours, secondary links. The "Top bar —
+ * left" and "Top bar — right" menus can have one level of dropdown.
  *
  * @package DNS_V4
  */
@@ -44,18 +45,23 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 					<span class="hidden items-center gap-2 xl:inline-flex"><?php dns_v4_the_icon( 'clock', 'h-3.5 w-3.5' ); ?><?php echo esc_html( $dns_v4_hours[0] ); ?></span>
 				<?php endif; ?>
 			<?php endif; ?>
+			<?php if ( has_nav_menu( 'top-bar-left' ) ) : ?>
+				<nav aria-label="<?php esc_attr_e( 'Utility navigation, left', 'dns-theme-v4' ); ?>">
+					<ul class="flex items-center gap-5"><?php dns_v4_utility_menu( 'top-bar-left', 'left' ); ?></ul>
+				</nav>
+			<?php endif; ?>
 		</div>
 		<div class="flex items-center gap-5">
 			<ul class="flex items-center gap-5">
 				<?php
-				dns_v4_menu_links(
+				dns_v4_utility_menu(
 					'top-bar-right',
-					'hover:text-accent',
+					'right',
 					array_filter(
 						array(
 							__( 'Financing', 'dns-theme-v4' ) => home_url( '/#financing' ),
 							__( 'Service', 'dns-theme-v4' )   => home_url( '/#showrooms' ),
-							__( 'Journal', 'dns-theme-v4' )   => get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : '',
+							__( 'Blog', 'dns-theme-v4' )      => get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : '',
 						)
 					)
 				);

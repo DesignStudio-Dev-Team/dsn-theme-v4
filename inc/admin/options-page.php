@@ -25,13 +25,15 @@ function dns_v4_options_schema() {
 				'product_layout' => array( 'type' => 'cards', 'label' => __( 'Product page', 'dns-theme-v4' ), 'options' => $c['product_layout'] ),
 				'footer_layout'  => array( 'type' => 'cards', 'label' => __( 'Footer', 'dns-theme-v4' ), 'options' => $c['footer_layout'] ),
 				'blog_layout'    => array( 'type' => 'cards', 'label' => __( 'Blog', 'dns-theme-v4' ), 'options' => $c['blog_layout'] ),
+				'faq_landing'    => array( 'type' => 'cards', 'label' => __( 'FAQ landing page (/faqs/) — preview either with ?faq_layout=concierge or ?faq_layout=explorer. A page using the “FAQs” template can choose its own layout.', 'dns-theme-v4' ), 'options' => $c['faq_landing'] ),
+				'blog_author'    => array( 'type' => 'checkbox', 'label' => __( 'Show the author on blog posts and FAQs (each blog post can override this in its “Author” box; when off, no FAQ shows its author)', 'dns-theme-v4' ) ),
 				'nav_source'     => array( 'type' => 'select', 'label' => __( 'Main navigation', 'dns-theme-v4' ), 'options' => $c['nav_source'] ),
 				'header_sticky'  => array( 'type' => 'checkbox', 'label' => __( 'Sticky header', 'dns-theme-v4' ) ),
 				'topbar'         => array( 'type' => 'checkbox', 'label' => __( 'Top bar with phone & address', 'dns-theme-v4' ) ),
 				'topbar_social'  => array( 'type' => 'checkbox', 'label' => __( 'Show social icons in the top bar', 'dns-theme-v4' ) ),
 				'promo_bar_enabled'  => array( 'type' => 'checkbox', 'label' => __( 'Rotating promotion bar in the top bar — the messages below take turns on the left, followed by your address and hours', 'dns-theme-v4' ) ),
 				'promo_bar_interval' => array( 'type' => 'number', 'label' => __( 'Promotion bar: seconds each message stays (2–60)', 'dns-theme-v4' ) ),
-				'promo_messages'     => array( 'type' => 'repeater', 'label' => __( 'Promotion messages (e.g. “Free delivery on every spa this month”). The link is optional and makes the message clickable.', 'dns-theme-v4' ), 'rows' => 6, 'sub' => array( 'message' => 'text:Message', 'link' => 'url:Optional link — https://…' ) ),
+				'promo_messages'     => array( 'type' => 'repeater', 'dynamic' => true, 'rows' => 10, 'add' => __( 'Add message', 'dns-theme-v4' ), 'label' => __( 'Promotion messages — they take turns in the top bar. The link is optional and makes the message clickable.', 'dns-theme-v4' ), 'sub' => array( 'message' => 'text*:Message (e.g. Free delivery on every spa this month)', 'link' => 'url*:Link, optional (e.g. https://…/promotions)' ) ),
 				'announcements'  => array( 'type' => 'checkbox', 'label' => __( 'Show notification bars (managed under DesignStudio v4 Options → Notification Bars)', 'dns-theme-v4' ) ),
 			),
 		),
@@ -78,18 +80,22 @@ function dns_v4_options_schema() {
 		'financing' => array(
 			'label'  => __( 'Financing', 'dns-theme-v4' ),
 			'fields' => array(
+				'_section_fin_show'      => array( 'type' => 'heading', 'label' => __( 'Show financing', 'dns-theme-v4' ), 'desc' => __( 'The payment calculator on the home page, the [dns_v4_financing] shortcode, and the “as low as” monthly estimates on product pages.', 'dns-theme-v4' ) ),
 				'financing_enabled'      => array( 'type' => 'checkbox', 'label' => __( 'Show the financing calculator and “as low as” estimates', 'dns-theme-v4' ) ),
+				'_section_fin_copy'      => array( 'type' => 'heading', 'label' => __( 'What visitors read', 'dns-theme-v4' ), 'desc' => __( 'Lead with the benefit to the buyer, not the price.', 'dns-theme-v4' ) ),
 				'financing_eyebrow'      => array( 'type' => 'text', 'label' => __( 'Eyebrow', 'dns-theme-v4' ) ),
-				'financing_title'        => array( 'type' => 'text', 'label' => __( 'Headline — lead with the benefit to the buyer', 'dns-theme-v4' ) ),
+				'financing_title'        => array( 'type' => 'text', 'label' => __( 'Headline', 'dns-theme-v4' ) ),
 				'financing_text'         => array( 'type' => 'textarea', 'label' => __( 'Intro text', 'dns-theme-v4' ) ),
 				'financing_benefits'     => array( 'type' => 'textarea', 'label' => __( 'Benefit bullets (one per line)', 'dns-theme-v4' ) ),
 				'financing_cta'          => array( 'type' => 'text', 'label' => __( 'Button label (opens the quote form with the estimate attached)', 'dns-theme-v4' ) ),
-				'financing_products'     => array( 'type' => 'repeater', 'label' => __( 'What can be financed — one tab per product. Min / Max set the “Amount financed” range.', 'dns-theme-v4' ), 'rows' => 6, 'sub' => array( 'label' => 'text:Tab label (e.g. Hot Tub)', 'min' => 'number:Min $', 'max' => 'number:Max $', 'default' => 'number:Start at $', 'step' => 'number:Step $', 'interest' => 'text:Lead interest (e.g. Hot Tubs)' ) ),
+				'financing_disclaimer'   => array( 'type' => 'textarea', 'label' => __( 'Disclaimer', 'dns-theme-v4' ) ),
+				'_section_fin_products'  => array( 'type' => 'heading', 'label' => __( 'What can be financed', 'dns-theme-v4' ), 'desc' => __( 'One tab per product. Min and Max set the “Amount financed” slider range for that tab.', 'dns-theme-v4' ) ),
+				'financing_products'     => array( 'type' => 'repeater', 'dynamic' => true, 'rows' => 8, 'add' => __( 'Add product tab', 'dns-theme-v4' ), 'label' => __( 'Product tabs', 'dns-theme-v4' ), 'sub' => array( 'label' => 'text*:Tab label (e.g. Hot Tub)', 'interest' => 'text*:Lead interest (e.g. Hot Tubs)', 'min' => 'number:Min $', 'max' => 'number:Max $', 'default' => 'number:Start at $', 'step' => 'number:Step $' ) ),
+				'_section_fin_terms'     => array( 'type' => 'heading', 'label' => __( 'Terms and rates', 'dns-theme-v4' ), 'desc' => __( 'The term slider runs across the terms you list. The APR below applies unless a scheduled rate event is active.', 'dns-theme-v4' ) ),
 				'financing_terms'        => array( 'type' => 'text', 'label' => __( 'Terms offered, in months (comma-separated)', 'dns-theme-v4' ) ),
 				'financing_default_term' => array( 'type' => 'number', 'label' => __( 'Term selected by default (months)', 'dns-theme-v4' ) ),
 				'financing_apr'          => array( 'type' => 'text', 'label' => __( 'Default APR (%)', 'dns-theme-v4' ) ),
-				'financing_rules'        => array( 'type' => 'repeater', 'label' => __( 'Scheduled rate events — set it and forget it. Between the dates, the APR changes automatically (leave “Max term” blank to apply to every term).', 'dns-theme-v4' ), 'rows' => 4, 'sub' => array( 'label' => 'text:Event name (e.g. Spring Wellness Event)', 'start' => 'date:Start', 'end' => 'date:End', 'apr' => 'decimal:APR %', 'max_term' => 'number:Max term (months)' ) ),
-				'financing_disclaimer'   => array( 'type' => 'textarea', 'label' => __( 'Disclaimer', 'dns-theme-v4' ) ),
+				'financing_rules'        => array( 'type' => 'repeater', 'dynamic' => true, 'rows' => 12, 'add' => __( 'Add rate event', 'dns-theme-v4' ), 'label' => __( 'Scheduled rate events — set it and forget it. Between the dates the APR changes automatically; leave “Max term” blank to apply to every term.', 'dns-theme-v4' ), 'sub' => array( 'label' => 'text*:Event name (e.g. Spring Wellness Event)', 'start' => 'date:Start', 'end' => 'date:End', 'apr' => 'decimal:APR %', 'max_term' => 'number:Max term (months)' ) ),
 			),
 		),
 		'store'   => array(
@@ -106,10 +112,11 @@ function dns_v4_options_schema() {
 			'fields' => array(
 				'phone'            => array( 'type' => 'text', 'label' => __( 'Phone', 'dns-theme-v4' ) ),
 				'email'            => array( 'type' => 'text', 'label' => __( 'Email', 'dns-theme-v4' ) ),
-				'address_line1'    => array( 'type' => 'text', 'label' => __( 'Address line 1', 'dns-theme-v4' ) ),
-				'address_line2'    => array( 'type' => 'text', 'label' => __( 'Address line 2', 'dns-theme-v4' ) ),
+				'address_line1'    => array( 'type' => 'text', 'label' => __( 'Main address, line 1 (top bar, footer and search results)', 'dns-theme-v4' ) ),
+				'address_line2'    => array( 'type' => 'text', 'label' => __( 'Main address, line 2 (city, state, ZIP)', 'dns-theme-v4' ) ),
 				'map_url'          => array( 'type' => 'url', 'label' => __( 'Directions link (blank = Google Maps search)', 'dns-theme-v4' ) ),
 				'hours'            => array( 'type' => 'textarea', 'label' => __( 'Showroom hours', 'dns-theme-v4' ) ),
+				'locations'        => array( 'type' => 'repeater', 'dynamic' => true, 'rows' => 8, 'add' => __( 'Add showroom', 'dns-theme-v4' ), 'label' => __( 'Showrooms — the addresses listed in the footer and the “Visit” section. With two or more, the footer shows a card for each; with none, it uses the main address above.', 'dns-theme-v4' ), 'sub' => array( 'name' => 'text*:Name (e.g. Main Showroom)', 'street' => 'text*:Street address', 'city' => 'text:City', 'state' => 'text:State', 'zip' => 'text:ZIP', 'phone' => 'text:Phone', 'map_url' => 'url*:Directions link, optional' ) ),
 				'footer_tagline'   => array( 'type' => 'textarea', 'label' => __( 'Footer tagline', 'dns-theme-v4' ) ),
 				'social_facebook'  => array( 'type' => 'url', 'label' => 'Facebook' ),
 				'social_instagram' => array( 'type' => 'url', 'label' => 'Instagram' ),
@@ -151,6 +158,10 @@ function dns_v4_home_fields() {
 		'offer_text'      => array( 'type' => 'textarea', 'label' => __( 'Offer: text', 'dns-theme-v4' ) ),
 		'offer_end'       => array( 'type' => 'date', 'label' => __( 'Offer: countdown end date (optional)', 'dns-theme-v4' ) ),
 		'offer_image'     => array( 'type' => 'media', 'label' => __( 'Offer: image', 'dns-theme-v4' ) ),
+		'offer_cta_text'  => array( 'type' => 'text', 'label' => __( 'Offer: main button text', 'dns-theme-v4' ) ),
+		'offer_cta_link'  => array( 'type' => 'text', 'label' => __( 'Offer: main button link (leave blank to open the quote form)', 'dns-theme-v4' ) ),
+		'offer_cta2_text' => array( 'type' => 'text', 'label' => __( 'Offer: second button text (leave blank to hide the button)', 'dns-theme-v4' ) ),
+		'offer_cta2_link' => array( 'type' => 'text', 'label' => __( 'Offer: second button link (leave blank for your Floor Models category)', 'dns-theme-v4' ) ),
 		'testimonials'    => array( 'type' => 'repeater', 'label' => __( 'Testimonials — replace the samples with your real customer reviews', 'dns-theme-v4' ), 'rows' => 6, 'sub' => array( 'quote' => 'textarea', 'name' => 'text', 'meta' => 'text' ) ),
 		'cta_title'       => array( 'type' => 'text', 'label' => __( 'Final CTA: headline', 'dns-theme-v4' ) ),
 		'cta_text'        => array( 'type' => 'textarea', 'label' => __( 'Final CTA: text', 'dns-theme-v4' ) ),
@@ -180,8 +191,8 @@ add_action(
 			return;
 		}
 		wp_enqueue_media();
-		wp_enqueue_style( 'dns-v4-admin-options', DNS_V4_URI . '/assets/css/admin-options.css', array(), DNS_V4_VERSION );
-		wp_enqueue_script( 'dns-v4-admin', DNS_V4_URI . '/assets/js/admin.js', array(), DNS_V4_VERSION, true );
+		wp_enqueue_style( 'dns-v4-admin-options', DNS_V4_URI . '/assets/css/admin-options.css', array(), (string) filemtime( DNS_V4_DIR . '/assets/css/admin-options.css' ) );
+		wp_enqueue_script( 'dns-v4-admin', DNS_V4_URI . '/assets/js/admin.js', array(), (string) filemtime( DNS_V4_DIR . '/assets/js/admin.js' ), true );
 	}
 );
 
@@ -222,6 +233,9 @@ function dns_v4_sanitize_fields( $in, $fields ) {
 	$in  = is_array( $in ) ? $in : array();
 	$out = array();
 	foreach ( $fields as $key => $f ) {
+		if ( 'heading' === $f['type'] ) {
+			continue; // A section title in the screen, not a setting.
+		}
 		$raw = isset( $in[ $key ] ) ? $in[ $key ] : null;
 		switch ( $f['type'] ) {
 			case 'checkbox':
@@ -261,7 +275,7 @@ function dns_v4_sanitize_fields( $in, $fields ) {
 					$clean = array();
 					foreach ( $f['sub'] as $sk => $st ) {
 						$v    = isset( $row[ $sk ] ) ? $row[ $sk ] : '';
-						$type = strtok( $st, ':' );
+						$type = rtrim( strtok( $st, ':' ), '*' );
 						if ( 'media' === $type ) {
 							$clean[ $sk ] = absint( $v );
 						} elseif ( 'number' === $type ) {
@@ -378,7 +392,11 @@ function dns_v4_render_options_page() {
 function dns_v4_render_option_field( $key, $f, $prefix = 'dns_v4_options' ) {
 	$v    = 'dns_v4_options' === $prefix ? dns_v4_opt_source( $key ) : dns_v4_home_source( $key );
 	$name = $prefix . '[' . $key . ']';
-	echo '<div class="dns-v4-field dns-v4-field--' . esc_attr( $f['type'] ) . '">';
+	if ( 'heading' === $f['type'] ) {
+		echo '<div class="dns-v4-section"><h3>' . esc_html( $f['label'] ) . '</h3>' . ( ! empty( $f['desc'] ) ? '<p>' . esc_html( $f['desc'] ) . '</p>' : '' ) . '</div>';
+		return;
+	}
+	echo '<div class="dns-v4-field dns-v4-field--' . esc_attr( $f['type'] ) . ( ! empty( $f['dynamic'] ) ? ' dns-v4-field--dynamic' : '' ) . '">';
 	echo '<div class="dns-v4-field__label">' . esc_html( $f['label'] ) . '</div><div class="dns-v4-field__control">';
 
 	switch ( $f['type'] ) {
@@ -471,6 +489,21 @@ function dns_v4_render_option_field( $key, $f, $prefix = 'dns_v4_options' ) {
 		case 'repeater':
 			$rows  = array_values( (array) $v );
 			$icons = array_keys( dns_v4_icon_paths() );
+			if ( ! empty( $f['dynamic'] ) ) {
+				$max = max( 1, (int) $f['rows'] );
+				$rows = array_slice( $rows, 0, $max );
+				echo '<div class="dns-v4-repeater is-dynamic" data-repeater data-max="' . (int) $max . '" data-next="' . (int) max( 1, count( $rows ) ) . '">';
+				echo '<div class="dns-v4-repeater__rows" data-repeater-rows>';
+				foreach ( $rows ? $rows : array( array() ) as $i => $row ) {
+					echo dns_v4_admin_repeater_row( $name, $i, $row, $f['sub'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper.
+				}
+				echo '</div>';
+				echo '<template data-repeater-template>' . dns_v4_admin_repeater_row( $name, '__i__', array(), $f['sub'] ) . '</template>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '<button type="button" class="button dns-v4-repeater__add" data-repeater-add>+ ' . esc_html( ! empty( $f['add'] ) ? $f['add'] : __( 'Add row', 'dns-theme-v4' ) ) . '</button>';
+				echo '<span class="dns-v4-repeater__limit" data-repeater-limit hidden>' . esc_html( sprintf( /* translators: %d: maximum number of rows */ __( 'Maximum of %d reached.', 'dns-theme-v4' ), $max ) ) . '</span>';
+				echo '</div>';
+				break;
+			}
 			echo '<div class="dns-v4-repeater">';
 			for ( $i = 0; $i < $f['rows']; $i++ ) {
 				$row = isset( $rows[ $i ] ) ? $rows[ $i ] : array();
@@ -510,6 +543,57 @@ function dns_v4_render_option_field( $key, $f, $prefix = 'dns_v4_options' ) {
 			echo '<input type="' . ( 'url' === $f['type'] ? 'url' : 'text' ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '" class="regular-text">';
 	}
 	echo '</div></div>';
+}
+
+/**
+ * One row of a dynamic repeater: labelled fields in a grid and a remove button.
+ * A sub-field spec is "type:Label (e.g. placeholder)"; a "*" after the type
+ * (e.g. "text*") makes the field span two grid columns.
+ *
+ * @param string     $name Field name, e.g. dns_v4_options[locations].
+ * @param int|string $i    Row index (or the __i__ placeholder for the template).
+ * @param array      $row  Saved values.
+ * @param array      $sub  Sub-field specs.
+ * @return string HTML.
+ */
+function dns_v4_admin_repeater_row( $name, $i, $row, $sub ) {
+	$icons = array_keys( dns_v4_icon_paths() );
+	$html  = '<div class="dns-v4-repeater__row" data-repeater-row><span class="dns-v4-repeater__n" aria-hidden="true"></span><div class="dns-v4-repeater__fields">';
+	foreach ( $sub as $sk => $spec ) {
+		$parts = explode( ':', $spec, 2 );
+		$type  = $parts[0];
+		$wide  = '*' === substr( $type, -1 );
+		$type  = rtrim( $type, '*' );
+		$text  = isset( $parts[1] ) ? $parts[1] : $sk;
+		$label = $text;
+		$hint  = '';
+		if ( preg_match( '/^(.*?)\s*\((?:e\.g\.\s*)?(.*)\)$/u', $text, $m ) ) {
+			$label = $m[1];
+			$hint  = $m[2];
+		}
+		$val   = isset( $row[ $sk ] ) ? $row[ $sk ] : '';
+		$sname = $name . '[' . $i . '][' . $sk . ']';
+		$html .= '<label class="dns-v4-repeater__fld' . ( $wide ? ' is-wide' : '' ) . '"><span>' . esc_html( $label ) . '</span>';
+		if ( in_array( $type, array( 'number', 'decimal' ), true ) ) {
+			$html .= '<input type="number" name="' . esc_attr( $sname ) . '" value="' . esc_attr( $val ) . '"' . ( 'decimal' === $type ? ' step="0.01"' : ' step="1"' ) . ' min="0" placeholder="' . esc_attr( $hint ) . '">';
+		} elseif ( 'date' === $type ) {
+			$html .= '<input type="date" name="' . esc_attr( $sname ) . '" value="' . esc_attr( $val ) . '">';
+		} elseif ( 'url' === $type ) {
+			$html .= '<input type="url" name="' . esc_attr( $sname ) . '" value="' . esc_attr( $val ) . '" placeholder="' . esc_attr( $hint ) . '">';
+		} elseif ( 'textarea' === $type ) {
+			$html .= '<textarea name="' . esc_attr( $sname ) . '" rows="2" placeholder="' . esc_attr( $hint ) . '">' . esc_textarea( $val ) . '</textarea>';
+		} elseif ( 'icon' === $type ) {
+			$html .= '<select name="' . esc_attr( $sname ) . '">';
+			foreach ( $icons as $ic ) {
+				$html .= '<option' . selected( $val, $ic, false ) . '>' . esc_html( $ic ) . '</option>';
+			}
+			$html .= '</select>';
+		} else {
+			$html .= '<input type="text" name="' . esc_attr( $sname ) . '" value="' . esc_attr( $val ) . '" placeholder="' . esc_attr( $hint ) . '">';
+		}
+		$html .= '</label>';
+	}
+	return $html . '</div><button type="button" class="dns-v4-repeater__remove" data-repeater-remove aria-label="' . esc_attr__( 'Remove', 'dns-theme-v4' ) . '" title="' . esc_attr__( 'Remove', 'dns-theme-v4' ) . '">&times;</button></div>';
 }
 
 /**

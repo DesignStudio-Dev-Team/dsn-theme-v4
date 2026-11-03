@@ -219,11 +219,10 @@ add_action(
 				'url'           => get_permalink( $p ),
 				'datePublished' => get_the_date( 'c', $p ),
 				'dateModified'  => get_the_modified_date( 'c', $p ),
-				'author'        => array(
-					'@type' => 'Person',
-					'name'  => get_the_author_meta( 'display_name', $p->post_author ),
-				),
 			);
+			if ( dns_v4_post_show_author( $p ) ) {
+				$entry['author'] = dns_v4_author_schema( $p->post_author );
+			}
 			$img   = get_the_post_thumbnail_url( $p, 'large' );
 			if ( $img ) {
 				$entry['image'] = $img;
@@ -375,10 +374,11 @@ function dns_v4_rest_blog_suggest( WP_REST_Request $req ) {
 		);
 		foreach ( $found->posts as $p ) {
 			$c     = get_the_category( $p->ID );
+			// Plain text: blog-hub.js inserts it as text, so WordPress's HTML entities (&#038;…) are decoded here.
 			$out[] = array(
-				'title' => wp_strip_all_tags( get_the_title( $p ) ),
+				'title' => html_entity_decode( wp_strip_all_tags( get_the_title( $p ) ), ENT_QUOTES, 'UTF-8' ),
 				'url'   => get_permalink( $p ),
-				'cat'   => $c ? $c[0]->name : '',
+				'cat'   => $c ? html_entity_decode( $c[0]->name, ENT_QUOTES, 'UTF-8' ) : '',
 			);
 		}
 	}

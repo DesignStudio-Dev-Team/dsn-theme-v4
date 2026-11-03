@@ -26,9 +26,11 @@ add_action(
 		register_nav_menus(
 			array(
 				'primary'           => __( 'Primary', 'dns-theme-v4' ),
-				'top-bar-right'     => __( 'Top bar', 'dns-theme-v4' ),
+				'top-bar-left'      => __( 'Top bar — left', 'dns-theme-v4' ),
+				'top-bar-right'     => __( 'Top bar — right', 'dns-theme-v4' ),
 				'footer-quicklinks' => __( 'Footer — Quick links', 'dns-theme-v4' ),
 				'footer-shop'       => __( 'Footer — Shop', 'dns-theme-v4' ),
+				'footer-legal'      => __( 'Footer — Legal links', 'dns-theme-v4' ),
 			)
 		);
 	}

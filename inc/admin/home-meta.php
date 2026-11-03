@@ -91,8 +91,8 @@ add_action(
 			return;
 		}
 		wp_enqueue_media();
-		wp_enqueue_style( 'dns-v4-admin-options', DNS_V4_URI . '/assets/css/admin-options.css', array(), DNS_V4_VERSION );
-		wp_enqueue_script( 'dns-v4-admin', DNS_V4_URI . '/assets/js/admin.js', array(), DNS_V4_VERSION, true );
+		wp_enqueue_style( 'dns-v4-admin-options', DNS_V4_URI . '/assets/css/admin-options.css', array(), (string) filemtime( DNS_V4_DIR . '/assets/css/admin-options.css' ) );
+		wp_enqueue_script( 'dns-v4-admin', DNS_V4_URI . '/assets/js/admin.js', array(), (string) filemtime( DNS_V4_DIR . '/assets/js/admin.js' ), true );
 		wp_add_inline_style(
 			'dns-v4-admin-options',
 			'.dns-v4-home-meta .dns-v4-field{grid-template-columns:200px 1fr;padding:14px 0}'
