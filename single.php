@@ -23,7 +23,7 @@ get_header();
 
 while ( have_posts() ) :
 	the_post();
-	$dns_v4_cat    = get_the_category();
+	$dns_v4_cat    = dns_v4_permalink_term( get_post(), 'category' ); // The category in the post's address.
 	$dns_v4_mins   = dns_v4_reading_time();
 	$dns_v4_author = dns_v4_post_show_author();
 	// The post body with an anchor ID on every H2, for the Sections navigation.
@@ -56,7 +56,7 @@ while ( have_posts() ) :
 						<dt class="font-semibold text-ink"><?php esc_html_e( 'Updated', 'dns-theme-v4' ); ?></dt><dd><time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php echo esc_html( get_the_modified_date() ); ?></time></dd>
 					<?php endif; ?>
 					<?php if ( $dns_v4_cat ) : ?>
-						<dt class="font-semibold text-ink"><?php esc_html_e( 'Category', 'dns-theme-v4' ); ?></dt><dd><a class="text-primary hover:underline" href="<?php echo esc_url( get_category_link( $dns_v4_cat[0] ) ); ?>"><?php echo esc_html( $dns_v4_cat[0]->name ); ?></a></dd>
+						<dt class="font-semibold text-ink"><?php esc_html_e( 'Category', 'dns-theme-v4' ); ?></dt><dd><a class="text-primary hover:underline" href="<?php echo esc_url( get_category_link( $dns_v4_cat ) ); ?>"><?php echo esc_html( $dns_v4_cat->name ); ?></a></dd>
 					<?php endif; ?>
 					<dt class="font-semibold text-ink"><?php esc_html_e( 'Reading time', 'dns-theme-v4' ); ?></dt><dd><?php echo esc_html( sprintf( /* translators: %d: minutes */ __( '%d min read', 'dns-theme-v4' ), $dns_v4_mins ) ); ?></dd>
 				</dl>
@@ -121,7 +121,7 @@ while ( have_posts() ) :
 				<div class="rounded-card bg-ink p-7 text-white">
 					<p class="eyebrow text-white"><?php esc_html_e( 'Talk to an expert', 'dns-theme-v4' ); ?></p>
 					<p class="mt-3 font-display text-2xl leading-tight text-balance"><?php esc_html_e( 'Questions about your backyard, budget or model?', 'dns-theme-v4' ); ?></p>
-					<p class="mt-3 text-sm text-white/80"><?php esc_html_e( 'Get honest answers and today’s pricing — usually within the hour.', 'dns-theme-v4' ); ?></p>
+					<p class="mt-3 text-sm text-white/80"><?php esc_html_e( 'Get honest answers, today’s pricing and financing help from our local team.', 'dns-theme-v4' ); ?></p>
 					<?php echo dns_v4_quote_button( dns_v4_opt( 'quote_label' ), 'btn btn-accent mt-6 w-full', array( 'source' => 'article-sidebar' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php if ( dns_v4_opt( 'phone' ) ) : ?>
 						<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="btn btn-ghost-light mt-2 w-full" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4' ); ?><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a>

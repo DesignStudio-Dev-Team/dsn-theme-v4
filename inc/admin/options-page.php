@@ -67,7 +67,7 @@ function dns_v4_options_schema() {
 				'lead_thanks'       => array( 'type' => 'textarea', 'label' => __( 'Thank-you message', 'dns-theme-v4' ) ),
 				'lead_consent'      => array( 'type' => 'text', 'label' => __( 'Consent note under forms', 'dns-theme-v4' ) ),
 				'sticky_mobile_bar' => array( 'type' => 'checkbox', 'label' => __( 'Sticky mobile action bar (Call · Quote · Visit)', 'dns-theme-v4' ) ),
-				'floating_quote'    => array( 'type' => 'checkbox', 'label' => __( 'Floating “Get my price” button on desktop', 'dns-theme-v4' ) ),
+				'floating_quote'    => array( 'type' => 'checkbox', 'label' => __( 'Floating quote button (“Explore My Options”) on desktop', 'dns-theme-v4' ) ),
 				'exit_popup'        => array( 'type' => 'checkbox', 'label' => __( 'Exit-intent offer popup', 'dns-theme-v4' ) ),
 				'exit_title'        => array( 'type' => 'text', 'label' => __( 'Exit offer: headline', 'dns-theme-v4' ) ),
 				'exit_text'         => array( 'type' => 'textarea', 'label' => __( 'Exit offer: text', 'dns-theme-v4' ) ),
@@ -101,10 +101,30 @@ function dns_v4_options_schema() {
 		'store'   => array(
 			'label'  => __( 'Store', 'dns-theme-v4' ),
 			'fields' => array(
-				'quote_unpriced'      => array( 'type' => 'checkbox', 'label' => __( 'Products without a price are sold by quote (show “Get My Price” instead of Add to cart)', 'dns-theme-v4' ) ),
+				'quote_unpriced'      => array( 'type' => 'checkbox', 'label' => __( 'Products without a price are sold by quote (show the quote button instead of Add to cart)', 'dns-theme-v4' ) ),
 				'mini_cart'           => array( 'type' => 'checkbox', 'label' => __( 'Slide-out cart drawer', 'dns-theme-v4' ) ),
 				'free_ship_threshold' => array( 'type' => 'number', 'label' => __( 'Free-shipping progress bar threshold ($, 0 = off)', 'dns-theme-v4' ) ),
 				'shop_per_page'       => array( 'type' => 'number', 'label' => __( 'Products per page', 'dns-theme-v4' ) ),
+			),
+		),
+		'content' => array(
+			'label'  => __( 'Content', 'dns-theme-v4' ),
+			'fields' => array(
+				'content_faq'        => array( 'type' => 'heading', 'label' => __( 'FAQs', 'dns-theme-v4' ), 'desc' => __( 'Questions and answers by product line, at /faqs/.', 'dns-theme-v4' ) ),
+				'faq_enabled'        => array( 'type' => 'checkbox', 'label' => __( 'Turn on FAQs (when off, the FAQ pages and the FAQs admin menu are hidden; your FAQs are kept)', 'dns-theme-v4' ) ),
+				'content_portfolio'  => array( 'type' => 'heading', 'label' => __( 'Portfolio', 'dns-theme-v4' ), 'desc' => __( 'Your customers’ stories and photos of the work you did for them — one page per customer, written for your business only. Customers can send theirs with the “Share Your Story” form.', 'dns-theme-v4' ) ),
+				'portfolio_enabled'  => array( 'type' => 'checkbox', 'label' => __( 'Turn on the Portfolio (when off, its pages and admin menu are hidden; your stories are kept)', 'dns-theme-v4' ) ),
+				'portfolio_name'     => array( 'type' => 'text', 'label' => __( 'Name shown on the site (e.g. Portfolio, Owner Stories, Our Work, Happy Customers)', 'dns-theme-v4' ) ),
+				'portfolio_singular' => array( 'type' => 'text', 'label' => __( 'Name for one item (e.g. Story, Project)', 'dns-theme-v4' ) ),
+				'portfolio_slug'     => array( 'type' => 'text', 'label' => __( 'Web address (e.g. portfolio, owner-stories, our-work, happy-customers) — must not match the address of an existing page', 'dns-theme-v4' ) ),
+				'portfolio_url_name' => array( 'type' => 'checkbox', 'label' => __( 'Start each story’s web address with the customer’s first name (megan-limelight-owner-in-vernon instead of limelight-owner-in-vernon)', 'dns-theme-v4' ) ),
+				'portfolio_intro'    => array( 'type' => 'textarea', 'label' => __( 'Intro text on the Portfolio page', 'dns-theme-v4' ) ),
+				'content_video'      => array( 'type' => 'heading', 'label' => __( 'Video Library', 'dns-theme-v4' ), 'desc' => __( 'Your own videos, each on its own watch page that Google can index as a video. Videos play from your Media Library (upload the MP4) — never from YouTube or Vimeo embeds.', 'dns-theme-v4' ) ),
+				'video_enabled'      => array( 'type' => 'checkbox', 'label' => __( 'Turn on the Video Library (when off, its pages, video sitemap and admin menu are hidden; your videos are kept)', 'dns-theme-v4' ) ),
+				'video_name'         => array( 'type' => 'text', 'label' => __( 'Name shown on the site (e.g. Video Library, Videos, How-To Videos)', 'dns-theme-v4' ) ),
+				'video_singular'     => array( 'type' => 'text', 'label' => __( 'Name for one item (e.g. Video)', 'dns-theme-v4' ) ),
+				'video_slug'         => array( 'type' => 'text', 'label' => __( 'Web address (e.g. videos, video-library, watch) — must not match the address of an existing page', 'dns-theme-v4' ) ),
+				'video_intro'        => array( 'type' => 'textarea', 'label' => __( 'Intro text on the Video Library page', 'dns-theme-v4' ) ),
 			),
 		),
 		'contact' => array(
@@ -140,9 +160,9 @@ function dns_v4_home_fields() {
 		'hero_eyebrow'    => array( 'type' => 'text', 'label' => __( 'Hero eyebrow', 'dns-theme-v4' ) ),
 		'hero_title'      => array( 'type' => 'text', 'label' => __( 'Hero headline', 'dns-theme-v4' ) ),
 		'hero_subtitle'   => array( 'type' => 'textarea', 'label' => __( 'Hero subtitle', 'dns-theme-v4' ) ),
-		'hero_cta_text'   => array( 'type' => 'text', 'label' => __( 'Primary button (opens quote form)', 'dns-theme-v4' ) ),
-		'hero_cta2_text'  => array( 'type' => 'text', 'label' => __( 'Secondary button', 'dns-theme-v4' ) ),
-		'hero_cta2_link'  => array( 'type' => 'text', 'label' => __( 'Secondary button link', 'dns-theme-v4' ) ),
+		'hero_cta2_text'  => array( 'type' => 'text', 'label' => __( 'Hero button (the hot tub finder by default)', 'dns-theme-v4' ) ),
+		'hero_cta2_link'  => array( 'type' => 'text', 'label' => __( 'Hero button link', 'dns-theme-v4' ) ),
+		'hero_cta_text'   => array( 'type' => 'text', 'label' => __( 'Extra quote button (optional — leave empty so the finder is the hero’s one action)', 'dns-theme-v4' ) ),
 		'hero_media_type' => array( 'type' => 'select', 'label' => __( 'Hero media', 'dns-theme-v4' ), 'options' => array( 'image' => 'Image', 'video' => 'Video' ) ),
 		'hero_image'      => array( 'type' => 'media', 'label' => __( 'Hero image (also video poster)', 'dns-theme-v4' ) ),
 		'hero_video'      => array( 'type' => 'media', 'label' => __( 'Hero video', 'dns-theme-v4' ) ),
@@ -163,6 +183,8 @@ function dns_v4_home_fields() {
 		'offer_cta2_text' => array( 'type' => 'text', 'label' => __( 'Offer: second button text (leave blank to hide the button)', 'dns-theme-v4' ) ),
 		'offer_cta2_link' => array( 'type' => 'text', 'label' => __( 'Offer: second button link (leave blank for your Floor Models category)', 'dns-theme-v4' ) ),
 		'testimonials'    => array( 'type' => 'repeater', 'label' => __( 'Testimonials — replace the samples with your real customer reviews', 'dns-theme-v4' ), 'rows' => 6, 'sub' => array( 'quote' => 'textarea', 'name' => 'text', 'meta' => 'text' ) ),
+		'stories_title'   => array( 'type' => 'text', 'label' => __( 'Testimonials / Portfolio block: headline', 'dns-theme-v4' ) ),
+		'stories_text'    => array( 'type' => 'textarea', 'label' => __( 'Testimonials / Portfolio block: intro text', 'dns-theme-v4' ) ),
 		'cta_title'       => array( 'type' => 'text', 'label' => __( 'Final CTA: headline', 'dns-theme-v4' ) ),
 		'cta_text'        => array( 'type' => 'textarea', 'label' => __( 'Final CTA: text', 'dns-theme-v4' ) ),
 	);
@@ -193,6 +215,45 @@ add_action(
 		wp_enqueue_media();
 		wp_enqueue_style( 'dns-v4-admin-options', DNS_V4_URI . '/assets/css/admin-options.css', array(), (string) filemtime( DNS_V4_DIR . '/assets/css/admin-options.css' ) );
 		wp_enqueue_script( 'dns-v4-admin', DNS_V4_URI . '/assets/js/admin.js', array(), (string) filemtime( DNS_V4_DIR . '/assets/js/admin.js' ), true );
+	}
+);
+
+/**
+ * Whether the current admin screen is one of the theme's options screens
+ * (Settings, Notification Bars, Edit Notification Bar).
+ *
+ * @return bool
+ */
+function dns_v4_is_options_screen() {
+	global $plugin_page;
+	return $plugin_page && ( 'dns-v4-options' === $plugin_page || 'dns-v4-options' === get_admin_page_parent() );
+}
+
+// Keep the options screens clean: plugin and core nags (update prompts, licence
+// warnings, review requests, errors from other plugins) are dropped here. The
+// theme's own messages are printed inside the page markup with .dns-v4-notice,
+// so they still show.
+add_action(
+	'in_admin_header',
+	function () {
+		if ( ! dns_v4_is_options_screen() ) {
+			return;
+		}
+		foreach ( array( 'admin_notices', 'all_admin_notices', 'network_admin_notices', 'user_admin_notices' ) as $hook ) {
+			remove_all_actions( $hook );
+		}
+	},
+	1000
+);
+
+// Some plugins print notices outside those hooks; hide anything that isn't ours.
+add_action(
+	'admin_head',
+	function () {
+		if ( ! dns_v4_is_options_screen() ) {
+			return;
+		}
+		echo '<style>#wpbody-content .notice:not(.dns-v4-notice),#wpbody-content div.error:not(.dns-v4-notice),#wpbody-content div.updated:not(.dns-v4-notice),#wpbody-content .update-nag{display:none!important}</style>';
 	}
 );
 
@@ -332,7 +393,7 @@ function dns_v4_render_options_page() {
 
 		<?php if ( dns_v4_is_multilingual() ) : ?>
 			<?php $dns_v4_langs = dns_v4_languages(); ?>
-			<div class="notice notice-info inline">
+			<div class="notice notice-info inline dns-v4-notice">
 				<p>
 					<?php
 					printf(
@@ -346,7 +407,7 @@ function dns_v4_render_options_page() {
 			</div>
 		<?php endif; ?>
 
-		<div class="notice notice-info inline" style="margin:0 0 16px"><p>
+		<div class="notice notice-info inline dns-v4-notice" style="margin:0 0 16px"><p>
 			<?php if ( dns_v4_home_page_id() ) : ?>
 				<?php
 				printf(

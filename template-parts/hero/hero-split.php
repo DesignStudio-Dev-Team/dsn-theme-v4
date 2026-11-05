@@ -8,7 +8,7 @@
  *
  * The form panel starts hidden and slides in from the right after a few
  * seconds on the page (data-hero-form, assets/js/app.js), so the hero
- * doesn't show the "Get my price" button and a form at the same time.
+ * doesn't show a quote button and a form at the same time.
  * Without JavaScript the form is simply shown.
  *
  * @package DNS_V4

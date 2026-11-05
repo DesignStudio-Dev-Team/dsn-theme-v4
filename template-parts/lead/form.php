@@ -3,6 +3,10 @@
  * DesignStudio v4 quick lead form, submitted with fetch() to dns-v4/v1/lead. Without
  * JavaScript a <noscript> note points visitors to the phone number.
  *
+ * Full name and email are required and marked with *; phone is optional (asking
+ * for it up front costs conversions). The timeline starts with nothing picked so
+ * the visitor decides. app.js and the dns-v4/v1/lead endpoint enforce the same.
+ *
  * @package DNS_V4
  */
 
@@ -12,24 +16,27 @@ $dns_v4_a    = wp_parse_args( $args, array( 'source' => 'site', 'product' => '',
 $dns_v4_uid  = wp_unique_id( 'lf-' );
 $dns_v4_dark = 'dark' === $dns_v4_a['theme'];
 $dns_v4_ints = dns_v4_interests();
+$dns_v4_req  = '<span class="font-bold text-action" aria-hidden="true">*</span>';
+$dns_v4_opt  = ' <span class="font-normal opacity-60">' . esc_html__( '(optional)', 'dns-theme-v4' ) . '</span>';
 ?>
 <form class="lead-form <?php echo $dns_v4_dark ? 'lead-form--dark' : ''; ?>" data-lead-form novalidate>
 	<input type="hidden" name="source" value="<?php echo esc_attr( $dns_v4_a['source'] ); ?>">
 	<input type="hidden" name="product" value="<?php echo esc_attr( $dns_v4_a['product'] ); ?>" data-lead-product>
 	<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
+	<p class="mb-2 text-xs opacity-70"><?php echo $dns_v4_req; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php esc_html_e( 'Required', 'dns-theme-v4' ); ?></p>
 	<div class="lead-form__fields grid gap-3 sm:grid-cols-2">
 		<div class="field sm:col-span-2">
-			<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-name"><?php esc_html_e( 'Full name', 'dns-theme-v4' ); ?></label>
-			<input class="input" id="<?php echo esc_attr( $dns_v4_uid ); ?>-name" name="name" type="text" autocomplete="name" required>
+			<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-name"><?php esc_html_e( 'Full name', 'dns-theme-v4' ); ?> <?php echo $dns_v4_req; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></label>
+			<input class="input" id="<?php echo esc_attr( $dns_v4_uid ); ?>-name" name="name" type="text" autocomplete="name" required aria-required="true">
 		</div>
 		<div class="field">
-			<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-phone"><?php esc_html_e( 'Mobile phone', 'dns-theme-v4' ); ?></label>
+			<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-email"><?php esc_html_e( 'Email', 'dns-theme-v4' ); ?> <?php echo $dns_v4_req; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></label>
+			<input class="input" id="<?php echo esc_attr( $dns_v4_uid ); ?>-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-required="true">
+		</div>
+		<div class="field">
+			<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-phone"><?php esc_html_e( 'Mobile phone', 'dns-theme-v4' ); ?><?php echo $dns_v4_opt; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></label>
 			<input class="input" id="<?php echo esc_attr( $dns_v4_uid ); ?>-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
-		</div>
-		<div class="field">
-			<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-email"><?php esc_html_e( 'Email', 'dns-theme-v4' ); ?></label>
-			<input class="input" id="<?php echo esc_attr( $dns_v4_uid ); ?>-email" name="email" type="email" autocomplete="email" inputmode="email">
 		</div>
 		<?php if ( ! $dns_v4_a['compact'] ) : ?>
 			<div class="field">
@@ -41,14 +48,14 @@ $dns_v4_ints = dns_v4_interests();
 				</select>
 			</div>
 			<div class="field">
-				<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-zip"><?php esc_html_e( 'ZIP code', 'dns-theme-v4' ); ?></label>
+				<label for="<?php echo esc_attr( $dns_v4_uid ); ?>-zip"><?php esc_html_e( 'ZIP code', 'dns-theme-v4' ); ?><?php echo $dns_v4_opt; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></label>
 				<input class="input" id="<?php echo esc_attr( $dns_v4_uid ); ?>-zip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="10">
 			</div>
 			<fieldset class="field sm:col-span-2">
-				<legend><?php esc_html_e( 'When are you hoping to soak?', 'dns-theme-v4' ); ?></legend>
+				<legend><?php esc_html_e( 'When are you hoping to soak?', 'dns-theme-v4' ); ?><?php echo $dns_v4_opt; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></legend>
 				<div class="mt-1.5 flex flex-wrap gap-2">
-					<?php foreach ( dns_v4_timelines() as $dns_v4_i => $dns_v4_t ) : ?>
-						<label class="choice"><input type="radio" name="timeline" value="<?php echo esc_attr( $dns_v4_t ); ?>" <?php checked( 0 === $dns_v4_i ); ?>><span><?php echo esc_html( $dns_v4_t ); ?></span></label>
+					<?php foreach ( dns_v4_timelines() as $dns_v4_t ) : ?>
+						<label class="choice"><input type="radio" name="timeline" value="<?php echo esc_attr( $dns_v4_t ); ?>"><span><?php echo esc_html( $dns_v4_t ); ?></span></label>
 					<?php endforeach; ?>
 				</div>
 			</fieldset>

@@ -17,9 +17,9 @@ $dns_v4_img    = ! empty( $dns_v4_slides[1]['image'] ) ? (int) $dns_v4_slides[1]
 				<?php echo dns_v4_img( $dns_v4_img, 'large', array( 'class' => 'absolute inset-0 h-full w-full object-cover', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
 			<div class="absolute -bottom-6 left-6 right-6 rounded-card bg-white p-5 shadow-lift sm:left-auto sm:right-[-1.5rem] sm:w-72">
-				<p class="flex items-center gap-2 font-semibold text-ink"><?php dns_v4_the_icon( 'droplet', 'h-5 w-5 text-accent' ); ?><?php esc_html_e( 'Try before you buy', 'dns-theme-v4' ); ?></p>
-				<p class="mt-2 text-sm leading-relaxed text-ink/75"><?php esc_html_e( 'Wet-test any model in a private suite before you decide.', 'dns-theme-v4' ); ?></p>
-				<?php echo dns_v4_quote_button( __( 'Book a wet test', 'dns-theme-v4' ), 'mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent', array( 'source' => 'why-us', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<p class="flex items-center gap-2 font-semibold text-ink"><?php dns_v4_the_icon( 'dollar', 'h-5 w-5 text-accent' ); ?><?php esc_html_e( 'We’ll help with financing', 'dns-theme-v4' ); ?></p>
+				<p class="mt-2 text-sm leading-relaxed text-ink/75"><?php esc_html_e( 'Flexible payment plans that fit your monthly budget — just ask.', 'dns-theme-v4' ); ?></p>
+				<?php echo dns_v4_quote_button( __( 'See my payment options', 'dns-theme-v4' ), 'mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent', array( 'source' => 'why-us-financing', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
 		</div>
 		<div>

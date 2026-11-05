@@ -22,12 +22,16 @@ require DNS_V4_DIR . '/inc/assets.php';
 require DNS_V4_DIR . '/inc/menu-items.php';
 require DNS_V4_DIR . '/inc/navigation.php';
 require DNS_V4_DIR . '/inc/leads.php';
+require DNS_V4_DIR . '/inc/lead-dashboard.php';
 require DNS_V4_DIR . '/inc/rest.php';
 require DNS_V4_DIR . '/inc/financing.php';
 require DNS_V4_DIR . '/inc/gravity-forms.php';
 require DNS_V4_DIR . '/inc/meta-boxes.php';
 require DNS_V4_DIR . '/inc/authors.php';
+require DNS_V4_DIR . '/inc/permalinks.php';
 require DNS_V4_DIR . '/inc/faq.php';
+require DNS_V4_DIR . '/inc/portfolio.php';
+require DNS_V4_DIR . '/inc/video-library.php';
 require DNS_V4_DIR . '/inc/blog-hub.php';
 require DNS_V4_DIR . '/inc/post-toc.php';
 

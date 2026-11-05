@@ -4,7 +4,7 @@
  *
  * Layout (sidebar filters / top filter bar) comes from DesignStudio v4 Options.
  * Hot tub categories get lead-focused extras (finder card in the grid,
- * wet-test band); water care categories get shopping extras.
+ * visit-us band); water care categories get shopping extras.
  *
  * @package DNS_V4
  */
@@ -27,7 +27,7 @@ $dns_v4_hero    = $dns_v4_term ? dns_v4_term_image( $dns_v4_term ) : 0;
 
 if ( ! $dns_v4_desc ) {
 	$dns_v4_desc = $dns_v4_is_tubs
-		? __( 'Every model is on our showroom floor, filled and hot. Compare, save your favorites, and request today’s price — we reply within the hour.', 'dns-theme-v4' )
+		? __( 'Compare models, save your favorites and explore your options with a locally owned team. We’ll help with financing.', 'dns-theme-v4' )
 		: __( 'Genuine water care, parts and accessories — shipped fast or ready for in-store pickup.', 'dns-theme-v4' );
 }
 ?>

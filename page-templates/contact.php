@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 while ( have_posts() ) :
 	the_post();
-	get_template_part( 'template-parts/content/page-hero', null, array( 'eyebrow' => __( 'We’re here to help', 'dns-theme-v4' ), 'text' => has_excerpt() ? get_the_excerpt() : __( 'Questions, pricing, service or a wet-test booking — reach out and a real person will reply fast.', 'dns-theme-v4' ) ) );
+	get_template_part( 'template-parts/content/page-hero', null, array( 'eyebrow' => __( 'We’re here to help', 'dns-theme-v4' ), 'text' => has_excerpt() ? get_the_excerpt() : __( 'Questions, pricing, financing or service — reach out and a real person from our local team will reply fast.', 'dns-theme-v4' ) ) );
 	?>
 	<section class="section pt-12">
 		<div class="container-x grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">

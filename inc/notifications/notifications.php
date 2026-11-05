@@ -125,7 +125,7 @@ function dns_v4_render_notifications_page() {
 	<div class="wrap dsn-options-wrap">
 		<h1><?php esc_html_e( 'Notification Bars', 'dns-theme-v4' ); ?></h1>
 		<?php if ( isset( $_GET['dns_v4_notifications_saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
-			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'dns-theme-v4' ); ?></p></div>
+			<div class="notice notice-success is-dismissible dns-v4-notice"><p><?php esc_html_e( 'Settings saved.', 'dns-theme-v4' ); ?></p></div>
 		<?php endif; ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="dns_v4_save_notification_settings" />

@@ -21,7 +21,7 @@ WordPress + WooCommerce theme for hot tub / swim spa / sauna dealers. Tailwind C
 | CSS keyframes / theme classes | `dns-v4-*` | `dns-v4-drop`, `dns-v4-logo` |
 | dataLayer events | `dns_v4_*` (plus GA standard names) | `dns_v4_quote_open`, `generate_lead` |
 
-**Legacy names stay as they are — never rename them**: `dsn_options` (previous theme's option array, read via `dns_v4_legacy()`), `_dsn_*` page/product meta (Interest, Two Columns, E-Store, Blog Landing templates), the `dsn_faq` CPT and `dsn_faq_category` taxonomy, and the `dsn_*` functions in `inc/notifications/` (ported module that writes only `dsn_options['notifications_*' / 'notification_bars']`). Existing sites depend on these keys.
+**Legacy names stay as they are — never rename them**: `dsn_options` (previous theme's option array, read via `dns_v4_legacy()`), `_dsn_*` page/product meta (Interest, Two Columns, E-Store, Blog Landing templates), the `dsn_faq` CPT and `dsn_faq_category` taxonomy, the `dsn_*` functions in `inc/notifications/` (ported module that writes only `dsn_options['notifications_*' / 'notification_bars']`), the Portfolio's `owner_story` CPT, `os_town` taxonomy and `_os_*` meta (shared with the Lakeland theme's Owner Stories), and the menu item meta `_dsn_menu_*` / `_dsn_icon` (shared with the DSN Showcase theme). Existing sites depend on these keys.
 
 ## File layout
 
@@ -103,6 +103,23 @@ WordPress + WooCommerce theme for hot tub / swim spa / sauna dealers. Tailwind C
 - FAQ categories are two levels: product lines (top level) → topics; the top-level `company` slug holds dealer-specific FAQs. Use `dns_v4_faq_lines()`, `dns_v4_faq_topics()`, `dns_v4_faq_line_of()`, `dns_v4_faq_group()`.
 - Admin lists are repeaters (`dns_v4_admin_repeater_row()` + `[data-repeater]` in `admin.js`) with a max row count and labelled fields.
 - Editor is classic (`inc/classic-editor.php`); long text fields are `wp_editor` WYSIWYG, saved via `wp_kses_post`.
+
+## Copy & messaging (all dealer sites)
+
+Visitor-facing copy (defaults, sample content, button labels, alt text) follows these rules on every dealer site:
+
+- **Never** write "wet test", "test soak", "private soak/suite", "try before you buy" or "soak before you buy". Dealers dislike these words, and don't want to drive more test soaks (each one means moving, draining, refilling and heating a tub overnight).
+- **Never** claim "every model is on display / on the showroom floor". Few showrooms hold every model.
+- **Never** promise a reply time ("1-hr reply", "within one business hour"). Leads arrive at 3 a.m. too, and a broken promise upsets the dealer's customer.
+- Only offer products the dealer actually sells (interest dropdowns, financing tabs, finder). Never assume swim spas, saunas or cold plunges.
+- Lead forms: full name and email required and marked (*); phone optional. Never pre-select a choice (e.g. timeline) for the visitor.
+- An urgency block (limited-time offer) shows only while it has a running countdown.
+- Main quote / lead button label: **"Explore My Options"** (not "Get My Price"). Show it in the header and the floating corner button. Don't repeat it in the hero: the hero's one action is the finder, **"Find My Perfect Hot Tub, Fast"**.
+- Lead with these messages instead:
+  - **Buy local:** support a local, family-owned business instead of big-box stores (Costco, Wayfair, Home Depot).
+  - **Financing:** "we'll help with financing", flexible payment plans.
+  - **Wellness as an investment:** in your health, backyard, home life and family's happiness ("the most important investment you can make").
+- Keep the tone friendly and inviting ("come visit us"). Only call a dealer "family-owned" when the dealer confirms it; "locally owned" is the safe default.
 
 ## Workflow
 

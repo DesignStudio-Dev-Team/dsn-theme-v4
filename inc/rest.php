@@ -84,11 +84,12 @@ function dns_v4_rest_lead( WP_REST_Request $req ) {
 	if ( '' === $data['name'] ) {
 		$errors[] = 'name';
 	}
-	if ( ! is_email( $data['email'] ) && strlen( preg_replace( '/\D/', '', $data['phone'] ) ) < 7 ) {
-		$errors[] = is_email( $data['email'] ) ? 'phone' : 'email';
+	// Email is required (phone is optional), so the dealer can always answer a lead, whatever the hour.
+	if ( ! is_email( $data['email'] ) ) {
+		$errors[] = 'email';
 	}
 	if ( $errors ) {
-		return new WP_Error( 'dns_v4_invalid', __( 'Please add your name and an email or phone number.', 'dns-theme-v4' ), array( 'status' => 422, 'fields' => $errors ) );
+		return new WP_Error( 'dns_v4_invalid', __( 'Please add your full name and email address.', 'dns-theme-v4' ), array( 'status' => 422, 'fields' => $errors ) );
 	}
 
 	$id = dns_v4_save_lead( $data );

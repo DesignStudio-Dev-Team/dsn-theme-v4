@@ -25,9 +25,15 @@ $dns_v4_cta2  = dns_v4_opt( 'hero_cta2_link' );
 <?php endif; ?>
 <?php if ( empty( $args['no_buttons'] ) ) : ?>
 	<div class="hero-in mt-9 flex flex-col gap-3 sm:flex-row <?php echo 'center' === $dns_v4_align ? 'sm:justify-center' : ''; ?>" style="--d:240ms">
-		<?php echo dns_v4_quote_button( dns_v4_opt( 'hero_cta_text' ), 'btn btn-accent btn-lg', array( 'source' => 'hero' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		<?php
+		// The finder is the hero's one action; the quote button already sits in
+		// the header and the floating corner button, so here it is optional.
+		?>
 		<?php if ( dns_v4_opt( 'hero_cta2_text' ) ) : ?>
-			<a href="<?php echo esc_url( $dns_v4_cta2 ); ?>" class="btn btn-lg <?php echo $dns_v4_dark ? 'btn-ghost-light' : 'btn-outline'; ?>"><?php echo esc_html( dns_v4_opt( 'hero_cta2_text' ) ); ?><?php dns_v4_the_icon( 'arrow', 'h-5 w-5' ); ?></a>
+			<a href="<?php echo esc_url( $dns_v4_cta2 ); ?>" class="btn btn-accent btn-lg"><?php echo esc_html( dns_v4_opt( 'hero_cta2_text' ) ); ?><?php dns_v4_the_icon( 'arrow', 'h-5 w-5' ); ?></a>
+		<?php endif; ?>
+		<?php if ( dns_v4_opt( 'hero_cta_text' ) ) : ?>
+			<?php echo dns_v4_quote_button( dns_v4_opt( 'hero_cta_text' ), 'btn btn-lg ' . ( $dns_v4_dark ? 'btn-ghost-light' : 'btn-outline' ), array( 'source' => 'hero' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php endif; ?>
 	</div>
 <?php endif; ?>
