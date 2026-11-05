@@ -146,6 +146,10 @@ function dns_v4_js_config() {
 			'qty'            => __( 'Quantity', 'dns-theme-v4' ),
 			'addToCart'      => __( 'Add to cart', 'dns-theme-v4' ),
 			'getPrice'       => __( 'Get price', 'dns-theme-v4' ),
+			'close'          => __( 'Close', 'dns-theme-v4' ),
+			'photoViewer'    => __( 'Photo viewer', 'dns-theme-v4' ),
+			'prevPhoto'      => __( 'Previous photo', 'dns-theme-v4' ),
+			'nextPhoto'      => __( 'Next photo', 'dns-theme-v4' ),
 		),
 	);
 }

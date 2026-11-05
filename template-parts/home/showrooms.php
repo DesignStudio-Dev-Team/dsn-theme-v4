@@ -15,7 +15,7 @@ $dns_v4_img       = ! empty( $dns_v4_slides[0]['image'] ) ? (int) $dns_v4_slides
 	<div class="container-x">
 		<div class="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
 			<div>
-				<?php dns_v4_section_heading( __( 'Visit us', 'dns-theme-v4' ), __( 'See, touch and soak before you buy.', 'dns-theme-v4' ), __( 'Our showroom has every model filled, heated and ready. Walk in, or reserve a private wet-test suite.', 'dns-theme-v4' ), 'left' ); ?>
+				<?php dns_v4_section_heading( __( 'Visit us', 'dns-theme-v4' ), __( 'Come visit us — we’re right here in town.', 'dns-theme-v4' ), __( 'Sit in the seats, compare models and ask all your questions. We’re a locally owned team, not a big-box store, and we’ll help you find the right fit and a payment plan to match.', 'dns-theme-v4' ), 'left' ); ?>
 
 				<div class="reveal mt-8 grid gap-6 sm:grid-cols-2">
 					<?php if ( $dns_v4_hours ) : ?>
@@ -66,10 +66,10 @@ $dns_v4_img       = ! empty( $dns_v4_slides[0]['image'] ) ? (int) $dns_v4_slides
 				<?php echo dns_v4_img( $dns_v4_img, 'large', array( 'class' => 'absolute inset-0 h-full w-full object-cover', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/30 to-transparent"></div>
 				<div class="absolute inset-x-0 bottom-0 p-6 text-white sm:p-10">
-					<p class="eyebrow text-accent"><?php esc_html_e( 'Private wet test', 'dns-theme-v4' ); ?></p>
-					<p class="mt-2 font-display text-3xl leading-tight sm:text-4xl"><?php esc_html_e( 'Bring a swimsuit. Leave with certainty.', 'dns-theme-v4' ); ?></p>
-					<p class="mt-3 max-w-md text-white/75"><?php esc_html_e( '30 minutes, your choice of models, towels provided. The fastest way to know which spa is right.', 'dns-theme-v4' ); ?></p>
-					<?php echo dns_v4_quote_button( __( 'Reserve my wet test', 'dns-theme-v4' ), 'btn btn-accent btn-lg mt-6', array( 'source' => 'showrooms', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<p class="eyebrow text-accent"><?php esc_html_e( 'Shop local', 'dns-theme-v4' ); ?></p>
+					<p class="mt-2 font-display text-3xl leading-tight sm:text-4xl"><?php esc_html_e( 'Support a local business. Get a team for life.', 'dns-theme-v4' ); ?></p>
+					<p class="mt-3 max-w-md text-white/75"><?php esc_html_e( 'Big-box stores sell you a box. We help you choose, sort out financing, then deliver, set up and service your spa for years — an investment in your family’s happiness.', 'dns-theme-v4' ); ?></p>
+					<?php echo dns_v4_quote_button( '', 'btn btn-accent btn-lg mt-6', array( 'source' => 'showrooms', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 			</div>
 		</div>

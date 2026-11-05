@@ -985,18 +985,13 @@
 		const err = $( '[data-lead-error]', form );
 		$$( '.field.is-invalid', form ).forEach( ( f ) => f.classList.remove( 'is-invalid' ) );
 
-		// Client-side validation: name + (email or phone).
+		// Client-side validation: name + email required, phone optional.
 		const bad = [];
 		if ( ! ( data.name || '' ).trim() ) {
 			bad.push( 'name' );
 		}
-		const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( data.email || '' );
-		const phoneOk = ( data.phone || '' ).replace( /\D/g, '' ).length >= 7;
-		if ( ! emailOk && ! phoneOk ) {
-			bad.push( data.email ? 'email' : 'phone' );
-			if ( ! data.email && ! data.phone ) {
-				bad.push( 'email' );
-			}
+		if ( ! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( ( data.email || '' ).trim() ) ) {
+			bad.push( 'email' );
 		}
 		if ( bad.length ) {
 			bad.forEach( ( n ) => {

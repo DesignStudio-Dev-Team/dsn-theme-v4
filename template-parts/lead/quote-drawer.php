@@ -2,10 +2,20 @@
 /**
  * Global quote drawer — opened by any [data-quote] element.
  *
+ * The reassurance tiles promise nothing a dealer can't keep at any hour (no
+ * reply-time promise: leads arrive at night too). Each tile reads on two lines
+ * so the row stays even.
+ *
  * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$dns_v4_tiles = array(
+	array( 'shield', __( 'No pressure,', 'dns-theme-v4' ), __( 'no obligation', 'dns-theme-v4' ) ),
+	array( 'gift', __( 'Current', 'dns-theme-v4' ), __( 'promotions', 'dns-theme-v4' ) ),
+	array( 'dollar', __( 'Financing', 'dns-theme-v4' ), __( 'help', 'dns-theme-v4' ) ),
+);
 ?>
 <div id="quote" class="drawer drawer--right" data-drawer="quote" hidden>
 	<div class="drawer__backdrop" data-drawer-close></div>
@@ -20,9 +30,9 @@ defined( 'ABSPATH' ) || exit;
 				<button type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20" data-drawer-close aria-label="<?php esc_attr_e( 'Close', 'dns-theme-v4' ); ?>"><?php dns_v4_the_icon( 'close', 'h-5 w-5' ); ?></button>
 			</div>
 			<ul class="relative mt-5 grid grid-cols-3 gap-2 text-center text-[11px] font-medium uppercase tracking-wider text-white/75">
-				<li class="rounded-btn bg-white/10 px-2 py-2"><?php dns_v4_the_icon( 'clock', 'mx-auto mb-1 h-4 w-4 text-accent' ); ?><?php esc_html_e( '1-hr reply', 'dns-theme-v4' ); ?></li>
-				<li class="rounded-btn bg-white/10 px-2 py-2"><?php dns_v4_the_icon( 'gift', 'mx-auto mb-1 h-4 w-4 text-accent' ); ?><?php esc_html_e( 'Current promos', 'dns-theme-v4' ); ?></li>
-				<li class="rounded-btn bg-white/10 px-2 py-2"><?php dns_v4_the_icon( 'shield', 'mx-auto mb-1 h-4 w-4 text-accent' ); ?><?php esc_html_e( 'No obligation', 'dns-theme-v4' ); ?></li>
+				<?php foreach ( $dns_v4_tiles as $dns_v4_tile ) : ?>
+					<li class="rounded-btn bg-white/10 px-2 py-2 leading-snug"><?php dns_v4_the_icon( $dns_v4_tile[0], 'mx-auto mb-1 h-4 w-4 text-accent' ); ?><span class="block"><?php echo esc_html( $dns_v4_tile[1] ); ?></span><span class="block"><?php echo esc_html( $dns_v4_tile[2] ); ?></span></li>
+				<?php endforeach; ?>
 			</ul>
 		</div>
 		<div class="flex-1 overflow-y-auto px-6 py-6 sm:px-8">

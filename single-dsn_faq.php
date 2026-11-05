@@ -23,8 +23,8 @@ get_header();
 
 while ( have_posts() ) :
 	the_post();
-	$dns_v4_terms  = get_the_terms( get_the_ID(), DNS_V4_FAQ_TAX );
-	$dns_v4_term   = $dns_v4_terms && ! is_wp_error( $dns_v4_terms ) ? $dns_v4_terms[0] : null;
+	// The category the address is built from, so the breadcrumb matches the URL.
+	$dns_v4_term   = dns_v4_permalink_term( get_post(), DNS_V4_FAQ_TAX );
 	$dns_v4_line   = $dns_v4_term ? dns_v4_faq_line_of( $dns_v4_term ) : null;
 	$dns_v4_author = dns_v4_faq_show_author();
 	$dns_v4_aid    = (int) get_the_author_meta( 'ID' );
@@ -78,10 +78,17 @@ while ( have_posts() ) :
 			<div class="container-x py-12 sm:py-16">
 				<nav class="mb-5 flex flex-wrap items-center gap-2 text-sm font-semibold" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>">
 					<a class="text-action hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_FAQ_CPT ) ); ?>"><?php esc_html_e( 'FAQs', 'dns-theme-v4' ); ?></a>
-					<?php if ( $dns_v4_line && (int) $dns_v4_line->term_id !== (int) $dns_v4_term->term_id ) : ?>
+					<?php
+					// Every level of the URL: product line, topic, sub-topics…
+					foreach ( $dns_v4_term ? array_reverse( get_ancestors( $dns_v4_term->term_id, DNS_V4_FAQ_TAX, 'taxonomy' ) ) : array() as $dns_v4_crumb_id ) :
+						$dns_v4_crumb = get_term( $dns_v4_crumb_id, DNS_V4_FAQ_TAX );
+						if ( ! $dns_v4_crumb || is_wp_error( $dns_v4_crumb ) ) {
+							continue;
+						}
+						?>
 						<span class="text-ink/35" aria-hidden="true">/</span>
-						<a class="text-action hover:underline" href="<?php echo esc_url( get_term_link( $dns_v4_line ) ); ?>"><?php echo esc_html( $dns_v4_line->name ); ?></a>
-					<?php endif; ?>
+						<a class="text-action hover:underline" href="<?php echo esc_url( get_term_link( $dns_v4_crumb ) ); ?>"><?php echo esc_html( $dns_v4_crumb->parent ? dns_v4_faq_short_cat( $dns_v4_crumb->name ) : $dns_v4_crumb->name ); ?></a>
+					<?php endforeach; ?>
 					<?php if ( $dns_v4_term ) : ?>
 						<span class="text-ink/35" aria-hidden="true">/</span>
 						<a class="text-action hover:underline" href="<?php echo esc_url( get_term_link( $dns_v4_term ) ); ?>"><?php echo esc_html( dns_v4_faq_short_cat( $dns_v4_term->name ) ); ?></a>

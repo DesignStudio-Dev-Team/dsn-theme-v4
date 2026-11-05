@@ -152,7 +152,7 @@ function dsn_render_notification_list_table() {
 		}
 		?>
 		<?php if ( $dsn_notice_text ) : ?>
-			<div class="notice notice-success is-dismissible"><p><?php echo esc_html( $dsn_notice_text ); ?></p></div>
+			<div class="notice notice-success is-dismissible dns-v4-notice"><p><?php echo esc_html( $dsn_notice_text ); ?></p></div>
 		<?php endif; ?>
 	<?php endif; ?>
 
@@ -254,9 +254,9 @@ function dsn_render_notification_edit_page() {
 		<p><a href="<?php echo esc_url( $list_url ); ?>">&larr; <?php esc_html_e( 'Back to Notifications', 'dns-theme-v4' ); ?></a></p>
 
 		<?php if ( isset( $_GET['dsn_notification_message'] ) && 'error' === $_GET['dsn_notification_message'] ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
-			<div class="notice notice-error"><p><?php esc_html_e( 'Please enter a message before saving — a bar with nothing to say can\'t be shown.', 'dns-theme-v4' ); ?></p></div>
+			<div class="notice notice-error dns-v4-notice"><p><?php esc_html_e( 'Please enter a message before saving — a bar with nothing to say can\'t be shown.', 'dns-theme-v4' ); ?></p></div>
 		<?php elseif ( isset( $_GET['dsn_notification_message'] ) && 'saved' === $_GET['dsn_notification_message'] ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
-			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Notification bar saved.', 'dns-theme-v4' ); ?></p></div>
+			<div class="notice notice-success is-dismissible dns-v4-notice"><p><?php esc_html_e( 'Notification bar saved.', 'dns-theme-v4' ); ?></p></div>
 		<?php endif; ?>
 
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">

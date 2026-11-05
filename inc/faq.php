@@ -40,9 +40,28 @@ define( 'DNS_V4_FAQ_COMPANY', 'company' );
 define( 'DNS_V4_FAQ_PAGE_TEMPLATE', 'page-templates/faqs.php' );
 
 /**
+ * Are FAQs turned on (DesignStudio v4 Options → Content)? When off, nothing
+ * is registered, so the FAQ pages and admin menu disappear; FAQs stay saved.
+ *
+ * @return bool
+ */
+function dns_v4_faq_enabled() {
+	return (bool) dns_v4_opt( 'faq_enabled' );
+}
+
+/**
  * Register the post type, its category taxonomy and the short-answer meta.
  */
 function dns_v4_faq_register() {
+	// Rewrite rules are flushed once per theme version and whenever FAQs are turned on or off.
+	$flag = DNS_V4_VERSION . '-faq2-' . ( dns_v4_faq_enabled() ? 'on' : 'off' );
+	if ( ! dns_v4_faq_enabled() ) {
+		if ( get_option( 'dns_v4_faq_rewrite' ) !== $flag ) {
+			flush_rewrite_rules( false );
+			update_option( 'dns_v4_faq_rewrite', $flag );
+		}
+		return;
+	}
 	register_post_type(
 		DNS_V4_FAQ_CPT,
 		array(
@@ -61,8 +80,11 @@ function dns_v4_faq_register() {
 			),
 			'public'        => true,
 			'has_archive'   => 'faqs',
+			// /faqs/hot-tubs/buyer/<faq>/: the path of the FAQ's category
+			// (inc/permalinks.php). The same addresses as a category page
+			// are told apart in dns_v4_faq_resolve_request().
 			'rewrite'       => array(
-				'slug'       => 'faq',
+				'slug'       => 'faqs/%' . DNS_V4_FAQ_TAX . '%',
 				'with_front' => false,
 			),
 			'menu_icon'     => 'dashicons-editor-help',
@@ -89,17 +111,20 @@ function dns_v4_faq_register() {
 			'public'            => true,
 			'show_admin_column' => true,
 			'show_in_rest'      => true,
-			// /faqs/hot-tubs/. The /faqs/ archive (and its /page/ and /feed/
-			// rules) are registered first, so they still win.
+			// /faqs/hot-tubs/ and /faqs/hot-tubs/buyer/ (parents in the path).
+			// The /faqs/ archive (and its /page/ and /feed/ rules) are
+			// registered first, so they still win.
 			'rewrite'           => array(
-				'slug'       => 'faqs',
-				'with_front' => false,
+				'slug'         => 'faqs',
+				'with_front'   => false,
+				'hierarchical' => true,
 			),
 		)
 	);
 
-	// Old /faqs/category/<slug>/ addresses still resolve, then redirect (below).
+	// Old addresses still resolve, then redirect (below): /faqs/category/<slug>/ and /faq/<faq>/.
 	add_rewrite_rule( '^faqs/category/([^/]+)/?$', 'index.php?' . DNS_V4_FAQ_TAX . '=$matches[1]&dns_v4_faq_old=1', 'top' );
+	add_rewrite_rule( '^faq/([^/]+)/?$', 'index.php?' . DNS_V4_FAQ_CPT . '=$matches[1]&dns_v4_faq_old=1', 'top' );
 
 	register_post_meta(
 		DNS_V4_FAQ_CPT,
@@ -115,8 +140,6 @@ function dns_v4_faq_register() {
 		)
 	);
 
-	// Rewrite rules for the new types are flushed once per theme version.
-	$flag = DNS_V4_VERSION . '-faq2';
 	if ( get_option( 'dns_v4_faq_rewrite' ) !== $flag ) {
 		flush_rewrite_rules( false );
 		update_option( 'dns_v4_faq_rewrite', $flag );
@@ -132,21 +155,60 @@ add_filter(
 	}
 );
 
-// FAQ categories moved from /faqs/category/<slug>/ to /faqs/<slug>/: send
-// old links and bookmarks to the new address, keeping a search.
+/**
+ * FAQ addresses follow their category: /faqs/hot-tubs/buyer/<faq>/. A FAQ
+ * without a category gets /faqs/general/<faq>/.
+ *
+ * @param string  $link Permalink with the %dsn_faq_category% tag.
+ * @param WP_Post $post FAQ.
+ * @return string
+ */
+function dns_v4_faq_permalink( $link, $post ) {
+	if ( DNS_V4_FAQ_CPT !== $post->post_type || false === strpos( $link, '%' . DNS_V4_FAQ_TAX . '%' ) ) {
+		return $link;
+	}
+	$term = dns_v4_permalink_term( $post, DNS_V4_FAQ_TAX );
+	return str_replace( '%' . DNS_V4_FAQ_TAX . '%', $term ? dns_v4_term_path( $term ) : 'general', $link );
+}
+add_filter( 'post_type_link', 'dns_v4_faq_permalink', 10, 2 );
+
+/**
+ * /faqs/<a>/<b>/ matches both a FAQ (category <a>, FAQ <b>) and a topic
+ * (<b> under <a>). WordPress tries the FAQ rule first; when the whole path
+ * is a category, show the category page instead.
+ *
+ * @param array $vars Query vars of the matched rule.
+ * @return array
+ */
+function dns_v4_faq_resolve_request( $vars ) {
+	if ( empty( $vars[ DNS_V4_FAQ_CPT ] ) || empty( $vars[ DNS_V4_FAQ_TAX ] ) || ! empty( $vars['dns_v4_faq_old'] ) ) {
+		return $vars;
+	}
+	$path = trim( $vars[ DNS_V4_FAQ_TAX ], '/' ) . '/' . $vars[ DNS_V4_FAQ_CPT ];
+	if ( dns_v4_term_by_path( $path, DNS_V4_FAQ_TAX ) ) {
+		$vars[ DNS_V4_FAQ_TAX ] = $path;
+		unset( $vars[ DNS_V4_FAQ_CPT ], $vars['post_type'], $vars['name'], $vars['page'] );
+	}
+	return $vars;
+}
+add_filter( 'request', 'dns_v4_faq_resolve_request' );
+
+// Old and non-canonical FAQ addresses → the current one (301, keeping ?q=):
+// /faq/<faq>/, /faqs/category/<slug>/, /faqs/<topic>/ (before topics had
+// their product line in the path) and a FAQ under a wrong category path.
 add_action(
 	'template_redirect',
 	function () {
-		if ( ! get_query_var( 'dns_v4_faq_old' ) || ! is_tax( DNS_V4_FAQ_TAX ) ) {
+		if ( is_preview() || is_feed() ) {
 			return;
 		}
-		$link = get_term_link( get_queried_object() );
-		if ( is_wp_error( $link ) ) {
-			return;
+		if ( is_singular( DNS_V4_FAQ_CPT ) ) {
+			dns_v4_redirect_to_canonical( get_permalink() );
+		} elseif ( is_tax( DNS_V4_FAQ_TAX ) ) {
+			dns_v4_redirect_to_canonical( get_term_link( get_queried_object() ) );
 		}
-		wp_safe_redirect( add_query_arg( array_filter( array( 'q' => rawurlencode( dns_v4_faq_query() ) ) ), $link ), 301 );
-		exit;
-	}
+	},
+	9
 );
 
 /**
@@ -329,6 +391,9 @@ function dns_v4_faq_intro( $default ) {
 function dns_v4_faq_landing_posts() {
 	global $wp_query;
 	static $posts = null;
+	if ( ! dns_v4_faq_enabled() ) {
+		return array();
+	}
 	if ( null === $posts ) {
 		$posts = is_post_type_archive( DNS_V4_FAQ_CPT ) ? (array) $wp_query->posts : get_posts(
 			array(
@@ -835,6 +900,9 @@ add_action(
 add_shortcode(
 	'dns_v4_faqs',
 	function ( $atts ) {
+		if ( ! dns_v4_faq_enabled() ) {
+			return '';
+		}
 		$atts = shortcode_atts(
 			array(
 				'category' => '',
@@ -898,19 +966,24 @@ add_shortcode(
  * get the same.
  *
  * Runs once per step (dns_v4_faq_seeded: 1 flat set, 2 product lines,
- * 3 authors).
+ * 3 authors, 4 messaging update of untouched sample answers).
  *
  * @return int Number of FAQs created.
  */
 function dns_v4_faq_seed() {
 	$state = (int) get_option( 'dns_v4_faq_seeded' );
-	if ( $state >= 3 ) {
+	if ( $state >= 4 || ! dns_v4_faq_enabled() ) {
 		return 0;
 	}
-	update_option( 'dns_v4_faq_seeded', 3, false );
+	update_option( 'dns_v4_faq_seeded', 4, false );
 
+	if ( 3 === $state ) {
+		dns_v4_faq_seed_rewrites();
+		return 0;
+	}
 	if ( 2 === $state ) {
 		dns_v4_faq_seed_authors();
+		dns_v4_faq_seed_rewrites();
 		return 0;
 	}
 
@@ -957,6 +1030,61 @@ function dns_v4_faq_seed() {
 	return $created;
 }
 add_action( 'init', 'dns_v4_faq_seed', 30 );
+
+/**
+ * Sample answers whose wording changed after they were seeded, keyed by
+ * question: md5 of the old answer HTML → new answer HTML (as in
+ * inc/faq-sample-data.php). The old text is kept as a hash so retired
+ * wording doesn't live on in the code.
+ *
+ * @return array[] Each: q, old (md5), new.
+ */
+function dns_v4_faq_seed_rewrite_list() {
+	return array(
+		// Dealer messaging update (CLAUDE.md "Copy & messaging").
+		array(
+			'q'   => 'What are your store hours?',
+			'old' => '27c37b715f2998f0e46663cdae0c8bf3',
+			'new' => '<p>Hours can change on holidays and during events, so call ahead if you are making a special trip. You can also book a private showroom visit at a time that suits you.</p>',
+		),
+	);
+}
+
+/**
+ * Bring starter FAQs that were seeded with older wording up to date. Only
+ * posts whose answer is still exactly the old sample text are changed, so
+ * answers a dealer has edited are never touched.
+ *
+ * @return int Number of FAQs updated.
+ */
+function dns_v4_faq_seed_rewrites() {
+	$updated = 0;
+	foreach ( dns_v4_faq_seed_rewrite_list() as $change ) {
+		$posts = get_posts(
+			array(
+				'post_type'      => DNS_V4_FAQ_CPT,
+				'post_status'    => 'any',
+				'posts_per_page' => 20,
+				'title'          => $change['q'],
+			)
+		);
+		foreach ( $posts as $post ) {
+			if ( md5( trim( $post->post_content ) ) !== $change['old'] ) {
+				continue;
+			}
+			$id = wp_update_post(
+				array(
+					'ID'           => $post->ID,
+					'post_content' => $change['new'],
+				)
+			);
+			if ( $id && ! is_wp_error( $id ) ) {
+				++$updated;
+			}
+		}
+	}
+	return $updated;
+}
 
 /**
  * Who starter FAQs are credited to: the site's first administrator.

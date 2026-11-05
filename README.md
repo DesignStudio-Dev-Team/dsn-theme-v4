@@ -39,6 +39,10 @@ Pages that use these templates render without being reassigned, and editors stil
 
 The homepage's text, images, section order, trust bar, why-us items, offer banner, testimonials and final call to action are edited on the homepage itself: open the page set under **Settings → Reading → Homepage** (e.g. *Pages → Home*) and use the **Homepage content** box below the editor. Values are stored as `_dns_v4_home` meta on that page (`inc/admin/home-meta.php`). Fields not saved there yet fall back to the defaults. Layout and design choices (hero layout, header, colors, fonts) stay in **DesignStudio v4 Options → Settings**.
 
+**Hero buttons** (Homepage content): the hero has one button, **Find My Perfect Hot Tub, Fast**, which jumps to the hot tub finder. You can change its text and link. An extra quote button is optional: leave **Extra quote button** empty (the default), because **Explore My Options** is already in the header and the floating corner button.
+
+**Default wording:** new sites start with copy that talks about shopping local (a locally owned business, not a big-box store), help with financing, and a hot tub as an investment in your health and your family’s happiness. Change any of it to suit your store.
+
 **Limited-time offer banner** (Homepage content → Limited-time offer):
 
 - **Text:** eyebrow, headline, text, countdown end date and image.
@@ -49,10 +53,10 @@ The homepage's text, images, section order, trust bar, why-us items, offer banne
 
 - **Video and image as produced:** there is no darkening layer over the video or image. Only a slim fade at the top keeps the transparent header's white menu readable.
 - **Text panel:** the text (eyebrow, headline, subtitle, buttons, trust points) sits in its own dark glass panel, so the rest of the footage stays uncovered.
-- **Form slide-in:** the price form is hidden at first, so the hero doesn't show the **Get My Price** button and a form at the same time. On desktop it slides in from the right after 10 seconds while the hero is on screen.
+- **Form slide-in:** the price form is hidden at first, so the hero doesn't show a quote button and a form at the same time. On desktop it slides in from the right after 10 seconds while the hero is on screen.
   - It comes back on every page load: nothing is stored in the browser.
   - The close button hides it until the next page load. It also stays away on a page where the visitor already opened the quote form.
-  - On phones it doesn't appear; the **Get My Price** button opens the quote form.
+  - On phones it doesn't appear; the **Explore My Options** button opens the quote form.
   - Without JavaScript the form is shown from the start.
 
 Code: `template-parts/hero/hero-split.php`, the "Hero form" module in `assets/js/app.js`.
@@ -109,9 +113,9 @@ Code: `inc/menu-items.php` (the options), `inc/navigation.php` (all menus), the 
   - **Layout** lets this page use Concierge or Explorer, or follow the site setting.
   - Leave a field blank to keep the layout's own text. The questions themselves still come from **FAQs** in the admin menu.
   - Once the page is published, every "All FAQs" link points to it and `/faqs/` redirects to it. If the page's slug is `faqs`, it simply shows at `/faqs/`.
-- **Product line page (`/faqs/hot-tubs/`):** every FAQ for that line, grouped by topic, with live search, a topic sidebar (chips on mobile), Expand all and `#faq-123` deep links. Each topic also has its own page (`/faqs/buyer/`). Old `/faqs/category/…` links redirect to the new addresses.
+- **Product line page (`/faqs/hot-tubs/`):** every FAQ for that line, grouped by topic, with live search, a topic sidebar (chips on mobile), Expand all and `#faq-123` deep links. Each topic also has its own page under its product line (`/faqs/hot-tubs/buyer/`). Old `/faqs/category/…` links redirect to the new addresses.
 - **Expanders:** each question opens to show only its quick answer, with two actions under it: **Read the full answer** (goes to the FAQ's own page) and an **Ask our team** button. The expanders are plain HTML (`<details>`), so the answers are in the page for search engines and AI assistants, and they open without JavaScript. Search works without JavaScript too.
-- **FAQ page (`/faq/<slug>/`):** built like a blog post. The left column has the author, **Copy link** and **Share** buttons, an **About this article** box (published and updated dates, product, topic, reading time) and a sticky **Sections** list made from the page's headings: Quick answer, The full answer, every H2 in the answer, and Related questions. On phones, Sections becomes a bar pinned under the header.
+- **FAQ page (`/faqs/hot-tubs/buyer/<slug>/`, following its categories — see *Addresses* below):** built like a blog post. The left column has the author, **Copy link** and **Share** buttons, an **About this article** box (published and updated dates, product, topic, reading time) and a sticky **Sections** list made from the page's headings: Quick answer, The full answer, every H2 in the answer, and Related questions. On phones, Sections becomes a bar pinned under the header.
 - **Author:** each FAQ shows its author (photo, name linked to their author page, job title, site name, bio and social links in the left column — see *Author details* below), and the author is also added to the structured data. Tick **Hide the author on this FAQ** in the Quick answer box for generic answers your team didn't write. Turning off **DesignStudio v4 Options → Layouts → Show the author on blog posts and FAQs** hides the author on every FAQ as well. Change the author in the editor's Author box.
 - **Lead generation:** every FAQ has an "Ask our team" button that opens the quote drawer (source `faq`), and every FAQ page ends with the lead form and phone number.
 - **SEO:** each FAQ page outputs `FAQPage` structured data, covering only the answers that are on that page.
@@ -120,6 +124,64 @@ Code: `inc/menu-items.php` (the options), `inc/navigation.php` (all menus), the 
 
 Code: `inc/faq.php`, `inc/faq-sample-data.php`, `page-templates/faqs.php`, `template-parts/faq/*` (`landing-concierge.php`, `landing-explorer.php`, `search-results.php`, `hub.php`, `item.php`), `archive-dsn_faq.php`, `taxonomy-dsn_faq_category.php`, `single-dsn_faq.php`, `assets/js/faq.js`, `assets/js/post-toc.js`.
 
+## Content types (DesignStudio v4 Options → Content)
+
+Each content type can be turned on or off. Turning one off hides its pages and its admin menu; nothing you wrote is deleted.
+
+- **FAQs:** on by default.
+- **Portfolio:** off by default. Turn it on to show your customers' stories and photos of the work you did for them.
+- **Video Library:** off by default. Turn it on to give each of your own videos a watch page Google can index.
+
+## Portfolio
+
+One page per happy customer: their story in their own words, photos of the job, the product and their town. Every dealer's portfolio is their own content (it is never shared between sites), and each story is a page search engines and AI assistants can quote when someone asks "who is the best hot tub store near me?" or "who is the best pool builder in [region]?".
+
+- **Turn it on and name it:** DesignStudio v4 Options → Content → Portfolio.
+  - **Name:** e.g. *Portfolio*, *Owner Stories*, *Our Work*, *Happy Customers*. It shows in the admin menu, the page titles and the breadcrumbs.
+  - **Name for one item:** e.g. *Story*.
+  - **Web address:** e.g. `portfolio`, `owner-stories`, `our-work`, `happy-customers`. It must not match the address of an existing page.
+  - **Intro text:** shown on the Portfolio page.
+- **Adding a story:** in the new admin menu (named as above), add the customer's **name as shown** ("Megan R.", "The Andersons"), **Product**, **Town**, **State**, an optional **Video link** (YouTube or Vimeo), the **Main photo** and **More photos**. The full story goes in the editor. The **Excerpt** box holds the short quote for the cards.
+- **Web addresses of stories** are made from Product and Town, e.g. `/portfolio/limelight-pulse-owner-in-vernon/`, so customers' names stay out of the address. Tick **Start each story's web address with the customer's first name** for `/portfolio/megan-limelight-pulse-owner-in-vernon/` instead. If you type your own address in the editor, it is kept.
+- **Pages:**
+  - `/portfolio/`: all stories as photo cards, filtered by town.
+  - `/portfolio/town/vernon/`: the stories from one town.
+  - Each story: main photo and quote, the full story, the video, and the photos in a viewer (arrows, swipe, Esc). There are buttons to share a story or get a price, and more stories underneath.
+- **Homepage block** (the *Testimonials* section): 3 random stories. Each card has a small photo the quote wraps around (up to about 8 lines), the customer, product and town, and links to the full story. Below the cards are **See all…** and **Share your own story** links. With fewer than 3 stories (or the Portfolio off), your Testimonials list fills the rest. The headline and intro are under Homepage content → Testimonials.
+- **Share Your Story page:** created automatically the first time the Portfolio is on (you can edit its title and text like any page).
+  - **The form:** customers send their name as shown, email (kept private), town, state, what you did for them, their story, up to 6 photos, a video link and their permission to publish.
+  - **What happens next:** each one arrives as a **Pending** story with the photos attached, and you get an email. Nothing is public until you publish it.
+  - **Spam protection:** a hidden spam trap and a limit of 3 stories per visitor every 30 minutes.
+  - **Without JavaScript:** the form still works.
+- **For search engines and AI assistants:** each story is marked up as a review of your business by a named customer from a named town, with the product, the photos and the video. The Portfolio and town pages list their stories the same way.
+
+Code: `inc/portfolio.php`, `template-parts/portfolio/*` (`card.php`, `archive.php`, `share-form.php`), `archive-owner_story.php`, `taxonomy-os_town.php`, `single-owner_story.php`, `page-templates/portfolio-share.php`, `template-parts/home/testimonials.php`, `assets/js/portfolio.js`. The internal names (`owner_story`, `os_town`, `_os_*`) match the Lakeland theme's Owner Stories, so a site moving to this theme keeps its stories.
+
+## Video Library
+
+Your own videos, each on its own **watch page** built so Google indexes it as a video (Search Console → Videos). Videos play from your **Media Library**, never from YouTube or Vimeo embeds: Google only indexes a video on your site when it plays from your own file.
+
+- **Turn it on and name it:** DesignStudio v4 Options → Content → Video Library.
+  - **Name:** e.g. *Video Library*, *Videos*, *How-To Videos*.
+  - **Name for one item:** e.g. *Video*.
+  - **Web address:** e.g. `videos`, `video-library`, `watch`.
+  - **Intro text:** shown on the library page.
+- **Adding a video:** in the new admin menu, add the title, a **Thumbnail** (Google needs one), the **description** (main editor), a short **Excerpt** (used on cards and in search results) and **Video topics**. In the box under the editor:
+  - **Video file:** choose the MP4 from the Media Library. Its length and size are read from the file.
+  - **Captions file (.vtt):** optional. It shows as subtitles in the player. YouTube Studio → Subtitles lets you download a video's captions as `.vtt`.
+  - **Transcript:** everything said in the video. Leave it empty and save to have it built from the captions file automatically, then edit it as you like.
+- **Watch page** (`/videos/your-video/`): the video plays at the top of the page, in full view, as Google wants. Below it are the title, length, date and topics, the description and the transcript. The transcript is open when short and folds when long; either way its text is in the page for search engines. The sidebar has "Up next" (same topic first) and an Explore My Options card.
+- **Library** (`/videos/`) and **topic pages** (`/videos/topic/water-care/`): video cards with thumbnail, play button and length, with a topic filter.
+- **For Google:**
+  - **Structured data:** every watch page has VideoObject data (name, description, thumbnail, upload date, duration, file address and transcript).
+  - **Video sitemap:** `/video-sitemap.xml` lists every video. Submit it in Search Console → Sitemaps; it's also listed in robots.txt.
+  - **Videos without a file** are kept out of Google (noindex) until you add one.
+- **Moving videos off YouTube / Vimeo:** Video Library → **Find embedded videos** lists every YouTube and Vimeo video used anywhere on the site, with links to where each one is. For each video you own, download the original (YouTube Studio → Content → ⋮ → Download, or Vimeo's Download button), upload it to the Media Library and add it to the Video Library.
+  - The theme doesn't download from YouTube itself: YouTube's terms only allow downloading through their own tools.
+- **Transcripts from audio:** the theme builds transcripts from captions files. Making a transcript straight from the video's sound needs a speech-to-text service (an outside account and API key), so it isn't built in.
+
+Code: `inc/video-library.php`, `template-parts/video/*` (`card.php`, `archive.php`), `single-dns_v4_video.php`, `archive-dns_v4_video.php`, `taxonomy-dns_v4_video_topic.php`.
+
 ## Editing contact details and footer addresses
 
 Everything is under **DesignStudio v4 Options → Contact**: phone, email, the **main address** (top bar, footer columns and search results), showroom hours, the footer tagline, social links, and **Showrooms**, a list of up to 8 locations (name, street, city, state, ZIP, phone, optional directions link; add and remove rows with **+ Add showroom** and the × button) shown in the footer's address cards and the home page "Visit" section. With two or more showrooms the footer shows a card for each; with none it uses the main address. Showrooms saved by the previous theme appear here already filled in.
@@ -127,6 +189,8 @@ Everything is under **DesignStudio v4 Options → Contact**: phone, email, the *
 ## Admin: repeaters and the Financing tab
 
 Lists in the options screen (promotion messages, showrooms, financing product tabs and scheduled rate events) are real repeaters: **+ Add** a row, **×** to remove it, with a labelled field per column and a maximum per list. The Financing tab is split into sections: Show financing, What visitors read, What can be financed, and Terms and rates. Code: `dns_v4_admin_repeater_row()` and the schema in `inc/admin/options-page.php`, behaviour in `assets/js/admin.js`.
+
+**No clutter on the options screens.** Warnings, errors and update prompts from plugins and WordPress are hidden on DesignStudio v4 Options, Notification Bars and Edit Notification Bar, so only the theme's own messages show (such as "Notification bar saved." or a missing-message error). Every other admin screen still shows them as usual. Code: `dns_v4_is_options_screen()` in `inc/admin/options-page.php`.
 
 ## Single post
 
@@ -161,6 +225,18 @@ The theme switches WordPress to the **classic editor** for every post type and f
 
 The long-text fields on the **Two Columns** and **Interest in Forms** templates (left/right text, intro and form intro) are visual (WYSIWYG) editors with a media button; the saved HTML is cleaned with WordPress's post filter. Existing plain-text values keep working.
 
+## Addresses (URLs) of blog posts and FAQs
+
+A blog post's or FAQ's address follows its category and the category's parents, so the address tells visitors and search engines where it belongs:
+
+- **Blog:** `/blog/<category>/<sub-category>/<post>/` — for example `/blog/hot-tub-101/water-care/how-to-balance-ph/`. Category pages are `/blog/<category>/` and `/blog/<category>/<sub-category>/`. A page at `/blog/` (e.g. the Blog Landing page) keeps its address.
+- **FAQs:** `/faqs/<product line>/<topic>/<faq>/` — for example `/faqs/hot-tubs/buyer/how-much-does-a-typical-hot-tub-cost/`.
+- **In several categories?** The deepest one is used (a sub-category before its parent). For blog posts, a *primary category* set in an SEO plugin (e.g. Yoast) wins.
+- **Old links keep working:** `/<post>/`, `/category/<slug>/`, `/faq/<faq>/`, `/faqs/<topic>/` and addresses with an outdated category are sent to the current address (a permanent 301 redirect), so bookmarks and search results don't break. Changing a post's category changes its address the same way.
+- Blog addresses need pretty permalinks (**Settings → Permalinks** anything but *Plain*); the setting itself isn't changed. There is no need to re-save Permalinks after updating the theme.
+
+Code: `inc/permalinks.php` (shared helpers and the blog addresses), the permalink parts of `inc/faq.php`.
+
 ## Blog landing page
 
 The **Blog Landing** page template is an editorial hub: a hero with instant search suggestions, a playlist of the 5 newest articles that rotates by itself (pauses on hover, has previous/next/pause buttons and swipe), a category bar with a "More" menu, sorting, grid/list view, **saved articles** and numbered pagination. Removing a saved article asks for confirmation first.
@@ -173,13 +249,16 @@ The **Blog Landing** page template is an editorial hub: a hero with instant sear
 ## Lead generation
 
 - **Promotion bar.** The top bar can rotate through promotion messages (each with an optional link), followed by your address and hours, one at a time, pausing on hover. Set it up under **DesignStudio v4 Options → Layouts → Promotion bar** (on/off, seconds per message, up to 6 messages). It reads the previous theme's saved promotion messages until you save your own. Desktop only, like the top bar.
-- **Quote drawer.** Any "Get My Price" button opens it. It fills in the product and interest automatically.
+- **Quote drawer.** Any "Explore My Options" button opens it (the label is under DesignStudio v4 Options → Lead Generation → Quote button label). It fills in the product and interest automatically. The three tiles at the top say *No pressure, no obligation*, *Current promotions* and *Financing help*. The theme never promises a reply time, because leads also come in at night.
+- **Lead form fields.** Full name and email are required and marked with *. Phone, ZIP code and "When are you hoping to soak?" are optional, and nothing is pre-selected. A lead without a valid email is rejected in the browser and on the server. Code: `template-parts/lead/form.php`, `template-parts/lead/quote-drawer.php`, lead validation in `assets/js/app.js` and `dns_v4_rest_lead()` in `inc/rest.php`.
+- **Old sample text updates itself.** If your saved settings still hold the theme's original sample wording, the site shows the new wording instead. This covers saved settings and text carried over from the previous theme. It includes "Get My Price", "Find My Hot Tub", the "within one business hour" thank-you and form text, and the wet-test hero eyebrow, hero subtitle and why-us intro. In lists it swaps only the sample rows: the "Wet-test before you buy" trust item, the "Wet-test in private suites" why-us item and the wet-test sample testimonial (that one keeps its name). Anything you wrote or edited yourself is left alone. Save the options screen once to store the new text. Code: `dns_v4_retired_defaults()` and `dns_v4_retired_rows()` in `inc/options.php`.
 - **Hot Tub Finder quiz.** It's on the homepage at `#finder`, and there's also a *Hot Tub Finder* page template. It matches answers to collections and price levels and collects the lead before showing results.
 - **Exit-intent offer.** On desktop it opens when the cursor leaves the window. On mobile it opens after about 40 seconds when the visitor scrolls back up. Each visitor sees it at most once per 7 days, and not at all after they become a lead.
-- **Sticky mobile bar.** Gives Call, Get My Price and Visit buttons. Desktop gets a floating quote button instead.
-- **Products without a price** (hot tubs) become quote pages. They offer price requests, wet-test booking, a financing estimate and a comparison of similar models.
+- **Sticky mobile bar.** Gives Call, Explore My Options and Visit buttons. Desktop gets a floating quote button instead.
+- **Products without a price** (hot tubs) become quote pages. They offer price requests, an **Ask about financing** button, a financing estimate and a comparison of similar models.
 - **Lead scoring data.** Every lead records its timeline, ZIP code, source form, page, UTM/gclid/fbclid values and referrer.
 - **Leads inbox** (admin menu → Leads). Includes statuses (New → Won/Lost), CSV export, a dashboard widget, email alerts and an optional CRM webhook.
+- **DesignStudio Lead Dashboard.** When the DesignStudio Lead Dashboard plugin is active, every lead from the theme's own forms also appears there, under the source **V4 Forms**, grouped as *Quote request*, *Hot Tub Finder quiz* or *Special offer signup* (the exact button or page is in the lead's Form field). Older leads are copied over the next time you open wp-admin. Gravity Forms leads reach the dashboard through its own Gravity Forms source. Code: `inc/lead-dashboard.php`.
 - **Analytics.** Pushes `dataLayer` events: `generate_lead`, `dns_v4_quote_open`, `dns_v4_quiz_*`, `add_to_cart`, `dns_v4_call_click` and `add_to_wishlist`.
 - **Financing.** Includes a calculator and "as low as $X/mo" on priced items over $1,000.
 - **Countdown.** Runs to the end date of your active promotion bar.

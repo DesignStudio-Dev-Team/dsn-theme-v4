@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DesignStudio v4 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-30 18:29+0530\n"
+"POT-Creation-Date: 2026-11-05 18:13+0530\n"
 "PO-Revision-Date: 2026-10-12 00:00+0000\n"
 "Last-Translator: DesignStudio\n"
 "Language-Team: French\n"
@@ -57,12 +57,12 @@ msgstr ""
 msgid "Hero"
 msgstr ""
 
-#: inc/admin/home-meta.php:22 inc/admin/options-page.php:152
-#: inc/options.php:155
+#: inc/admin/home-meta.php:22 inc/admin/options-page.php:172
+#: inc/options.php:163
 msgid "Trust bar"
 msgstr "Barre de confiance"
 
-#: inc/admin/home-meta.php:23 inc/options.php:159
+#: inc/admin/home-meta.php:23 inc/options.php:167
 #: template-parts/home/why.php:26
 msgid "Why buy from us"
 msgstr "Pourquoi acheter chez nous"
@@ -71,11 +71,11 @@ msgstr "Pourquoi acheter chez nous"
 msgid "Limited-time offer"
 msgstr ""
 
-#: inc/admin/home-meta.php:25 inc/options.php:163
+#: inc/admin/home-meta.php:25 inc/options.php:171
 msgid "Testimonials"
 msgstr "Témoignages"
 
-#: inc/admin/home-meta.php:26 inc/options.php:166
+#: inc/admin/home-meta.php:26 inc/options.php:174
 msgid "Final call to action"
 msgstr "Appel à l’action final"
 
@@ -261,8 +261,8 @@ msgid "Sticky mobile action bar (Call · Quote · Visit)"
 msgstr "Barre d’actions fixe sur mobile (Appeler · Devis · Visiter)"
 
 #: inc/admin/options-page.php:70
-msgid "Floating “Get my price” button on desktop"
-msgstr "Bouton flottant « Obtenir mon prix » sur ordinateur"
+msgid "Floating quote button (“Explore My Options”) on desktop"
+msgstr "Bouton de devis flottant (« Découvrir mes options ») sur ordinateur"
 
 #: inc/admin/options-page.php:71
 msgid "Exit-intent offer popup"
@@ -293,7 +293,7 @@ msgid "Hot tub finder: intro"
 msgstr "Assistant de choix de spa : introduction"
 
 #: inc/admin/options-page.php:81 template-parts/footer/columns.php:52
-#: template-parts/header/topbar.php:62
+#: template-parts/header/topbar.php:62 template-parts/lead/quote-drawer.php:17
 msgid "Financing"
 msgstr "Financement"
 
@@ -390,8 +390,8 @@ msgid "Store"
 msgstr "Boutique"
 
 #: inc/admin/options-page.php:104
-msgid "Products without a price are sold by quote (show “Get My Price” instead of Add to cart)"
-msgstr "Les produits sans prix sont vendus sur devis (affiche « Obtenir mon prix » au lieu de « Ajouter au panier »)"
+msgid "Products without a price are sold by quote (show the quote button instead of Add to cart)"
+msgstr "Les produits sans prix sont vendus sur devis (afficher le bouton de devis au lieu d’Ajouter au panier)"
 
 #: inc/admin/options-page.php:105
 msgid "Slide-out cart drawer"
@@ -405,237 +405,323 @@ msgstr "Seuil de la barre de progression vers la livraison gratuite ($, 0 = dés
 msgid "Products per page"
 msgstr "Produits par page"
 
-#: inc/admin/options-page.php:111 inc/leads.php:222
+#: inc/admin/options-page.php:111
+msgid "Content"
+msgstr "Contenu"
+
+#: inc/admin/options-page.php:113 inc/faq.php:69 inc/faq.php:79
+#: single-dsn_faq.php:80
+msgid "FAQs"
+msgstr "FAQ"
+
+#: inc/admin/options-page.php:113
+msgid "Questions and answers by product line, at /faqs/."
+msgstr "Questions et réponses par gamme de produits, sur /faqs/."
+
+#: inc/admin/options-page.php:114
+msgid "Turn on FAQs (when off, the FAQ pages and the FAQs admin menu are hidden; your FAQs are kept)"
+msgstr "Activer la FAQ (désactivée : les pages FAQ et le menu FAQ sont masqués ; vos FAQ sont conservées)"
+
+#: inc/admin/options-page.php:115 inc/options.php:243 inc/portfolio.php:57
+msgid "Portfolio"
+msgstr "Portfolio"
+
+#: inc/admin/options-page.php:115
+msgid "Your customers’ stories and photos of the work you did for them — one page per customer, written for your business only. Customers can send theirs with the “Share Your Story” form."
+msgstr "Les histoires de vos clients et les photos du travail réalisé pour eux — une page par client, propre à votre entreprise. Les clients peuvent envoyer la leur avec le formulaire « Partagez votre histoire »."
+
+#: inc/admin/options-page.php:116
+msgid "Turn on the Portfolio (when off, its pages and admin menu are hidden; your stories are kept)"
+msgstr "Activer le portfolio (désactivé : ses pages et son menu sont masqués ; vos histoires sont conservées)"
+
+#: inc/admin/options-page.php:117
+msgid "Name shown on the site (e.g. Portfolio, Owner Stories, Our Work, Happy Customers)"
+msgstr "Nom affiché sur le site (p. ex. Portfolio, Histoires de clients, Nos réalisations, Clients satisfaits)"
+
+#: inc/admin/options-page.php:118
+msgid "Name for one item (e.g. Story, Project)"
+msgstr "Nom d’un élément (p. ex. Histoire, Projet)"
+
+#: inc/admin/options-page.php:119
+msgid "Web address (e.g. portfolio, owner-stories, our-work, happy-customers) — must not match the address of an existing page"
+msgstr "Adresse web (p. ex. portfolio, histoires-clients, nos-realisations) — ne doit pas correspondre à l’adresse d’une page existante"
+
+#: inc/admin/options-page.php:120
+msgid "Start each story’s web address with the customer’s first name (megan-limelight-owner-in-vernon instead of limelight-owner-in-vernon)"
+msgstr "Commencer l’adresse web de chaque histoire par le prénom du client (megan-proprietaire-limelight-a-vernon au lieu de proprietaire-limelight-a-vernon)"
+
+#: inc/admin/options-page.php:121
+msgid "Intro text on the Portfolio page"
+msgstr "Texte d’introduction de la page Portfolio"
+
+#: inc/admin/options-page.php:122 inc/options.php:249 inc/video-library.php:54
+msgid "Video Library"
+msgstr "Vidéothèque"
+
+#: inc/admin/options-page.php:122
+msgid "Your own videos, each on its own watch page that Google can index as a video. Videos play from your Media Library (upload the MP4) — never from YouTube or Vimeo embeds."
+msgstr "Vos propres vidéos, chacune sur sa page de visionnage que Google peut indexer comme vidéo. Les vidéos sont lues depuis votre médiathèque (téléversez le MP4) — jamais via YouTube ou Vimeo."
+
+#: inc/admin/options-page.php:123
+msgid "Turn on the Video Library (when off, its pages, video sitemap and admin menu are hidden; your videos are kept)"
+msgstr "Activer la vidéothèque (désactivée : ses pages, son plan de site vidéo et son menu sont masqués ; vos vidéos sont conservées)"
+
+#: inc/admin/options-page.php:124
+msgid "Name shown on the site (e.g. Video Library, Videos, How-To Videos)"
+msgstr "Nom affiché sur le site (p. ex. Vidéothèque, Vidéos, Tutoriels vidéo)"
+
+#: inc/admin/options-page.php:125
+msgid "Name for one item (e.g. Video)"
+msgstr "Nom d’un élément (p. ex. Vidéo)"
+
+#: inc/admin/options-page.php:126
+msgid "Web address (e.g. videos, video-library, watch) — must not match the address of an existing page"
+msgstr "Adresse web (p. ex. videos, videotheque, regarder) — ne doit pas correspondre à l’adresse d’une page existante"
+
+#: inc/admin/options-page.php:127
+msgid "Intro text on the Video Library page"
+msgstr "Texte d’introduction de la page Vidéothèque"
+
+#: inc/admin/options-page.php:131 inc/leads.php:222
 msgid "Contact"
 msgstr "Contact"
 
-#: inc/admin/options-page.php:113 inc/leads.php:21 inc/menu-items.php:35
+#: inc/admin/options-page.php:133 inc/leads.php:21 inc/menu-items.php:35
 msgid "Phone"
 msgstr "Téléphone"
 
-#: inc/admin/options-page.php:114 inc/leads.php:20
-#: page-templates/contact.php:28 template-parts/lead/form.php:31
+#: inc/admin/options-page.php:134 inc/leads.php:20
+#: page-templates/contact.php:28 template-parts/lead/form.php:34
 msgid "Email"
 msgstr "E-mail"
 
-#: inc/admin/options-page.php:115
+#: inc/admin/options-page.php:135
 msgid "Main address, line 1 (top bar, footer and search results)"
 msgstr ""
 
-#: inc/admin/options-page.php:116
+#: inc/admin/options-page.php:136
 msgid "Main address, line 2 (city, state, ZIP)"
 msgstr ""
 
-#: inc/admin/options-page.php:117
+#: inc/admin/options-page.php:137
 msgid "Directions link (blank = Google Maps search)"
 msgstr "Lien d’itinéraire (vide = recherche Google Maps)"
 
-#: inc/admin/options-page.php:118 template-parts/home/showrooms.php:23
+#: inc/admin/options-page.php:138 template-parts/home/showrooms.php:23
 msgid "Showroom hours"
 msgstr "Horaires de la salle d’exposition"
 
-#: inc/admin/options-page.php:119
+#: inc/admin/options-page.php:139
 msgid "Add showroom"
 msgstr ""
 
-#: inc/admin/options-page.php:119
+#: inc/admin/options-page.php:139
 msgid "Showrooms — the addresses listed in the footer and the “Visit” section. With two or more, the footer shows a card for each; with none, it uses the main address above."
 msgstr ""
 
-#: inc/admin/options-page.php:120
+#: inc/admin/options-page.php:140
 msgid "Footer tagline"
 msgstr "Slogan du pied de page"
 
-#: inc/admin/options-page.php:125
+#: inc/admin/options-page.php:145
 msgid "Google Business"
 msgstr "Google Business"
 
-#: inc/admin/options-page.php:139
+#: inc/admin/options-page.php:159
 msgid "Sections — drag order & visibility"
 msgstr "Sections — ordre par glisser-déposer et visibilité"
 
-#: inc/admin/options-page.php:140
+#: inc/admin/options-page.php:160
 msgid "Hero eyebrow"
 msgstr "Surtitre de la bannière"
 
-#: inc/admin/options-page.php:141
+#: inc/admin/options-page.php:161
 msgid "Hero headline"
 msgstr "Titre de la bannière"
 
-#: inc/admin/options-page.php:142
+#: inc/admin/options-page.php:162
 msgid "Hero subtitle"
 msgstr "Sous-titre de la bannière"
 
-#: inc/admin/options-page.php:143
-msgid "Primary button (opens quote form)"
-msgstr "Bouton principal (ouvre le formulaire de devis)"
+#: inc/admin/options-page.php:163
+msgid "Hero button (the hot tub finder by default)"
+msgstr "Bouton du hero (le guide de choix de spa par défaut)"
 
-#: inc/admin/options-page.php:144
-msgid "Secondary button"
-msgstr "Bouton secondaire"
+#: inc/admin/options-page.php:164
+msgid "Hero button link"
+msgstr "Lien du bouton du hero"
 
-#: inc/admin/options-page.php:145
-msgid "Secondary button link"
-msgstr "Lien du bouton secondaire"
+#: inc/admin/options-page.php:165
+msgid "Extra quote button (optional — leave empty so the finder is the hero’s one action)"
+msgstr "Bouton de devis supplémentaire (facultatif — laissez vide pour que le guide de choix reste la seule action du hero)"
 
-#: inc/admin/options-page.php:146
+#: inc/admin/options-page.php:166
 msgid "Hero media"
 msgstr "Média de la bannière"
 
-#: inc/admin/options-page.php:147
+#: inc/admin/options-page.php:167
 msgid "Hero image (also video poster)"
 msgstr "Image de la bannière (sert aussi d’aperçu vidéo)"
 
-#: inc/admin/options-page.php:148
+#: inc/admin/options-page.php:168
 msgid "Hero video"
 msgstr "Vidéo de la bannière"
 
-#: inc/admin/options-page.php:149
+#: inc/admin/options-page.php:169
 msgid "Split hero: form title"
 msgstr "Bannière scindée : titre du formulaire"
 
-#: inc/admin/options-page.php:150
+#: inc/admin/options-page.php:170
 msgid "Split hero: form intro"
 msgstr "Bannière scindée : introduction du formulaire"
 
-#: inc/admin/options-page.php:151
+#: inc/admin/options-page.php:171
 msgid "Editorial / showcase tiles"
 msgstr "Vignettes éditoriales / vitrine"
 
-#: inc/admin/options-page.php:153
+#: inc/admin/options-page.php:173
 msgid "Why us: headline"
 msgstr "Pourquoi nous : titre"
 
-#: inc/admin/options-page.php:154
+#: inc/admin/options-page.php:174
 msgid "Why us: intro"
 msgstr "Pourquoi nous : introduction"
 
-#: inc/admin/options-page.php:155
+#: inc/admin/options-page.php:175
 msgid "Why us: reasons"
 msgstr "Pourquoi nous : arguments"
 
-#: inc/admin/options-page.php:156
+#: inc/admin/options-page.php:176
 msgid "Offer: eyebrow"
 msgstr "Offre : surtitre"
 
-#: inc/admin/options-page.php:157
+#: inc/admin/options-page.php:177
 msgid "Offer: headline"
 msgstr "Offre : titre"
 
-#: inc/admin/options-page.php:158
+#: inc/admin/options-page.php:178
 msgid "Offer: text"
 msgstr "Offre : texte"
 
-#: inc/admin/options-page.php:159
+#: inc/admin/options-page.php:179
 msgid "Offer: countdown end date (optional)"
 msgstr "Offre : date de fin du compte à rebours (facultatif)"
 
-#: inc/admin/options-page.php:160
+#: inc/admin/options-page.php:180
 msgid "Offer: image"
 msgstr "Offre : image"
 
-#: inc/admin/options-page.php:161
+#: inc/admin/options-page.php:181
 msgid "Offer: main button text"
 msgstr "Offre : texte du bouton principal"
 
-#: inc/admin/options-page.php:162
+#: inc/admin/options-page.php:182
 msgid "Offer: main button link (leave blank to open the quote form)"
 msgstr "Offre : lien du bouton principal (laisser vide pour ouvrir le formulaire de devis)"
 
-#: inc/admin/options-page.php:163
+#: inc/admin/options-page.php:183
 msgid "Offer: second button text (leave blank to hide the button)"
 msgstr "Offre : texte du second bouton (laisser vide pour masquer le bouton)"
 
-#: inc/admin/options-page.php:164
+#: inc/admin/options-page.php:184
 msgid "Offer: second button link (leave blank for your Floor Models category)"
 msgstr "Offre : lien du second bouton (laisser vide pour votre catégorie Modèles d’exposition)"
 
-#: inc/admin/options-page.php:165
+#: inc/admin/options-page.php:185
 msgid "Testimonials — replace the samples with your real customer reviews"
 msgstr "Témoignages — remplacez les exemples par de vrais avis de vos clients"
 
-#: inc/admin/options-page.php:166
+#: inc/admin/options-page.php:186
+msgid "Testimonials / Portfolio block: headline"
+msgstr ""
+
+#: inc/admin/options-page.php:187
+msgid "Testimonials / Portfolio block: intro text"
+msgstr ""
+
+#: inc/admin/options-page.php:188
 msgid "Final CTA: headline"
 msgstr "Appel à l’action final : titre"
 
-#: inc/admin/options-page.php:167
+#: inc/admin/options-page.php:189
 msgid "Final CTA: text"
 msgstr "Appel à l’action final : texte"
 
-#: inc/admin/options-page.php:174 inc/admin/options-page.php:176
-#: inc/admin/options-page.php:321
+#: inc/admin/options-page.php:196 inc/admin/options-page.php:198
+#: inc/admin/options-page.php:382
 msgid "DesignStudio v4 Options"
 msgstr "Options DesignStudio v4"
 
-#: inc/admin/options-page.php:176
+#: inc/admin/options-page.php:198
 msgid "Settings"
 msgstr ""
 
-#: inc/admin/options-page.php:322
+#: inc/admin/options-page.php:383
 msgid "Choose layouts and design, tune lead capture, and manage homepage content. Changes apply instantly across the site."
 msgstr "Choisissez les mises en page et le design, ajustez la capture de prospects et gérez le contenu de la page d’accueil. Les modifications s’appliquent instantanément à tout le site."
 
-#: inc/admin/options-page.php:326
+#: inc/admin/options-page.php:387
 msgid "Edit homepage content"
 msgstr ""
 
-#: inc/admin/options-page.php:328
+#: inc/admin/options-page.php:389
 msgid "Leads inbox"
 msgstr "Boîte des prospects"
 
-#: inc/admin/options-page.php:329
+#: inc/admin/options-page.php:390
 msgid "View site"
 msgstr "Voir le site"
 
 #. translators: %s: name of the site's default language
-#: inc/admin/options-page.php:340
+#: inc/admin/options-page.php:401
 #, php-format
 msgid "Enter text here in %s, the site’s default language. Translate it in WPML → String Translation (domain “admin_texts_dns_v4_options”). Sample text you haven’t changed is translated automatically."
 msgstr "Saisissez le texte ici en %s, la langue par défaut du site. Traduisez-le dans WPML → String Translation (domaine « admin_texts_dns_v4_options »). Les textes d’exemple que vous n’avez pas modifiés sont traduits automatiquement."
 
-#: inc/admin/options-page.php:344
+#: inc/admin/options-page.php:405
 msgid "Translate options text"
 msgstr "Traduire les textes des options"
 
 #. translators: %s: link to the homepage's edit screen
-#: inc/admin/options-page.php:354
+#: inc/admin/options-page.php:415
 #, php-format
 msgid "Homepage content (hero, section order, trust bar, why-us, offer, testimonials and final call to action) is edited on the homepage itself: %s."
 msgstr ""
 
-#: inc/admin/options-page.php:359
+#: inc/admin/options-page.php:420
 msgid "Homepage content is edited on the page set as your homepage — choose one under Settings → Reading → \"A static page\"."
 msgstr ""
 
-#: inc/admin/options-page.php:380
+#: inc/admin/options-page.php:441
 msgid "Save changes"
 msgstr "Enregistrer les modifications"
 
-#: inc/admin/options-page.php:484
+#: inc/admin/options-page.php:545
 msgid "Move down"
 msgstr "Descendre"
 
-#: inc/admin/options-page.php:484
+#: inc/admin/options-page.php:545
 msgid "Move up"
 msgstr "Monter"
 
-#: inc/admin/options-page.php:502
+#: inc/admin/options-page.php:563
 msgid "Add row"
 msgstr ""
 
 #. translators: %d: maximum number of rows
-#: inc/admin/options-page.php:503
+#: inc/admin/options-page.php:564
 #, php-format
 msgid "Maximum of %d reached."
 msgstr ""
 
-#: inc/admin/options-page.php:596 inc/admin/options-page.php:612
+#: inc/admin/options-page.php:657 inc/admin/options-page.php:673
 #: inc/assets.php:133 inc/authors.php:72 inc/menu-items.php:297
 #: inc/meta-boxes.php:170 inc/notifications/notifications.php:72
+#: inc/video-library.php:360
 msgid "Remove"
 msgstr "Supprimer"
 
-#: inc/admin/options-page.php:612 inc/meta-boxes.php:170
+#: inc/admin/options-page.php:673 inc/meta-boxes.php:170
 msgid "Choose"
 msgstr "Choisir"
 
@@ -718,6 +804,25 @@ msgstr "Ajouter au panier"
 msgid "Get price"
 msgstr "Obtenir le prix"
 
+#: inc/assets.php:149 template-parts/hero/hero-split.php:33
+#: template-parts/lead/exit-popup.php:15
+#: template-parts/lead/quote-drawer.php:30 woocommerce/archive-product.php:177
+#: woocommerce/single-product.php:271
+msgid "Close"
+msgstr "Fermer"
+
+#: inc/assets.php:150
+msgid "Photo viewer"
+msgstr "Visionneuse de photos"
+
+#: inc/assets.php:151
+msgid "Previous photo"
+msgstr "Photo précédente"
+
+#: inc/assets.php:152
+msgid "Next photo"
+msgstr "Photo suivante"
+
 #: inc/authors.php:28
 msgid "Facebook"
 msgstr "Facebook"
@@ -795,100 +900,96 @@ msgstr "Guides d’achat, conseils d’entretien de l’eau et inspiration pour 
 msgid "Page %d"
 msgstr "Page %d"
 
-#: inc/faq.php:50 inc/faq.php:60 single-dsn_faq.php:80
-msgid "FAQs"
-msgstr ""
-
-#: inc/faq.php:51
+#: inc/faq.php:70
 msgid "FAQ"
 msgstr ""
 
-#: inc/faq.php:52
+#: inc/faq.php:71
 msgid "Add New FAQ"
 msgstr ""
 
-#: inc/faq.php:53
+#: inc/faq.php:72
 msgid "Edit FAQ"
 msgstr ""
 
-#: inc/faq.php:54
+#: inc/faq.php:73
 msgid "New FAQ"
 msgstr ""
 
-#: inc/faq.php:55
+#: inc/faq.php:74
 msgid "View FAQ"
 msgstr ""
 
-#: inc/faq.php:56 template-parts/faq/hub.php:73
+#: inc/faq.php:75 template-parts/faq/hub.php:73
 msgid "Search FAQs"
 msgstr ""
 
-#: inc/faq.php:57
+#: inc/faq.php:76
 msgid "No FAQs found."
 msgstr ""
 
-#: inc/faq.php:58
+#: inc/faq.php:77
 msgid "No FAQs found in Trash."
 msgstr ""
 
-#: inc/faq.php:59 template-parts/faq/hub.php:58
+#: inc/faq.php:78 template-parts/faq/hub.php:58
 msgid "All FAQs"
 msgstr ""
 
-#: inc/faq.php:80 inc/faq.php:86
+#: inc/faq.php:102 inc/faq.php:108
 msgid "FAQ Categories"
 msgstr ""
 
-#: inc/faq.php:81
+#: inc/faq.php:103
 msgid "FAQ Category"
 msgstr ""
 
-#: inc/faq.php:82
+#: inc/faq.php:104
 msgid "Add New FAQ Category"
 msgstr ""
 
-#: inc/faq.php:83
+#: inc/faq.php:105
 msgid "Edit FAQ Category"
 msgstr ""
 
-#: inc/faq.php:84
+#: inc/faq.php:106
 msgid "Search FAQ Categories"
 msgstr ""
 
-#: inc/faq.php:85
+#: inc/faq.php:107
 msgid "All FAQ Categories"
 msgstr ""
 
-#: inc/faq.php:182 inc/faq.php:222 single-dsn_faq.php:56 single-dsn_faq.php:166
+#: inc/faq.php:244 inc/faq.php:284 single-dsn_faq.php:56 single-dsn_faq.php:173
 #: template-parts/faq/item.php:28
 msgid "Quick answer"
 msgstr ""
 
-#: inc/faq.php:194
+#: inc/faq.php:256
 msgid "A one or two sentence answer, shown in the expanders on the FAQ pages. Write the full answer in the main editor below: it appears on this FAQ’s own page, where each H2 heading becomes a link in the Sections list."
 msgstr ""
 
-#: inc/faq.php:196
+#: inc/faq.php:258
 msgid "Hide the author on this FAQ (for generic answers that aren’t written by your team)"
 msgstr ""
 
-#: inc/faq.php:223
+#: inc/faq.php:285
 msgid "Answer"
 msgstr ""
 
 #. translators: %d: word count
-#: inc/faq.php:238
+#: inc/faq.php:300
 #, php-format
 msgid "Yes (%d words)"
 msgstr ""
 
 #. translators: %s: product line, e.g. Hot Tubs
-#: inc/faq.php:699
+#: inc/faq.php:764
 #, php-format
 msgid "More %s questions"
 msgstr ""
 
-#: inc/faq.php:877
+#: inc/faq.php:945
 msgid "See all FAQs"
 msgstr ""
 
@@ -904,7 +1005,7 @@ msgstr ""
 msgid "Sauna"
 msgstr ""
 
-#: inc/financing.php:26 inc/navigation.php:227 inc/options.php:311
+#: inc/financing.php:26 inc/navigation.php:227 inc/options.php:336
 msgid "Cold Plunge"
 msgstr "Bain froid"
 
@@ -1006,7 +1107,9 @@ msgstr ""
 msgid "Too many requests. Please call us instead."
 msgstr "Trop de demandes. Veuillez plutôt nous appeler."
 
-#: inc/helpers.php:21
+#: inc/helpers.php:21 page-templates/portfolio-share.php:24
+#: single-dns_v4_video.php:31 single-owner_story.php:36
+#: template-parts/portfolio/archive.php:29 template-parts/video/archive.php:26
 msgid "Home"
 msgstr "Accueil"
 
@@ -1030,6 +1133,18 @@ msgstr "Dès que possible"
 msgid "Just researching"
 msgstr "Je me renseigne"
 
+#: inc/lead-dashboard.php:36
+msgid "Hot Tub Finder quiz"
+msgstr "Quiz Hot Tub Finder"
+
+#: inc/lead-dashboard.php:39
+msgid "Special offer signup"
+msgstr "Inscription à l’offre spéciale"
+
+#: inc/lead-dashboard.php:41
+msgid "Quote request"
+msgstr "Demande de devis"
+
 #: inc/leads.php:19
 msgid "Name"
 msgstr "Nom"
@@ -1042,7 +1157,7 @@ msgstr "Code postal"
 msgid "Interest"
 msgstr "Intérêt"
 
-#: inc/leads.php:24 single-dsn_faq.php:124
+#: inc/leads.php:24 inc/portfolio.php:373 single-dsn_faq.php:131
 msgid "Product"
 msgstr "Produit"
 
@@ -1052,7 +1167,7 @@ msgstr "Délai"
 
 #: inc/leads.php:26 inc/notifications/edit-page.php:170
 #: inc/notifications/functions.php:339 inc/notifications/functions.php:342
-#: template-parts/lead/form.php:57
+#: template-parts/lead/form.php:64
 msgid "Message"
 msgstr "Message"
 
@@ -1206,7 +1321,7 @@ msgstr "Emplacement"
 msgid "Hours"
 msgstr "Horaires"
 
-#: inc/menu-items.php:39 inc/options.php:311
+#: inc/menu-items.php:39 inc/options.php:336
 msgid "Service & Repair"
 msgstr "Service et réparation"
 
@@ -1214,7 +1329,7 @@ msgstr "Service et réparation"
 msgid "Warranty"
 msgstr "Garantie"
 
-#: inc/menu-items.php:41 inc/options.php:311
+#: inc/menu-items.php:41 inc/options.php:336
 msgid "Water Care"
 msgstr "Entretien de l’eau"
 
@@ -1262,7 +1377,8 @@ msgstr "Logo de marque"
 msgid "Slider"
 msgstr "Diaporama"
 
-#: inc/menu-items.php:234 inc/meta-boxes.php:25
+#: inc/menu-items.php:234 inc/meta-boxes.php:25 inc/options.php:250
+#: inc/video-library.php:54
 msgid "Video"
 msgstr "Vidéo"
 
@@ -1573,17 +1689,13 @@ msgstr "Modèles d’exposition"
 msgid "Shop by price level"
 msgstr "Acheter par gamme de prix"
 
-#: inc/navigation.php:203 inc/options.php:158
+#: inc/navigation.php:203 inc/options.php:166
 msgid "Hot tub finder quiz"
 msgstr "Quiz pour trouver votre spa"
 
 #: inc/navigation.php:204
-msgid "Book a private wet test"
-msgstr "Réserver un essai en eau privé"
-
-#: inc/navigation.php:204
-msgid "Wet test"
-msgstr "Essai en eau"
+msgid "Explore my options"
+msgstr "Découvrir mes options"
 
 #: inc/navigation.php:205
 msgid "Financing options"
@@ -1597,28 +1709,23 @@ msgstr "Guides : les bases du spa"
 msgid "Buying help"
 msgstr "Aide à l’achat"
 
-#: inc/navigation.php:214 inc/options.php:311
+#: inc/navigation.php:214 inc/options.php:336
 msgid "Hot Tubs"
 msgstr "Spas"
 
 #: inc/navigation.php:219
-msgid "Feel it before you buy"
-msgstr "Essayez avant d’acheter"
+msgid "Shop local. We’ll help with financing."
+msgstr "Achetez local. Nous vous aidons à financer votre achat."
 
 #: inc/navigation.php:220
-msgid "Book a private 30-minute wet test at our showroom."
-msgstr "Réservez un essai en eau privé de 30 minutes dans notre salle d’exposition."
+msgid "A locally owned team, not a big-box store — come visit us."
+msgstr "Une équipe d’ici, pas une grande surface — venez nous voir."
 
-#: inc/navigation.php:221 template-parts/home/quiz.php:101
-#: template-parts/home/why.php:22 woocommerce/single-product.php:130
-msgid "Book a wet test"
-msgstr "Réserver un essai en eau"
-
-#: inc/navigation.php:227 inc/options.php:311
+#: inc/navigation.php:227 inc/options.php:336
 msgid "Saunas"
 msgstr "Saunas"
 
-#: inc/navigation.php:227 inc/options.php:311
+#: inc/navigation.php:227 inc/options.php:336
 msgid "Swim Spas"
 msgstr "Spas de nage"
 
@@ -1808,7 +1915,7 @@ msgstr ""
 msgid "Diagonal Lines"
 msgstr ""
 
-#: inc/notifications/functions.php:124 inc/options.php:107
+#: inc/notifications/functions.php:124 inc/options.php:115
 msgid "Grid"
 msgstr "Grille"
 
@@ -2073,414 +2180,667 @@ msgstr ""
 msgid "Use this image"
 msgstr ""
 
-#: inc/options.php:65
+#: inc/options.php:73
 msgid "Seasonal Showroom Event"
 msgstr "Événement saisonnier en salle d’exposition"
 
-#: inc/options.php:77
+#: inc/options.php:85
 msgid "Classic — logo left, menu, CTA right"
 msgstr "Classique — logo à gauche, menu, bouton d’action à droite"
 
-#: inc/options.php:78
+#: inc/options.php:86
 msgid "Boutique — centered logo, split navigation"
 msgstr "Boutique — logo centré, navigation scindée"
 
-#: inc/options.php:79
+#: inc/options.php:87
 msgid "Cinematic — transparent over the hero"
 msgstr "Cinématique — transparent sur la bannière"
 
-#: inc/options.php:82
+#: inc/options.php:90
 msgid "Split + Lead Form — highest conversion"
 msgstr "Scindée + formulaire — meilleure conversion"
 
-#: inc/options.php:83
+#: inc/options.php:91
 msgid "Cinematic — full-bleed video / image"
 msgstr "Cinématique — vidéo / image pleine largeur"
 
-#: inc/options.php:84
+#: inc/options.php:92
 msgid "Showcase — featured models slider"
 msgstr "Vitrine — carrousel de modèles mis en avant"
 
-#: inc/options.php:85
+#: inc/options.php:93
 msgid "Editorial — headline + image mosaic"
 msgstr "Éditoriale — titre + mosaïque d’images"
 
-#: inc/options.php:88
+#: inc/options.php:96
 msgid "Elevated — soft card with shadow"
 msgstr "Relief — carte douce avec ombre"
 
-#: inc/options.php:89
+#: inc/options.php:97
 msgid "Minimal — image on tint, no border"
 msgstr "Minimale — image sur fond teinté, sans bordure"
 
-#: inc/options.php:90
+#: inc/options.php:98
 msgid "Outline — crisp bordered card"
 msgstr "Contour — carte à bordure nette"
 
-#: inc/options.php:93
+#: inc/options.php:101
 msgid "Sidebar filters"
 msgstr "Filtres en barre latérale"
 
-#: inc/options.php:94
+#: inc/options.php:102
 msgid "Top filter bar (full-width grid)"
 msgstr "Barre de filtres en haut (grille pleine largeur)"
 
-#: inc/options.php:97
+#: inc/options.php:105
 msgid "Gallery left, sticky details right"
 msgstr "Galerie à gauche, détails fixes à droite"
 
-#: inc/options.php:98
+#: inc/options.php:106
 msgid "Wide gallery on top, details below"
 msgstr "Galerie large en haut, détails en dessous"
 
-#: inc/options.php:101
+#: inc/options.php:109
 msgid "Mega — CTA band, showrooms, 4 columns"
 msgstr "Méga — bandeau d’action, showrooms, 4 colonnes"
 
-#: inc/options.php:102
+#: inc/options.php:110
 msgid "Conversion — big lead form band"
 msgstr "Conversion — grand bandeau de formulaire"
 
-#: inc/options.php:103
+#: inc/options.php:111
 msgid "Minimal — single row"
 msgstr "Minimal — une seule ligne"
 
-#: inc/options.php:106
+#: inc/options.php:114
 msgid "Magazine — featured post + grid"
 msgstr "Magazine — article à la une + grille"
 
-#: inc/options.php:108
+#: inc/options.php:116
 msgid "List"
 msgstr "Liste"
 
-#: inc/options.php:111
+#: inc/options.php:119
 msgid "Concierge — a guided, chat-style answer finder + product cards"
 msgstr "Concierge — un assistant de réponses guidé, façon chat + cartes produits"
 
-#: inc/options.php:112
+#: inc/options.php:120
 msgid "Explorer — instant answers, product tabs, popular questions"
 msgstr "Explorer — réponses instantanées, onglets produits, questions populaires"
 
-#: inc/options.php:115
+#: inc/options.php:123
 msgid "Brand — your site colors"
 msgstr "Marque — les couleurs de votre site"
 
-#: inc/options.php:116
+#: inc/options.php:124
 msgid "Midnight Luxe — navy & champagne gold"
 msgstr "Luxe minuit — bleu marine et or champagne"
 
-#: inc/options.php:117
+#: inc/options.php:125
 msgid "Coastal — ocean blue & sunset"
 msgstr "Côtier — bleu océan et coucher de soleil"
 
-#: inc/options.php:118
+#: inc/options.php:126
 msgid "Evergreen — forest & copper"
 msgstr "Sous-bois — vert forêt et cuivre"
 
-#: inc/options.php:119
+#: inc/options.php:127
 msgid "Custom — pick below"
 msgstr "Personnalisée — choisissez ci-dessous"
 
-#: inc/options.php:122
+#: inc/options.php:130
 msgid "Light — bright, airy showroom feel"
 msgstr "Clair — ambiance de showroom lumineuse et aérée"
 
-#: inc/options.php:123
+#: inc/options.php:131
 msgid "Dark — moody, high-end evening look"
 msgstr "Sombre — ambiance de soirée feutrée et haut de gamme"
 
-#: inc/options.php:124
+#: inc/options.php:132
 msgid "Auto — follow each visitor’s device setting"
 msgstr "Auto — suit le réglage de l’appareil de chaque visiteur"
 
-#: inc/options.php:127
+#: inc/options.php:135
 msgid "Luxe — Fraunces / Inter"
 msgstr "Luxe — Fraunces / Inter"
 
-#: inc/options.php:128
+#: inc/options.php:136
 msgid "Modern — Manrope / Inter"
 msgstr "Moderne — Manrope / Inter"
 
-#: inc/options.php:129
+#: inc/options.php:137
 msgid "Classic — Playfair Display / Lato"
 msgstr "Classique — Playfair Display / Lato"
 
-#: inc/options.php:130
+#: inc/options.php:138
 msgid "Brand — Montserrat / Inter"
 msgstr "Marque — Montserrat / Inter"
 
-#: inc/options.php:133
+#: inc/options.php:141
 msgid "Soft corners"
 msgstr "Angles adoucis"
 
-#: inc/options.php:134
+#: inc/options.php:142
 msgid "Round / pill buttons"
 msgstr "Boutons arrondis / pilule"
 
-#: inc/options.php:135
+#: inc/options.php:143
 msgid "Sharp / architectural"
 msgstr "Angles vifs / architectural"
 
-#: inc/options.php:138
+#: inc/options.php:146
 msgid "Smart — built from your product categories & pages"
 msgstr "Intelligent — construit à partir de vos catégories de produits et de vos pages"
 
-#: inc/options.php:139
+#: inc/options.php:147
 msgid "WordPress menu (Appearance → Menus → Primary)"
 msgstr "Menu WordPress (Apparence → Menus → Principal)"
 
-#: inc/options.php:142
+#: inc/options.php:150
 msgid "DesignStudio v4 quick form (short, fast, saves to Leads)"
 msgstr "Formulaire rapide DesignStudio v4 (court, rapide, enregistre dans Prospects)"
 
-#: inc/options.php:143
+#: inc/options.php:151
 msgid "Gravity Forms shortcode"
 msgstr "Shortcode Gravity Forms"
 
-#: inc/options.php:156 template-parts/home/collections.php:29
+#: inc/options.php:164 template-parts/home/collections.php:29
 msgid "Shop by collection"
 msgstr "Acheter par collection"
 
-#: inc/options.php:157
+#: inc/options.php:165
 msgid "Featured hot tubs"
 msgstr "Spas à la une"
 
-#: inc/options.php:160
+#: inc/options.php:168
 msgid "Limited-time offer banner"
 msgstr "Bannière d’offre à durée limitée"
 
-#: inc/options.php:161
+#: inc/options.php:169
 msgid "Water care & accessories shop"
 msgstr "Boutique entretien de l’eau et accessoires"
 
-#: inc/options.php:162
+#: inc/options.php:170
 msgid "Financing calculator"
 msgstr "Simulateur de financement"
 
-#: inc/options.php:164
+#: inc/options.php:172
 msgid "Showrooms / visit us"
 msgstr "Showrooms / nous rendre visite"
 
-#: inc/options.php:165
+#: inc/options.php:173
 msgid "Latest from the blog"
 msgstr "Les derniers articles du blog"
 
-#: inc/options.php:204
+#: inc/options.php:212
 msgid "Mon–Fri 10am – 7pm"
 msgstr "Lun–Ven 10 h – 19 h"
 
-#: inc/options.php:204
+#: inc/options.php:212
 msgid "Sat 10am – 5pm"
 msgstr "Sam 10 h – 17 h"
 
-#: inc/options.php:204
+#: inc/options.php:212
 msgid "Sun 12pm – 4pm"
 msgstr "Dim 12 h – 16 h"
 
-#: inc/options.php:244
+#: inc/options.php:244 inc/portfolio.php:57
+msgid "Story"
+msgstr "Histoire"
+
+#: inc/options.php:247
+msgid "Real customers from towns near you show the work we did for them and tell the story in their own words."
+msgstr "De vrais clients de votre région montrent le travail réalisé pour eux et le racontent avec leurs propres mots."
+
+#: inc/options.php:252
+msgid "Short videos from our team: buying tips, how-tos, water care and backyard ideas."
+msgstr "De courtes vidéos de notre équipe : conseils d’achat, tutoriels, entretien de l’eau et idées pour le jardin."
+
+#: inc/options.php:266
 msgid "Your local hot tub showroom"
 msgstr "Votre salle d’exposition de spas locale"
 
-#: inc/options.php:245
+#: inc/options.php:267
 msgid "Your private resort, delivered to the backyard."
 msgstr "Votre station thermale privée, livrée dans votre jardin."
 
-#: inc/options.php:246
-msgid "Try real spas in our showroom and get delivery, setup, and water care built into every purchase."
-msgstr "Essayez de vrais spas dans notre salle d’exposition et profitez de la livraison, de l’installation et de l’entretien de l’eau inclus à chaque achat."
+#: inc/options.php:268
+msgid "A hot tub is an investment in your health and your family’s happiness. Shop local for honest advice, help with financing, and delivery, setup and water care with every purchase."
+msgstr "Un spa est un investissement dans votre santé et le bonheur de votre famille. Achetez local pour des conseils honnêtes, de l’aide pour le financement, ainsi que la livraison, l’installation et l’entretien de l’eau à chaque achat."
 
-#: inc/options.php:247 inc/options.php:312
-msgid "Get My Price"
-msgstr "Obtenir mon prix"
+#: inc/options.php:271
+msgid "Find My Perfect Hot Tub, Fast"
+msgstr "Trouver vite mon spa idéal"
 
-#: inc/options.php:248
-msgid "Find My Hot Tub"
-msgstr "Trouver mon spa"
-
-#: inc/options.php:254
+#: inc/options.php:277
 msgid "Get today’s best price"
 msgstr "Obtenez le meilleur prix du jour"
 
-#: inc/options.php:255
-msgid "Tell us what you’re looking for — a local expert replies within one business hour."
-msgstr "Dites-nous ce que vous recherchez — un expert local vous répond dans l’heure ouvrée."
+#: inc/options.php:278
+msgid "Tell us what you’re looking for and a local expert will be in touch."
+msgstr "Dites-nous ce que vous recherchez et un expert local vous contactera."
 
-#: inc/options.php:261
+#: inc/options.php:284
 msgid "Authorized Hot Spring® dealer"
 msgstr "Revendeur agréé Hot Spring®"
 
-#: inc/options.php:262
-msgid "Delivery & setup included"
-msgstr "Livraison et installation incluses"
+#: inc/options.php:285
+msgid "Locally owned — not a big-box store"
+msgstr "Entreprise locale — pas une grande surface"
 
-#: inc/options.php:263
-msgid "Wet-test before you buy"
-msgstr "Essai en eau avant achat"
+#: inc/options.php:286 template-parts/home/why.php:20
+msgid "We’ll help with financing"
+msgstr "Nous vous aidons à financer"
 
-#: inc/options.php:264
+#: inc/options.php:287
 msgid "Factory-trained service team"
 msgstr "Équipe de service formée par le fabricant"
 
-#: inc/options.php:266
+#: inc/options.php:289
 msgid "The dealer that stays with you after delivery day."
 msgstr "Le revendeur qui reste à vos côtés après la livraison."
 
-#: inc/options.php:267
-msgid "Buying a hot tub is a 15-year decision. We make it easy — honest advice, no-pressure wet tests, and a local team that keeps your water perfect for years."
-msgstr "Acheter un spa, c’est une décision pour 15 ans. Nous vous la facilitons — des conseils honnêtes, des essais en eau sans pression et une équipe locale qui garde votre eau parfaite pendant des années."
+#: inc/options.php:290
+msgid "A hot tub is an investment in your health, your backyard and your family’s happiness. We make it easy — honest advice, help with financing, and a locally owned team that keeps your water perfect for years."
+msgstr "Un spa est un investissement dans votre santé, votre jardin et le bonheur de votre famille. Nous vous simplifions la vie — des conseils honnêtes, de l’aide pour le financement et une équipe locale qui garde votre eau parfaite pendant des années."
 
-#: inc/options.php:269
-msgid "Bring a swimsuit and feel the jets before you commit. Book a 30-minute private soak."
-msgstr "Apportez votre maillot et ressentez les jets avant de vous engager. Réservez une séance d’essai en eau privée de 30 minutes."
+#: inc/options.php:292
+msgid "Real advice from a locally owned business, not a big-box aisle — and a team that’s still here long after delivery day."
+msgstr "De vrais conseils d’une entreprise locale, pas d’un rayon de grande surface — et une équipe toujours là bien après la livraison."
 
-#: inc/options.php:269
-msgid "Wet-test in private suites"
-msgstr "Essai en eau en cabine privée"
+#: inc/options.php:292
+msgid "Shop local, not big-box"
+msgstr "Achetez local, pas en grande surface"
 
-#: inc/options.php:270
+#: inc/options.php:293
 msgid "Site check, crane or dolly delivery, electrical guidance and first fill — handled."
 msgstr "Visite technique, livraison par grue ou chariot, conseils pour l’électricité et premier remplissage — on s’occupe de tout."
 
-#: inc/options.php:270
+#: inc/options.php:293
 msgid "White-glove delivery"
 msgstr "Livraison haut de gamme"
 
-#: inc/options.php:271
+#: inc/options.php:294
 msgid "Free water testing in store, plus the chemicals and advice to keep it crystal clear."
 msgstr "Analyse de l’eau gratuite en magasin, plus les produits et les conseils pour la garder cristalline."
 
-#: inc/options.php:271
+#: inc/options.php:294
 msgid "Water care for life"
 msgstr "Entretien de l’eau à vie"
 
-#: inc/options.php:272
+#: inc/options.php:295
 msgid "Factory-certified technicians who answer the phone — and show up."
 msgstr "Des techniciens certifiés par le fabricant qui répondent au téléphone — et qui se déplacent."
 
-#: inc/options.php:272
+#: inc/options.php:295
 msgid "Local service team"
 msgstr "Équipe de service locale"
 
-#: inc/options.php:274
+#: inc/options.php:297
 msgid "Limited-time event"
 msgstr "Événement à durée limitée"
 
-#: inc/options.php:276
+#: inc/options.php:299
 msgid "Event pricing on select showroom and floor models. Lock in your price with a no-obligation quote before it ends."
 msgstr "Prix événement sur une sélection de modèles d’exposition. Bloquez votre prix avec un devis sans engagement avant la fin de l’offre."
 
-#: inc/options.php:279
+#: inc/options.php:302
 msgid "Claim event pricing"
 msgstr "Profiter du prix événement"
 
-#: inc/options.php:281
+#: inc/options.php:304
 msgid "See floor models"
 msgstr "Voir les modèles d’exposition"
 
-#: inc/options.php:284
+#: inc/options.php:307
 msgid "Highlife® Envoy owners"
 msgstr "Propriétaires d’un Highlife® Envoy"
 
-#: inc/options.php:284
+#: inc/options.php:307
 msgid "The Andersons"
 msgstr "La famille Anderson"
 
-#: inc/options.php:284
-msgid "They let us wet-test three models before we picked one. Delivery crew was in and out in an hour and the water has been perfect ever since."
-msgstr "Ils nous ont laissé essayer en eau trois modèles avant de choisir. L’équipe de livraison a terminé en une heure et l’eau est parfaite depuis."
+#: inc/options.php:307
+msgid "They answered every question, helped us sort out financing and never pushed. Delivery crew was in and out in an hour and the water has been perfect ever since."
+msgstr "Ils ont répondu à toutes nos questions, nous ont aidés pour le financement et n’ont jamais insisté. L’équipe de livraison a terminé en une heure et l’eau est parfaite depuis."
 
-#: inc/options.php:285
+#: inc/options.php:308
 msgid "Hot Spot® Relay owner"
 msgstr "Propriétaire d’un Hot Spot® Relay"
 
-#: inc/options.php:285
+#: inc/options.php:308
 msgid "Megan R."
 msgstr "Megan R."
 
-#: inc/options.php:285
+#: inc/options.php:308
 msgid "No pressure at all. They asked how we’d actually use it and pointed us to a smaller, cheaper tub that fits us perfectly."
 msgstr "Aucune pression. Ils nous ont demandé comment nous allions vraiment l’utiliser et nous ont orientés vers un spa plus petit et moins cher qui nous convient parfaitement."
 
-#: inc/options.php:286
+#: inc/options.php:309
 msgid "Limelight® Pulse owners"
 msgstr "Propriétaires d’un Limelight® Pulse"
 
-#: inc/options.php:286
+#: inc/options.php:309
 msgid "Service is the real difference. A sensor failed in February and a tech was here two days later."
 msgstr "Le service fait toute la différence. Un capteur est tombé en panne en février et un technicien était là deux jours plus tard."
 
-#: inc/options.php:286
+#: inc/options.php:309
 msgid "Tom & Jess K."
 msgstr "Tom & Jess K."
 
-#: inc/options.php:288
+#: inc/options.php:311
 msgid "Ready to feel the difference?"
 msgstr "Prêt à ressentir la différence ?"
 
-#: inc/options.php:289
+#: inc/options.php:312
+msgid "Neighbors who made the switch."
+msgstr "Vos voisins ont sauté le pas."
+
+#: inc/options.php:313
+msgid "Real owners from towns near you, in their own words."
+msgstr "De vrais propriétaires de votre région, avec leurs propres mots."
+
+#: inc/options.php:314
 msgid "Get pricing, current promotions and a free backyard consultation. No pressure — just straight answers."
 msgstr "Obtenez nos prix, les promotions en cours et une consultation gratuite pour votre jardin. Sans pression — des réponses franches, tout simplement."
 
-#: inc/options.php:293
+#: inc/options.php:318
 msgid "Invest in your wellbeing"
 msgstr ""
 
-#: inc/options.php:294
+#: inc/options.php:319
 msgid "Invest in wellness. Invest in the people you love."
 msgstr ""
 
-#: inc/options.php:295
+#: inc/options.php:320
 msgid "Deeper sleep, less stress, soothing hydrotherapy for tired muscles — and more unplugged time together. Choose what you’d like to finance and see how it can fit your monthly budget."
 msgstr ""
 
-#: inc/options.php:296
+#: inc/options.php:321
 msgid ""
 "Melt away stress and sleep more soundly\n"
 "Ease sore muscles and joints with warm hydrotherapy\n"
 "Make more screen-free time for family and friends"
 msgstr ""
 
-#: inc/options.php:297
+#: inc/options.php:322 template-parts/home/why.php:22
 msgid "See my payment options"
-msgstr ""
+msgstr "Voir mes options de paiement"
 
-#: inc/options.php:303
+#: inc/options.php:328
 msgid "Estimate for illustration only. Actual rate, term and payment depend on credit approval and lender terms. Taxes, delivery and installation not included."
 msgstr ""
 
-#: inc/options.php:313
-msgid "Thanks! A local expert will reach out shortly — usually within one business hour."
-msgstr "Merci ! Un expert local vous contactera sous peu — généralement dans l’heure ouvrée."
+#: inc/options.php:337
+msgid "Explore My Options"
+msgstr "Découvrir mes options"
 
-#: inc/options.php:314
+#: inc/options.php:338
+msgid "Thanks! A member of our local team will be in touch soon."
+msgstr "Merci ! Un membre de notre équipe locale vous contactera bientôt."
+
+#: inc/options.php:339
 msgid "By submitting, you agree to be contacted about your inquiry. No spam, ever."
 msgstr "En envoyant ce formulaire, vous acceptez d’être contacté au sujet de votre demande. Jamais de spam."
 
-#: inc/options.php:318
+#: inc/options.php:343
 msgid "Before you go — get the 2026 Hot Tub Buyer’s Guide"
 msgstr "Avant de partir — recevez le Guide d’achat de spa 2026"
 
-#: inc/options.php:319
+#: inc/options.php:344
 msgid "Plus current showroom pricing and this month’s promotions, sent straight to your inbox."
 msgstr "Avec nos prix actuels en salle d’exposition et les promotions du mois, directement dans votre boîte de réception."
 
-#: inc/options.php:320
+#: inc/options.php:345
 msgid "Send Me the Guide"
 msgstr "Envoyez-moi le guide"
 
-#: inc/options.php:322
+#: inc/options.php:347
 msgid "Find your perfect hot tub in 60 seconds"
 msgstr "Trouvez votre spa idéal en 60 secondes"
 
-#: inc/options.php:323
+#: inc/options.php:348
 msgid "Answer four quick questions and we’ll match you with the models that fit your space, your crew and your budget."
 msgstr "Répondez à quatre questions rapides et nous vous proposerons les modèles adaptés à votre espace, à votre tribu et à votre budget."
 
-#: inc/rest.php:91
-msgid "Please add your name and an email or phone number."
-msgstr "Veuillez indiquer votre nom et une adresse e-mail ou un numéro de téléphone."
+#. translators: %s: name for one portfolio item, e.g. Story
+#. translators: %s: name for one video, e.g. Video
+#: inc/portfolio.php:89 inc/video-library.php:86
+#, php-format
+msgid "Add New %s"
+msgstr "Ajouter : %s"
 
-#: inc/rest.php:96
+#. translators: %s: name for one portfolio item, e.g. Story
+#. translators: %s: name for one video, e.g. Video
+#: inc/portfolio.php:91 inc/video-library.php:88
+#, php-format
+msgid "Edit %s"
+msgstr "Modifier : %s"
+
+#. translators: %s: name for one portfolio item, e.g. Story
+#. translators: %s: name for one video, e.g. Video
+#: inc/portfolio.php:93 inc/video-library.php:90
+#, php-format
+msgid "View %s"
+msgstr "Voir : %s"
+
+#. translators: %s: portfolio name, e.g. Portfolio
+#. translators: %s: Video Library name
+#: inc/portfolio.php:95 inc/video-library.php:92
+#, php-format
+msgid "All %s"
+msgstr "Tous : %s"
+
+#: inc/portfolio.php:96 inc/video-library.php:93
+#: template-parts/blog/hub.php:170
+msgid "Nothing here yet."
+msgstr "Rien ici pour l’instant."
+
+#: inc/portfolio.php:97
+msgid "Main photo"
+msgstr "Photo principale"
+
+#: inc/portfolio.php:98
+msgid "Set main photo"
+msgstr "Définir la photo principale"
+
+#: inc/portfolio.php:117
+msgid "Towns"
+msgstr "Villes"
+
+#: inc/portfolio.php:118 inc/portfolio.php:374
+msgid "Town"
+msgstr "Ville"
+
+#: inc/portfolio.php:119 template-parts/portfolio/archive.php:58
+msgid "All towns"
+msgstr "Toutes les villes"
+
+#: inc/portfolio.php:120
+msgid "Edit town"
+msgstr "Modifier la ville"
+
+#: inc/portfolio.php:121
+msgid "Add new town"
+msgstr "Ajouter une ville"
+
+#. translators: Web address of a portfolio story. 1: product, e.g. Limelight Pulse, 2: town
+#: inc/portfolio.php:285
+#, php-format
+msgctxt "portfolio URL"
+msgid "%1$s owner in %2$s"
+msgstr "proprietaire %1$s a %2$s"
+
+#. translators: Web address of a portfolio story. %s: product, e.g. Limelight Pulse
+#: inc/portfolio.php:288
+#, php-format
+msgctxt "portfolio URL"
+msgid "%s owner"
+msgstr "Propriétaire d’un %s"
+
+#. translators: Web address of a portfolio story. %s: town
+#: inc/portfolio.php:291
+#, php-format
+msgctxt "portfolio URL"
+msgid "owner in %s"
+msgstr "proprietaire a %s"
+
+#. translators: %s: name for one portfolio item, e.g. Story
+#: inc/portfolio.php:355
+#, php-format
+msgid "%s details"
+msgstr "%s : détails"
+
+#: inc/portfolio.php:372
+msgid "Customer name, as shown"
+msgstr "Nom du client, tel qu’affiché"
+
+#: inc/portfolio.php:372
+msgid "e.g. “Megan R.” or “The Andersons”"
+msgstr "p. ex. « Megan R. » ou « La famille Martin »"
+
+#: inc/portfolio.php:373
+msgid "e.g. Limelight® Pulse, 16×32 in-ground pool"
+msgstr "p. ex. Limelight® Pulse, piscine creusée 5×10"
+
+#: inc/portfolio.php:374
+msgid "town only — never a street address; it gets its own page"
+msgstr "la ville seulement — jamais d’adresse ; elle a sa propre page"
+
+#: inc/portfolio.php:375 template-parts/portfolio/share-form.php:58
+msgid "State"
+msgstr "Région / État"
+
+#: inc/portfolio.php:376
+msgid "Video link"
+msgstr "Lien vidéo"
+
+#: inc/portfolio.php:376
+msgid "YouTube or Vimeo — optional"
+msgstr "YouTube ou Vimeo — facultatif"
+
+#: inc/portfolio.php:384 single-owner_story.php:81
+msgid "More photos"
+msgstr "Plus de photos"
+
+#: inc/portfolio.php:384
+msgid "the Main photo box sets the first one; add the other photos of the job here"
+msgstr "la boîte Photo principale définit la première ; ajoutez ici les autres photos du chantier"
+
+#: inc/portfolio.php:389
+msgid "Choose photos"
+msgstr "Choisir des photos"
+
+#: inc/portfolio.php:389
+msgid "Remove all"
+msgstr "Tout retirer"
+
+#: inc/portfolio.php:394
+msgid "Sent in by the customer"
+msgstr "Envoyé par le client"
+
+#: inc/portfolio.php:396
+msgid "Private email (never shown on the site):"
+msgstr "E-mail privé (jamais affiché sur le site) :"
+
+#: inc/portfolio.php:399
+msgid "Permission to publish:"
+msgstr "Autorisation de publier :"
+
+#: inc/portfolio.php:404
+msgid "Tip: the Excerpt box holds the short quote shown on the cards; the full story goes in the editor. The web address is made from Product and Town (e.g. limelight-pulse-owner-in-vernon) unless you change it yourself."
+msgstr "Astuce : la boîte Extrait contient la courte citation des cartes ; l’histoire complète va dans l’éditeur. L’adresse web est créée à partir du produit et de la ville (p. ex. proprietaire-limelight-pulse-a-vernon), sauf si vous la changez."
+
+#: inc/portfolio.php:475
+msgid "Share Your Story"
+msgstr "Partagez votre histoire"
+
+#: inc/portfolio.php:477
+msgid "Tell your neighbors why you chose us and how you enjoy it. Send a few photos and we may feature you on our website."
+msgstr "Dites à vos voisins pourquoi vous nous avez choisis et comment vous en profitez. Envoyez quelques photos : nous vous présenterons peut-être sur notre site."
+
+#. translators: 1: portfolio name, e.g. Owner Stories, 2: town, 3: site name
+#: inc/portfolio.php:505
+#, php-format
+msgid "%1$s in %2$s | %3$s"
+msgstr "%1$s à %2$s | %3$s"
+
+#. translators: 1: customer name, 2: town
+#: inc/portfolio.php:527
+#, php-format
+msgid "%1$s in %2$s: "
+msgstr "%1$s à %2$s : "
+
+#: inc/portfolio.php:668
+msgid "Stories can’t be sent right now."
+msgstr "Les histoires ne peuvent pas être envoyées pour le moment."
+
+#: inc/portfolio.php:678 template-parts/portfolio/share-form.php:19
+msgid "Too many stories sent from here. Please try again later or email us."
+msgstr "Trop d’histoires envoyées d’ici. Réessayez plus tard ou écrivez-nous."
+
+#: inc/portfolio.php:705 template-parts/portfolio/share-form.php:17
+msgid "Please fill in your name, email, town and story, and give permission to publish it."
+msgstr "Indiquez votre nom, votre e-mail, votre ville et votre histoire, et autorisez sa publication."
+
+#: inc/portfolio.php:716
+msgid "Please send up to 6 photos of up to 10 MB each."
+msgstr "Envoyez au maximum 6 photos de 10 Mo chacune."
+
+#: inc/portfolio.php:720
+msgid "Photos must be JPG, PNG or WebP files."
+msgstr "Les photos doivent être au format JPG, PNG ou WebP."
+
+#. translators: 1: customer name, 2: town
+#: inc/portfolio.php:738
+#, php-format
+msgid "%1$s of %2$s"
+msgstr "%1$s de %2$s"
+
+#: inc/portfolio.php:745
+msgid "We couldn’t save your story. Please email it to us instead."
+msgstr "Nous n’avons pas pu enregistrer votre histoire. Envoyez-la-nous par e-mail."
+
+#. translators: %s: date and time
+#: inc/portfolio.php:751
+#, php-format
+msgid "Yes, on %s, on the Share Your Story form"
+msgstr "Oui, le %s, via le formulaire Partagez votre histoire"
+
+#. translators: 1: product or "photo", 2: town
+#: inc/portfolio.php:764
+#, php-format
+msgid "%1$s at home in %2$s"
+msgstr "%1$s chez un client à %2$s"
+
+#: inc/portfolio.php:764
+msgid "Photo"
+msgstr "Photo"
+
+#. translators: 1: name for one portfolio item, e.g. Story, 2: customer name
+#: inc/portfolio.php:782
+#, php-format
+msgid "New %1$s to review from %2$s"
+msgstr "Nouvelle %1$s à vérifier de %2$s"
+
+#. translators: 1: customer name, 2: town, 3: link to review the story
+#: inc/portfolio.php:784
+#, php-format
+msgid ""
+"%1$s from %2$s sent you their story. It is waiting as Pending, so nothing is public yet. Review, edit and publish it here:\n"
+"\n"
+"%3$s"
+msgstr ""
+
+#: inc/portfolio.php:797 template-parts/portfolio/share-form.php:16
+msgid "Thank you! We received your story. We read every one and review it before it appears on our website."
+msgstr "Merci ! Nous avons reçu votre histoire. Nous les lisons toutes et les vérifions avant leur parution sur notre site."
+
+#: inc/rest.php:92
+msgid "Please add your full name and email address."
+msgstr "Veuillez indiquer votre nom complet et votre adresse e-mail."
+
+#: inc/rest.php:97
 msgid "We couldn’t save your request. Please call us."
 msgstr "Nous n’avons pas pu enregistrer votre demande. Veuillez nous appeler."
 
@@ -2512,7 +2872,134 @@ msgstr "Pied de page — Liens légaux"
 msgid "Blog sidebar"
 msgstr "Barre latérale du blog"
 
-#: inc/woocommerce.php:56 single-dsn_faq.php:79 template-parts/faq/hub.php:57
+#: inc/video-library.php:94
+msgid "Thumbnail"
+msgstr "Miniature"
+
+#: inc/video-library.php:95
+msgid "Set thumbnail"
+msgstr "Définir la miniature"
+
+#: inc/video-library.php:114
+msgid "Video topics"
+msgstr "Thèmes vidéo"
+
+#: inc/video-library.php:115
+msgid "Video topic"
+msgstr "Thème vidéo"
+
+#: inc/video-library.php:116 template-parts/faq/hub.php:94
+msgid "All topics"
+msgstr "Tous les thèmes"
+
+#: inc/video-library.php:117
+msgid "Edit topic"
+msgstr "Modifier le thème"
+
+#: inc/video-library.php:118
+msgid "Add new topic"
+msgstr "Ajouter un thème"
+
+#. translators: %s: name for one video, e.g. Video
+#: inc/video-library.php:344
+#, php-format
+msgid "%s file, captions & transcript"
+msgstr "%s : fichier, sous-titres et transcription"
+
+#: inc/video-library.php:372
+msgid "Choose the video file (MP4) below. Without it the watch page shows no video and Google won’t index it."
+msgstr "Choisissez le fichier vidéo (MP4) ci-dessous. Sans lui, la page n’affiche pas de vidéo et Google ne l’indexe pas."
+
+#: inc/video-library.php:374
+msgid "Set a Thumbnail (right-hand box). Google needs it to show the video in search results."
+msgstr "Définissez une miniature (boîte de droite). Google en a besoin pour afficher la vidéo dans les résultats."
+
+#: inc/video-library.php:376
+msgid "MP4 (H.264) plays everywhere; upload it to the Media Library. To use a video that’s on YouTube or Vimeo, download your original from YouTube Studio or Vimeo first."
+msgstr "Le MP4 (H.264) se lit partout ; téléversez-le dans la médiathèque. Pour une vidéo sur YouTube ou Vimeo, téléchargez d’abord votre original depuis YouTube Studio ou Vimeo."
+
+#: inc/video-library.php:376
+msgid "Video file"
+msgstr "Fichier vidéo"
+
+#: inc/video-library.php:377
+msgid "Choose video"
+msgstr "Choisir la vidéo"
+
+#. translators: 1: length, e.g. 3:45, 2: width, 3: height
+#: inc/video-library.php:380
+#, php-format
+msgid "Length %1$s · %2$d × %3$d"
+msgstr "Durée %1$s · %2$d × %3$d"
+
+#: inc/video-library.php:382
+msgid "Captions file (.vtt)"
+msgstr "Fichier de sous-titres (.vtt)"
+
+#: inc/video-library.php:382
+msgid "optional — shown as subtitles in the player. YouTube Studio → Subtitles lets you download your video’s captions as .vtt."
+msgstr "facultatif — affiché en sous-titres dans le lecteur. YouTube Studio → Sous-titres permet de télécharger ceux de votre vidéo en .vtt."
+
+#: inc/video-library.php:383
+msgid "Choose captions"
+msgstr "Choisir les sous-titres"
+
+#: inc/video-library.php:384 single-dns_v4_video.php:82
+msgid "Transcript"
+msgstr "Transcription"
+
+#: inc/video-library.php:384
+msgid "everything said in the video, shown on the watch page and given to Google. Leave it empty and save to build it from the captions file."
+msgstr "tout ce qui est dit dans la vidéo, affiché sur la page et transmis à Google. Laissez vide et enregistrez pour la créer à partir des sous-titres."
+
+#: inc/video-library.php:386
+msgid "The main editor is the description under the video; the Excerpt box is the short summary used on cards and in search results."
+msgstr "L’éditeur principal est la description sous la vidéo ; la boîte Extrait est le résumé court des cartes et des résultats de recherche."
+
+#. translators: 1: video title, 2: name for one video, e.g. Video, 3: site name
+#: inc/video-library.php:463
+#, php-format
+msgid "%1$s (%2$s) | %3$s"
+msgstr "%1$s (%2$s) | %3$s"
+
+#: inc/video-library.php:633 inc/video-library.php:686
+msgid "Find embedded videos"
+msgstr "Trouver les vidéos intégrées"
+
+#: inc/video-library.php:687
+msgid "Every YouTube and Vimeo video used on this site. Google indexes a video on your own site only when it plays from your own files, so for each one you own: download the original (YouTube Studio → Content → ⋮ → Download, or Vimeo → Download), upload it to the Media Library, and add it to the Video Library. Then you can replace the embed with a link to its watch page."
+msgstr "Toutes les vidéos YouTube et Vimeo utilisées sur ce site. Google n’indexe une vidéo de votre site que si elle est lue depuis vos propres fichiers. Pour chacune qui vous appartient : téléchargez l’original (YouTube Studio → Contenu → ⋮ → Télécharger, ou Vimeo → Télécharger), téléversez-le dans la médiathèque et ajoutez-le à la vidéothèque. Vous pourrez ensuite remplacer l’intégration par un lien vers sa page."
+
+#: inc/video-library.php:689
+msgid "No YouTube or Vimeo videos found."
+msgstr "Aucune vidéo YouTube ou Vimeo trouvée."
+
+#. translators: 1: number of videos, 2: number of places
+#: inc/video-library.php:693
+#, php-format
+msgid "%1$d videos in %2$d places."
+msgstr "%1$d vidéos à %2$d endroits."
+
+#: inc/video-library.php:694
+msgid "Type"
+msgstr "Type"
+
+#: inc/video-library.php:694
+msgid "Videos"
+msgstr "Vidéos"
+
+#: inc/video-library.php:694
+msgid "Where"
+msgstr "Où"
+
+#: inc/video-library.php:701
+msgid "View"
+msgstr "Voir"
+
+#: inc/woocommerce.php:56 page-templates/portfolio-share.php:23
+#: single-dns_v4_video.php:30 single-dsn_faq.php:79 single-owner_story.php:35
+#: template-parts/faq/hub.php:57 template-parts/portfolio/archive.php:28
+#: template-parts/video/archive.php:25
 msgid "Breadcrumb"
 msgstr "Fil d’Ariane"
 
@@ -2549,8 +3036,8 @@ msgid "All"
 msgstr "Tout"
 
 #: page-templates/contact.php:12
-msgid "Questions, pricing, service or a wet-test booking — reach out and a real person will reply fast."
-msgstr "Questions, prix, service ou réservation d’un essai en eau — contactez-nous et une vraie personne vous répondra rapidement."
+msgid "Questions, pricing, financing or service — reach out and a real person from our local team will reply fast."
+msgstr "Questions, prix, financement ou service — contactez-nous et une vraie personne de notre équipe locale vous répondra rapidement."
 
 #: page-templates/contact.php:12
 msgid "We’re here to help"
@@ -2567,6 +3054,46 @@ msgstr "Envoyez-nous un message"
 #: page-templates/contact.php:37
 msgid "Send message"
 msgstr "Envoyer le message"
+
+#: page-templates/portfolio-share.php:37
+msgid "How it works"
+msgstr "Comment ça marche"
+
+#: page-templates/portfolio-share.php:38
+msgid "Your story, in your words"
+msgstr "Votre histoire, avec vos mots"
+
+#: page-templates/portfolio-share.php:43
+msgid "Fill in the short form with your story and a few photos."
+msgstr "Remplissez le court formulaire avec votre histoire et quelques photos."
+
+#: page-templates/portfolio-share.php:44
+msgid "We review every story before anything is published."
+msgstr "Nous vérifions chaque histoire avant toute publication."
+
+#: page-templates/portfolio-share.php:45
+msgid "If we feature you, we show your first name or nickname and your town only — never your street address or email."
+msgstr "Si nous vous présentons, nous n’affichons que votre prénom ou surnom et votre ville — jamais votre adresse ni votre e-mail."
+
+#: page-templates/portfolio-share.php:52
+msgid "Ideas to get you started"
+msgstr "Quelques idées pour commencer"
+
+#: page-templates/portfolio-share.php:57
+msgid "What made you decide to buy?"
+msgstr "Qu’est-ce qui vous a décidé à acheter ?"
+
+#: page-templates/portfolio-share.php:58
+msgid "What do you love most about it now?"
+msgstr "Qu’est-ce que vous aimez le plus aujourd’hui ?"
+
+#: page-templates/portfolio-share.php:59
+msgid "Who enjoys it with you, and when?"
+msgstr "Qui en profite avec vous, et quand ?"
+
+#: page-templates/portfolio-share.php:71
+msgid "Stories can’t be sent right now. Please call or email us."
+msgstr "Les histoires ne peuvent pas être envoyées pour le moment. Appelez-nous ou écrivez-nous."
 
 #: page-templates/shop.php:27
 msgid "Shop online"
@@ -2672,88 +3199,120 @@ msgstr "Produits"
 msgid "Articles & pages"
 msgstr "Articles et pages"
 
-#: single-dsn_faq.php:62 single-dsn_faq.php:171
+#: single-dns_v4_video.php:47
+msgid "Captions"
+msgstr "Sous-titres"
+
+#: single-dns_v4_video.php:49
+msgid "Download the video"
+msgstr "Télécharger la vidéo"
+
+#: single-dns_v4_video.php:53
+msgid "This video isn’t available yet."
+msgstr "Cette vidéo n’est pas encore disponible."
+
+#. translators: %d: number of words
+#: single-dns_v4_video.php:84
+#, php-format
+msgid "%d word"
+msgid_plural "%d words"
+msgstr[0] "%d mot"
+msgstr[1] "%d mots"
+
+#: single-dns_v4_video.php:96
+msgid "Up next"
+msgstr "À suivre"
+
+#: single-dns_v4_video.php:105
+msgid "Questions after watching?"
+msgstr "Des questions après avoir regardé ?"
+
+#: single-dns_v4_video.php:106
+msgid "Our team will help you choose, price and plan."
+msgstr "Notre équipe vous aide à choisir, chiffrer et planifier."
+
+#: single-dsn_faq.php:62 single-dsn_faq.php:178
 msgid "The full answer"
 msgstr ""
 
-#: single-dsn_faq.php:69 single-dsn_faq.php:181
+#: single-dsn_faq.php:69 single-dsn_faq.php:188
 msgid "Related questions"
 msgstr ""
 
-#: single-dsn_faq.php:106
+#: single-dsn_faq.php:113
 msgid "Answered by"
 msgstr "Réponse de"
 
-#: single-dsn_faq.php:113
+#: single-dsn_faq.php:120
 msgid "Copy link"
 msgstr ""
 
-#: single-dsn_faq.php:113
+#: single-dsn_faq.php:120
 msgid "Copy link to this answer"
 msgstr ""
 
-#: single-dsn_faq.php:113 single-dsn_faq.php:114 single.php:49
+#: single-dsn_faq.php:120 single-dsn_faq.php:121 single.php:49
 #: template-parts/blog/hub-card.php:40
 msgid "Link copied"
 msgstr "Lien copié"
 
-#: single-dsn_faq.php:114 single.php:49 template-parts/blog/hub-card.php:40
+#: single-dsn_faq.php:121 single.php:49 template-parts/blog/hub-card.php:40
 msgid "Share"
 msgstr "Partager"
 
-#: single-dsn_faq.php:114
+#: single-dsn_faq.php:121
 msgid "Share this answer"
 msgstr ""
 
-#: single-dsn_faq.php:118 single.php:53
+#: single-dsn_faq.php:125 single.php:53
 msgid "About this article"
 msgstr "À propos de cet article"
 
-#: single-dsn_faq.php:119 single.php:54
+#: single-dsn_faq.php:126 single.php:54
 msgid "Published"
 msgstr "Publié"
 
-#: single-dsn_faq.php:121 single.php:56
+#: single-dsn_faq.php:128 single.php:56
 msgid "Updated"
 msgstr "Mis à jour"
 
-#: single-dsn_faq.php:127
+#: single-dsn_faq.php:134
 msgid "Topic"
 msgstr ""
 
 #. translators: %d: minutes
 #. translators: %d minutes
-#: single-dsn_faq.php:129 single.php:61 template-parts/blog/hub-card.php:48
+#: single-dsn_faq.php:136 single.php:61 template-parts/blog/hub-card.php:48
 #: template-parts/blog/hub.php:91 template-parts/content/card.php:26
 #, php-format
 msgid "%d min read"
 msgstr "%d min de lecture"
 
-#: single-dsn_faq.php:129 single.php:61
+#: single-dsn_faq.php:136 single.php:61
 msgid "Reading time"
 msgstr "Temps de lecture"
 
-#: single-dsn_faq.php:134 single-dsn_faq.php:135 single.php:66 single.php:67
+#: single-dsn_faq.php:141 single-dsn_faq.php:142 single.php:66 single.php:67
 msgid "Sections"
 msgstr "Sections"
 
-#: single-dsn_faq.php:149
+#: single-dsn_faq.php:156
 msgid "On this page"
 msgstr ""
 
-#: single-dsn_faq.php:157 single.php:94
+#: single-dsn_faq.php:164 single.php:94
 msgid "Previous section"
 msgstr "Section précédente"
 
-#: single-dsn_faq.php:158 single.php:95
+#: single-dsn_faq.php:165 single.php:95
 msgid "Next section"
 msgstr "Section suivante"
 
-#: single-dsn_faq.php:176
+#: single-dsn_faq.php:183
 msgid "Want advice for your home?"
 msgstr ""
 
-#: single-dsn_faq.php:177 single-dsn_faq.php:208 template-parts/faq/hub.php:114
+#: single-dsn_faq.php:184 single-dsn_faq.php:215 template-parts/faq/hub.php:114
 #: template-parts/faq/hub.php:153 template-parts/faq/item.php:38
 #: template-parts/faq/item.php:41 template-parts/faq/landing-concierge.php:110
 #: template-parts/faq/landing-explorer.php:236
@@ -2761,19 +3320,81 @@ msgstr ""
 msgid "Ask our team"
 msgstr ""
 
-#: single-dsn_faq.php:205 template-parts/faq/hub.php:111
+#: single-dsn_faq.php:212 template-parts/faq/hub.php:111
 msgid "Can’t find your answer?"
 msgstr ""
 
-#: single-dsn_faq.php:206 template-parts/faq/hub.php:112
+#: single-dsn_faq.php:213 template-parts/faq/hub.php:112
 msgid "One of our specialists will get back to you fast."
 msgstr ""
 
 #. translators: %s: product line, e.g. Hot Tubs
-#: single-dsn_faq.php:217
+#: single-dsn_faq.php:224
 #, php-format
 msgid "All %s FAQs"
 msgstr ""
+
+#. translators: 1: customer name, 2: town, or "their backyard"
+#: single-owner_story.php:28
+#, php-format
+msgid "%1$s’s project in %2$s"
+msgstr "Le projet de %1$s à %2$s"
+
+#: single-owner_story.php:28
+msgid "their backyard"
+msgstr "leur jardin"
+
+#. translators: %s: product
+#. translators: %s: product, e.g. Limelight Pulse
+#: single-owner_story.php:53 template-parts/portfolio/card.php:29
+#, php-format
+msgid "%s owner"
+msgstr "Propriétaire d’un %s"
+
+#: single-owner_story.php:63
+msgid "Open photo"
+msgstr "Ouvrir la photo"
+
+#. translators: 1: photo number, 2: customer name
+#: single-owner_story.php:86
+#, php-format
+msgid "Photo %1$d from %2$s’s project"
+msgstr "Photo %1$d du projet de %2$s"
+
+#: single-owner_story.php:97 template-parts/portfolio/archive.php:103
+msgid "One of our customers?"
+msgstr "Vous êtes client chez nous ?"
+
+#: single-owner_story.php:98
+msgid "Share your story and photos. We read every one."
+msgstr "Partagez votre histoire et vos photos. Nous les lisons toutes."
+
+#: single-owner_story.php:99 template-parts/portfolio/archive.php:49
+#: template-parts/portfolio/archive.php:91
+#: template-parts/portfolio/archive.php:106
+msgid "Share your story"
+msgstr "Partagez votre histoire"
+
+#: single-owner_story.php:103
+msgid "Ready for your own?"
+msgstr "Prêt pour le vôtre ?"
+
+#: single-owner_story.php:104
+msgid "Get pricing and a free consultation from our team."
+msgstr "Obtenez nos prix et une consultation gratuite avec notre équipe."
+
+#. translators: %s: portfolio name, e.g. Owner Stories
+#: single-owner_story.php:118
+#, php-format
+msgid "More %s"
+msgstr "Plus : %s"
+
+#. translators: %s: portfolio name
+#. translators: %s: portfolio name, e.g. Owner Stories
+#: single-owner_story.php:124 template-parts/home/testimonials.php:58
+#, php-format
+msgid "See all %s"
+msgstr "Voir tout : %s"
 
 #: single.php:48 template-parts/blog/hub-card.php:39
 msgid "Save for later"
@@ -2804,8 +3425,8 @@ msgid "Questions about your backyard, budget or model?"
 msgstr "Des questions sur votre jardin, votre budget ou un modèle ?"
 
 #: single.php:124
-msgid "Get honest answers and today’s pricing — usually within the hour."
-msgstr "Des réponses honnêtes et le prix du jour — généralement dans l’heure."
+msgid "Get honest answers, today’s pricing and financing help from our local team."
+msgstr "Obtenez des réponses honnêtes, le prix du jour et de l’aide au financement de notre équipe locale."
 
 #: single.php:131 template-parts/footer/columns.php:51
 #: template-parts/home/quiz.php:58
@@ -2933,10 +3554,6 @@ msgstr "Vue en grille"
 msgid "List view"
 msgstr "Vue en liste"
 
-#: template-parts/blog/hub.php:170
-msgid "Nothing here yet."
-msgstr "Rien ici pour l’instant."
-
 #: template-parts/blog/hub.php:171
 msgid "Reset filters"
 msgstr "Réinitialiser les filtres"
@@ -3050,10 +3667,6 @@ msgstr ""
 
 #: template-parts/faq/hub.php:91
 msgid "Browse by topic"
-msgstr ""
-
-#: template-parts/faq/hub.php:94
-msgid "All topics"
 msgstr ""
 
 #: template-parts/faq/hub.php:124
@@ -3389,8 +4002,8 @@ msgid "Free backyard site consultation"
 msgstr "Consultation gratuite sur place dans votre jardin"
 
 #: template-parts/footer/footer-cta.php:19
-msgid "Reply within one business hour"
-msgstr "Réponse dans l’heure ouvrée"
+msgid "No pressure, no obligation"
+msgstr "Sans pression, sans engagement"
 
 #: template-parts/footer/footer-mega.php:15
 msgid "Your backyard retreat starts here"
@@ -3444,8 +4057,8 @@ msgid "Talk to a local expert"
 msgstr "Parlez à un expert local"
 
 #: template-parts/header/mobile-drawer.php:29
-msgid "Pricing, availability and wet-test bookings."
-msgstr "Prix, disponibilité et réservations d’essai en eau."
+msgid "Pricing, availability and financing help."
+msgstr "Prix, disponibilités et aide au financement."
 
 #: template-parts/header/mode-toggle.php:20
 msgid "Dark mode"
@@ -3496,12 +4109,6 @@ msgid_plural "%d models"
 msgstr[0] "%d modèle"
 msgstr[1] "%d modèles"
 
-#: template-parts/hero/hero-split.php:33 template-parts/lead/exit-popup.php:15
-#: template-parts/lead/quote-drawer.php:20 woocommerce/archive-product.php:177
-#: woocommerce/single-product.php:271
-msgid "Close"
-msgstr "Fermer"
-
 #: template-parts/hero/hero-split.php:39
 msgid "Free"
 msgstr "Gratuit"
@@ -3535,8 +4142,8 @@ msgid "Let’s get you soaking"
 msgstr "Plongez dans le bien-être"
 
 #: template-parts/home/featured.php:23
-msgid "Every model is on display at our showroom — book a private wet test to feel the difference."
-msgstr "Tous les modèles sont exposés dans notre showroom — réservez un essai en eau privé pour ressentir la différence."
+msgid "Explore our most-loved models, then come visit us — a locally owned team that’s happy to help with financing."
+msgstr "Découvrez nos modèles préférés, puis venez nous voir — une équipe locale ravie de vous aider pour le financement."
 
 #: template-parts/home/featured.php:23
 msgid "Featured models"
@@ -3741,12 +4348,12 @@ msgid "Models that fit your life"
 msgstr "Des modèles adaptés à votre vie"
 
 #: template-parts/home/showrooms.php:18
-msgid "Our showroom has every model filled, heated and ready. Walk in, or reserve a private wet-test suite."
-msgstr "Dans notre salle d’exposition, chaque modèle est rempli, chauffé et prêt. Passez nous voir ou réservez une cabine privée d’essai en eau."
+msgid "Come visit us — we’re right here in town."
+msgstr "Venez nous voir — nous sommes tout près."
 
 #: template-parts/home/showrooms.php:18
-msgid "See, touch and soak before you buy."
-msgstr "Voyez, touchez et essayez avant d’acheter."
+msgid "Sit in the seats, compare models and ask all your questions. We’re a locally owned team, not a big-box store, and we’ll help you find the right fit and a payment plan to match."
+msgstr "Essayez les places, comparez les modèles et posez toutes vos questions. Nous sommes une entreprise locale, pas une grande surface, et nous vous aidons à trouver le bon modèle et un plan de paiement adapté."
 
 #: template-parts/home/showrooms.php:18
 msgid "Visit us"
@@ -3763,20 +4370,16 @@ msgid "Call %s"
 msgstr "Appeler le %s"
 
 #: template-parts/home/showrooms.php:69
-msgid "Private wet test"
-msgstr "Essai en eau privé"
+msgid "Shop local"
+msgstr "Achetez local"
 
 #: template-parts/home/showrooms.php:70
-msgid "Bring a swimsuit. Leave with certainty."
-msgstr "Apportez votre maillot. Repartez convaincu."
+msgid "Support a local business. Get a team for life."
+msgstr "Soutenez une entreprise locale. Gagnez une équipe pour la vie."
 
 #: template-parts/home/showrooms.php:71
-msgid "30 minutes, your choice of models, towels provided. The fastest way to know which spa is right."
-msgstr "30 minutes, les modèles de votre choix, serviettes fournies. Le moyen le plus rapide de savoir quel spa vous convient."
-
-#: template-parts/home/showrooms.php:72
-msgid "Reserve my wet test"
-msgstr "Réserver mon essai en eau"
+msgid "Big-box stores sell you a box. We help you choose, sort out financing, then deliver, set up and service your spa for years — an investment in your family’s happiness."
+msgstr "Les grandes surfaces vous vendent une boîte. Nous vous aidons à choisir, à financer, puis nous livrons, installons et entretenons votre spa pendant des années — un investissement dans le bonheur de votre famille."
 
 #: template-parts/home/store.php:30
 msgid "Crystal-clear water, delivered."
@@ -3794,29 +4397,21 @@ msgstr "Apportez un échantillon — nous vous dirons exactement ce dont votre e
 msgid "Shop all water care"
 msgstr "Tous les produits d’entretien de l’eau"
 
-#: template-parts/home/testimonials.php:18
-msgid "Neighbors who made the switch."
-msgstr "Vos voisins ont sauté le pas."
-
-#: template-parts/home/testimonials.php:18
+#: template-parts/home/testimonials.php:41
 msgid "Owner stories"
 msgstr "Témoignages de propriétaires"
 
-#: template-parts/home/testimonials.php:24
-msgid "5 out of 5 stars"
-msgstr "5 étoiles sur 5"
+#: template-parts/home/testimonials.php:62
+msgid "Share your own story"
+msgstr "Partagez votre propre histoire"
 
 #: template-parts/home/trust.php:14
 msgid "Why shop with us"
 msgstr "Pourquoi acheter chez nous"
 
-#: template-parts/home/why.php:20
-msgid "Try before you buy"
-msgstr "Essayez avant d’acheter"
-
 #: template-parts/home/why.php:21
-msgid "Wet-test any model in a private suite before you decide."
-msgstr "Essayez en eau n’importe quel modèle dans une cabine privée avant de vous décider."
+msgid "Flexible payment plans that fit your monthly budget — just ask."
+msgstr "Des plans de paiement flexibles adaptés à votre budget mensuel — il suffit de demander."
 
 #: template-parts/lead/exit-popup.php:19
 msgid "Know exactly what to ask before you buy."
@@ -3834,43 +4429,51 @@ msgstr "Guide d’achat"
 msgid "No thanks, I’ll keep browsing"
 msgstr "Non merci, je continue ma visite"
 
-#: template-parts/lead/form.php:23
+#: template-parts/lead/form.php:20
+msgid "(optional)"
+msgstr "(facultatif)"
+
+#: template-parts/lead/form.php:27
+msgid "Required"
+msgstr "Obligatoire"
+
+#: template-parts/lead/form.php:30
 msgid "Full name"
 msgstr "Nom complet"
 
-#: template-parts/lead/form.php:27
+#: template-parts/lead/form.php:38
 msgid "Mobile phone"
 msgstr "Téléphone mobile"
 
-#: template-parts/lead/form.php:36
+#: template-parts/lead/form.php:43
 msgid "I’m interested in"
 msgstr "Je suis intéressé(e) par"
 
-#: template-parts/lead/form.php:44
+#: template-parts/lead/form.php:51
 msgid "ZIP code"
 msgstr "Code postal"
 
-#: template-parts/lead/form.php:48
+#: template-parts/lead/form.php:55
 msgid "When are you hoping to soak?"
 msgstr "Quand souhaitez-vous profiter de votre spa ?"
 
-#: template-parts/lead/form.php:56
+#: template-parts/lead/form.php:63
 msgid "Add a question or note"
 msgstr "Ajouter une question ou une remarque"
 
-#: template-parts/lead/form.php:56
+#: template-parts/lead/form.php:63
 msgid "Your note"
 msgstr "Votre message"
 
-#: template-parts/lead/form.php:67
+#: template-parts/lead/form.php:74
 msgid "Please call us:"
 msgstr "Appelez-nous :"
 
-#: template-parts/lead/form.php:71
+#: template-parts/lead/form.php:78
 msgid "You’re all set!"
 msgstr "C’est tout bon !"
 
-#: template-parts/lead/form.php:74
+#: template-parts/lead/form.php:81
 msgid "Can’t wait?"
 msgstr "Pressé(e) ?"
 
@@ -3886,25 +4489,143 @@ msgstr "Appeler"
 msgid "Visit"
 msgstr "Visiter"
 
+#: template-parts/lead/quote-drawer.php:15
+msgid "No pressure,"
+msgstr "Sans pression,"
+
+#: template-parts/lead/quote-drawer.php:15
+msgid "no obligation"
+msgstr "sans engagement"
+
+#: template-parts/lead/quote-drawer.php:16
+msgid "Current"
+msgstr "Promotions"
+
+#: template-parts/lead/quote-drawer.php:16
+msgid "promotions"
+msgstr "en cours"
+
 #: template-parts/lead/quote-drawer.php:17
+msgid "help"
+msgstr "aide"
+
+#: template-parts/lead/quote-drawer.php:27
 msgid "Fast, no-pressure quote"
 msgstr "Devis rapide, sans pression"
 
-#: template-parts/lead/quote-drawer.php:23
-msgid "1-hr reply"
-msgstr "Réponse en 1 h"
-
-#: template-parts/lead/quote-drawer.php:24
-msgid "Current promos"
-msgstr "Promos en cours"
-
-#: template-parts/lead/quote-drawer.php:25
-msgid "No obligation"
-msgstr "Sans engagement"
-
-#: template-parts/lead/quote-drawer.php:31
+#: template-parts/lead/quote-drawer.php:41
 msgid "Asking about"
 msgstr "Demande concernant"
+
+#. translators: %s: town
+#: template-parts/portfolio/archive.php:43
+#, php-format
+msgid "Our customers in %s"
+msgstr "Nos clients à %s"
+
+#: template-parts/portfolio/archive.php:57
+msgid "Filter by town"
+msgstr "Filtrer par ville"
+
+#: template-parts/portfolio/archive.php:81 template-parts/video/archive.php:68
+msgid "← Newer"
+msgstr "← Plus récents"
+
+#: template-parts/portfolio/archive.php:82 template-parts/video/archive.php:69
+msgid "Older →"
+msgstr "Plus anciens →"
+
+#: template-parts/portfolio/archive.php:88
+msgid "Stories are on the way"
+msgstr "Les histoires arrivent"
+
+#: template-parts/portfolio/archive.php:89
+msgid "We’re collecting our customers’ stories right now. Be one of the first to share yours."
+msgstr "Nous recueillons en ce moment les histoires de nos clients. Soyez parmi les premiers à partager la vôtre."
+
+#: template-parts/portfolio/archive.php:104
+msgid "Tell us your story and send a few photos. We’d love to feature you and your backyard."
+msgstr "Racontez-nous votre histoire et envoyez quelques photos. Nous serions ravis de vous présenter, vous et votre jardin."
+
+#: template-parts/portfolio/card.php:65
+msgid "Read the story"
+msgstr "Lire l’histoire"
+
+#: template-parts/portfolio/share-form.php:18
+msgid "Please send up to 6 JPG, PNG or WebP photos of up to 10 MB each."
+msgstr "Envoyez au maximum 6 photos JPG, PNG ou WebP de 10 Mo chacune."
+
+#: template-parts/portfolio/share-form.php:22
+msgid "Sending your story…"
+msgstr "Envoi de votre histoire…"
+
+#: template-parts/portfolio/share-form.php:24
+msgid "We couldn’t send your story. Please try again or email us."
+msgstr "Nous n’avons pas pu envoyer votre histoire. Réessayez ou écrivez-nous."
+
+#: template-parts/portfolio/share-form.php:25
+msgid "Please choose up to 6 photos."
+msgstr "Choisissez au maximum 6 photos."
+
+#: template-parts/portfolio/share-form.php:26
+msgid "Each photo can be up to 10 MB."
+msgstr "Chaque photo peut faire jusqu’à 10 Mo."
+
+#. translators: %d: number of photos
+#: template-parts/portfolio/share-form.php:28
+#, php-format
+msgid "%d photos selected"
+msgstr "%d photos choisies"
+
+#: template-parts/portfolio/share-form.php:33
+msgid "Send us your story"
+msgstr "Envoyez-nous votre histoire"
+
+#: template-parts/portfolio/share-form.php:46
+msgid "Your name, as you’d like it shown"
+msgstr "Votre nom, tel que vous souhaitez qu’il apparaisse"
+
+#: template-parts/portfolio/share-form.php:47
+msgid "e.g. Megan R. or The Andersons"
+msgstr "p. ex. Megan R. ou La famille Martin"
+
+#: template-parts/portfolio/share-form.php:50
+msgid "Your email (never published)"
+msgstr "Votre e-mail (jamais publié)"
+
+#: template-parts/portfolio/share-form.php:54
+msgid "Town (no street address)"
+msgstr "Ville (pas d’adresse)"
+
+#: template-parts/portfolio/share-form.php:62
+msgid "What did we do for you? (e.g. the hot tub or pool you bought)"
+msgstr "Qu’avons-nous fait pour vous ? (p. ex. le spa ou la piscine achetés)"
+
+#: template-parts/portfolio/share-form.php:66
+msgid "Your story"
+msgstr "Votre histoire"
+
+#: template-parts/portfolio/share-form.php:70
+msgid "Photos (up to 6, JPG, PNG or WebP, 10 MB each)"
+msgstr "Photos (6 au maximum, JPG, PNG ou WebP, 10 Mo chacune)"
+
+#: template-parts/portfolio/share-form.php:72
+msgid "Photos of your backyard are our favorite."
+msgstr "Les photos de votre jardin sont nos préférées."
+
+#: template-parts/portfolio/share-form.php:75
+msgid "Video link (optional, YouTube or Vimeo)"
+msgstr "Lien vidéo (facultatif, YouTube ou Vimeo)"
+
+#. translators: %s: business name
+#: template-parts/portfolio/share-form.php:81
+#, php-format
+msgid "I give %s permission to publish my story, first name or nickname, town and photos on its website and in its marketing."
+msgstr "J’autorise %s à publier mon histoire, mon prénom ou surnom, ma ville et mes photos sur son site et dans sa communication."
+
+#: template-parts/portfolio/share-form.php:85
+msgid "Send my story"
+msgstr "Envoyer mon histoire"
 
 #: template-parts/product/card.php:28
 msgid "Floor model"
@@ -4018,9 +4739,25 @@ msgstr "Le garder"
 msgid "Yes, remove"
 msgstr "Oui, retirer"
 
+#: template-parts/video/archive.php:44
+msgid "Filter by topic"
+msgstr "Filtrer par thème"
+
+#: template-parts/video/archive.php:45
+msgid "All videos"
+msgstr "Toutes les vidéos"
+
+#: template-parts/video/archive.php:75
+msgid "Videos are on the way"
+msgstr "Les vidéos arrivent"
+
+#: template-parts/video/archive.php:76
+msgid "We’re putting our first videos together. Check back soon."
+msgstr "Nous préparons nos premières vidéos. Revenez bientôt."
+
 #: woocommerce/archive-product.php:30
-msgid "Every model is on our showroom floor, filled and hot. Compare, save your favorites, and request today’s price — we reply within the hour."
-msgstr "Tous nos modèles sont exposés dans notre showroom, remplis et chauds. Comparez, enregistrez vos favoris et demandez le prix du jour — nous répondons dans l’heure."
+msgid "Compare models, save your favorites and explore your options with a locally owned team. We’ll help with financing."
+msgstr "Comparez les modèles, enregistrez vos favoris et découvrez vos options avec une équipe locale. Nous vous aidons pour le financement."
 
 #: woocommerce/archive-product.php:31
 msgid "Genuine water care, parts and accessories — shipped fast or ready for in-store pickup."
@@ -4086,8 +4823,8 @@ msgstr "Pagination"
 #. translators: 1: product, 2: collection
 #: woocommerce/single-product.php:40
 #, php-format
-msgid "The %1$s%2$s is on display at our showroom — filled, heated and ready for a private wet test. Request today’s price, including current promotions, delivery and setup."
-msgstr "Le %1$s%2$s est exposé dans notre salle d’exposition — rempli, chauffé et prêt pour un essai en eau privé. Demandez le prix du jour, promotions en cours, livraison et installation comprises."
+msgid "The %1$s%2$s is an investment in your health and your family’s happiness. Explore your options with our locally owned team: today’s price, current promotions, delivery, setup and help with financing."
+msgstr "Le %1$s%2$s est un investissement dans votre santé et le bonheur de votre famille. Découvrez vos options avec notre équipe locale : le prix du jour, les promotions en cours, la livraison, l’installation et l’aide au financement."
 
 #: woocommerce/single-product.php:42
 #, php-format
@@ -4125,8 +4862,12 @@ msgid "Get today’s price"
 msgstr "Obtenir le prix du jour"
 
 #: woocommerce/single-product.php:130
-msgid "Book your private wet test"
-msgstr "Réservez votre essai en eau privé"
+msgid "Ask about financing"
+msgstr "Se renseigner sur le financement"
+
+#: woocommerce/single-product.php:130
+msgid "Let’s talk financing"
+msgstr "Parlons financement"
 
 #: woocommerce/single-product.php:132
 msgid "Call now"
@@ -4211,28 +4952,3 @@ msgstr "Comparer des modèles similaires"
 #: woocommerce/single-product.php:248
 msgid "Frequently bought together"
 msgstr "Souvent achetés ensemble"
-
-#~ msgid "Journal"
-#~ msgstr "Le Journal"
-
-#~ msgid "Latest from the journal"
-#~ msgstr "Les derniers articles du Journal"
-
-#~ msgid "The journal"
-#~ msgstr "Le Journal"
-
-#~ msgid "Top bar"
-#~ msgstr "Barre supérieure"
-
-#~ msgid "Minnesota’s wet-test hot tub showroom"
-#~ msgstr "La salle d’exposition de spas avec essai en eau du Minnesota"
-
-#~ msgid "Wet-test real spas in our showroom and get delivery, setup, and water care built into every purchase."
-#~ msgstr "Essayez en eau de vrais spas dans notre salle d’exposition et profitez de la livraison, de l’installation et de l’entretien de l’eau inclus à chaque achat."
-
-#~ msgid "Written by"
-#~ msgstr "Écrit par"
-
-#, php-format
-#~ msgid "More articles by %s"
-#~ msgstr "Plus d’articles de %s"

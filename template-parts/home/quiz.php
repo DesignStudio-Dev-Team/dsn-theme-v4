@@ -98,7 +98,7 @@ $dns_v4_total = count( $dns_v4_steps ) + 1;
 				<p class="mt-2 font-display text-2xl sm:text-3xl"><?php esc_html_e( 'Models that fit your life', 'dns-theme-v4' ); ?></p>
 				<div class="mt-6 grid gap-4 sm:grid-cols-3" data-quiz-list></div>
 				<div class="mt-6 flex flex-col gap-3 sm:flex-row">
-					<?php echo dns_v4_quote_button( __( 'Book a wet test', 'dns-theme-v4' ), 'btn btn-accent flex-1', array( 'source' => 'quiz-results', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo dns_v4_quote_button( '', 'btn btn-accent flex-1', array( 'source' => 'quiz-results', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<button type="button" class="btn btn-outline" data-quiz-restart><?php esc_html_e( 'Start over', 'dns-theme-v4' ); ?></button>
 				</div>
 			</div>

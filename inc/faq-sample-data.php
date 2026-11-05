@@ -384,7 +384,7 @@ return array(
 			array(
 				'q' => 'What are your store hours?',
 				's' => 'Our showroom hours are shown at the top and bottom of every page, and we are happy to book a private appointment outside them.',
-				'l' => '<p>Hours can change on holidays and during events, so call ahead if you are making a special trip. You can also book a wet test or a private showroom visit at a time that suits you.</p>',
+				'l' => '<p>Hours can change on holidays and during events, so call ahead if you are making a special trip. You can also book a private showroom visit at a time that suits you.</p>',
 			),
 			array(
 				'q' => 'What is your return policy?',

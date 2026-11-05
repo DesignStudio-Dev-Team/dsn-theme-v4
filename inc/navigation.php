@@ -201,7 +201,7 @@ function dns_v4_nav_auto() {
 		}
 		$help   = array(
 			array( 'title' => __( 'Hot tub finder quiz', 'dns-theme-v4' ), 'url' => $front . '#finder', 'children' => array() ),
-			array( 'title' => __( 'Book a private wet test', 'dns-theme-v4' ), 'url' => '#quote', 'quote' => __( 'Wet test', 'dns-theme-v4' ), 'children' => array() ),
+			array( 'title' => __( 'Explore my options', 'dns-theme-v4' ), 'url' => '#quote', 'children' => array() ),
 			array( 'title' => __( 'Financing options', 'dns-theme-v4' ), 'url' => $front . '#financing', 'children' => array() ),
 		);
 		$hs101  = dns_v4_term( 'hot-tub-101', 'category' );
@@ -216,9 +216,9 @@ function dns_v4_nav_auto() {
 			'children' => $cols,
 			'feature'  => array(
 				'image' => dns_v4_opt( 'hero_image' ),
-				'title' => __( 'Feel it before you buy', 'dns-theme-v4' ),
-				'text'  => __( 'Book a private 30-minute wet test at our showroom.', 'dns-theme-v4' ),
-				'cta'   => __( 'Book a wet test', 'dns-theme-v4' ),
+				'title' => __( 'Shop local. We’ll help with financing.', 'dns-theme-v4' ),
+				'text'  => __( 'A locally owned team, not a big-box store — come visit us.', 'dns-theme-v4' ),
+				'cta'   => dns_v4_opt( 'quote_label' ),
 			),
 		);
 	}
