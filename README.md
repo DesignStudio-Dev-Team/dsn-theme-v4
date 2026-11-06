@@ -74,13 +74,14 @@ Set **DesignStudio v4 Options → Layouts → Main navigation** to *WordPress me
 **Options on each menu item.** Open any item in Appearance → Menus to set these. All are optional and work together:
 
 - **Icon:** shown before the link in the footer and top bar menus (Phone, Warranty, Water Care, Financing / Deals, Reviews…).
+- **Price signs:** up to five $ signs after the title, e.g. to show how expensive a collection is. *Grey at the end* fades the last few: 5 signs with 2 grey shows $$$$$ with the last two grey. The other signs use the link's own colour. They show in every menu (header, dropdowns, mega menu, mobile menu, footer). On a WooCommerce shop the sign is the shop's currency (e.g. €). Screen readers hear "Price level 3 of 5".
 - **Media:** shown in mega menu columns.
   - *Brand logo:* one image. A logo also shows next to the item in dropdowns, the top bar and the mobile menu.
   - *Slider:* 2 or more images that fade from one to the next.
   - *Video:* plays muted on a loop, only while the menu is open.
 - **Full width image:** the media fills the column instead of the compact size.
 - **Add a light background behind the image:** a soft frame, good for logos on white.
-- **Hide navigation title:** only works when the item has an image or video. The title moves into the image's description, so screen readers still announce it.
+- **Hide navigation title:** only works when the item has an image, a video or price signs. Only the image or the signs show (e.g. just $$$$$), and screen readers still announce the title.
 - **Display as a button:** the link becomes a button, in any menu.
 - **Style as a column title:** for links inside a mega menu column. The link shows like the column's heading. Drag it below other links to start a second group in the same column.
 
@@ -131,6 +132,7 @@ Each content type can be turned on or off. Turning one off hides its pages and i
 - **FAQs:** on by default.
 - **Portfolio:** off by default. Turn it on to show your customers' stories and photos of the work you did for them.
 - **Video Library:** off by default. Turn it on to give each of your own videos a watch page Google can index.
+- **Locations:** always on (the footer uses it). Set its name, web address and intro text here.
 
 ## Portfolio
 
@@ -182,13 +184,36 @@ Your own videos, each on its own **watch page** built so Google indexes it as a 
 
 Code: `inc/video-library.php`, `template-parts/video/*` (`card.php`, `archive.php`), `single-dns_v4_video.php`, `archive-dns_v4_video.php`, `taxonomy-dns_v4_video_topic.php`.
 
+## Locations
+
+Your showrooms and the towns each one serves, as three kinds of landing page built for local search ("hot tub store near me", "hot tubs in {town}"). Edit them under the **Locations** admin menu. The name, web address and intro text are under DesignStudio v4 Options → Content → Locations (Locations is always on, because the footer uses it).
+
+- **Showrooms:** add a location and leave **Page Attributes → Showroom** empty. Fill in the box under the editor:
+  - street, city, state, ZIP, phone and email (blank phone or email = the main ones);
+  - **Hours**, one line per day or range (blank = the main showroom hours);
+  - **Directions link** (your Google Business link; blank = a Google Maps search for the address);
+  - **Latitude / longitude** (optional) to pin the map exactly and tell search engines where you are;
+  - **Showroom photos**, plus the **Main photo** box on the right.
+  - Use **Page Attributes → Order** to sort them; the first one shows first everywhere.
+- **Towns:** add a location and pick its showroom under **Page Attributes → Showroom**. The box under the editor switches to the town fields: state (blank = the showroom's), **drive time** (e.g. "About 20 minutes down Highway 169"), ZIP codes and an optional page heading. **Write the main text yourself**: what customers in that town ask, local landmarks, delivery and service there. Unique local text is what gets a town page found and quoted by search engines and AI assistants.
+- **The three pages:**
+  - **Locations page** (`/locations/`): every showroom as a card (photo, address, hours, phone, directions, towns served) and every town, grouped by the showroom that serves it.
+  - **Showroom page** (`/locations/riverton/`): address, hours, phone and directions in the header, your text and photos, a map, the towns it serves, your other showrooms and a lead form.
+  - **Town page** (`/locations/riverton/eden-prairie/`): "Your local hot tub showroom near Eden Prairie, MN", the nearest showroom with drive time and **directions from that town**, your local text (or four reasons to buy local if you haven't written any yet), a map, customer stories from that town (when the Portfolio is on and has stories there), other towns nearby and a lead form.
+- **Footer and homepage:** showrooms appear in the footer's address cards (each name links to its page), in the homepage "Visit us" section and on the contact page. The footer's contact column also links to the Locations page. With no showrooms, the main address from Options → Contact is used.
+- **For search engines:** each showroom page has LocalBusiness data (address, phone, map, photo, coordinates and the towns it serves); each town page describes the showroom's service for that town; the Locations page lists every showroom. Every page has breadcrumbs and its own title and description.
+- **Moving from the old Showrooms list:** the showrooms entered under Options → Contact → Showrooms (or by the previous theme) are copied into Locations automatically the first time you open wp-admin. That list is no longer in the options screen.
+- **Lead forms:** leads from these pages are marked *locations*, *location* (a showroom page) or *town*.
+
+Code: `inc/locations.php`, `template-parts/location/*` (`card.php`, `showroom.php`, `town.php`, `lead.php`), `archive-dns_v4_location.php`, `single-dns_v4_location.php`.
+
 ## Editing contact details and footer addresses
 
-Everything is under **DesignStudio v4 Options → Contact**: phone, email, the **main address** (top bar, footer columns and search results), showroom hours, the footer tagline, social links, and **Showrooms**, a list of up to 8 locations (name, street, city, state, ZIP, phone, optional directions link; add and remove rows with **+ Add showroom** and the × button) shown in the footer's address cards and the home page "Visit" section. With two or more showrooms the footer shows a card for each; with none it uses the main address. Showrooms saved by the previous theme appear here already filled in.
+Everything is under **DesignStudio v4 Options → Contact**: phone, email, the **main address** (top bar, footer columns and search results), showroom hours, the footer tagline, and social links. Showrooms are edited under the **Locations** admin menu (see Locations above). With two or more showrooms the footer shows a card for each; with none it uses the main address.
 
 ## Admin: repeaters and the Financing tab
 
-Lists in the options screen (promotion messages, showrooms, financing product tabs and scheduled rate events) are real repeaters: **+ Add** a row, **×** to remove it, with a labelled field per column and a maximum per list. The Financing tab is split into sections: Show financing, What visitors read, What can be financed, and Terms and rates. Code: `dns_v4_admin_repeater_row()` and the schema in `inc/admin/options-page.php`, behaviour in `assets/js/admin.js`.
+Lists in the options screen (promotion messages, financing product tabs and scheduled rate events) are real repeaters: **+ Add** a row, **×** to remove it, with a labelled field per column and a maximum per list. The Financing tab is split into sections: Show financing, What visitors read, What can be financed, and Terms and rates. Code: `dns_v4_admin_repeater_row()` and the schema in `inc/admin/options-page.php`, behaviour in `assets/js/admin.js`.
 
 **No clutter on the options screens.** Warnings, errors and update prompts from plugins and WordPress are hidden on DesignStudio v4 Options, Notification Bars and Edit Notification Bar, so only the theme's own messages show (such as "Notification bar saved." or a missing-message error). Every other admin screen still shows them as usual. Code: `dns_v4_is_options_screen()` in `inc/admin/options-page.php`.
 

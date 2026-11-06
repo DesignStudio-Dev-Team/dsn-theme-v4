@@ -1,6 +1,6 @@
 /**
  * Theme admin — tabs, media pickers (single, multiple, image or video),
- * menu item media type, homepage section ordering.
+ * menu item media type, homepage section ordering, location showroom/town fields.
  * Vanilla JS; the media picker uses WordPress core's wp.media API.
  */
 ( function () {
@@ -173,5 +173,19 @@
 			}
 			sync();
 		} );
+	}
+
+	// Locations: picking a showroom under Page Attributes makes the location a
+	// town, so the town fields show instead of the showroom fields.
+	const parent = document.getElementById( 'parent_id' );
+	const locGroups = document.querySelectorAll( '[data-loc-fields]' );
+	if ( parent && locGroups.length ) {
+		const swap = () => {
+			const isTown = !! parent.value;
+			locGroups.forEach( ( g ) => {
+				g.hidden = ( g.dataset.locFields === 'town' ) !== isTown;
+			} );
+		};
+		parent.addEventListener( 'change', swap );
 	}
 }() );

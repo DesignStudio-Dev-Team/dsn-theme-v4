@@ -107,24 +107,21 @@ function dns_v4_map_url() {
 }
 
 /**
- * Showroom locations (from the site's saved locations).
+ * Showroom locations: the published showrooms (Locations admin menu,
+ * inc/locations.php), or the main address when there are none.
  *
- * @return array
+ * @return array[] name, line1, line2, phone, map (directions), url (its page, or '').
  */
 function dns_v4_locations() {
 	$out = array();
-	foreach ( (array) dns_v4_opt( 'locations' ) as $loc ) {
-		if ( empty( $loc['name'] ) ) {
-			continue;
-		}
-		$addr  = trim( ( isset( $loc['street'] ) ? $loc['street'] : '' ) );
-		$city  = trim( implode( ' ', array_filter( array( isset( $loc['city'] ) ? $loc['city'] . ',' : '', isset( $loc['state'] ) ? $loc['state'] : '', isset( $loc['zip'] ) ? $loc['zip'] : '' ) ) ), ', ' );
+	foreach ( dns_v4_showrooms() as $loc ) {
 		$out[] = array(
 			'name'  => $loc['name'],
-			'line1' => $addr,
-			'line2' => $city,
-			'phone' => isset( $loc['phone'] ) ? $loc['phone'] : '',
-			'map'   => ( ! empty( $loc['map_url'] ) && false !== stripos( $loc['map_url'], 'map' ) ) ? $loc['map_url'] :'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $addr . ' ' . $city ),
+			'line1' => $loc['line1'],
+			'line2' => $loc['line2'],
+			'phone' => $loc['phone'],
+			'map'   => $loc['map'] ? $loc['map'] : dns_v4_map_url(),
+			'url'   => $loc['url'],
 		);
 	}
 	if ( ! $out && dns_v4_opt( 'address_line1' ) ) {
@@ -134,6 +131,7 @@ function dns_v4_locations() {
 			'line2' => dns_v4_opt( 'address_line2' ),
 			'phone' => dns_v4_opt( 'phone' ),
 			'map'   => dns_v4_map_url(),
+			'url'   => '',
 		);
 	}
 	return $out;

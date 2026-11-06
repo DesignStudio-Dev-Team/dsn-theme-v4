@@ -345,13 +345,17 @@ function dns_v4_nav_label( $item, $media, $class, $title_wrap = '' ) {
 	} elseif ( 'image' === $media ) {
 		$html = dns_v4_menu_image_html( $m, $class, $alt );
 	}
-	if ( ! $html && $m['hide_title'] ) {
+	$price = dns_v4_menu_price_html( $m );
+	if ( ! $html && ! $price && $m['hide_title'] ) {
 		$m['hide_title'] = false; // Never leave a link without a name.
 	}
 	if ( ! $m['hide_title'] ) {
 		$html .= $title_wrap ? '<span class="' . esc_attr( $title_wrap ) . '">' . esc_html( $item['title'] ) . '</span>' : esc_html( $item['title'] );
+	} elseif ( ! $html ) {
+		// Only the price signs show: the title stays for screen readers.
+		$html .= '<span class="sr-only">' . esc_html( $item['title'] ) . '</span>';
 	}
-	return $html;
+	return $html . $price;
 }
 
 /**
@@ -500,7 +504,7 @@ function dns_v4_mega_links( $links, $class ) {
 			echo '<li><a ' . dns_v4_nav_href( $link ) . ' class="group/l grid justify-items-start gap-1.5 py-2 text-[15px] text-action">' . dns_v4_nav_label( $link, 'full', dns_v4_nav_media_class( $link, 'block h-auto w-[170px] max-w-full' ), 'link-underline' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		} else {
 			// The arrow follows the text directly, so link and arrow read as one.
-			echo '<li><a ' . dns_v4_nav_href( $link ) . ' class="group/l inline-flex items-center gap-1.5 rounded-btn py-2 text-[15px] text-action' . ( $more ? ' font-semibold' : '' ) . '"><span class="link-underline">' . esc_html( $link['title'] ) . '</span>' . dns_v4_icon( 'arrow', 'h-4 w-4 shrink-0 -translate-x-1 opacity-0 transition group-hover/l:translate-x-0 group-hover/l:opacity-100 group-focus-visible/l:translate-x-0 group-focus-visible/l:opacity-100' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<li><a ' . dns_v4_nav_href( $link ) . ' class="group/l inline-flex items-center gap-1.5 rounded-btn py-2 text-[15px] text-action' . ( $more ? ' font-semibold' : '' ) . '"><span class="' . ( $lm['hide_title'] ? 'sr-only' : 'link-underline' ) . '">' . esc_html( $link['title'] ) . '</span>' . dns_v4_menu_price_html( $lm ) . dns_v4_icon( 'arrow', 'h-4 w-4 shrink-0 -translate-x-1 opacity-0 transition group-hover/l:translate-x-0 group-hover/l:opacity-100 group-focus-visible/l:translate-x-0 group-focus-visible/l:opacity-100' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 		if ( ! empty( $link['children'] ) ) {
 			dns_v4_mega_links( $link['children'], 'mt-1 space-y-1' );

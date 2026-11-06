@@ -208,6 +208,7 @@ function dns_v4_defaults() {
 		'email'               => dns_v4_legacy( 'email', get_option( 'admin_email' ) ),
 		'address_line1'       => dns_v4_legacy( 'address_line1', '' ),
 		'address_line2'       => dns_v4_legacy( 'address_line2', '' ),
+		// Old Contact → Showrooms list, only read to copy it into Location posts once (inc/locations.php).
 		'locations'           => (array) dns_v4_legacy( 'locations', array() ),
 		'hours'               => implode( "\n", array( __( 'Mon–Fri 10am – 7pm', 'dns-theme-v4' ), __( 'Sat 10am – 5pm', 'dns-theme-v4' ), __( 'Sun 12pm – 4pm', 'dns-theme-v4' ) ) ),
 		'map_url'             => '',
@@ -250,6 +251,10 @@ function dns_v4_defaults() {
 		'video_singular'      => __( 'Video', 'dns-theme-v4' ),
 		'video_slug'          => 'videos',
 		'video_intro'         => __( 'Short videos from our team: buying tips, how-tos, water care and backyard ideas.', 'dns-theme-v4' ),
+		'locations_name'      => __( 'Locations', 'dns-theme-v4' ),
+		'locations_singular'  => __( 'Location', 'dns-theme-v4' ),
+		'locations_slug'      => 'locations',
+		'locations_intro'     => __( 'Come sit in the spas, compare models and talk to a local team that will help with financing, delivery and service for years to come.', 'dns-theme-v4' ),
 
 		// Design.
 		'palette'             => 'brand',
