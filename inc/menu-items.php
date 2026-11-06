@@ -53,8 +53,10 @@ function dns_v4_menu_icon_choices() {
  *
  * @param int $item_id Nav menu item (post) ID.
  * @return array type (logo|slider|video), images (int[]), video (int),
- *               full, bg, hide_title (only true when there is media to
- *               carry the title), button, column_title (bool), icon.
+ *               full, bg, hide_title (only true when there is media or
+ *               price signs to show instead of the title), button, column_title (bool), icon,
+ *               price (number of price signs, 0–5), price_grey (how many
+ *               of them, at the end, are grey).
  */
 function dns_v4_menu_item_data( $item_id ) {
 	static $cache = array();
@@ -78,7 +80,8 @@ function dns_v4_menu_item_data( $item_id ) {
 	} elseif ( 'logo' === $type ) {
 		$images = array_slice( $images, 0, 1 );
 	}
-	$icon = (string) get_post_meta( $item_id, '_dsn_icon', true );
+	$icon  = (string) get_post_meta( $item_id, '_dsn_icon', true );
+	$signs = min( 5, absint( get_post_meta( $item_id, '_dns_v4_menu_price_signs', true ) ) );
 
 	$cache[ $item_id ] = array(
 		'type'         => $type,
@@ -86,10 +89,12 @@ function dns_v4_menu_item_data( $item_id ) {
 		'video'        => $video,
 		'full'         => '1' === get_post_meta( $item_id, '_dsn_menu_image_full_width', true ),
 		'bg'           => '1' === get_post_meta( $item_id, '_dsn_menu_image_bg', true ),
-		'hide_title'   => '1' === get_post_meta( $item_id, '_dsn_menu_hide_title', true ) && ( $images || $video ),
+		'hide_title'   => '1' === get_post_meta( $item_id, '_dsn_menu_hide_title', true ) && ( $images || $video || $signs ),
 		'button'       => '1' === get_post_meta( $item_id, '_dsn_menu_is_button', true ),
 		'column_title' => '1' === get_post_meta( $item_id, '_dsn_menu_is_column_title', true ),
 		'icon'         => array_key_exists( $icon, dns_v4_menu_icon_choices() ) ? $icon : '',
+		'price'        => $signs,
+		'price_grey'   => min( $signs, absint( get_post_meta( $item_id, '_dns_v4_menu_price_grey', true ) ) ),
 	);
 	return $cache[ $item_id ];
 }
@@ -110,7 +115,49 @@ function dns_v4_menu_item_defaults() {
 		'button'       => false,
 		'column_title' => false,
 		'icon'         => '',
+		'price'        => 0,
+		'price_grey'   => 0,
 	);
+}
+
+// ── Price signs ───────────────────────────────────────────────────────────────
+
+/**
+ * Currency symbol for price signs: the shop's currency when WooCommerce is
+ * active (so a euro shop shows €), otherwise $.
+ *
+ * @return string
+ */
+function dns_v4_menu_price_symbol() {
+	$symbol = function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ) : '$';
+	return (string) apply_filters( 'dns_v4_menu_price_symbol', '' !== $symbol ? $symbol : '$' );
+}
+
+/**
+ * Price signs after a menu title, e.g. $$$$$ with the last two grey. The
+ * coloured signs inherit the link colour; grey ones are the same colour
+ * faded, so they work on light and dark headers. Screen readers hear
+ * "Price level 3 of 5" instead of the symbols.
+ *
+ * @param array $m Item options.
+ * @return string HTML ('' when the item has no price signs).
+ */
+function dns_v4_menu_price_html( $m ) {
+	$signs = isset( $m['price'] ) ? (int) $m['price'] : 0;
+	if ( $signs < 1 ) {
+		return '';
+	}
+	$grey   = isset( $m['price_grey'] ) ? min( $signs, (int) $m['price_grey'] ) : 0;
+	$symbol = dns_v4_menu_price_symbol();
+	// No gap before the signs when they stand in for a hidden title.
+	$html   = '<span class="dns-v4-price ' . ( empty( $m['hide_title'] ) ? 'ms-1.5 ' : '' ) . 'whitespace-nowrap font-semibold tracking-wide">';
+	$html  .= '<span aria-hidden="true">' . esc_html( str_repeat( $symbol, $signs - $grey ) ) . '</span>';
+	if ( $grey ) {
+		$html .= '<span class="opacity-35" aria-hidden="true">' . esc_html( str_repeat( $symbol, $grey ) ) . '</span>';
+	}
+	/* translators: 1: price level, 2: highest price level */
+	$html .= '<span class="sr-only">' . esc_html( sprintf( __( 'Price level %1$d of %2$d', 'dns-theme-v4' ), $signs - $grey, $signs ) ) . '</span>';
+	return $html . '</span>';
 }
 
 // ── Media ─────────────────────────────────────────────────────────────────────
@@ -224,6 +271,30 @@ function dns_v4_menu_item_fields( $item_id, $item ) {
 			</label>
 		</p>
 
+		<p class="description description-wide dns-v4-menu-price">
+			<label>
+				<?php
+				/* translators: %s: currency symbol, e.g. $ */
+				echo esc_html( sprintf( __( 'Price signs (%s)', 'dns-theme-v4' ), dns_v4_menu_price_symbol() ) );
+				?>
+				<select name="<?php echo esc_attr( $name ); ?>[price]">
+					<option value="0"><?php esc_html_e( '— None —', 'dns-theme-v4' ); ?></option>
+					<?php for ( $dns_v4_n = 1; $dns_v4_n <= 5; $dns_v4_n++ ) : ?>
+						<option value="<?php echo (int) $dns_v4_n; ?>" <?php selected( $m['price'], $dns_v4_n ); ?>><?php echo esc_html( str_repeat( dns_v4_menu_price_symbol(), $dns_v4_n ) ); ?></option>
+					<?php endfor; ?>
+				</select>
+			</label>
+			<label>
+				<?php esc_html_e( 'Grey at the end', 'dns-theme-v4' ); ?>
+				<select name="<?php echo esc_attr( $name ); ?>[price_grey]">
+					<?php for ( $dns_v4_n = 0; $dns_v4_n <= 4; $dns_v4_n++ ) : ?>
+						<option value="<?php echo (int) $dns_v4_n; ?>" <?php selected( $m['price_grey'], $dns_v4_n ); ?>><?php echo (int) $dns_v4_n; ?></option>
+					<?php endfor; ?>
+				</select>
+			</label>
+			<br><span><?php esc_html_e( 'Shown after the title: 5 signs with 2 grey shows $$$$$ with the last two grey. The other signs use the menu link’s colour.', 'dns-theme-v4' ); ?></span>
+		</p>
+
 		<fieldset class="description description-wide dns-v4-menu-media">
 			<legend><?php esc_html_e( 'Media (shown in mega menu columns; a logo also shows in other menus)', 'dns-theme-v4' ); ?></legend>
 			<?php
@@ -257,7 +328,7 @@ function dns_v4_menu_item_fields( $item_id, $item ) {
 			array(
 				'full'         => array( $m['full'], __( 'Full width image (fills the mega menu column instead of the compact size)', 'dns-theme-v4' ) ),
 				'bg'           => array( $m['bg'], __( 'Add a light background behind the image', 'dns-theme-v4' ) ),
-				'hide_title'   => array( '1' === get_post_meta( $item_id, '_dsn_menu_hide_title', true ), __( 'Hide navigation title (only when the item has an image or video — the title becomes its alt text, so it stays accessible)', 'dns-theme-v4' ) ),
+				'hide_title'   => array( '1' === get_post_meta( $item_id, '_dsn_menu_hide_title', true ), __( 'Hide navigation title (only when the item has an image, video or price signs — screen readers still hear the title)', 'dns-theme-v4' ) ),
 				'button'       => array( $m['button'], __( 'Display as a button', 'dns-theme-v4' ) ),
 				'column_title' => array( $m['column_title'], __( 'Style as a column title (mega menu column links only — drag it below other links to start a second heading in the same column)', 'dns-theme-v4' ) ),
 			) as $dns_v4_key => $dns_v4_field
@@ -343,6 +414,20 @@ function dns_v4_menu_item_save( $menu_id, $item_id ) {
 		delete_post_meta( $item_id, '_dsn_icon' );
 	}
 
+	// Price signs: up to 5, and never more grey signs than signs.
+	$signs = isset( $in['price'] ) ? min( 5, absint( $in['price'] ) ) : 0;
+	$grey  = isset( $in['price_grey'] ) ? min( $signs, absint( $in['price_grey'] ) ) : 0;
+	if ( $signs ) {
+		update_post_meta( $item_id, '_dns_v4_menu_price_signs', $signs );
+	} else {
+		delete_post_meta( $item_id, '_dns_v4_menu_price_signs' );
+	}
+	if ( $signs && $grey ) {
+		update_post_meta( $item_id, '_dns_v4_menu_price_grey', $grey );
+	} else {
+		delete_post_meta( $item_id, '_dns_v4_menu_price_grey' );
+	}
+
 	$flags = array(
 		'full'         => '_dsn_menu_image_full_width',
 		'bg'           => '_dsn_menu_image_bg',
@@ -368,6 +453,6 @@ add_action(
 		}
 		wp_enqueue_media();
 		wp_enqueue_script( 'dns-v4-admin', DNS_V4_URI . '/assets/js/admin.js', array(), (string) filemtime( DNS_V4_DIR . '/assets/js/admin.js' ), true );
-		wp_add_inline_style( 'nav-menus', '.dns-v4-menu-fields{clear:both;margin:6px 0 10px;padding-top:6px;border-top:1px solid #eee}.dns-v4-menu-media{margin:8px 0}.dns-v4-menu-media legend{margin-bottom:4px}.dns-v4-menu-media__type{margin-right:14px}.dns-v4-media{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}.dns-v4-media__preview{display:flex;gap:6px;flex-wrap:wrap}.dns-v4-media__preview img{max-width:80px;max-height:50px;display:block;border-radius:3px}.dns-v4-media__file{font-size:12px;color:#50575e}' );
+		wp_add_inline_style( 'nav-menus', '.dns-v4-menu-fields{clear:both;margin:6px 0 10px;padding-top:6px;border-top:1px solid #eee}.dns-v4-menu-media{margin:8px 0}.dns-v4-menu-price label{margin-right:14px}.dns-v4-menu-media legend{margin-bottom:4px}.dns-v4-menu-media__type{margin-right:14px}.dns-v4-media{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}.dns-v4-media__preview{display:flex;gap:6px;flex-wrap:wrap}.dns-v4-media__preview img{max-width:80px;max-height:50px;display:block;border-radius:3px}.dns-v4-media__file{font-size:12px;color:#50575e}' );
 	}
 );
