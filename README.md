@@ -352,6 +352,22 @@ WPML decides which languages the site has. The theme follows it:
 
 After changing theme strings, regenerate `languages/dns-theme-v4.pot` (e.g. `wp i18n make-pot . languages/dns-theme-v4.pot --domain=dns-theme-v4`). Then update the `.po` files (Poedit or `msgmerge`) and recompile the `.mo` files.
 
+## Login security
+
+- **A login only works from the connection that logged in.** Staff accounts (anyone who can write posts or manage the shop) are tied to the internet connection (IP address) they logged in from. If someone copies that login to another computer or network, the copied login stops working right away and the person has to log in again. The message on the login screen explains why. The staff member's other devices stay logged in. Shop customers aren't affected, so their carts and accounts keep working when their phone changes networks.
+- **Moving to another network means logging in again.** For example, when you take a laptop from the office to home. On IPv6 connections, small address changes within the same home or office network don't log you out.
+- **Staff stay logged in for 5 years.** You don't need to tick "Remember Me". The login still ends straight away if it's used from another connection, and you can log out any time. The browser cookie renews itself monthly, because browsers delete cookies older than about 400 days. Customers keep WordPress's normal login length.
+- **Security plugins can't be switched off.** Wordfence and WP Activity Log have no Deactivate or Delete link; they show "Protected" instead. Any attempt from wp-admin, a bulk action or the API is blocked and reported to DesignStudio. Updating these plugins works as usual. To deactivate one on purpose, use WP-CLI, or add `define( 'DNS_V4_ALLOW_SECURITY_PLUGIN_CHANGES', true );` to `wp-config.php` and remove it afterwards.
+- **Only administrators can add scripts to content.** When an editor or author saves a post, widget or comment, `<script>` tags, `<iframe>`s and `onclick`-style code are removed. Normal formatting, images and links are kept. Tracking codes and embeds that need scripts have to be added by an administrator.
+- **A password reset logs that account out everywhere.**
+- **Login errors don't give hints.** A failed login always says "the username, email address or password is incorrect", so nobody can find out which usernames exist.
+- **Usernames stay private.** Visitors can't list the site's users through `?author=1` addresses or the public users API. Author pages still work.
+- **XML-RPC is off.** It's an old remote-publishing interface that attackers use to guess passwords. A site that needs it (for example for Jetpack) can turn it back on with `add_filter( 'dns_v4_disable_xmlrpc', '__return_false' );`.
+- **Works behind Cloudflare.** The visitor's real IP is only read from Cloudflare's header when the request really comes from Cloudflare, so nobody can fake it. The same real IP is used for the spam limits on the lead, Gravity Forms and owner-story forms. For another proxy or load balancer, list its addresses with the `dns_v4_trusted_proxies` filter.
+- **Emergency switch:** if a server's IP detection is wrong and staff keep getting logged out, add `define( 'DNS_V4_IP_LOCK', false );` to `wp-config.php`.
+
+Code: `inc/security.php` (session IP lock, long staff logins, protected security plugins, raw HTML for administrators only; `dns_v4_client_ip()` is used for rate limits in `inc/rest.php`, `inc/gravity-forms.php` and `inc/portfolio.php`).
+
 ## Development
 
 ```bash

@@ -5619,3 +5619,23 @@ msgstr ""
 #: woocommerce/single-product.php:248
 msgid "Frequently bought together"
 msgstr ""
+
+#: inc/security.php
+msgid "You were logged out because your login session was used from a different internet connection (IP address). Please log in again."
+msgstr ""
+
+#: inc/security.php
+msgid "<strong>Error:</strong> The username, email address or password is incorrect."
+msgstr ""
+
+#: inc/security.php
+msgid "This security plugin protects the website and can’t be turned off or deleted. Please contact DesignStudio if it needs to change."
+msgstr ""
+
+#: inc/security.php
+msgid "Security plugin is protected"
+msgstr ""
+
+#: inc/security.php
+msgid "Protected"
+msgstr ""

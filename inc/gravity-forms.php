@@ -421,7 +421,7 @@ function dns_v4_gf_rest_submit( WP_REST_Request $req ) {
 		// Honeypot tripped: pretend success.
 		return rest_ensure_response( array( 'is_valid' => true, 'confirmation' => array( 'type' => 'message', 'message' => '' ) ) );
 	}
-	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '0';
+	$ip  = dns_v4_client_ip();
 	$key = 'dns_v4_gfrl_' . md5( $ip );
 	if ( (int) get_transient( $key ) >= 8 ) {
 		return new WP_Error( 'dns_v4_rate', __( 'Too many requests. Please call us instead.', 'dns-theme-v4' ), array( 'status' => 429 ) );

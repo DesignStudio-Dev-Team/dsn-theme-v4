@@ -671,7 +671,7 @@ function dns_v4_portfolio_submit( $in, $files ) {
 	if ( ! empty( $in['website'] ) ) {
 		return true;
 	}
-	$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '0';
+	$ip    = dns_v4_client_ip();
 	$key   = 'dns_v4_pf_' . md5( $ip );
 	$count = (int) get_transient( $key );
 	if ( $count >= 3 ) {

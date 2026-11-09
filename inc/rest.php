@@ -46,7 +46,7 @@ function dns_v4_rest_lead( WP_REST_Request $req ) {
 		return rest_ensure_response( array( 'ok' => true, 'message' => dns_v4_opt( 'lead_thanks' ) ) );
 	}
 
-	$ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '0';
+	$ip    = dns_v4_client_ip();
 	$key   = 'dns_v4_rl_' . md5( $ip );
 	$count = (int) get_transient( $key );
 	if ( $count >= 6 ) {
