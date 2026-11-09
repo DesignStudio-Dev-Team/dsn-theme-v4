@@ -27,7 +27,13 @@ $dns_v4_locations = dns_v4_locations();
 			<div class="grid gap-4 border-b border-white/10 py-10 sm:grid-cols-2 lg:grid-cols-<?php echo esc_attr( min( 4, count( $dns_v4_locations ) ) ); ?>">
 				<?php foreach ( $dns_v4_locations as $dns_v4_loc ) : ?>
 					<div class="rounded-card border border-white/10 bg-white/[.03] p-5">
-						<p class="font-display text-lg"><?php echo esc_html( $dns_v4_loc['name'] ); ?></p>
+						<p class="font-display text-lg">
+							<?php if ( $dns_v4_loc['url'] ) : ?>
+								<a class="hover:text-accent hover:underline" href="<?php echo esc_url( $dns_v4_loc['url'] ); ?>"><?php echo esc_html( $dns_v4_loc['name'] ); ?></a>
+							<?php else : ?>
+								<?php echo esc_html( $dns_v4_loc['name'] ); ?>
+							<?php endif; ?>
+						</p>
 						<p class="mt-2 text-sm text-white/60"><?php echo esc_html( $dns_v4_loc['line1'] ); ?><br><?php echo esc_html( $dns_v4_loc['line2'] ); ?></p>
 						<div class="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
 							<?php if ( $dns_v4_loc['phone'] ) : ?>

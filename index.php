@@ -16,7 +16,7 @@ get_template_part(
 	null,
 	array(
 		'title'     => is_home() && $dns_v4_blog ? get_the_title( $dns_v4_blog ) : get_the_archive_title(),
-		'eyebrow'   => __( 'The journal', 'dns-theme-v4' ),
+		'eyebrow'   => __( 'The blog', 'dns-theme-v4' ),
 		'text'      => __( 'Buying guides, water care how-tos and backyard inspiration from our team.', 'dns-theme-v4' ),
 		'no_crumbs' => true,
 	)

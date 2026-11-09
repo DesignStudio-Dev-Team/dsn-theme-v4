@@ -1,0 +1,48 @@
+/*
+ * Classic (TinyMCE) editor content styles. They mirror .prose-dns-v4 on the
+ * front end, so what editors see is what visitors get. The palette and fonts
+ * arrive as CSS variables from inc/classic-editor.php; the fallbacks below
+ * only apply if those are missing. This runs inside the editor frame, where
+ * Tailwind isn't available, so it is plain CSS.
+ */
+body.mce-content-body {
+	max-width: 860px;
+	margin: 1rem auto;
+	padding: 0 1rem;
+	font: 17px/1.75 var(--font-body, system-ui, sans-serif);
+	color: rgb(var(--c-text, 15 46 51) / .85);
+	background: #fff;
+}
+.mce-content-body > * + * { margin-top: 1.25rem; }
+.mce-content-body p { margin: 0; }
+.mce-content-body > p + p { margin-top: 1.25rem; }
+.mce-content-body h1, .mce-content-body h2, .mce-content-body h3, .mce-content-body h4 {
+	font-family: var(--font-display, Georgia, serif);
+	font-weight: 400;
+	line-height: 1.2;
+	color: rgb(var(--c-text, 15 46 51));
+	text-wrap: balance;
+	margin: 2rem 0 0;
+}
+.mce-content-body h2 { font-size: 1.875rem; }
+.mce-content-body h3 { font-size: 1.5rem; }
+.mce-content-body h4 { font-family: var(--font-body, system-ui, sans-serif); font-size: 1.125rem; font-weight: 600; }
+.mce-content-body a { color: rgb(var(--c-primary, 0 106 122)); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.mce-content-body ul { list-style: disc; padding-left: 1.5rem; }
+.mce-content-body ol { list-style: decimal; padding-left: 1.5rem; }
+.mce-content-body li + li { margin-top: .5rem; }
+.mce-content-body li::marker { color: rgb(var(--c-primary, 0 106 122)); }
+.mce-content-body blockquote {
+	margin-left: 0;
+	padding-left: 1.5rem;
+	border-left: 4px solid rgb(var(--c-accent, 193 72 31));
+	font-family: var(--font-display, Georgia, serif);
+	font-size: 1.25rem;
+	font-style: italic;
+	color: rgb(var(--c-text, 15 46 51));
+}
+.mce-content-body strong { font-weight: 600; color: rgb(var(--c-text, 15 46 51)); }
+.mce-content-body img { max-width: 100%; height: auto; border-radius: var(--radius, 14px); }
+.mce-content-body table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.mce-content-body th, .mce-content-body td { padding: .625rem .75rem; border-bottom: 1px solid rgb(var(--c-text, 15 46 51) / .12); text-align: left; }
+.mce-content-body hr { border: 0; border-top: 1px solid rgb(var(--c-text, 15 46 51) / .15); margin: 2rem 0; }

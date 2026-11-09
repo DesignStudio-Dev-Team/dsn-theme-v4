@@ -50,7 +50,7 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 						array(
 							__( 'Hot tub finder', 'dns-theme-v4' ) => home_url( '/#finder' ),
 							__( 'Financing', 'dns-theme-v4' )      => home_url( '/#financing' ),
-							__( 'Journal', 'dns-theme-v4' )        => $dns_v4_blog ? get_permalink( $dns_v4_blog ) : '',
+							__( 'Blog', 'dns-theme-v4' )           => $dns_v4_blog ? get_permalink( $dns_v4_blog ) : '',
 							__( 'My account', 'dns-theme-v4' )     => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : '',
 						)
 					)
@@ -74,6 +74,9 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 				<?php foreach ( $dns_v4_hours as $dns_v4_h ) : ?>
 					<li class="text-sm"><?php echo esc_html( $dns_v4_h ); ?></li>
 				<?php endforeach; ?>
+				<?php if ( dns_v4_showrooms() ) : ?>
+					<li><a href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_LOCATION_CPT ) ); ?>" class="footer-link inline-flex items-center gap-1.5 font-semibold text-white"><?php /* translators: %s: locations name, e.g. Locations */ echo esc_html( sprintf( __( 'All %s', 'dns-theme-v4' ), dns_v4_locations_label() ) ); ?><?php dns_v4_the_icon( 'arrow', 'h-3.5 w-3.5' ); ?></a></li>
+				<?php endif; ?>
 			</ul>
 		</div>
 	</div>

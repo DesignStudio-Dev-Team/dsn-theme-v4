@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 
 			<div class="mt-6 rounded-card bg-surface p-5">
 				<p class="font-display text-xl text-ink"><?php esc_html_e( 'Talk to a local expert', 'dns-theme-v4' ); ?></p>
-				<p class="mt-1 text-sm text-ink/65"><?php esc_html_e( 'Pricing, availability and wet-test bookings.', 'dns-theme-v4' ); ?></p>
+				<p class="mt-1 text-sm text-ink/65"><?php esc_html_e( 'Pricing, availability and financing help.', 'dns-theme-v4' ); ?></p>
 				<div class="mt-4 grid gap-2">
 					<?php echo dns_v4_quote_button( dns_v4_opt( 'quote_label' ), 'btn btn-accent w-full', array( 'source' => 'mobile-menu' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<?php if ( dns_v4_opt( 'phone' ) ) : ?>

@@ -3,7 +3,7 @@
  * Single product.
  *
  * Quote products (no price — hot tubs) become lead pages: price request,
- * wet-test booking, financing and phone CTAs. Priced products get a fast
+ * financing help and phone CTAs. Priced products get a fast
  * Store API add-to-cart that also works as a normal form post.
  *
  * @package DNS_V4
@@ -37,7 +37,7 @@ while ( have_posts() ) :
 	if ( $dns_v4_quote && ! $dns_v4_short ) {
 		$dns_v4_short = sprintf(
 			/* translators: 1: product, 2: collection */
-			__( 'The %1$s%2$s is on display at our showroom — filled, heated and ready for a private wet test. Request today’s price, including current promotions, delivery and setup.', 'dns-theme-v4' ),
+			__( 'The %1$s%2$s is an investment in your health and your family’s happiness. Explore your options with our locally owned team: today’s price, current promotions, delivery, setup and help with financing.', 'dns-theme-v4' ),
 			$product->get_name(),
 			$dns_v4_meta['collection'] ? ' ' . sprintf( __( 'from the %s', 'dns-theme-v4' ), $dns_v4_meta['collection'] ) : ''
 		);
@@ -127,14 +127,14 @@ while ( have_posts() ) :
 						<div class="rounded-card border border-ink/10 p-5 sm:p-6">
 							<div class="grid gap-3 sm:grid-cols-2">
 								<?php echo dns_v4_quote_button( __( 'Get today’s price', 'dns-theme-v4' ), 'btn btn-accent btn-lg w-full sm:col-span-2', array( 'product' => $product->get_name(), 'image' => $dns_v4_images ? wp_get_attachment_image_url( $dns_v4_images[0], 'thumbnail' ) : '', 'interest' => dns_v4_interest( 'Hot Tubs' ), 'source' => 'product' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								<?php echo dns_v4_quote_button( __( 'Book a wet test', 'dns-theme-v4' ), 'btn btn-outline w-full', array( 'product' => $product->get_name(), 'interest' => dns_v4_interest( 'Hot Tubs' ), 'source' => 'product-wet-test', 'title' => __( 'Book your private wet test', 'dns-theme-v4' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php echo dns_v4_quote_button( __( 'Ask about financing', 'dns-theme-v4' ), 'btn btn-outline w-full', array( 'product' => $product->get_name(), 'interest' => dns_v4_interest( 'Hot Tubs' ), 'source' => 'product-financing', 'title' => __( 'Let’s talk financing', 'dns-theme-v4' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								<?php if ( dns_v4_opt( 'phone' ) ) : ?>
 									<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="btn btn-outline w-full" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4' ); ?><?php esc_html_e( 'Call now', 'dns-theme-v4' ); ?></a>
 								<?php endif; ?>
 							</div>
 							<?php if ( dns_v4_opt( 'financing_enabled' ) ) : ?>
 								<a href="<?php echo esc_url( home_url( '/#financing' ) ); ?>" class="mt-4 flex items-center justify-between gap-3 rounded-btn bg-surface px-4 py-3 text-sm">
-									<span class="flex items-center gap-2 text-ink/75"><?php dns_v4_the_icon( 'dollar', 'h-4 w-4 text-primary' ); ?><?php esc_html_e( 'Flexible financing with approved credit', 'dns-theme-v4' ); ?></span>
+									<span class="flex items-center gap-2 text-ink/75"><?php dns_v4_the_icon( 'dollar', 'h-4 w-4 text-primary' ); ?><?php esc_html_e( 'Make wellness affordable — estimate your monthly payment', 'dns-theme-v4' ); ?></span>
 									<span class="font-semibold text-primary"><?php esc_html_e( 'Estimate', 'dns-theme-v4' ); ?> →</span>
 								</a>
 							<?php endif; ?>

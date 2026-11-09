@@ -52,6 +52,47 @@ function dns_v4_tel( $phone = null ) {
 }
 
 /**
+ * Slides for the top-bar promotion bar: each promotion message, then the
+ * address and the opening hours (the latter two only if set).
+ *
+ * @return array[] Each: icon, text, link ('' when not clickable).
+ */
+function dns_v4_promo_slides() {
+	$slides = array();
+	foreach ( (array) dns_v4_opt( 'promo_messages' ) as $row ) {
+		$message = trim( (string) ( isset( $row['message'] ) ? $row['message'] : '' ) );
+		if ( '' !== $message ) {
+			$slides[] = array(
+				'icon' => 'gift',
+				'text' => $message,
+				'link' => isset( $row['link'] ) ? trim( (string) $row['link'] ) : '',
+			);
+		}
+	}
+	if ( ! $slides ) {
+		return array();
+	}
+	$address = trim( dns_v4_opt( 'address_line1' ) . ', ' . dns_v4_opt( 'address_line2' ), ', ' );
+	if ( '' !== $address ) {
+		$slides[] = array(
+			'icon' => 'pin',
+			'text' => $address,
+			'link' => dns_v4_map_url(),
+		);
+	}
+	$hours = array_filter( array_map( 'trim', explode( "
+", (string) dns_v4_opt( 'hours' ) ) ) );
+	if ( $hours ) {
+		$slides[] = array(
+			'icon' => 'clock',
+			'text' => implode( ' • ', $hours ),
+			'link' => '',
+		);
+	}
+	return $slides;
+}
+
+/**
  * Directions URL for the main showroom.
  *
  * @return string
@@ -66,24 +107,21 @@ function dns_v4_map_url() {
 }
 
 /**
- * Showroom locations (from the site's saved locations).
+ * Showroom locations: the published showrooms (Locations admin menu,
+ * inc/locations.php), or the main address when there are none.
  *
- * @return array
+ * @return array[] name, line1, line2, phone, map (directions), url (its page, or '').
  */
 function dns_v4_locations() {
 	$out = array();
-	foreach ( (array) dns_v4_legacy( 'locations', array() ) as $loc ) {
-		if ( empty( $loc['name'] ) ) {
-			continue;
-		}
-		$addr  = trim( ( isset( $loc['street'] ) ? $loc['street'] : '' ) );
-		$city  = trim( implode( ' ', array_filter( array( isset( $loc['city'] ) ? $loc['city'] . ',' : '', isset( $loc['state'] ) ? $loc['state'] : '', isset( $loc['zip'] ) ? $loc['zip'] : '' ) ) ), ', ' );
+	foreach ( dns_v4_showrooms() as $loc ) {
 		$out[] = array(
 			'name'  => $loc['name'],
-			'line1' => $addr,
-			'line2' => $city,
-			'phone' => isset( $loc['phone'] ) ? $loc['phone'] : '',
-			'map'   => ( ! empty( $loc['map_url'] ) && false !== stripos( $loc['map_url'], 'map' ) ) ? $loc['map_url'] :'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $addr . ' ' . $city ),
+			'line1' => $loc['line1'],
+			'line2' => $loc['line2'],
+			'phone' => $loc['phone'],
+			'map'   => $loc['map'] ? $loc['map'] : dns_v4_map_url(),
+			'url'   => $loc['url'],
 		);
 	}
 	if ( ! $out && dns_v4_opt( 'address_line1' ) ) {
@@ -93,6 +131,7 @@ function dns_v4_locations() {
 			'line2' => dns_v4_opt( 'address_line2' ),
 			'phone' => dns_v4_opt( 'phone' ),
 			'map'   => dns_v4_map_url(),
+			'url'   => '',
 		);
 	}
 	return $out;
@@ -397,19 +436,6 @@ function dns_v4_money( $amount ) {
 		return html_entity_decode( wp_strip_all_tags( wc_price( $amount, array( 'decimals' => 0 ) ) ), ENT_QUOTES, 'UTF-8' );
 	}
 	return '$' . number_format_i18n( $amount );
-}
-
-/**
- * Monthly payment estimate.
- *
- * @param float $price Price.
- * @return float
- */
-function dns_v4_monthly( $price ) {
-	$apr    = (float) dns_v4_opt( 'financing_apr' );
-	$months = max( 1, (int) dns_v4_opt( 'financing_months' ) );
-	$r      = $apr / 100 / 12;
-	return $r > 0 ? $price * $r / ( 1 - pow( 1 + $r, -$months ) ) : $price / $months;
 }
 
 /**

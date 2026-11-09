@@ -27,7 +27,35 @@ function dns_v4_legacy( $key, $default = '' ) {
 		$cache[ $lang ] = is_array( $legacy ) ? $legacy : array();
 	}
 	$legacy = $cache[ $lang ];
-	return ( isset( $legacy[ $key ] ) && '' !== $legacy[ $key ] && array() !== $legacy[ $key ] ) ? $legacy[ $key ] : $default;
+	if ( ! isset( $legacy[ $key ] ) || '' === $legacy[ $key ] || array() === $legacy[ $key ] ) {
+		return $default;
+	}
+	// The previous theme saved its own sample text too; a retired sample gives way to today's default.
+	$retired = dns_v4_retired_defaults();
+	if ( is_string( $legacy[ $key ] ) && isset( $retired[ $key ] ) && in_array( $legacy[ $key ], $retired[ $key ], true ) ) {
+		return $default;
+	}
+	return $legacy[ $key ];
+}
+
+/**
+ * Promotion messages saved by the previous theme (rows of message + link;
+ * very old installs stored plain strings).
+ *
+ * @return array[]
+ */
+function dns_v4_legacy_promo_messages() {
+	$rows = array();
+	foreach ( (array) dns_v4_legacy( 'promo_messages', array() ) as $row ) {
+		$message = trim( (string) ( is_array( $row ) ? ( isset( $row['message'] ) ? $row['message'] : '' ) : $row ) );
+		if ( '' !== $message ) {
+			$rows[] = array(
+				'message' => $message,
+				'link'    => is_array( $row ) && isset( $row['link'] ) ? (string) $row['link'] : '',
+			);
+		}
+	}
+	return $rows;
 }
 
 /**
@@ -87,6 +115,10 @@ function dns_v4_choices() {
 			'grid'     => __( 'Grid', 'dns-theme-v4' ),
 			'list'     => __( 'List', 'dns-theme-v4' ),
 		),
+		'faq_landing'    => array(
+			'concierge' => __( 'Concierge — a guided, chat-style answer finder + product cards', 'dns-theme-v4' ),
+			'explorer'  => __( 'Explorer — instant answers, product tabs, popular questions', 'dns-theme-v4' ),
+		),
 		'palette'        => array(
 			'brand'     => __( 'Brand — your site colors', 'dns-theme-v4' ),
 			'midnight'  => __( 'Midnight Luxe — navy & champagne gold', 'dns-theme-v4' ),
@@ -138,7 +170,7 @@ function dns_v4_home_sections() {
 		'financing'    => __( 'Financing calculator', 'dns-theme-v4' ),
 		'testimonials' => __( 'Testimonials', 'dns-theme-v4' ),
 		'showrooms'    => __( 'Showrooms / visit us', 'dns-theme-v4' ),
-		'journal'      => __( 'Latest from the journal', 'dns-theme-v4' ),
+		'journal'      => __( 'Latest from the blog', 'dns-theme-v4' ),
 		'cta'          => __( 'Final call to action', 'dns-theme-v4' ),
 	);
 }
@@ -176,6 +208,8 @@ function dns_v4_defaults() {
 		'email'               => dns_v4_legacy( 'email', get_option( 'admin_email' ) ),
 		'address_line1'       => dns_v4_legacy( 'address_line1', '' ),
 		'address_line2'       => dns_v4_legacy( 'address_line2', '' ),
+		// Old Contact → Showrooms list, only read to copy it into Location posts once (inc/locations.php).
+		'locations'           => (array) dns_v4_legacy( 'locations', array() ),
 		'hours'               => implode( "\n", array( __( 'Mon–Fri 10am – 7pm', 'dns-theme-v4' ), __( 'Sat 10am – 5pm', 'dns-theme-v4' ), __( 'Sun 12pm – 4pm', 'dns-theme-v4' ) ) ),
 		'map_url'             => '',
 		'footer_tagline'      => dns_v4_legacy( 'footer_tagline', '' ),
@@ -189,7 +223,11 @@ function dns_v4_defaults() {
 		'header_layout'       => 'classic',
 		'header_sticky'       => 1,
 		'topbar'              => 1,
+		'topbar_social'       => 1,
 		'announcements'       => 1,
+		'promo_bar_enabled'   => (int) dns_v4_legacy( 'promo_bar_enabled', 0 ),
+		'promo_bar_interval'  => max( 2, (int) dns_v4_legacy( 'promo_bar_interval', 5 ) ),
+		'promo_messages'      => dns_v4_legacy_promo_messages(),
 		'nav_source'          => 'auto',
 		'hero_layout'         => 'split',
 		'card_style'          => 'elevated',
@@ -197,6 +235,26 @@ function dns_v4_defaults() {
 		'product_layout'      => 'sticky',
 		'footer_layout'       => 'mega',
 		'blog_layout'         => 'magazine',
+		'blog_author'         => 1,
+		'faq_landing'         => 'concierge',
+
+		// Content types.
+		'faq_enabled'         => 1,
+		'portfolio_enabled'   => 0,
+		'portfolio_name'      => __( 'Portfolio', 'dns-theme-v4' ),
+		'portfolio_singular'  => __( 'Story', 'dns-theme-v4' ),
+		'portfolio_slug'      => 'portfolio',
+		'portfolio_url_name'  => 0,
+		'portfolio_intro'     => __( 'Real customers from towns near you show the work we did for them and tell the story in their own words.', 'dns-theme-v4' ),
+		'video_enabled'       => 0,
+		'video_name'          => __( 'Video Library', 'dns-theme-v4' ),
+		'video_singular'      => __( 'Video', 'dns-theme-v4' ),
+		'video_slug'          => 'videos',
+		'video_intro'         => __( 'Short videos from our team: buying tips, how-tos, water care and backyard ideas.', 'dns-theme-v4' ),
+		'locations_name'      => __( 'Locations', 'dns-theme-v4' ),
+		'locations_singular'  => __( 'Location', 'dns-theme-v4' ),
+		'locations_slug'      => 'locations',
+		'locations_intro'     => __( 'Come sit in the spas, compare models and talk to a local team that will help with financing, delivery and service for years to come.', 'dns-theme-v4' ),
 
 		// Design.
 		'palette'             => 'brand',
@@ -210,32 +268,33 @@ function dns_v4_defaults() {
 		'color_surface'       => dns_v4_legacy( 'color_bg', '#f5f7f3' ),
 
 		// Hero.
-		'hero_eyebrow'        => __( 'Minnesota’s wet-test hot tub showroom', 'dns-theme-v4' ),
+		'hero_eyebrow'        => __( 'Your local hot tub showroom', 'dns-theme-v4' ),
 		'hero_title'          => __( 'Your private resort, delivered to the backyard.', 'dns-theme-v4' ),
-		'hero_subtitle'       => dns_v4_legacy( 'hero_subtitle', __( 'Wet-test real spas in our showroom and get delivery, setup, and water care built into every purchase.', 'dns-theme-v4' ) ),
-		'hero_cta_text'       => __( 'Get My Price', 'dns-theme-v4' ),
-		'hero_cta2_text'      => __( 'Find My Hot Tub', 'dns-theme-v4' ),
+		'hero_subtitle'       => dns_v4_legacy( 'hero_subtitle', __( 'A hot tub is an investment in your health and your family’s happiness. Shop local for honest advice, help with financing, and delivery, setup and water care with every purchase.', 'dns-theme-v4' ) ),
+		// The hero's one action is the finder; a quote button there is optional.
+		'hero_cta_text'       => '',
+		'hero_cta2_text'      => __( 'Find My Perfect Hot Tub, Fast', 'dns-theme-v4' ),
 		'hero_cta2_link'      => '#finder',
 		'hero_media_type'     => dns_v4_legacy( 'hero_media_type', 'image' ),
 		'hero_image'          => (int) dns_v4_legacy( 'hero_bg_image', 0 ),
 		'hero_video'          => (int) dns_v4_legacy( 'hero_bg_video', 0 ),
 		'hero_slides'         => $slides,
 		'hero_form_title'     => __( 'Get today’s best price', 'dns-theme-v4' ),
-		'hero_form_text'      => __( 'Tell us what you’re looking for — a local expert replies within one business hour.', 'dns-theme-v4' ),
+		'hero_form_text'      => __( 'Tell us what you’re looking for and a local expert will be in touch.', 'dns-theme-v4' ),
 
 		// Home sections.
 		'home_order'          => implode( ',', array_keys( dns_v4_home_sections() ) ),
 		'home_disabled'       => array(),
 		'trust_items'         => array(
 			array( 'icon' => 'shield', 'text' => __( 'Authorized Hot Spring® dealer', 'dns-theme-v4' ) ),
-			array( 'icon' => 'truck', 'text' => __( 'Delivery & setup included', 'dns-theme-v4' ) ),
-			array( 'icon' => 'droplet', 'text' => __( 'Wet-test before you buy', 'dns-theme-v4' ) ),
+			array( 'icon' => 'heart', 'text' => __( 'Locally owned — not a big-box store', 'dns-theme-v4' ) ),
+			array( 'icon' => 'dollar', 'text' => __( 'We’ll help with financing', 'dns-theme-v4' ) ),
 			array( 'icon' => 'wrench', 'text' => __( 'Factory-trained service team', 'dns-theme-v4' ) ),
 		),
 		'why_title'           => __( 'The dealer that stays with you after delivery day.', 'dns-theme-v4' ),
-		'why_text'            => __( 'Buying a hot tub is a 15-year decision. We make it easy — honest advice, no-pressure wet tests, and a local team that keeps your water perfect for years.', 'dns-theme-v4' ),
+		'why_text'            => __( 'A hot tub is an investment in your health, your backyard and your family’s happiness. We make it easy — honest advice, help with financing, and a locally owned team that keeps your water perfect for years.', 'dns-theme-v4' ),
 		'why_items'           => array(
-			array( 'icon' => 'droplet', 'title' => __( 'Wet-test in private suites', 'dns-theme-v4' ), 'text' => __( 'Bring a swimsuit and feel the jets before you commit. Book a 30-minute private soak.', 'dns-theme-v4' ) ),
+			array( 'icon' => 'heart', 'title' => __( 'Shop local, not big-box', 'dns-theme-v4' ), 'text' => __( 'Real advice from a locally owned business, not a big-box aisle — and a team that’s still here long after delivery day.', 'dns-theme-v4' ) ),
 			array( 'icon' => 'truck', 'title' => __( 'White-glove delivery', 'dns-theme-v4' ), 'text' => __( 'Site check, crane or dolly delivery, electrical guidance and first fill — handled.', 'dns-theme-v4' ) ),
 			array( 'icon' => 'sparkle', 'title' => __( 'Water care for life', 'dns-theme-v4' ), 'text' => __( 'Free water testing in store, plus the chemicals and advice to keep it crystal clear.', 'dns-theme-v4' ) ),
 			array( 'icon' => 'wrench', 'title' => __( 'Local service team', 'dns-theme-v4' ), 'text' => __( 'Factory-certified technicians who answer the phone — and show up.', 'dns-theme-v4' ) ),
@@ -245,31 +304,43 @@ function dns_v4_defaults() {
 		'offer_text'          => __( 'Event pricing on select showroom and floor models. Lock in your price with a no-obligation quote before it ends.', 'dns-theme-v4' ),
 		'offer_end'           => '',
 		'offer_image'         => (int) dns_v4_legacy( 'hero_right_image', 0 ),
+		'offer_cta_text'      => __( 'Claim event pricing', 'dns-theme-v4' ),
+		'offer_cta_link'      => '',
+		'offer_cta2_text'     => __( 'See floor models', 'dns-theme-v4' ),
+		'offer_cta2_link'     => '',
 		'testimonials'        => array(
-			array( 'quote' => __( 'They let us wet-test three models before we picked one. Delivery crew was in and out in an hour and the water has been perfect ever since.', 'dns-theme-v4' ), 'name' => __( 'The Andersons', 'dns-theme-v4' ), 'meta' => __( 'Highlife® Envoy owners', 'dns-theme-v4' ) ),
+			array( 'quote' => __( 'They answered every question, helped us sort out financing and never pushed. Delivery crew was in and out in an hour and the water has been perfect ever since.', 'dns-theme-v4' ), 'name' => __( 'The Andersons', 'dns-theme-v4' ), 'meta' => __( 'Highlife® Envoy owners', 'dns-theme-v4' ) ),
 			array( 'quote' => __( 'No pressure at all. They asked how we’d actually use it and pointed us to a smaller, cheaper tub that fits us perfectly.', 'dns-theme-v4' ), 'name' => __( 'Megan R.', 'dns-theme-v4' ), 'meta' => __( 'Hot Spot® Relay owner', 'dns-theme-v4' ) ),
 			array( 'quote' => __( 'Service is the real difference. A sensor failed in February and a tech was here two days later.', 'dns-theme-v4' ), 'name' => __( 'Tom & Jess K.', 'dns-theme-v4' ), 'meta' => __( 'Limelight® Pulse owners', 'dns-theme-v4' ) ),
 		),
 		'cta_title'           => __( 'Ready to feel the difference?', 'dns-theme-v4' ),
+		'stories_title'       => __( 'Neighbors who made the switch.', 'dns-theme-v4' ),
+		'stories_text'        => __( 'Real owners from towns near you, in their own words.', 'dns-theme-v4' ),
 		'cta_text'            => __( 'Get pricing, current promotions and a free backyard consultation. No pressure — just straight answers.', 'dns-theme-v4' ),
 
-		// Financing.
+		// Financing (see inc/financing.php).
 		'financing_enabled'   => 1,
+		'financing_eyebrow'   => __( 'Invest in your wellbeing', 'dns-theme-v4' ),
+		'financing_title'     => __( 'Invest in wellness. Invest in the people you love.', 'dns-theme-v4' ),
+		'financing_text'      => __( 'Deeper sleep, less stress, soothing hydrotherapy for tired muscles — and more unplugged time together. Choose what you’d like to finance and see how it can fit your monthly budget.', 'dns-theme-v4' ),
+		'financing_benefits'  => __( "Melt away stress and sleep more soundly\nEase sore muscles and joints with warm hydrotherapy\nMake more screen-free time for family and friends", 'dns-theme-v4' ),
+		'financing_cta'       => __( 'See my payment options', 'dns-theme-v4' ),
+		'financing_products'  => dns_v4_finance_default_products(),
+		'financing_terms'     => '12, 24, 36, 48, 60, 72',
+		'financing_default_term' => 60,
 		'financing_apr'       => '7.99',
-		'financing_months'    => 120,
-		'financing_price'     => 12000,
-		'financing_title'     => __( 'Own it for less than a night out.', 'dns-theme-v4' ),
-		'financing_text'      => __( 'Flexible financing with approved credit. Estimate your monthly payment, then ask us about pre-qualification — it only takes a few minutes.', 'dns-theme-v4' ),
-		'financing_disclaimer' => __( 'Estimate only. Subject to credit approval; rates and terms vary.', 'dns-theme-v4' ),
+		'financing_rules'     => array(),
+		'financing_disclaimer' => __( 'Estimate for illustration only. Actual rate, term and payment depend on credit approval and lender terms. Taxes, delivery and installation not included.', 'dns-theme-v4' ),
 
 		// Lead generation.
 		'lead_form_mode'      => 'native',
+		'gf_native'           => 1,
 		'gravity_shortcode'   => dns_v4_legacy( 'hero_overlay_shortcode', '' ),
 		'lead_email_to'       => get_option( 'admin_email' ),
 		'lead_webhook'        => '',
 		'lead_interests'      => implode( "\n", array( __( 'Hot Tubs', 'dns-theme-v4' ), __( 'Swim Spas', 'dns-theme-v4' ), __( 'Saunas', 'dns-theme-v4' ), __( 'Cold Plunge', 'dns-theme-v4' ), __( 'Water Care', 'dns-theme-v4' ), __( 'Service & Repair', 'dns-theme-v4' ) ) ),
-		'quote_label'         => __( 'Get My Price', 'dns-theme-v4' ),
-		'lead_thanks'         => __( 'Thanks! A local expert will reach out shortly — usually within one business hour.', 'dns-theme-v4' ),
+		'quote_label'         => __( 'Explore My Options', 'dns-theme-v4' ),
+		'lead_thanks'         => __( 'Thanks! A member of our local team will be in touch soon.', 'dns-theme-v4' ),
 		'lead_consent'        => __( 'By submitting, you agree to be contacted about your inquiry. No spam, ever.', 'dns-theme-v4' ),
 		'sticky_mobile_bar'   => 1,
 		'floating_quote'      => 1,
@@ -322,6 +393,11 @@ function dns_v4_source_defaults() {
  * @return mixed
  */
 function dns_v4_opt( $key ) {
+	// Homepage content lives on the homepage itself (inc/admin/home-meta.php).
+	$home = dns_v4_home_meta();
+	if ( array_key_exists( $key, $home ) && in_array( $key, dns_v4_home_keys(), true ) ) {
+		return dns_v4_localize_default( $key, dns_v4_unretire( $key, $home[ $key ] ) );
+	}
 	static $cache = array();
 	$lang = dns_v4_lang_key( 'opts' );
 	if ( ! isset( $cache[ $lang ] ) ) {
@@ -329,7 +405,7 @@ function dns_v4_opt( $key ) {
 		$cache[ $lang ] = is_array( $saved ) ? $saved : array();
 	}
 	if ( array_key_exists( $key, $cache[ $lang ] ) ) {
-		return dns_v4_localize_default( $key, $cache[ $lang ][ $key ] );
+		return dns_v4_localize_default( $key, dns_v4_unretire( $key, $cache[ $lang ][ $key ] ) );
 	}
 	$defaults = dns_v4_defaults();
 	return isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
@@ -353,10 +429,147 @@ function dns_v4_opt_source( $key ) {
 		);
 	}
 	if ( is_array( $saved ) && array_key_exists( $key, $saved ) ) {
-		return $saved[ $key ];
+		return dns_v4_unretire( $key, $saved[ $key ], true );
 	}
 	$defaults = dns_v4_source_defaults();
 	return isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
+}
+
+/**
+ * Sample text the theme no longer uses, per option: saved values that still
+ * match it were never changed by the dealer. Kept in the source language
+ * (English), exactly as the old defaults read.
+ *
+ * - Reply-time promises ("within one business hour") were dropped: leads also
+ *   arrive at night, and a broken promise upsets the dealer's customer.
+ * - The quote button became "Explore My Options", and the hero's one action is
+ *   the finder (its second "Get My Price" button was removed).
+ * - Wet-test / test-soak copy was replaced with buy-local, financing and
+ *   wellness messages (dealers don't want to drive more test soaks).
+ *
+ * @return array Option key => list of retired sample values.
+ */
+function dns_v4_retired_defaults() {
+	return array(
+		'quote_label'    => array( 'Get My Price' ),
+		'hero_cta_text'  => array( 'Get My Price' ),
+		'hero_cta2_text' => array( 'Find My Hot Tub' ),
+		'hero_eyebrow'   => array( 'Minnesota’s wet-test hot tub showroom' ),
+		'hero_subtitle'  => array(
+			'Wet-test real spas in our showroom and get delivery, setup, and water care built into every purchase.',
+			'Try real spas in our showroom and get delivery, setup, and water care built into every purchase.',
+		),
+		'hero_form_text' => array( 'Tell us what you’re looking for — a local expert replies within one business hour.' ),
+		'why_text'       => array( 'Buying a hot tub is a 15-year decision. We make it easy — honest advice, no-pressure wet tests, and a local team that keeps your water perfect for years.' ),
+		'lead_thanks'    => array( 'Thanks! A local expert will reach out shortly — usually within one business hour.' ),
+	);
+}
+
+/**
+ * Retired sample rows inside list options (trust bar, why-us, testimonials).
+ *
+ * A saved row whose fields still all match 'old' is a sample the dealer never
+ * changed; those fields (and the icon, if the row has one) are taken from the
+ * default row that has 'new' => array( field, source-language value ). The
+ * rest of the row, and every other row, stays as saved.
+ *
+ * @return array Option key => list of array( 'old' => array, 'new' => array( field, value ) ).
+ */
+function dns_v4_retired_rows() {
+	return array(
+		'trust_items'  => array(
+			array(
+				'old' => array( 'text' => 'Wet-test before you buy' ),
+				'new' => array( 'text', 'Locally owned — not a big-box store' ),
+			),
+		),
+		'why_items'    => array(
+			array(
+				'old' => array(
+					'title' => 'Wet-test in private suites',
+					'text'  => 'Bring a swimsuit and feel the jets before you commit. Book a 30-minute private soak.',
+				),
+				'new' => array( 'title', 'Shop local, not big-box' ),
+			),
+		),
+		'testimonials' => array(
+			array(
+				'old' => array( 'quote' => 'They let us wet-test three models before we picked one. Delivery crew was in and out in an hour and the water has been perfect ever since.' ),
+				'new' => array( 'name', 'The Andersons' ),
+			),
+		),
+	);
+}
+
+/**
+ * Swap retired sample rows in a saved list for today's default rows.
+ *
+ * @param string $key    Option key.
+ * @param array  $rows   Saved rows.
+ * @param bool   $source Use source-language (English) defaults.
+ * @return array
+ */
+function dns_v4_unretire_rows( $key, $rows, $source = false ) {
+	$retired = dns_v4_retired_rows();
+	if ( ! isset( $retired[ $key ] ) ) {
+		return $rows;
+	}
+	$src = dns_v4_source_defaults();
+	$cur = $source ? $src : dns_v4_defaults();
+	if ( empty( $src[ $key ] ) || empty( $cur[ $key ] ) ) {
+		return $rows;
+	}
+	foreach ( $rows as $i => $row ) {
+		if ( ! is_array( $row ) ) {
+			continue;
+		}
+		foreach ( $retired[ $key ] as $rule ) {
+			$matches = true;
+			foreach ( $rule['old'] as $field => $old ) {
+				if ( ! isset( $row[ $field ] ) || $old !== $row[ $field ] ) {
+					$matches = false;
+					break;
+				}
+			}
+			if ( ! $matches ) {
+				continue;
+			}
+			// Find the replacement by its English value, then take it in the wanted language.
+			foreach ( $src[ $key ] as $j => $default_row ) {
+				if ( isset( $default_row[ $rule['new'][0] ], $cur[ $key ][ $j ] ) && $rule['new'][1] === $default_row[ $rule['new'][0] ] ) {
+					$fields = array_keys( $rule['old'] );
+					if ( isset( $row['icon'] ) ) {
+						$fields[] = 'icon';
+					}
+					$rows[ $i ] = array_merge( $row, array_intersect_key( $cur[ $key ][ $j ], array_flip( $fields ) ) );
+					break 2;
+				}
+			}
+		}
+	}
+	return $rows;
+}
+
+/**
+ * Swap a saved value that is still a retired sample for today's default, so
+ * existing sites pick up copy changes without touching anything a dealer wrote.
+ * Nothing is written to the database; saving the options screen stores the new text.
+ *
+ * @param string $key    Option key.
+ * @param mixed  $value  Saved value.
+ * @param bool   $source Return the source-language default (options screen) instead of the visitor's.
+ * @return mixed
+ */
+function dns_v4_unretire( $key, $value, $source = false ) {
+	if ( is_array( $value ) ) {
+		return dns_v4_unretire_rows( $key, $value, $source );
+	}
+	$retired = dns_v4_retired_defaults();
+	if ( ! is_string( $value ) || ! isset( $retired[ $key ] ) || ! in_array( $value, $retired[ $key ], true ) ) {
+		return $value;
+	}
+	$defaults = $source ? dns_v4_source_defaults() : dns_v4_defaults();
+	return isset( $defaults[ $key ] ) ? $defaults[ $key ] : $value;
 }
 
 /**
@@ -392,6 +605,87 @@ function dns_v4_localize_default( $key, $value ) {
 		return $value;
 	};
 	return $swap( $value, $source[ $key ], $current[ $key ] );
+}
+
+/**
+ * The page set as the site's homepage (0 when the homepage shows posts).
+ *
+ * @return int
+ */
+function dns_v4_home_page_id() {
+	return 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
+}
+
+/**
+ * Option keys edited on the homepage's edit screen.
+ *
+ * @return string[]
+ */
+function dns_v4_home_keys() {
+	return array(
+		'home_order', 'home_disabled',
+		'hero_eyebrow', 'hero_title', 'hero_subtitle', 'hero_cta_text', 'hero_cta2_text', 'hero_cta2_link',
+		'hero_media_type', 'hero_image', 'hero_video', 'hero_form_title', 'hero_form_text', 'hero_slides',
+		'trust_items', 'why_title', 'why_text', 'why_items',
+		'offer_eyebrow', 'offer_title', 'offer_text', 'offer_end', 'offer_image',
+		'offer_cta_text', 'offer_cta_link', 'offer_cta2_text', 'offer_cta2_link',
+		'testimonials', 'stories_title', 'stories_text', 'cta_title', 'cta_text',
+	);
+}
+
+/**
+ * Saved homepage content (`_dns_v4_home` meta on the homepage). Keys that
+ * haven't been saved there yet fall through to DesignStudio v4 Options / defaults.
+ *
+ * @return array
+ */
+function dns_v4_home_meta() {
+	static $meta = null;
+	if ( null === $meta ) {
+		$id   = dns_v4_home_page_id();
+		$meta = $id ? get_post_meta( $id, '_dns_v4_home', true ) : array();
+		$meta = is_array( $meta ) ? $meta : array();
+	}
+	return $meta;
+}
+
+/**
+ * Is this page the homepage (or, with WPML, a translation of it)?
+ *
+ * @param int $post_id Page ID.
+ * @return bool
+ */
+function dns_v4_is_home_page( $post_id ) {
+	$post_id = (int) $post_id;
+	$front   = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
+	if ( ! $post_id || ! $front ) {
+		return false;
+	}
+	if ( $post_id === $front ) {
+		return true;
+	}
+	if ( ! dns_v4_is_multilingual() ) {
+		return false;
+	}
+	$default = dns_v4_default_lang();
+	$source  = (int) apply_filters( 'wpml_object_id', $post_id, 'page', false, $default );
+	return $source && $source === (int) apply_filters( 'wpml_object_id', $front, 'page', false, $default );
+}
+
+/**
+ * A homepage field as the homepage box should show it: what is saved on that
+ * page, otherwise the theme default in the site's default language.
+ *
+ * @param string $key Field key.
+ * @return mixed
+ */
+function dns_v4_home_source( $key ) {
+	$id   = (int) get_the_ID();
+	$meta = $id ? get_post_meta( $id, '_dns_v4_home', true ) : array();
+	if ( is_array( $meta ) && array_key_exists( $key, $meta ) ) {
+		return $meta[ $key ];
+	}
+	return dns_v4_opt_source( $key );
 }
 
 /**
@@ -496,15 +790,18 @@ function dns_v4_mix( $hex, $target, $amount ) {
  * so every palette (including Custom) gets a matching dark theme.
  *
  * Tokens: text, deep (dark sections), line (borders), card (bg-white),
- * page (body), surface (tinted bands), primary-text (links/eyebrows).
+ * page (body), surface (tinted bands), primary-text (links/eyebrows),
+ * action-text (text links in the accent "action" color, adjusted until it is
+ * readable on the card background).
  *
  * @return array{light:array,dark:array}
  */
 function dns_v4_mode_tokens() {
-	$p     = dns_v4_palette();
-	$ink   = dns_v4_hex_to_rgb( $p['ink'] );
-	$black = array( 0, 0, 0 );
-	$white = array( 255, 255, 255 );
+	$p         = dns_v4_palette();
+	$ink       = dns_v4_hex_to_rgb( $p['ink'] );
+	$black     = array( 0, 0, 0 );
+	$white     = array( 255, 255, 255 );
+	$dark_card = dns_v4_mix( $p['ink'], $white, 0.06 );
 	return array(
 		'light' => array(
 			'text'         => $ink,
@@ -514,15 +811,42 @@ function dns_v4_mode_tokens() {
 			'page'         => $white,
 			'surface'      => dns_v4_hex_to_rgb( $p['surface'] ),
 			'primary-text' => dns_v4_hex_to_rgb( $p['primary'] ),
+			'action-text'  => dns_v4_readable( $p['accent'], $white, $ink ),
 		),
 		'dark'  => array(
 			'text'         => dns_v4_mix( $p['surface'], $white, 0.5 ),
 			'deep'         => dns_v4_mix( $p['ink'], $black, 0.55 ),
 			'line'         => $white,
-			'card'         => dns_v4_mix( $p['ink'], $white, 0.06 ),
+			'card'         => $dark_card,
 			'page'         => dns_v4_mix( $p['ink'], $black, 0.38 ),
 			'surface'      => dns_v4_mix( $p['ink'], $black, 0.18 ),
 			'primary-text' => dns_v4_mix( $p['primary'], $white, 0.5 ),
+			'action-text'  => dns_v4_readable( $p['accent'], $dark_card, $white ),
 		),
 	);
+}
+
+/**
+ * A color mixed toward $toward in small steps until it reaches a 4.5:1
+ * contrast ratio (WCAG AA for text) on $bg.
+ *
+ * @param string $hex    Base color.
+ * @param int[]  $bg     Background RGB.
+ * @param int[]  $toward RGB to mix toward (ink on light, white on dark).
+ * @return int[] RGB.
+ */
+function dns_v4_readable( $hex, $bg, $toward ) {
+	$lum = function ( $rgb ) {
+		return dns_v4_luminance( vsprintf( '%02x%02x%02x', $rgb ) );
+	};
+	$bg_lum = $lum( $bg );
+	for ( $amount = 0; $amount <= 1; $amount += 0.05 ) {
+		$rgb   = dns_v4_mix( $hex, $toward, $amount );
+		$l     = $lum( $rgb );
+		$ratio = ( max( $l, $bg_lum ) + 0.05 ) / ( min( $l, $bg_lum ) + 0.05 );
+		if ( $ratio >= 4.5 ) {
+			return $rgb;
+		}
+	}
+	return $toward;
 }

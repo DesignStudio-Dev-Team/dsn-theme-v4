@@ -16,7 +16,6 @@ add_action(
 		add_theme_support( 'post-thumbnails' );
 		add_theme_support( 'automatic-feed-links' );
 		add_theme_support( 'responsive-embeds' );
-		add_theme_support( 'align-wide' );
 		add_theme_support( 'custom-logo', array( 'flex-width' => true, 'flex-height' => true ) );
 		add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
 		add_theme_support( 'woocommerce', array( 'thumbnail_image_width' => 600, 'single_image_width' => 1200 ) );
@@ -27,9 +26,11 @@ add_action(
 		register_nav_menus(
 			array(
 				'primary'           => __( 'Primary', 'dns-theme-v4' ),
-				'top-bar-right'     => __( 'Top bar', 'dns-theme-v4' ),
+				'top-bar-left'      => __( 'Top bar — left', 'dns-theme-v4' ),
+				'top-bar-right'     => __( 'Top bar — right', 'dns-theme-v4' ),
 				'footer-quicklinks' => __( 'Footer — Quick links', 'dns-theme-v4' ),
 				'footer-shop'       => __( 'Footer — Shop', 'dns-theme-v4' ),
+				'footer-legal'      => __( 'Footer — Legal links', 'dns-theme-v4' ),
 			)
 		);
 	}

@@ -36,6 +36,8 @@ if ( dns_v4_opt( 'floating_quote' ) && ! $dns_v4_landing ) :
 	</button>
 <?php endif; ?>
 
+<?php get_template_part( 'template-parts/product/wishlist-confirm' ); ?>
+
 <div class="toast" data-toast role="status" aria-live="polite" hidden></div>
 
 <?php get_template_part( 'template-parts/footer/schema' ); ?>

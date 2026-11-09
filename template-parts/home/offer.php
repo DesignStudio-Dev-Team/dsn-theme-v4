@@ -1,6 +1,8 @@
 <?php
 /**
- * Home: limited-time offer banner with optional countdown.
+ * Home: limited-time offer banner with optional countdown. Every text, both
+ * buttons and their links are edited under Homepage content → Limited-time
+ * offer.
  *
  * @package DNS_V4
  */
@@ -17,6 +19,19 @@ if ( ! $dns_v4_end ) {
 	}
 }
 $dns_v4_img = (int) dns_v4_opt( 'offer_image' );
+
+// Buttons (Homepage content → Limited-time offer). The main button opens the
+// quote form unless it has a link; the second one defaults to the Floor
+// Models category and is hidden when its text is blank.
+$dns_v4_cta   = trim( (string) dns_v4_opt( 'offer_cta_text' ) );
+$dns_v4_link  = trim( (string) dns_v4_opt( 'offer_cta_link' ) );
+$dns_v4_cta2  = trim( (string) dns_v4_opt( 'offer_cta2_text' ) );
+$dns_v4_link2 = trim( (string) dns_v4_opt( 'offer_cta2_link' ) );
+if ( $dns_v4_cta2 && '' === $dns_v4_link2 ) {
+	$dns_v4_fm    = dns_v4_cat( 'floor-models' );
+	$dns_v4_link2 = $dns_v4_fm ? get_term_link( $dns_v4_fm ) : '';
+	$dns_v4_link2 = is_wp_error( $dns_v4_link2 ) ? '' : $dns_v4_link2;
+}
 ?>
 <section class="py-8 sm:py-12">
 	<div class="container-x">
@@ -36,13 +51,18 @@ $dns_v4_img = (int) dns_v4_opt( 'offer_image' );
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>
-				<div class="mt-8 flex flex-col gap-3 sm:flex-row">
-					<?php echo dns_v4_quote_button( __( 'Claim event pricing', 'dns-theme-v4' ), 'btn btn-accent btn-lg', array( 'source' => 'offer', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<?php $dns_v4_fm = dns_v4_cat( 'floor-models' ); ?>
-					<?php if ( $dns_v4_fm ) : ?>
-						<a href="<?php echo esc_url( get_term_link( $dns_v4_fm ) ); ?>" class="btn btn-ghost-light btn-lg"><?php esc_html_e( 'See floor models', 'dns-theme-v4' ); ?></a>
-					<?php endif; ?>
-				</div>
+				<?php if ( $dns_v4_cta || ( $dns_v4_cta2 && $dns_v4_link2 ) ) : ?>
+					<div class="mt-8 flex flex-col gap-3 sm:flex-row">
+						<?php if ( $dns_v4_cta && ( '' === $dns_v4_link || '#quote' === $dns_v4_link ) ) : ?>
+							<?php echo dns_v4_quote_button( $dns_v4_cta, 'btn btn-accent btn-lg', array( 'source' => 'offer', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+						<?php elseif ( $dns_v4_cta ) : ?>
+							<a href="<?php echo esc_url( $dns_v4_link ); ?>" class="btn btn-accent btn-lg"><?php echo esc_html( $dns_v4_cta ); ?></a>
+						<?php endif; ?>
+						<?php if ( $dns_v4_cta2 && $dns_v4_link2 ) : ?>
+							<a href="<?php echo esc_url( $dns_v4_link2 ); ?>" class="btn btn-ghost-light btn-lg"><?php echo esc_html( $dns_v4_cta2 ); ?></a>
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
 			</div>
 			<div class="relative min-h-[260px]">
 				<?php echo dns_v4_img( $dns_v4_img, 'large', array( 'class' => 'absolute inset-0 h-full w-full object-cover', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

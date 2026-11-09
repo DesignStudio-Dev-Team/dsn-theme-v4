@@ -119,8 +119,6 @@ function dns_v4_js_config() {
 		'shopUrl'    => $wc ? get_permalink( wc_get_page_id( 'shop' ) ) : home_url( '/' ),
 		'miniCart'   => (bool) dns_v4_opt( 'mini_cart' ) && $wc && ! dns_v4_needs_wc_scripts(),
 		'freeShip'   => (float) dns_v4_opt( 'free_ship_threshold' ),
-		'apr'        => (float) dns_v4_opt( 'financing_apr' ),
-		'months'     => (int) dns_v4_opt( 'financing_months' ),
 		'exitPopup'  => (bool) dns_v4_opt( 'exit_popup' ) && ! is_admin() && ! ( $wc && ( is_cart() || is_checkout() ) ),
 		'currency'   => $wc ? get_woocommerce_currency() : 'USD',
 		'locale'     => str_replace( '_', '-', get_locale() ),
@@ -139,6 +137,7 @@ function dns_v4_js_config() {
 			'viewAll'    => __( 'View all results', 'dns-theme-v4' ),
 			'required'   => __( 'Please fill in the highlighted fields.', 'dns-theme-v4' ),
 			'saved'      => __( 'Saved', 'dns-theme-v4' ),
+			'unsaved'    => __( 'Removed from saved items', 'dns-theme-v4' ),
 			'toDark'     => __( 'Switch to dark mode', 'dns-theme-v4' ),
 			'toLight'    => __( 'Switch to light mode', 'dns-theme-v4' ),
 			'requestPricing' => __( 'Request pricing', 'dns-theme-v4' ),
@@ -147,6 +146,10 @@ function dns_v4_js_config() {
 			'qty'            => __( 'Quantity', 'dns-theme-v4' ),
 			'addToCart'      => __( 'Add to cart', 'dns-theme-v4' ),
 			'getPrice'       => __( 'Get price', 'dns-theme-v4' ),
+			'close'          => __( 'Close', 'dns-theme-v4' ),
+			'photoViewer'    => __( 'Photo viewer', 'dns-theme-v4' ),
+			'prevPhoto'      => __( 'Previous photo', 'dns-theme-v4' ),
+			'nextPhoto'      => __( 'Next photo', 'dns-theme-v4' ),
 		),
 	);
 }
@@ -195,13 +198,4 @@ add_filter(
 	},
 	10,
 	2
-);
-
-// Editor gets the same fonts & tokens.
-add_action(
-	'enqueue_block_editor_assets',
-	function () {
-		$fonts = dns_v4_fonts();
-		wp_enqueue_style( 'dns-v4-editor-fonts', 'https://fonts.googleapis.com/css2?' . $fonts['google'] . '&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
-	}
 );

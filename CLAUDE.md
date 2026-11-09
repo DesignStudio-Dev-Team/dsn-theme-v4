@@ -1,0 +1,128 @@
+# DesignStudio v4 theme — coding standards
+
+WordPress + WooCommerce theme for hot tub / swim spa / sauna dealers. Tailwind CSS + vanilla JS, **no jQuery anywhere in theme code**. `README.md` is the feature/user documentation; this file is how the code is written. Follow these conventions for every change.
+
+## Naming (the folder name is misleading)
+
+| Thing | Convention | Example |
+|---|---|---|
+| Theme folder | `dsn-theme-v4` | — |
+| PHP functions | `dns_v4_` prefix (note **dns**, not dsn) | `dns_v4_opt()`, `dns_v4_faq_register()` |
+| Constants | `DNS_V4_` | `DNS_V4_DIR`, `DNS_V4_URI`, `DNS_V4_VERSION`, `DNS_V4_FAQ_CPT` |
+| Text domain | `dns-theme-v4` (every string) | `__( 'Shop now', 'dns-theme-v4' )` |
+| `@package` | `DNS_V4` | — |
+| Script/style handles | `dns-v4`, `dns-v4-<feature>` | `dns-v4-faq`, `dns-v4-blog-hub`, `dns-v4-admin` |
+| REST namespace | `dns-v4/v1` | `dns-v4/v1/lead`, `dns-v4/v1/blog/suggest` |
+| Options | single array `dns_v4_options`; flags/state as `dns_v4_<thing>` options | `dns_v4_faq_seeded` |
+| New post meta | `_dns_v4_<field>` | `_dns_v4_home`, `_dns_v4_landing_eyebrow` |
+| Shortcodes | `dns_v4_<name>` | `[dns_v4_faqs]`, `[dns_v4_financing]` |
+| Image sizes | `dns-v4-<name>` | `dns-v4-card`, `dns-v4-wide` |
+| JS globals | `window.DnsV4` (config), localStorage keys `dns_v4_*` | `dns_v4_mode` |
+| CSS keyframes / theme classes | `dns-v4-*` | `dns-v4-drop`, `dns-v4-logo` |
+| dataLayer events | `dns_v4_*` (plus GA standard names) | `dns_v4_quote_open`, `generate_lead` |
+
+**Legacy names stay as they are — never rename them**: `dsn_options` (previous theme's option array, read via `dns_v4_legacy()`), `_dsn_*` page/product meta (Interest, Two Columns, E-Store, Blog Landing templates), the `dsn_faq` CPT and `dsn_faq_category` taxonomy, the `dsn_*` functions in `inc/notifications/` (ported module that writes only `dsn_options['notifications_*' / 'notification_bars']`), the Portfolio's `owner_story` CPT, `os_town` taxonomy and `_os_*` meta (shared with the Lakeland theme's Owner Stories), and the menu item meta `_dsn_menu_*` / `_dsn_icon` (shared with the DSN Showcase theme). Existing sites depend on these keys.
+
+## File layout
+
+- `functions.php` only defines constants and `require`s `inc/*` modules (WooCommerce module only if `class_exists( 'WooCommerce' )`; `inc/admin/*` only when `is_admin()`). Add new modules there in dependency order.
+- `inc/<feature>.php` — one feature per file (data, hooks, REST, shortcode, conditional enqueue for that feature). Big files are divided with `// ── Assets ──────…` style section comments.
+- `inc/admin/` — options page (`options-page.php`, schema-driven) and homepage meta box (`home-meta.php`).
+- `template-parts/<area>/<name>.php` — markup only; areas: `header`, `footer`, `hero`, `home`, `lead`, `product`, `content`, `blog`, `faq`. Variants are loaded with `get_template_part( 'template-parts/header/header', $layout )`, always whitelisting `$layout` with `in_array( …, true )` and a fallback.
+- `page-templates/*.php` — `Template Name:` header; keep existing file names (sites have them assigned).
+- `woocommerce/` — thin overrides that delegate to `template-parts/product/*`.
+- Assets: `assets/src/app.css` (Tailwind source) → `assets/css/app.css` (compiled, committed); `assets/js/app.js` (all shared front-end behaviour, no build); per-feature JS (`faq.js`, `blog-hub.js`, `post-toc.js`) loaded only where needed; `assets/js/admin.js` + `assets/css/admin-options.css` for wp-admin.
+- The files of each feature are listed in a "Code:" line in `README.md` — update README when you add or change a user-visible feature (plain, non-technical dealer-facing language, short bullets).
+
+## PHP style (WordPress Coding Standards)
+
+- Every PHP file starts with a file docblock (`/** Description. @package DNS_V4 */`) followed by `defined( 'ABSPATH' ) || exit;`.
+- Tabs for indentation; spaces inside parentheses `foo( $a, $b )`; long `array()` syntax (no `[]`); aligned `=>` and `=` in groups; Yoda conditions (`'light' === $variant`); strict `in_array( $x, $list, true )`.
+- PHP 7.4 compatible: no `match`, `fn`, `str_contains`, named args, union types.
+- Every function has a docblock with `@param` / `@return` (types aligned); comments explain *why*/behaviour in plain sentences.
+- Hooks use inline closures: `add_action( 'hook', function () { … } );` with the closure on its own indented lines. Named functions are used when they're reused or are REST/shortcode callbacks.
+- Static per-request caching inside getters (`static $cache = array();`), keyed by language via `dns_v4_lang_key()` when values differ per language.
+- Templates: globals/locals in template files are prefixed `$dns_v4_` (e.g. `$dns_v4_items`, `$dns_v4_layout`); template-part inputs come through `$args` with `isset()` defaults. Use `:` / `endif;` / `endforeach;` alternative syntax in markup.
+- Read settings only through `dns_v4_opt( 'key' )` (handles homepage meta → saved options → legacy defaults → translated defaults). New settings: add the default in `dns_v4_defaults()`, the field in `dns_v4_options_schema()` (choices in `dns_v4_choices()`), the sanitizer path, and the key in `wpml-config.xml` if it holds text.
+- Homepage content keys belong in `dns_v4_home_keys()` / `inc/admin/home-meta.php` (`_dns_v4_home` meta). New homepage section = entry in `dns_v4_home_sections()` + `template-parts/home/<key>.php`.
+- Page template fields: add to `dns_v4_meta_groups()` in `inc/meta-boxes.php` (types: text, textarea, editor, media, select, checkbox, number, cats, ids) and to `wpml-config.xml` (`translate` for text, `copy` for IDs/media/settings).
+
+## Security
+
+- Escape late, always: `esc_html()`, `esc_attr()`, `esc_url()`, `esc_html_e()` / `esc_attr_e()`, `wp_kses_post()` for rich text (`wp_kses_post( wpautop( $v ) )`), `(int)` casts for numbers in markup, `wp_json_encode()` for data attributes / inline JS.
+- Helpers that return pre-escaped HTML (`dns_v4_img()`, `dns_v4_quote_button()`, `dns_v4_icon()`) are echoed with `// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped` on the same line.
+- Meta box / admin saves: nonce (`wp_nonce_field( 'dns_v4_meta', 'dns_v4_meta_nonce' )` + `wp_verify_nonce`), `current_user_can()`, skip revisions, sanitize per field type (`sanitize_text_field`, `sanitize_textarea_field`, `sanitize_key`, `esc_url_raw`, `absint`, `wp_kses_post`).
+- Public REST endpoints are cache-safe (no nonce): `permission_callback => '__return_true'`, honeypot field (`website` / `.hp`), transient rate-limiting per IP, `mb_substr` length caps on every input, `WP_Error` with `status` on failure.
+
+## Internationalisation (WPML)
+
+- Every visible string is translatable with domain `dns-theme-v4`; add `/* translators: … */` comments for placeholders; use typographic characters (’ – … •) in source strings.
+- Use `inc/i18n.php` helpers, never raw IDs/slugs: `dns_v4_term( 'slug' )`, `dns_v4_page( 'contact' )`, `dns_v4_tr_id()`, `dns_v4_in_lang()`; code refers to categories/pages by their **default-language slug**.
+- Data saved from visitors (lead interest, timeline) is stored in the default language (`dns_v4_to_source_choice()`); record the visitor language separately.
+- wpml_* filters must work when WPML is absent (they return the first argument). Gate multilingual-only logic with `dns_v4_is_multilingual()`.
+- New text options → `wpml-config.xml` `admin-texts`; new CPTs/taxonomies/meta → `custom-types` / `taxonomies` / `custom-fields`.
+- After string changes regenerate `languages/dns-theme-v4.pot` (`wp i18n make-pot . languages/dns-theme-v4.pot --domain=dns-theme-v4`) and update `nl_NL` / `fr_FR` `.po` / `.mo`.
+
+## CSS / design system (Tailwind 3)
+
+- Templates use Tailwind utilities directly; reusable components live in `@layer components` in `assets/src/app.css` (`.container-x`, `.section`, `.eyebrow`, `.btn` + `.btn-accent|primary|outline|ghost-light|sm|lg`, `.icon-btn`, `.chip`/`.chip--active`, `.tab`, `.badge`, `.input`, `.field`, `.choice`, `.drawer`, `.modal`, `.toast`, `.reveal`…). Styles for WooCommerce / Gravity Forms markup go **outside** `@layer` (Tailwind can't see that markup). No new standalone stylesheets for features.
+- Text links use the action color: `text-action hover:underline` (the accent, auto-adjusted to 4.5:1 contrast per mode via `dns_v4_readable()`; never `text-accent` for text).
+- Only use the token colors: `primary`, `accent`, `ink`, `surface`, `white`, `on-accent`, `action` (text only) with opacity modifiers (`text-ink/60`, `border-ink/15`, `bg-ink/5`). Colors are `--c-*` RGB-channel variables generated per palette in `dns_v4_css_variables()` / `dns_v4_mode_tokens()`.
+- **Never write `dark:` variants.** `text-ink`, `border-ink`, `bg-white`, `bg-surface` are mode-aware; `bg-ink` is the deep "dark section" in both modes (use `text-white` on it). Buttons on accent use `text-on-accent`.
+- Radii: `rounded-card` / `rounded-btn` (driven by the Corner style option), not raw `rounded-xl`. Shadows: `shadow-soft`, `shadow-lift`. Fonts: `font-display` for headings, `font-body` for text. Width: `max-w-container` via `.container-x`.
+- Section pattern: `<section class="section bg-…"><div class="container-x …">`, headings via `dns_v4_section_heading( $eyebrow, $title, $text, $align, $dark )`.
+- Motion: `.reveal` with a staggered `style="--d:<?php echo (int) $i * 80; ?>ms"`; everything honours `prefers-reduced-motion`.
+- State classes are `is-open`, `is-active`, `is-scrolled`, `is-saved`, `is-invalid`; BEM-ish names for components (`drawer__panel`, `drawer--right`, `lang-menu__item`). Classes built dynamically in PHP/JS must be added to `safelist` in `tailwind.config.js`.
+- Icons: inline SVG via `dns_v4_the_icon( 'name', 'h-5 w-5' )` / `dns_v4_icon()`; add new icons to `dns_v4_icon_paths()` in `inc/icons.php` (no icon fonts/images).
+- Images: `dns_v4_img( $id, $size, $attr )` (lazy + async by default), `alt => ''` when decorative; hero/LCP images eager with `fetchpriority="high"`.
+- Mobile-first, accessible: `.skip-link`, `aria-expanded` / `aria-controls` / `aria-label` on toggles, `hidden` attribute for closed panels, `:focus-visible` rings, tap targets ≥ 40px.
+- Rebuild after any class change: `npm run build` (or `npm run watch`); commit the compiled `assets/css/app.css`.
+
+## JavaScript
+
+- Vanilla ES (no jQuery, no frameworks, no bundler). Each file is an IIFE with `'use strict'` and a header comment listing what it does.
+- `app.js` style: `const`, arrow functions, helpers `$`, `$$`, `on`, `store` / `session` (try/catch-wrapped storage), `track()` (dataLayer), `esc()`, `money()`, `withLang()`; modules separated by `/* ----- … ----- */` banner comments. Smaller feature files (e.g. `faq.js`) use ES5 `var`/`function` — match the style of the file you edit.
+- WordPress JS spacing: `fn( a, b )`, `if ( x ) {`.
+- Hook behaviour onto `data-*` attributes, not classes (`data-quote`, `data-drawer="quote"`, `data-drawer-open`, `data-drawer-close`, `data-faq-root`, `data-hub`, `data-finance-config`). Components read their config from a data attribute so they're portable.
+- Server config/strings come from `window.DnsV4` (`dns_v4_js_config()` in `inc/assets.php`); add new user-facing JS strings to its `i18n` array — never hard-code English in JS.
+- Network: `fetch()` to `DnsV4.rest` (theme REST) or `DnsV4.storeApi` (WooCommerce Store API with `storeNonce`).
+- Progressive enhancement: pages render and links/pagination work without JS; JS adds interactivity.
+- Minimise JavaScript for content (AEO): expanders are native `<details>/<summary>` with all answer text in the HTML; search forms are real GET forms (`?q=`) filtered on the server, and JS only enhances them.
+- Heading navigation: H2 anchors are added server-side with `dns_v4_toc_build()`; reuse the `single.php` Sections markup + `assets/js/post-toc.js` (`data-post-side`, `data-toc-link`, `data-post-toc`) rather than writing a new TOC.
+
+## Enqueuing & performance
+
+- Version with `filemtime()` (fallback `DNS_V4_VERSION`); front-end scripts use `array( 'in_footer' => true, 'strategy' => 'defer' )`; feature scripts depend on `dns-v4` when they use its helpers, and are enqueued only on pages that need them (guard like `dns_v4_is_faq_page()` / `dns_v4_blog_hub_is_active()`).
+- Keep WooCommerce jQuery scripts/styles dequeued except classic cart/checkout/account (`dns_v4_needs_wc_scripts()`); Gravity Forms assets are dequeued when rendered natively (`inc/gravity-forms.php`).
+- SEO: structured data (JSON-LD) and `rel=prev/next` are server-rendered where relevant; heading anchors are added server-side.
+
+## Content & data
+
+- Reuse existing data first (legacy `dsn_options`, `_dsn_*` meta) as defaults so dealers never re-enter content.
+- Sample/starter content is seeded once, guarded by a versioned option flag (`dns_v4_faq_seeded`: each structural change adds a step that upgrades existing sites without touching dealer-written content); rewrite flushes are flag-guarded too (`dns_v4_faq_rewrite`).
+- FAQ categories are two levels: product lines (top level) → topics; the top-level `company` slug holds dealer-specific FAQs. Use `dns_v4_faq_lines()`, `dns_v4_faq_topics()`, `dns_v4_faq_line_of()`, `dns_v4_faq_group()`.
+- Admin lists are repeaters (`dns_v4_admin_repeater_row()` + `[data-repeater]` in `admin.js`) with a max row count and labelled fields.
+- Editor is classic (`inc/classic-editor.php`); long text fields are `wp_editor` WYSIWYG, saved via `wp_kses_post`.
+
+## Copy & messaging (all dealer sites)
+
+Visitor-facing copy (defaults, sample content, button labels, alt text) follows these rules on every dealer site:
+
+- **Never** write "wet test", "test soak", "private soak/suite", "try before you buy" or "soak before you buy". Dealers dislike these words, and don't want to drive more test soaks (each one means moving, draining, refilling and heating a tub overnight).
+- **Never** claim "every model is on display / on the showroom floor". Few showrooms hold every model.
+- **Never** promise a reply time ("1-hr reply", "within one business hour"). Leads arrive at 3 a.m. too, and a broken promise upsets the dealer's customer.
+- Only offer products the dealer actually sells (interest dropdowns, financing tabs, finder). Never assume swim spas, saunas or cold plunges.
+- Lead forms: full name and email required and marked (*); phone optional. Never pre-select a choice (e.g. timeline) for the visitor.
+- An urgency block (limited-time offer) shows only while it has a running countdown.
+- Main quote / lead button label: **"Explore My Options"** (not "Get My Price"). Show it in the header and the floating corner button. Don't repeat it in the hero: the hero's one action is the finder, **"Find My Perfect Hot Tub, Fast"**.
+- Lead with these messages instead:
+  - **Buy local:** support a local, family-owned business instead of big-box stores (Costco, Wayfair, Home Depot).
+  - **Financing:** "we'll help with financing", flexible payment plans.
+  - **Wellness as an investment:** in your health, backyard, home life and family's happiness ("the most important investment you can make").
+- Keep the tone friendly and inviting ("come visit us"). Only call a dealer "family-owned" when the dealer confirms it; "locally owned" is the safe default.
+
+## Workflow
+
+- Work on a personal branch (e.g. `ds_puneet`), PR into `main`.
+- Build zip (`dsn-theme-v4.zip`) and `node_modules/` are git-ignored.
+- Check new user-visible text is translatable, escaped, works in light **and** dark mode, works with WPML off, and works without JS.
