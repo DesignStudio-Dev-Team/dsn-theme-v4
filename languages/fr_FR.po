@@ -5371,3 +5371,27 @@ msgstr "Souvent achetés ensemble"
 
 #~ msgid "Hide navigation title (only when the item has an image or video — the title becomes its alt text, so it stays accessible)"
 #~ msgstr "Masquer le titre de navigation (seulement si l’élément a une image ou une vidéo — le titre devient son texte alternatif et reste accessible)"
+
+#: inc/security.php
+msgid "You were logged out because your login session was used from a different internet connection (IP address). Please log in again."
+msgstr "Vous avez été déconnecté, car votre session a été utilisée depuis une autre connexion Internet (adresse IP). Veuillez vous reconnecter."
+
+#: inc/security.php
+msgid "<strong>Error:</strong> The username, email address or password is incorrect."
+msgstr "<strong>Erreur :</strong> le nom d’utilisateur, l’adresse e-mail ou le mot de passe est incorrect."
+
+#: inc/security.php
+msgid "This security plugin protects the website and can’t be turned off or deleted. Please contact DesignStudio if it needs to change."
+msgstr "Cette extension de sécurité protège le site et ne peut pas être désactivée ni supprimée. Veuillez contacter DesignStudio si une modification est nécessaire."
+
+#: inc/security.php
+msgid "Security plugin is protected"
+msgstr "L’extension de sécurité est protégée"
+
+#: inc/security.php
+msgid "Protected"
+msgstr "Protégée"
+
+#: inc/gravity-forms.php
+msgid "Page URL"
+msgstr "URL de la page"

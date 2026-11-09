@@ -421,7 +421,7 @@ function dns_v4_gf_rest_submit( WP_REST_Request $req ) {
 		// Honeypot tripped: pretend success.
 		return rest_ensure_response( array( 'is_valid' => true, 'confirmation' => array( 'type' => 'message', 'message' => '' ) ) );
 	}
-	$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '0';
+	$ip  = dns_v4_client_ip();
 	$key = 'dns_v4_gfrl_' . md5( $ip );
 	if ( (int) get_transient( $key ) >= 8 ) {
 		return new WP_Error( 'dns_v4_rate', __( 'Too many requests. Please call us instead.', 'dns-theme-v4' ), array( 'status' => 429 ) );
@@ -580,4 +580,193 @@ add_filter(
 	function ( $disable ) {
 		return ( dns_v4_opt( 'gf_native' ) && ! dns_v4_gf_fallback_used() ) ? true : $disable;
 	}
+);
+
+/* ---------------------------------------------------------------------------
+ * Page URL: every form records the page it was filled in on, as a hidden
+ * "Page URL" field. It shows in the entry, the entries list, exports, {all_fields}
+ * in notification emails and add-on feeds.
+ * ------------------------------------------------------------------------ */
+
+/**
+ * Dynamic population names that mean "the page URL". current_page_url is the
+ * one the theme adds; the others are honoured on fields made by hand.
+ *
+ * @return string[]
+ */
+function dns_v4_gf_page_url_names() {
+	return array( 'current_page_url', 'page_url', 'embed_url', 'source_url' );
+}
+
+/**
+ * Whether a field is a Page URL field.
+ *
+ * @param GF_Field $field Field.
+ * @return bool
+ */
+function dns_v4_gf_is_page_url_field( $field ) {
+	return is_object( $field ) && in_array( strtolower( (string) $field->inputName ), dns_v4_gf_page_url_names(), true );
+}
+
+/**
+ * Add the hidden Page URL field to a form once, and save it in the form.
+ *
+ * The form is marked (dns_v4_page_url) when the field is added, so an
+ * administrator who deletes the field in the form editor doesn't get it back.
+ * Forms that already have one (e.g. the field the previous theme added) are only
+ * marked.
+ *
+ * @param array $form Form.
+ * @return array Form, with the field when it was added.
+ */
+function dns_v4_gf_ensure_page_url_field( $form ) {
+	if ( ! is_array( $form ) || empty( $form['id'] ) || ! empty( $form['dns_v4_page_url'] ) || ! isset( $form['fields'] ) || ! is_array( $form['fields'] ) ) {
+		return $form;
+	}
+	$has = false;
+	foreach ( $form['fields'] as $field ) {
+		if ( dns_v4_gf_is_page_url_field( $field ) ) {
+			$has = true;
+			break;
+		}
+	}
+	if ( ! $has ) {
+		array_unshift(
+			$form['fields'],
+			GF_Fields::create(
+				array(
+					'type'              => 'hidden',
+					'id'                => GFFormsModel::get_next_field_id( $form['fields'] ),
+					'formId'            => (int) $form['id'],
+					'label'             => __( 'Page URL', 'dns-theme-v4' ),
+					'inputName'         => 'current_page_url',
+					'allowsPrepopulate' => true,
+				)
+			)
+		);
+	}
+	$form['dns_v4_page_url'] = 1;
+	GFAPI::update_form( $form );
+	return $form;
+}
+
+// Existing forms get the field the first time they're shown (native or
+// Gravity Forms' own rendering); new forms as soon as they're saved.
+add_filter( 'gform_pre_render', 'dns_v4_gf_ensure_page_url_field', 1 );
+
+add_action(
+	'gform_after_save_form',
+	function ( $form ) {
+		static $running = false;
+		if ( $running ) {
+			return;
+		}
+		$running = true;
+		dns_v4_gf_ensure_page_url_field( GFAPI::get_form( (int) $form['id'] ) );
+		$running = false;
+	}
+);
+
+/**
+ * Hosts that count as this website (all WPML language domains included).
+ *
+ * @return string[]
+ */
+function dns_v4_gf_site_hosts() {
+	static $hosts = null;
+	if ( null !== $hosts ) {
+		return $hosts;
+	}
+	$urls = array( home_url( '/' ), site_url( '/' ) );
+	foreach ( (array) apply_filters( 'wpml_active_languages', null, array( 'skip_missing' => 0 ) ) as $lang ) {
+		if ( ! empty( $lang['url'] ) ) {
+			$urls[] = $lang['url'];
+		}
+	}
+	$hosts = array();
+	foreach ( $urls as $url ) {
+		$host = strtolower( (string) wp_parse_url( $url, PHP_URL_HOST ) );
+		if ( $host ) {
+			$hosts[] = preg_replace( '/^www\./', '', $host );
+		}
+	}
+	$hosts = array_values( array_unique( $hosts ) );
+	return $hosts;
+}
+
+/**
+ * Clean a page URL for the entry: only pages of this website (never wp-admin,
+ * admin-ajax or the REST API), without #fragment and ad-tracking parameters.
+ * Meaningful query parameters (e.g. ?model=…) are kept.
+ *
+ * @param string $url URL.
+ * @return string Clean URL, or '' when it isn't a page of this site.
+ */
+function dns_v4_gf_clean_page_url( $url ) {
+	$url   = trim( (string) $url );
+	$parts = wp_parse_url( $url );
+	if ( '' === $url || empty( $parts['host'] ) || empty( $parts['scheme'] ) || ! in_array( strtolower( $parts['scheme'] ), array( 'http', 'https' ), true ) ) {
+		return '';
+	}
+	if ( ! in_array( preg_replace( '/^www\./', '', strtolower( $parts['host'] ) ), dns_v4_gf_site_hosts(), true ) ) {
+		return '';
+	}
+	$path = isset( $parts['path'] ) ? $parts['path'] : '/';
+	if ( preg_match( '#/(wp-admin|wp-json|wp-login\.php|xmlrpc\.php)(/|$)#', $path ) ) {
+		return '';
+	}
+	$query = array();
+	if ( ! empty( $parts['query'] ) ) {
+		wp_parse_str( $parts['query'], $query );
+		foreach ( array_keys( $query ) as $key ) {
+			if ( 0 === strpos( $key, 'utm_' ) || in_array( $key, array( 'gclid', 'gbraid', 'wbraid', 'dclid', 'fbclid', 'msclkid', 'ttclid', 'twclid', 'li_fat_id', 'mc_cid', 'mc_eid', '_ga', '_gl', '_ke', 'srsltid', 'rest_route' ), true ) ) {
+				unset( $query[ $key ] );
+			}
+		}
+	}
+	$clean = $parts['scheme'] . '://' . $parts['host'] . ( isset( $parts['port'] ) ? ':' . $parts['port'] : '' ) . $path;
+	if ( $query ) {
+		$clean = add_query_arg( rawurlencode_deep( $query ), $clean );
+	}
+	return esc_url_raw( $clean );
+}
+
+// Fill the field while the page is drawn (Gravity Forms' own rendering and the
+// theme's). Inside AJAX / REST the request URL isn't the page, so it's left
+// empty there; the browser fills it (native forms) or it's worked out on save.
+foreach ( dns_v4_gf_page_url_names() as $dns_v4_name ) {
+	add_filter(
+		'gform_field_value_' . $dns_v4_name,
+		function ( $value ) {
+			if ( '' !== (string) $value || is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || empty( $_SERVER['REQUEST_URI'] ) || empty( $_SERVER['HTTP_HOST'] ) ) {
+				return $value;
+			}
+			// The host is checked against the site's own domains in dns_v4_gf_clean_page_url().
+			return dns_v4_gf_clean_page_url( ( is_ssl() ? 'https://' : 'http://' ) . wp_unslash( $_SERVER['HTTP_HOST'] ) . wp_unslash( $_SERVER['REQUEST_URI'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		}
+	);
+}
+unset( $dns_v4_name );
+
+// What gets saved is checked on the server: a URL of this website only. A
+// missing or foreign value (a spammer could post a phishing link that then shows
+// in the notification email) is replaced with the page Gravity Forms recorded,
+// or the page the visitor came from.
+add_filter(
+	'gform_save_field_value',
+	function ( $value, $entry, $field ) {
+		if ( ! dns_v4_gf_is_page_url_field( $field ) || is_array( $value ) ) {
+			return $value;
+		}
+		$candidates = array( $value, isset( $entry['source_url'] ) ? $entry['source_url'] : '', wp_get_referer() );
+		foreach ( $candidates as $candidate ) {
+			$clean = dns_v4_gf_clean_page_url( (string) $candidate );
+			if ( '' !== $clean ) {
+				return $clean;
+			}
+		}
+		return '';
+	},
+	10,
+	3
 );
