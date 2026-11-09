@@ -1,6 +1,5 @@
 /**
- * Single post (single.php) and single FAQ (single-dsn_faq.php): the
- * left-column actions and the Sections navigation.
+ * Single post (single.php): the left-column actions and the Sections navigation.
  *
  * - Save / Copy link / Share buttons.
  * - Sections: highlights the section being read in the sticky list (desktop)
@@ -65,19 +64,6 @@
 					say( L.i18n && L.i18n.unsaved );
 				}
 			} );
-		} );
-	}
-
-	// Copy link (single FAQs).
-	const copyBtn = $( '[data-post-copy]', side );
-	if ( copyBtn ) {
-		copyBtn.addEventListener( 'click', () => {
-			const url = copyBtn.dataset.url;
-			if ( navigator.clipboard && navigator.clipboard.writeText ) {
-				navigator.clipboard.writeText( url ).then( () => say( copyBtn.dataset.copied ), () => say( url ) );
-			} else {
-				say( url );
-			}
 		} );
 	}
 

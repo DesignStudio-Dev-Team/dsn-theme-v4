@@ -1,7 +1,7 @@
 <?php
 /**
- * Authors: the details shown in the left-column author block on blog posts
- * and FAQs, all taken from the WordPress profile (Users → Profile):
+ * Authors: the details shown in the left-column author block on blog posts,
+ * all taken from the WordPress profile (Users → Profile):
  *
  *  - Display name, Biographical Info and Website — WordPress's own fields;
  *  - Profile photo and Job title — added by the theme under "Author details".
@@ -11,7 +11,7 @@
  *    Info. Links saved by an SEO plugin under the same network names (e.g.
  *    Yoast's `facebook`, `linkedin`) are used when the theme's are empty.
  *
- * The same details feed the Person structured data of posts and FAQs.
+ * The same details feed the Person structured data of posts.
  *
  * @package DNS_V4
  */
@@ -55,7 +55,7 @@ function dns_v4_author_profile_fields( $user ) {
 	wp_nonce_field( 'dns_v4_author_profile', 'dns_v4_author_nonce' );
 	?>
 	<h2><?php esc_html_e( 'Author details', 'dns-theme-v4' ); ?></h2>
-	<p class="description"><?php esc_html_e( 'Shown with your name on blog posts and FAQs, together with your profile picture, Biographical Info, Website and the social links above.', 'dns-theme-v4' ); ?></p>
+	<p class="description"><?php esc_html_e( 'Shown with your name on blog posts, together with your profile picture, Biographical Info, Website and the social links above.', 'dns-theme-v4' ); ?></p>
 	<table class="form-table" role="presentation">
 		<?php
 		if ( current_user_can( 'upload_files' ) ) :

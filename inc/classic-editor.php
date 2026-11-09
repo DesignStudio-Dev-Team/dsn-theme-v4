@@ -2,7 +2,7 @@
 /**
  * Classic editor instead of Gutenberg — built into the theme, no plugin needed.
  *
- * - Every post type (posts, pages, products, FAQs) and the Widgets screen use
+ * - Every post type (posts, pages, products) and the Widgets screen use
  *   the classic editor.
  * - The visual editor shows content in the theme's fonts and colors
  *   (assets/css/editor-style.css + the active palette as CSS variables).

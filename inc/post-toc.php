@@ -67,12 +67,12 @@ function dns_v4_no_widows( $html ) {
 }
 
 /**
- * The script (tiny, deferred) on single posts and single FAQs.
+ * The script (tiny, deferred) on single posts.
  */
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		if ( ! is_singular( array( 'post', DNS_V4_FAQ_CPT ) ) ) {
+		if ( ! is_singular( 'post' ) ) {
 			return;
 		}
 		$file = DNS_V4_DIR . '/assets/js/post-toc.js';

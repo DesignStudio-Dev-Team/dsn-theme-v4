@@ -1,6 +1,6 @@
 <?php
 /**
- * Author block at the top of the left column on blog posts and FAQs:
+ * Author block at the top of the left column on blog posts:
  * profile picture, name, job title, site name, Biographical Info, social
  * links and Website, all from the author's WordPress profile
  * (inc/authors.php). Empty profile fields are left out; a long bio opens
@@ -8,7 +8,7 @@
  *
  * $args:
  *  - user  (int)    Author user ID.
- *  - label (string) Optional eyebrow above the name, e.g. "Answered by".
+ *  - label (string) Optional eyebrow above the name, e.g. "Written by".
  *
  * @package DNS_V4
  */

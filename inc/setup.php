@@ -116,3 +116,17 @@ add_filter(
 
 // WP Activity Log's weekly summary email.
 add_filter( 'wsal_disable_weekly_report', '__return_true' );
+
+// FAQs were removed from the theme: refresh the saved permalink rules once so
+// the old /faqs/ addresses stop matching. FAQ posts stay in the database.
+add_action(
+	'init',
+	function () {
+		if ( get_option( 'dns_v4_faq_removed' ) ) {
+			return;
+		}
+		update_option( 'dns_v4_faq_removed', 1, false );
+		flush_rewrite_rules( false );
+	},
+	99
+);

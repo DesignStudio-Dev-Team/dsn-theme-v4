@@ -19,14 +19,8 @@ function dns_v4_options_schema() {
 			'label'  => __( 'Layouts', 'dns-theme-v4' ),
 			'fields' => array(
 				'header_layout'  => array( 'type' => 'cards', 'label' => __( 'Header', 'dns-theme-v4' ), 'options' => $c['header_layout'] ),
-				'hero_layout'    => array( 'type' => 'cards', 'label' => __( 'Homepage hero', 'dns-theme-v4' ), 'options' => $c['hero_layout'] ),
-				'card_style'     => array( 'type' => 'cards', 'label' => __( 'Product cards', 'dns-theme-v4' ), 'options' => $c['card_style'] ),
-				'shop_layout'    => array( 'type' => 'cards', 'label' => __( 'Shop & category pages', 'dns-theme-v4' ), 'options' => $c['shop_layout'] ),
 				'product_layout' => array( 'type' => 'cards', 'label' => __( 'Product page', 'dns-theme-v4' ), 'options' => $c['product_layout'] ),
 				'footer_layout'  => array( 'type' => 'cards', 'label' => __( 'Footer', 'dns-theme-v4' ), 'options' => $c['footer_layout'] ),
-				'blog_layout'    => array( 'type' => 'cards', 'label' => __( 'Blog', 'dns-theme-v4' ), 'options' => $c['blog_layout'] ),
-				'faq_landing'    => array( 'type' => 'cards', 'label' => __( 'FAQ landing page (/faqs/) — preview either with ?faq_layout=concierge or ?faq_layout=explorer. A page using the “FAQs” template can choose its own layout.', 'dns-theme-v4' ), 'options' => $c['faq_landing'] ),
-				'blog_author'    => array( 'type' => 'checkbox', 'label' => __( 'Show the author on blog posts and FAQs (each blog post can override this in its “Author” box; when off, no FAQ shows its author)', 'dns-theme-v4' ) ),
 				'nav_source'     => array( 'type' => 'select', 'label' => __( 'Main navigation', 'dns-theme-v4' ), 'options' => $c['nav_source'] ),
 				'header_sticky'  => array( 'type' => 'checkbox', 'label' => __( 'Sticky header', 'dns-theme-v4' ) ),
 				'topbar'         => array( 'type' => 'checkbox', 'label' => __( 'Top bar with phone & address', 'dns-theme-v4' ) ),
@@ -104,14 +98,11 @@ function dns_v4_options_schema() {
 				'quote_unpriced'      => array( 'type' => 'checkbox', 'label' => __( 'Products without a price are sold by quote (show the quote button instead of Add to cart)', 'dns-theme-v4' ) ),
 				'mini_cart'           => array( 'type' => 'checkbox', 'label' => __( 'Slide-out cart drawer', 'dns-theme-v4' ) ),
 				'free_ship_threshold' => array( 'type' => 'number', 'label' => __( 'Free-shipping progress bar threshold ($, 0 = off)', 'dns-theme-v4' ) ),
-				'shop_per_page'       => array( 'type' => 'number', 'label' => __( 'Products per page', 'dns-theme-v4' ) ),
 			),
 		),
 		'content' => array(
 			'label'  => __( 'Content', 'dns-theme-v4' ),
 			'fields' => array(
-				'content_faq'        => array( 'type' => 'heading', 'label' => __( 'FAQs', 'dns-theme-v4' ), 'desc' => __( 'Questions and answers by product line, at /faqs/.', 'dns-theme-v4' ) ),
-				'faq_enabled'        => array( 'type' => 'checkbox', 'label' => __( 'Turn on FAQs (when off, the FAQ pages and the FAQs admin menu are hidden; your FAQs are kept)', 'dns-theme-v4' ) ),
 				'content_portfolio'  => array( 'type' => 'heading', 'label' => __( 'Portfolio', 'dns-theme-v4' ), 'desc' => __( 'Your customers’ stories and photos of the work you did for them — one page per customer, written for your business only. Customers can send theirs with the “Share Your Story” form.', 'dns-theme-v4' ) ),
 				'portfolio_enabled'  => array( 'type' => 'checkbox', 'label' => __( 'Turn on the Portfolio (when off, its pages and admin menu are hidden; your stories are kept)', 'dns-theme-v4' ) ),
 				'portfolio_name'     => array( 'type' => 'text', 'label' => __( 'Name shown on the site (e.g. Portfolio, Owner Stories, Our Work, Happy Customers)', 'dns-theme-v4' ) ),
@@ -161,6 +152,7 @@ function dns_v4_options_schema() {
 function dns_v4_home_fields() {
 	return array(
 		'home_order'      => array( 'type' => 'sections', 'label' => __( 'Sections — drag order & visibility', 'dns-theme-v4' ) ),
+		'hero_layout'     => array( 'type' => 'cards', 'label' => __( 'Hero layout', 'dns-theme-v4' ), 'options' => dns_v4_choices()['hero_layout'] ),
 		'hero_eyebrow'    => array( 'type' => 'text', 'label' => __( 'Hero eyebrow', 'dns-theme-v4' ) ),
 		'hero_title'      => array( 'type' => 'text', 'label' => __( 'Hero headline', 'dns-theme-v4' ) ),
 		'hero_subtitle'   => array( 'type' => 'textarea', 'label' => __( 'Hero subtitle', 'dns-theme-v4' ) ),
@@ -278,12 +270,61 @@ add_action(
 function dns_v4_sanitize_options( $in ) {
 	$in  = is_array( $in ) ? $in : array();
 	$out = array();
-	foreach ( dns_v4_options_schema() as $tab ) {
-		$out = array_merge( $out, dns_v4_sanitize_fields( $in, $tab['fields'] ) );
+	// A form lists the sections it shows (DesignStudio v4 Options shows all but
+	// Leads; Leads → Settings shows only Leads). Every other section keeps its
+	// saved values, so saving one screen never resets the other. Without the
+	// list (code calling update_option) the whole array is sanitized as before.
+	$shown = isset( $in['_dns_v4_tabs'] ) ? array_map( 'sanitize_key', explode( ',', (string) $in['_dns_v4_tabs'] ) ) : null;
+	$known = array( '_dns_v4_tabs' => true );
+	foreach ( dns_v4_options_schema() as $tab_key => $tab ) {
+		$source = ( null === $shown || in_array( $tab_key, $shown, true ) ) ? $in : dns_v4_options_current_values( $tab['fields'] );
+		$out    = array_merge( $out, dns_v4_sanitize_fields( $source, $tab['fields'] ) );
+		$known += array_fill_keys( array_keys( $tab['fields'] ), true );
 	}
+	// Keys that no screen shows (homepage texts and sections saved here before
+	// they moved to the homepage, values from the previous theme…) are kept as
+	// stored. Without this, every save silently deleted them. Code that saves
+	// the whole array itself (no section list) may still set them.
+	$saved = dns_v4_in_lang(
+		dns_v4_default_lang(),
+		function () {
+			return get_option( 'dns_v4_options', array() );
+		}
+	);
+	$extra = array_diff_key( is_array( $saved ) ? $saved : array(), $known );
+	if ( null === $shown ) {
+		$extra = array_merge( $extra, array_diff_key( $in, $known ) );
+	}
+	$out = array_merge( $extra, $out );
 	// Bust caches that depend on options.
 	dns_v4_delete_lang_transient( 'dns_v4_auto_nav' );
 	return $out;
+}
+
+/**
+ * Current values of some fields as an options screen would submit them: the
+ * saved value in the default language, or the theme default when never saved.
+ *
+ * @param array $fields Field definitions (key => field).
+ * @return array
+ */
+function dns_v4_options_current_values( $fields ) {
+	$out = array();
+	foreach ( $fields as $key => $f ) {
+		if ( 'heading' !== $f['type'] ) {
+			$out[ $key ] = dns_v4_opt_source( $key );
+		}
+	}
+	return $out;
+}
+
+/**
+ * Tabs of DesignStudio v4 Options that have their own screen elsewhere.
+ *
+ * @return string[] Tab keys.
+ */
+function dns_v4_options_moved_tabs() {
+	return array( 'leads' );
 }
 
 /**
@@ -378,13 +419,13 @@ function dns_v4_render_options_page() {
 		return;
 	}
 	$schema = dns_v4_options_schema();
-	$tab    = isset( $_GET['tab'] ) && isset( $schema[ sanitize_key( $_GET['tab'] ) ] ) ? sanitize_key( $_GET['tab'] ) : 'layouts'; // phpcs:ignore WordPress.Security.NonceVerification
+	$tab    = isset( $_GET['tab'] ) && isset( $schema[ sanitize_key( $_GET['tab'] ) ] ) && ! in_array( sanitize_key( $_GET['tab'] ), dns_v4_options_moved_tabs(), true ) ? sanitize_key( $_GET['tab'] ) : 'layouts'; // phpcs:ignore WordPress.Security.NonceVerification
 	?>
 	<div class="wrap dns-v4-admin">
 		<header class="dns-v4-admin__head">
 			<div>
 				<h1><?php esc_html_e( 'DesignStudio v4 Options', 'dns-theme-v4' ); ?></h1>
-				<p><?php esc_html_e( 'Choose layouts and design, tune lead capture, and manage homepage content. Changes apply instantly across the site.', 'dns-theme-v4' ); ?></p>
+				<p><?php esc_html_e( 'Choose layouts and design, and manage homepage content. Changes apply instantly across the site. Lead settings are under Leads → Settings.', 'dns-theme-v4' ); ?></p>
 			</div>
 			<div class="dns-v4-admin__links">
 				<?php if ( dns_v4_home_page_id() ) : ?>
@@ -425,7 +466,11 @@ function dns_v4_render_options_page() {
 			<?php endif; ?>
 		</p></div>
 		<form method="post" action="options.php">
-			<?php settings_fields( 'dns_v4_options' ); ?>
+			<?php
+			settings_fields( 'dns_v4_options' );
+			$schema = array_diff_key( $schema, array_flip( dns_v4_options_moved_tabs() ) );
+			?>
+			<input type="hidden" name="dns_v4_options[_dns_v4_tabs]" value="<?php echo esc_attr( implode( ',', array_keys( $schema ) ) ); ?>">
 			<nav class="dns-v4-tabs" role="tablist">
 				<?php foreach ( $schema as $key => $t ) : ?>
 					<button type="button" role="tab" class="dns-v4-tab" data-tab="<?php echo esc_attr( $key ); ?>" aria-selected="<?php echo $key === $tab ? 'true' : 'false'; ?>"><?php echo esc_html( $t['label'] ); ?></button>

@@ -16,19 +16,25 @@ Existing page templates keep their file names and `_dsn_*` fields:
 
 Pages that use these templates render without being reassigned, and editors still get their meta boxes.
 
+## Shop & category page settings (on every product category's edit screen)
+
+Edit any product category (**Products → Categories → Edit**). Under **Shop & category pages** are three settings. They are shared: changing them on any category changes the shop page and every category.
+
+- **Page layout:** filter sidebar, or a top filter bar with a full-width grid.
+- **Products per page** (4–100).
+- **Product card style:** Elevated, Minimal or Outline. The same cards are used on the homepage, in related products and in search results.
+
+Only administrators see them. Code: the end of `inc/woocommerce.php`.
+
 ## Layout & design options (DesignStudio v4 Options)
 
 | Area | Choices |
 |---|---|
 | Header | Classic · Boutique (centered logo) · Cinematic (transparent over hero) |
-| Homepage hero | Split + lead form · Cinematic video · Showcase slider · Editorial mosaic |
+| Homepage hero (chosen on the homepage's edit screen, Homepage content → Hero) | Split + lead form · Cinematic video · Showcase slider · Editorial mosaic |
 | Homepage sections | 12 sections. Drag them to reorder and toggle each one on or off |
-| Product cards | Elevated · Minimal · Outline |
-| Shop / category | Sidebar filters · Top filter bar |
 | Product page | Sticky details · Stacked gallery |
 | Footer | Mega · Conversion (form band) · Minimal |
-| Blog | Magazine · Grid · List |
-| FAQ landing page | Concierge · Explorer |
 | Color mode | Light · Dark · Auto (follows each visitor's device), plus an optional sun/moon switch for visitors |
 | Palette | Brand (your colors) · Midnight Luxe · Coastal · Evergreen · Custom. Each palette gets a matching dark version automatically |
 | Typography | Luxe · Modern · Classic · Brand |
@@ -37,7 +43,7 @@ Pages that use these templates render without being reassigned, and editors stil
 
 ## Homepage content
 
-The homepage's text, images, section order, trust bar, why-us items, offer banner, testimonials and final call to action are edited on the homepage itself: open the page set under **Settings → Reading → Homepage** (e.g. *Pages → Home*) and use the **Homepage content** box below the editor. Values are stored as `_dns_v4_home` meta on that page (`inc/admin/home-meta.php`). Fields not saved there yet fall back to the defaults. Layout and design choices (hero layout, header, colors, fonts) stay in **DesignStudio v4 Options → Settings**.
+The homepage's hero layout, text, images, section order, trust bar, why-us items, offer banner, testimonials and final call to action are edited on the homepage itself: open the page set under **Settings → Reading → Homepage** (e.g. *Pages → Home*) and use the **Homepage content** box below the editor. Values are stored as `_dns_v4_home` meta on that page (`inc/admin/home-meta.php`). Fields not saved there yet fall back to the defaults. Layout and design choices (hero layout, header, colors, fonts) stay in **DesignStudio v4 Options → Settings**.
 
 **Hero buttons** (Homepage content): the hero has one button, **Find My Perfect Hot Tub, Fast**, which jumps to the hot tub finder. You can change its text and link. An extra quote button is optional: leave **Extra quote button** empty (the default), because **Explore My Options** is already in the header and the floating corner button.
 
@@ -97,39 +103,14 @@ Set **DesignStudio v4 Options → Layouts → Main navigation** to *WordPress me
 
 Code: `inc/menu-items.php` (the options), `inc/navigation.php` (all menus), the "navigation" modules in `assets/js/app.js`.
 
-## FAQs
+## FAQs (removed)
 
-**FAQs** in the admin menu is a custom post type (`dsn_faq`) with **FAQ Categories**. Each FAQ has the *question* (title), a **Quick answer** (box above the editor) and the **answer** (the main editor).
-
-**Categories have two levels.** The top level is your product lines (Hot Tubs, Swim Spas, Saunas, Cold Plunge…), with topics under each one (Buyer, Installation & Delivery, Care…). One more top-level category, **Company Questions** (slug `company`), holds the questions about your own business: hours, returns, privacy, delivery area and so on. To add a product line, add a top-level category and put topic categories under it.
-
-- **FAQ landing page (`/faqs/`)** comes in two layouts. Pick one under **DesignStudio v4 Options → Layouts → FAQ landing page** (sites that used the old Cards layout now get Concierge, which has the same product cards):
-  - **Concierge:** a chat-style answer finder. The visitor taps a product, then a topic, then a question, and the concierge replies with the quick answer, plus **Read the full answer** and **Ask our team** buttons and "Anything else?" follow-ups. Visitors can also type a question and get the best match, with related questions. Below the chat, **What can we help you with?** shows a card for each product line with its number of questions and topics, linking to that line's FAQ page. Last, the company questions are shown as cards with their quick answers.
-  - **Explorer:** a dark hero with **instant answers**. As a visitor types, matching questions appear under the search box with their quick answer; arrow keys and Enter pick one. Below the search are popular questions and the number of answers, products and topics. Next comes a **product explorer** with a tab for each product line, showing its topics and its 5 most-asked questions. Last are the company questions in two columns, with Call, Visit and Ask buttons.
-  - In both layouts the search box searches every FAQ and shows the results grouped by product line. Without JavaScript, the search still works, in Explorer every product panel is shown in turn, and in Concierge the chat's first choices are links to each product line's FAQ page.
-  - **Comparing:** add `?faq_layout=concierge` or `?faq_layout=explorer` to the address to preview a layout. Previews are kept out of search engines.
-- **FAQs page template (edit the texts yourself):** create a page (e.g. *FAQs*), choose the **FAQs** template and save it once. The **FAQ page texts** box then appears under the editor:
-  - The **main editor** is the intro text under the heading.
-  - Fields for the eyebrow, the heading, the products section, the company questions section and the contact band at the bottom (the contact band texts also show on the product line and single FAQ pages).
-  - **Layout** lets this page use Concierge or Explorer, or follow the site setting.
-  - Leave a field blank to keep the layout's own text. The questions themselves still come from **FAQs** in the admin menu.
-  - Once the page is published, every "All FAQs" link points to it and `/faqs/` redirects to it. If the page's slug is `faqs`, it simply shows at `/faqs/`.
-- **Product line page (`/faqs/hot-tubs/`):** every FAQ for that line, grouped by topic, with live search, a topic sidebar (chips on mobile), Expand all and `#faq-123` deep links. Each topic also has its own page under its product line (`/faqs/hot-tubs/buyer/`). Old `/faqs/category/…` links redirect to the new addresses.
-- **Expanders:** each question opens to show only its quick answer, with two actions under it: **Read the full answer** (goes to the FAQ's own page) and an **Ask our team** button. The expanders are plain HTML (`<details>`), so the answers are in the page for search engines and AI assistants, and they open without JavaScript. Search works without JavaScript too.
-- **FAQ page (`/faqs/hot-tubs/buyer/<slug>/`, following its categories — see *Addresses* below):** built like a blog post. The left column has the author, **Copy link** and **Share** buttons, an **About this article** box (published and updated dates, product, topic, reading time) and a sticky **Sections** list made from the page's headings: Quick answer, The full answer, every H2 in the answer, and Related questions. On phones, Sections becomes a bar pinned under the header.
-- **Author:** each FAQ shows its author (photo, name linked to their author page, job title, site name, bio and social links in the left column — see *Author details* below), and the author is also added to the structured data. Tick **Hide the author on this FAQ** in the Quick answer box for generic answers your team didn't write. Turning off **DesignStudio v4 Options → Layouts → Show the author on blog posts and FAQs** hides the author on every FAQ as well. Change the author in the editor's Author box.
-- **Lead generation:** every FAQ has an "Ask our team" button that opens the quote drawer (source `faq`), and every FAQ page ends with the lead form and phone number.
-- **SEO:** each FAQ page outputs `FAQPage` structured data, covering only the answers that are on that page.
-- **Shortcode:** `[dns_v4_faqs category="buyer" limit="6" title="Buyer questions"]` embeds FAQs on any page.
-- **Starter content:** created once. A new site gets the 4 product lines with their topics and sample FAQs, plus 6 company questions. A site that already had the earlier starter set gets its 7 hot tub topics moved under **Hot Tubs**, and the other lines and the company questions are added. Starter FAQs are credited to the site's first administrator. The company answers are starter text, so rewrite them to match your business. Edit or delete any of it freely.
-
-Code: `inc/faq.php`, `inc/faq-sample-data.php`, `page-templates/faqs.php`, `template-parts/faq/*` (`landing-concierge.php`, `landing-explorer.php`, `search-results.php`, `hub.php`, `item.php`), `archive-dsn_faq.php`, `taxonomy-dsn_faq_category.php`, `single-dsn_faq.php`, `assets/js/faq.js`, `assets/js/post-toc.js`.
+The FAQs post type, its categories, the FAQ pages and the `[dns_v4_faqs]` shortcode were removed from the theme. Existing FAQ posts and categories stay in the database, untouched, so they can be exported or brought back later. Old `/faqs/` addresses now show the 404 page. Pages that used the FAQs template fall back to the normal page layout.
 
 ## Content types (DesignStudio v4 Options → Content)
 
 Each content type can be turned on or off. Turning one off hides its pages and its admin menu; nothing you wrote is deleted.
 
-- **FAQs:** on by default.
 - **Portfolio:** off by default. Turn it on to show your customers' stories and photos of the work you did for them.
 - **Video Library:** off by default. Turn it on to give each of your own videos a watch page Google can index.
 - **Locations:** always on (the footer uses it). Set its name, web address and intro text here.
@@ -205,6 +186,8 @@ Your showrooms and the towns each one serves, as three kinds of landing page bui
 - **Moving from the old Showrooms list:** the showrooms entered under Options → Contact → Showrooms (or by the previous theme) are copied into Locations automatically the first time you open wp-admin. That list is no longer in the options screen.
 - **Lead forms:** leads from these pages are marked *locations*, *location* (a showroom page) or *town*.
 
+- **"Your published locations show up on:"** at the top of **Locations → All Locations** lists only the places that really show your locations right now: the footer, the homepage, Contact pages and their own pages. It checks the live pages, so it stays right when layouts or sections change. Code: `dns_v4_location_usage()`.
+
 Code: `inc/locations.php`, `template-parts/location/*` (`card.php`, `showroom.php`, `town.php`, `lead.php`), `archive-dns_v4_location.php`, `single-dns_v4_location.php`.
 
 ## Editing contact details and footer addresses
@@ -222,7 +205,7 @@ Lists in the options screen (promotion messages, financing product tabs and sche
 Built on the knowledge-base article pattern (`single.php`):
 
 - **Left column:** the author (photo, name, job title, site name, bio and social links — see *Author details*), two round buttons (**save** for later, with the same heart as the blog page, and **share**), the **About this article** details (published and updated dates, category, reading time) and a sticky **Sections** list made from the post's H2s that highlights the section you are reading. Removing a saved article asks first.
-- **Author:** shown on every post by default. Turn it off for all posts under **DesignStudio v4 Options → Layouts → Show the author on blog posts and FAQs** (this also hides it on every FAQ). Each post's **Author** box (in the editor sidebar) can override this: *Site setting*, *Show the author* or *Hide the author*. When the author is hidden, it is also left out of the structured data.
+- **Author:** shown on every post by default. Turn it off for all posts on the edit screen of the Blog Landing page: **Blog landing → Blog settings (whole site) → Show the author on blog articles**. Each post's **Author** box (in the editor sidebar) can override this: *Site setting*, *Show the author* or *Hide the author*. When the author is hidden, it is also left out of the structured data.
 - **Main column:** large title, rule, bold lead (the post's **excerpt**, if one is written), rule, featured image, the article (19px text, widow-free paragraphs), tags and comments.
 - **Right column** (wide screens): the "Talk to an expert" card, hot tub finder and the blog widgets; under the article on narrower screens.
 - **Phones:** the Sections list becomes a bar pinned under the header with previous/next buttons and a reading-progress line.
@@ -232,15 +215,15 @@ Code: `single.php`, `inc/post-toc.php`, `assets/js/post-toc.js`.
 
 ## Author details (from the WordPress profile)
 
-Blog posts and FAQs show their author with details from **Users → Profile**, so each team member fills them in once:
+Blog posts show their author with details from **Users → Profile**, so each team member fills them in once:
 
 - **Display name**, **Biographical Info** and **Website**: WordPress's own profile fields.
 - **Profile photo:** under **Author details**, click **Choose photo** to upload or pick a square image from the Media Library (at least 300 × 300 px). It replaces the Gravatar everywhere WordPress shows that person's picture (the author block, comments, the admin bar). **Remove** it to go back to Gravatar. Only users who can upload files see this field.
 - **Job title:** in the **Author details** section the theme adds to the profile (e.g. *Hot Tub Specialist*).
 - **Social links:** Facebook, Instagram, LinkedIn, X and YouTube profile URLs, under **Contact Info**. If an SEO plugin (e.g. Yoast) already has these links, they are used when the theme's fields are empty.
-- **Where it shows:** the author block at the top of the left column: photo, name (linked to the author page), job title, site name, the bio (a bio longer than 40 words shows its first 30 words and a **Read more** link that opens the whole bio, without JavaScript), and round buttons for each social link and the Website. On FAQs it starts with "Answered by". Empty fields are simply left out.
+- **Where it shows:** the author block at the top of the left column: photo, name (linked to the author page), job title, site name, the bio (a bio longer than 40 words shows its first 30 words and a **Read more** link that opens the whole bio, without JavaScript), and round buttons for each social link and the Website. Empty fields are simply left out.
 - **SEO:** the same details (job title, bio, photo, website and social links, and your business) go into the author's structured data.
-- Hidden whenever the author is hidden: by the **Show the author on blog posts and FAQs** setting, a post's **Author** box or a FAQ's **Hide the author on this FAQ**.
+- Hidden whenever the author is hidden: by the **Show the author on blog articles** setting (Blog Landing page) or a post's **Author** box.
 
 Code: `inc/authors.php`, `template-parts/content/author-box.php`.
 
@@ -250,17 +233,16 @@ The theme switches WordPress to the **classic editor** for every post type and f
 
 The long-text fields on the **Two Columns** and **Interest in Forms** templates (left/right text, intro and form intro) are visual (WYSIWYG) editors with a media button; the saved HTML is cleaned with WordPress's post filter. Existing plain-text values keep working.
 
-## Addresses (URLs) of blog posts and FAQs
+## Addresses (URLs) of blog posts
 
-A blog post's or FAQ's address follows its category and the category's parents, so the address tells visitors and search engines where it belongs:
+A blog post's address follows its category and the category's parents, so the address tells visitors and search engines where it belongs:
 
 - **Blog:** `/blog/<category>/<sub-category>/<post>/` — for example `/blog/hot-tub-101/water-care/how-to-balance-ph/`. Category pages are `/blog/<category>/` and `/blog/<category>/<sub-category>/`. A page at `/blog/` (e.g. the Blog Landing page) keeps its address.
-- **FAQs:** `/faqs/<product line>/<topic>/<faq>/` — for example `/faqs/hot-tubs/buyer/how-much-does-a-typical-hot-tub-cost/`.
 - **In several categories?** The deepest one is used (a sub-category before its parent). For blog posts, a *primary category* set in an SEO plugin (e.g. Yoast) wins.
-- **Old links keep working:** `/<post>/`, `/category/<slug>/`, `/faq/<faq>/`, `/faqs/<topic>/` and addresses with an outdated category are sent to the current address (a permanent 301 redirect), so bookmarks and search results don't break. Changing a post's category changes its address the same way.
+- **Old links keep working:** `/<post>/`, `/category/<slug>/` and addresses with an outdated category are sent to the current address (a permanent 301 redirect), so bookmarks and search results don't break. Changing a post's category changes its address the same way.
 - Blog addresses need pretty permalinks (**Settings → Permalinks** anything but *Plain*); the setting itself isn't changed. There is no need to re-save Permalinks after updating the theme.
 
-Code: `inc/permalinks.php` (shared helpers and the blog addresses), the permalink parts of `inc/faq.php`.
+Code: `inc/permalinks.php`.
 
 ## Blog landing page
 
@@ -283,6 +265,9 @@ The **Blog Landing** page template is an editorial hub: a hero with instant sear
 - **Products without a price** (hot tubs) become quote pages. They offer price requests, an **Ask about financing** button, a financing estimate and a comparison of similar models.
 - **Lead scoring data.** Every lead records its timeline, ZIP code, source form, page, UTM/gclid/fbclid values and referrer.
 - **Leads inbox** (admin menu → Leads). Includes statuses (New → Won/Lost), CSV export, a dashboard widget, email alerts and an optional CRM webhook.
+- **Lead settings live next to the leads: Leads → Settings.** The "All Leads | Settings" tabs switch between the inbox and the settings. Settings are grouped in plain words: who gets new leads (email, CRM), your quote form, where visitors find the form (floating button, phone bar, exit popup) and the Hot Tub Finder quiz. Fields that only matter in some cases (popup texts, Gravity Forms shortcode) show only when they apply. Only administrators see Settings. The old DesignStudio v4 Options → Lead Generation address forwards there. Code: `inc/admin/lead-settings.php`.
+- **Saving never wipes other settings.** Each settings screen saves only its own section. Stored values no screen shows (for example homepage texts saved there by older versions) are kept. Before, saving DesignStudio v4 Options deleted them. Code: `dns_v4_sanitize_options()` in `inc/admin/options-page.php`.
+- **Note at the top of Leads → All Leads.** It says in a few lines what a lead is and what happens to each one on this site: saved there with a status, emailed to the addresses in Options → Leads (or a red warning when there are none), sent to your CRM and copied to the Lead Dashboard when those are set up. It also shows which forms brought the most leads in the last 90 days. Code: the end of `inc/leads.php`.
 - **DesignStudio Lead Dashboard.** When the DesignStudio Lead Dashboard plugin is active, every lead from the theme's own forms also appears there, under the source **V4 Forms**, grouped as *Quote request*, *Hot Tub Finder quiz* or *Special offer signup* (the exact button or page is in the lead's Form field). Older leads are copied over the next time you open wp-admin. Gravity Forms leads reach the dashboard through its own Gravity Forms source. Code: `inc/lead-dashboard.php`.
 - **Analytics.** Pushes `dataLayer` events: `generate_lead`, `dns_v4_quote_open`, `dns_v4_quiz_*`, `add_to_cart`, `dns_v4_call_click` and `add_to_wishlist`.
 - **Financing.** Includes a calculator and "as low as $X/mo" on priced items over $1,000.

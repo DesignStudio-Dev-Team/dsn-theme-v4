@@ -504,6 +504,139 @@ add_action(
 	}
 );
 
+// ── Admin: "where are these used?" panel on the Locations list ──────────────
+
+/**
+ * Where published showrooms really appear: loads the homepage and the pages
+ * using the Contact template (as a visitor) and looks for the showrooms'
+ * links and addresses. Cached for 10 minutes; the cache key changes whenever
+ * a location or the footer / homepage settings change.
+ *
+ * @return array[] Each: label, url ('' = no link).
+ */
+function dns_v4_location_usage() {
+	$showrooms = dns_v4_showrooms();
+	if ( ! $showrooms ) {
+		return array();
+	}
+	$contact = get_posts(
+		array(
+			'post_type'        => 'page',
+			'post_status'      => 'publish',
+			'meta_key'         => '_wp_page_template', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'meta_value'       => 'page-templates/contact.php', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			'numberposts'      => 3,
+			'fields'           => 'ids',
+			'suppress_filters' => false,
+		)
+	);
+	$sig = array( 2, dns_v4_opt( 'footer_layout' ), dns_v4_home_order(), $contact, home_url( '/' ) ); // 2 = check version: bump when the check changes.
+	foreach ( $showrooms as $loc ) {
+		$sig[] = array( $loc['id'], $loc['url'], $loc['line1'], get_post_field( 'post_modified_gmt', $loc['id'] ) );
+	}
+	$key    = 'dns_v4_loc_usage_' . md5( wp_json_encode( $sig ) );
+	$cached = get_transient( $key );
+	if ( is_array( $cached ) ) {
+		return $cached;
+	}
+
+	$archive = get_post_type_archive_link( DNS_V4_LOCATION_CPT );
+	$urls    = array( esc_url( $archive ) );
+	$addr    = array();
+	foreach ( $showrooms as $loc ) {
+		$urls[] = esc_url( $loc['url'] );
+		if ( '' !== trim( $loc['line1'] ) ) {
+			$addr[] = esc_html( $loc['line1'] );
+		}
+	}
+	$has = function ( $html, $needles ) {
+		foreach ( $needles as $needle ) {
+			if ( '' !== $needle && false !== strpos( $html, $needle ) ) {
+				return true;
+			}
+		}
+		return false;
+	};
+	// The page as a visitor sees it, split into main content and footer.
+	$fetch = function ( $url ) {
+		$res = wp_remote_get(
+			$url,
+			array(
+				'timeout'   => 8,
+				'sslverify' => apply_filters( 'https_local_ssl_verify', false ),
+			)
+		);
+		if ( is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ) {
+			return null;
+		}
+		$html = (string) wp_remote_retrieve_body( $res );
+		$a    = strpos( $html, '<main' );
+		$b    = strrpos( $html, '</main>' );
+		if ( false === $a || false === $b ) {
+			return array( 'main' => $html, 'footer' => '' );
+		}
+		return array( 'main' => substr( $html, $a, $b - $a ), 'footer' => substr( $html, $b ) );
+	};
+
+	$out  = array();
+	$home = $fetch( home_url( '/' ) );
+
+	// Footer: only when the showrooms themselves are there. Their cards link to
+	// each showroom's page (the Mega footer shows them with 2+ showrooms). The
+	// "All Locations" link and the contact column's address (from Options →
+	// Contact) don't count.
+	if ( $home ) {
+		$footer_on = $has( $home['footer'], array_slice( $urls, 1 ) );
+	} else {
+		$footer_on = 'mega' === dns_v4_opt( 'footer_layout' ) && count( $showrooms ) > 1;
+	}
+	if ( $footer_on ) {
+		$out[] = array( 'label' => __( 'Footer', 'dns-theme-v4' ), 'url' => '' );
+	}
+
+	// Homepage "Visit us" section: the showroom addresses in the page content.
+	$home_on = $home ? $has( $home['main'], $addr ) || $has( $home['main'], array_slice( $urls, 1 ) ) : in_array( 'showrooms', dns_v4_home_order(), true );
+	if ( $home_on ) {
+		$out[] = array( 'label' => __( 'Homepage', 'dns-theme-v4' ), 'url' => home_url( '/' ) );
+	}
+
+	foreach ( $contact as $page_id ) {
+		$page = $fetch( get_permalink( $page_id ) );
+		if ( ! $page || $has( $page['main'], $addr ) ) {
+			$out[] = array( 'label' => get_the_title( $page_id ), 'url' => get_permalink( $page_id ) );
+		}
+	}
+
+	/* translators: %s: web address, e.g. /locations/ */
+	$out[] = array( 'label' => sprintf( __( 'Their own pages (%s)', 'dns-theme-v4' ), (string) wp_parse_url( $archive, PHP_URL_PATH ) ), 'url' => $archive );
+
+	set_transient( $key, $out, 10 * MINUTE_IN_SECONDS );
+	return $out;
+}
+
+// At the top of Locations → All Locations: one sentence and the places the
+// locations show up right now.
+add_action(
+	'admin_notices',
+	function () {
+		$screen = get_current_screen();
+		if ( ! $screen || 'edit-' . DNS_V4_LOCATION_CPT !== $screen->id ) {
+			return;
+		}
+		$places = dns_v4_location_usage();
+		echo '<div class="notice notice-info"><p>';
+		if ( ! $places ) {
+			echo '<strong>' . esc_html__( 'These locations aren’t on your website yet.', 'dns-theme-v4' ) . '</strong> ' . esc_html__( 'Publish a showroom to show it.', 'dns-theme-v4' ) . '</p></div>';
+			return;
+		}
+		echo '<strong>' . esc_html__( 'Your published locations show up on:', 'dns-theme-v4' ) . '</strong></p><ul style="list-style:disc;margin:0 0 8px 20px">';
+		foreach ( $places as $place ) {
+			echo '<li>' . ( $place['url'] ? '<a href="' . esc_url( $place['url'] ) . '" target="_blank">' . esc_html( $place['label'] ) . '</a>' : esc_html( $place['label'] ) ) . '</li>';
+		}
+		echo '</ul></div>';
+	}
+);
+
 // ── Showrooms from the old Contact → Showrooms list (copied once) ─────────────
 
 /**

@@ -30,7 +30,6 @@ require DNS_V4_DIR . '/inc/gravity-forms.php';
 require DNS_V4_DIR . '/inc/meta-boxes.php';
 require DNS_V4_DIR . '/inc/authors.php';
 require DNS_V4_DIR . '/inc/permalinks.php';
-require DNS_V4_DIR . '/inc/faq.php';
 require DNS_V4_DIR . '/inc/portfolio.php';
 require DNS_V4_DIR . '/inc/video-library.php';
 require DNS_V4_DIR . '/inc/locations.php';
@@ -44,4 +43,5 @@ if ( class_exists( 'WooCommerce' ) ) {
 if ( is_admin() ) {
 	require DNS_V4_DIR . '/inc/admin/options-page.php';
 	require DNS_V4_DIR . '/inc/admin/home-meta.php';
+	require DNS_V4_DIR . '/inc/admin/lead-settings.php';
 }

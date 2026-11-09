@@ -7,31 +7,31 @@ WordPress + WooCommerce theme for hot tub / swim spa / sauna dealers. Tailwind C
 | Thing | Convention | Example |
 |---|---|---|
 | Theme folder | `dsn-theme-v4` | — |
-| PHP functions | `dns_v4_` prefix (note **dns**, not dsn) | `dns_v4_opt()`, `dns_v4_faq_register()` |
-| Constants | `DNS_V4_` | `DNS_V4_DIR`, `DNS_V4_URI`, `DNS_V4_VERSION`, `DNS_V4_FAQ_CPT` |
+| PHP functions | `dns_v4_` prefix (note **dns**, not dsn) | `dns_v4_opt()`, `dns_v4_save_lead()` |
+| Constants | `DNS_V4_` | `DNS_V4_DIR`, `DNS_V4_URI`, `DNS_V4_VERSION`, `DNS_V4_LOCATION_CPT` |
 | Text domain | `dns-theme-v4` (every string) | `__( 'Shop now', 'dns-theme-v4' )` |
 | `@package` | `DNS_V4` | — |
-| Script/style handles | `dns-v4`, `dns-v4-<feature>` | `dns-v4-faq`, `dns-v4-blog-hub`, `dns-v4-admin` |
+| Script/style handles | `dns-v4`, `dns-v4-<feature>` | `dns-v4-post-toc`, `dns-v4-blog-hub`, `dns-v4-admin` |
 | REST namespace | `dns-v4/v1` | `dns-v4/v1/lead`, `dns-v4/v1/blog/suggest` |
-| Options | single array `dns_v4_options`; flags/state as `dns_v4_<thing>` options | `dns_v4_faq_seeded` |
+| Options | single array `dns_v4_options`; flags/state as `dns_v4_<thing>` options | `dns_v4_faq_removed` |
 | New post meta | `_dns_v4_<field>` | `_dns_v4_home`, `_dns_v4_landing_eyebrow` |
-| Shortcodes | `dns_v4_<name>` | `[dns_v4_faqs]`, `[dns_v4_financing]` |
+| Shortcodes | `dns_v4_<name>` | `[dns_v4_financing]` |
 | Image sizes | `dns-v4-<name>` | `dns-v4-card`, `dns-v4-wide` |
 | JS globals | `window.DnsV4` (config), localStorage keys `dns_v4_*` | `dns_v4_mode` |
 | CSS keyframes / theme classes | `dns-v4-*` | `dns-v4-drop`, `dns-v4-logo` |
 | dataLayer events | `dns_v4_*` (plus GA standard names) | `dns_v4_quote_open`, `generate_lead` |
 
-**Legacy names stay as they are — never rename them**: `dsn_options` (previous theme's option array, read via `dns_v4_legacy()`), `_dsn_*` page/product meta (Interest, Two Columns, E-Store, Blog Landing templates), the `dsn_faq` CPT and `dsn_faq_category` taxonomy, the `dsn_*` functions in `inc/notifications/` (ported module that writes only `dsn_options['notifications_*' / 'notification_bars']`), the Portfolio's `owner_story` CPT, `os_town` taxonomy and `_os_*` meta (shared with the Lakeland theme's Owner Stories), and the menu item meta `_dsn_menu_*` / `_dsn_icon` (shared with the DSN Showcase theme). Existing sites depend on these keys.
+**Legacy names stay as they are — never rename them**: `dsn_options` (previous theme's option array, read via `dns_v4_legacy()`), `_dsn_*` page/product meta (Interest, Two Columns, E-Store, Blog Landing templates), the `dsn_*` functions in `inc/notifications/` (ported module that writes only `dsn_options['notifications_*' / 'notification_bars']`), the Portfolio's `owner_story` CPT, `os_town` taxonomy and `_os_*` meta (shared with the Lakeland theme's Owner Stories), and the menu item meta `_dsn_menu_*` / `_dsn_icon` (shared with the DSN Showcase theme). Existing sites depend on these keys.
 
 ## File layout
 
 - `functions.php` only defines constants and `require`s `inc/*` modules (WooCommerce module only if `class_exists( 'WooCommerce' )`; `inc/admin/*` only when `is_admin()`). Add new modules there in dependency order.
 - `inc/<feature>.php` — one feature per file (data, hooks, REST, shortcode, conditional enqueue for that feature). Big files are divided with `// ── Assets ──────…` style section comments.
 - `inc/admin/` — options page (`options-page.php`, schema-driven) and homepage meta box (`home-meta.php`).
-- `template-parts/<area>/<name>.php` — markup only; areas: `header`, `footer`, `hero`, `home`, `lead`, `product`, `content`, `blog`, `faq`. Variants are loaded with `get_template_part( 'template-parts/header/header', $layout )`, always whitelisting `$layout` with `in_array( …, true )` and a fallback.
+- `template-parts/<area>/<name>.php` — markup only; areas: `header`, `footer`, `hero`, `home`, `lead`, `product`, `content`, `blog`, `location`, `portfolio`, `video`. Variants are loaded with `get_template_part( 'template-parts/header/header', $layout )`, always whitelisting `$layout` with `in_array( …, true )` and a fallback.
 - `page-templates/*.php` — `Template Name:` header; keep existing file names (sites have them assigned).
 - `woocommerce/` — thin overrides that delegate to `template-parts/product/*`.
-- Assets: `assets/src/app.css` (Tailwind source) → `assets/css/app.css` (compiled, committed); `assets/js/app.js` (all shared front-end behaviour, no build); per-feature JS (`faq.js`, `blog-hub.js`, `post-toc.js`) loaded only where needed; `assets/js/admin.js` + `assets/css/admin-options.css` for wp-admin.
+- Assets: `assets/src/app.css` (Tailwind source) → `assets/css/app.css` (compiled, committed); `assets/js/app.js` (all shared front-end behaviour, no build); per-feature JS (`blog-hub.js`, `post-toc.js`, `portfolio.js`) loaded only where needed; `assets/js/admin.js` + `assets/css/admin-options.css` for wp-admin.
 - The files of each feature are listed in a "Code:" line in `README.md` — update README when you add or change a user-visible feature (plain, non-technical dealer-facing language, short bullets).
 
 ## PHP style (WordPress Coding Standards)
@@ -81,9 +81,9 @@ WordPress + WooCommerce theme for hot tub / swim spa / sauna dealers. Tailwind C
 ## JavaScript
 
 - Vanilla ES (no jQuery, no frameworks, no bundler). Each file is an IIFE with `'use strict'` and a header comment listing what it does.
-- `app.js` style: `const`, arrow functions, helpers `$`, `$$`, `on`, `store` / `session` (try/catch-wrapped storage), `track()` (dataLayer), `esc()`, `money()`, `withLang()`; modules separated by `/* ----- … ----- */` banner comments. Smaller feature files (e.g. `faq.js`) use ES5 `var`/`function` — match the style of the file you edit.
+- `app.js` style: `const`, arrow functions, helpers `$`, `$$`, `on`, `store` / `session` (try/catch-wrapped storage), `track()` (dataLayer), `esc()`, `money()`, `withLang()`; modules separated by `/* ----- … ----- */` banner comments. Smaller feature files may use ES5 `var`/`function` — match the style of the file you edit.
 - WordPress JS spacing: `fn( a, b )`, `if ( x ) {`.
-- Hook behaviour onto `data-*` attributes, not classes (`data-quote`, `data-drawer="quote"`, `data-drawer-open`, `data-drawer-close`, `data-faq-root`, `data-hub`, `data-finance-config`). Components read their config from a data attribute so they're portable.
+- Hook behaviour onto `data-*` attributes, not classes (`data-quote`, `data-drawer="quote"`, `data-drawer-open`, `data-drawer-close`, `data-hub`, `data-finance-config`). Components read their config from a data attribute so they're portable.
 - Server config/strings come from `window.DnsV4` (`dns_v4_js_config()` in `inc/assets.php`); add new user-facing JS strings to its `i18n` array — never hard-code English in JS.
 - Network: `fetch()` to `DnsV4.rest` (theme REST) or `DnsV4.storeApi` (WooCommerce Store API with `storeNonce`).
 - Progressive enhancement: pages render and links/pagination work without JS; JS adds interactivity.
@@ -92,15 +92,15 @@ WordPress + WooCommerce theme for hot tub / swim spa / sauna dealers. Tailwind C
 
 ## Enqueuing & performance
 
-- Version with `filemtime()` (fallback `DNS_V4_VERSION`); front-end scripts use `array( 'in_footer' => true, 'strategy' => 'defer' )`; feature scripts depend on `dns-v4` when they use its helpers, and are enqueued only on pages that need them (guard like `dns_v4_is_faq_page()` / `dns_v4_blog_hub_is_active()`).
+- Version with `filemtime()` (fallback `DNS_V4_VERSION`); front-end scripts use `array( 'in_footer' => true, 'strategy' => 'defer' )`; feature scripts depend on `dns-v4` when they use its helpers, and are enqueued only on pages that need them (guard like `dns_v4_blog_hub_is_active()`).
 - Keep WooCommerce jQuery scripts/styles dequeued except classic cart/checkout/account (`dns_v4_needs_wc_scripts()`); Gravity Forms assets are dequeued when rendered natively (`inc/gravity-forms.php`).
 - SEO: structured data (JSON-LD) and `rel=prev/next` are server-rendered where relevant; heading anchors are added server-side.
 
 ## Content & data
 
 - Reuse existing data first (legacy `dsn_options`, `_dsn_*` meta) as defaults so dealers never re-enter content.
-- Sample/starter content is seeded once, guarded by a versioned option flag (`dns_v4_faq_seeded`: each structural change adds a step that upgrades existing sites without touching dealer-written content); rewrite flushes are flag-guarded too (`dns_v4_faq_rewrite`).
-- FAQ categories are two levels: product lines (top level) → topics; the top-level `company` slug holds dealer-specific FAQs. Use `dns_v4_faq_lines()`, `dns_v4_faq_topics()`, `dns_v4_faq_line_of()`, `dns_v4_faq_group()`.
+- Sample/starter content is seeded once, guarded by a versioned option flag (each structural change adds a step that upgrades existing sites without touching dealer-written content); rewrite flushes are flag-guarded too (`dns_v4_faq_removed`).
+- **FAQs were removed from the theme** (the `dsn_faq` posts and `dsn_faq_category` terms stay in each site's database). Don't add FAQ code back without asking.
 - Admin lists are repeaters (`dns_v4_admin_repeater_row()` + `[data-repeater]` in `admin.js`) with a max row count and labelled fields.
 - Editor is classic (`inc/classic-editor.php`); long text fields are `wp_editor` WYSIWYG, saved via `wp_kses_post`.
 

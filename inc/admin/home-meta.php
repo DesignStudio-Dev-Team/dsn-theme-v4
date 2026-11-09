@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 function dns_v4_home_field_groups() {
 	return array(
 		'home_order'    => __( 'Sections — order & visibility', 'dns-theme-v4' ),
-		'hero_eyebrow'  => __( 'Hero', 'dns-theme-v4' ),
+		'hero_layout'   => __( 'Hero', 'dns-theme-v4' ),
 		'trust_items'   => __( 'Trust bar', 'dns-theme-v4' ),
 		'why_title'     => __( 'Why buy from us', 'dns-theme-v4' ),
 		'offer_eyebrow' => __( 'Limited-time offer', 'dns-theme-v4' ),
@@ -46,7 +46,7 @@ function dns_v4_render_home_meta_box() {
 	$open   = false;
 	$first  = true;
 	echo '<div class="dns-v4-home-meta">';
-	echo '<p class="description">' . esc_html__( 'Layout and design (hero layout, colors, fonts) are under DesignStudio v4 Options → Settings.', 'dns-theme-v4' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Colors, fonts, header and footer are under DesignStudio v4 Options → Settings.', 'dns-theme-v4' ) . '</p>';
 	foreach ( dns_v4_home_fields() as $key => $f ) {
 		if ( isset( $groups[ $key ] ) ) {
 			if ( $open ) {

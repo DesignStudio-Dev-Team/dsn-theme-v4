@@ -1,13 +1,13 @@
 <?php
 /**
- * Posts loop in the chosen blog layout (magazine / grid / list), plus
+ * Posts loop for author, tag and date pages (archive.php → index.php):
+ * magazine layout (newest post featured on page 1, then a grid), plus
  * pagination and an in-feed lead card.
  *
  * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
-$dns_v4_layout = dns_v4_opt( 'blog_layout' );
 $dns_v4_paged  = max( 1, get_query_var( 'paged' ) );
 $dns_v4_i      = 0;
 
@@ -16,11 +16,11 @@ if ( ! have_posts() ) {
 	return;
 }
 ?>
-<div class="<?php echo 'list' === $dns_v4_layout ? 'mx-auto grid max-w-4xl gap-10' : 'grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3'; ?>">
+<div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
 	<?php
 	while ( have_posts() ) :
 		the_post();
-		$dns_v4_feature = ( 'magazine' === $dns_v4_layout && 0 === $dns_v4_i && 1 === $dns_v4_paged );
+		$dns_v4_feature = ( 0 === $dns_v4_i && 1 === $dns_v4_paged ); // Magazine: the newest post is featured on page 1.
 		?>
 		<div class="reveal <?php echo $dns_v4_feature ? 'sm:col-span-2 lg:col-span-3' : ''; ?>" style="--d:<?php echo (int) ( $dns_v4_i % 3 ) * 60; ?>ms">
 			<?php if ( $dns_v4_feature ) : ?>
@@ -28,12 +28,12 @@ if ( ! have_posts() ) {
 					<?php get_template_part( 'template-parts/content/card', null, array( 'layout' => 'feature', 'excerpt' => true ) ); ?>
 				</div>
 			<?php else : ?>
-				<?php get_template_part( 'template-parts/content/card', null, array( 'layout' => 'list' === $dns_v4_layout ? 'list' : 'grid' ) ); ?>
+				<?php get_template_part( 'template-parts/content/card', null, array( 'layout' => 'grid' ) ); ?>
 			<?php endif; ?>
 		</div>
 		<?php
 		// In-feed lead card after the 4th post.
-		if ( 4 === $dns_v4_i && 'list' !== $dns_v4_layout ) :
+		if ( 4 === $dns_v4_i ) :
 			?>
 			<div class="reveal flex flex-col justify-between rounded-card bg-ink p-7 text-white">
 				<div>

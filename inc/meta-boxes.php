@@ -75,23 +75,6 @@ function dns_v4_meta_groups() {
 				'_dns_v4_landing_form'     => array( 'type' => 'text', 'label' => __( 'Form shortcode (blank = DesignStudio v4 quick form)', 'dns-theme-v4' ) ),
 			),
 		),
-		'page-templates/faqs.php'             => array(
-			'title'  => __( 'FAQ page texts — blank fields keep the layout’s own text', 'dns-theme-v4' ),
-			'fields' => array(
-				'_dns_v4_faq_layout'          => array( 'type' => 'select', 'label' => __( 'Layout', 'dns-theme-v4' ), 'options' => array_merge( array( '' => __( 'Site setting (DesignStudio v4 Options → Layouts)', 'dns-theme-v4' ) ), dns_v4_choices()['faq_landing'] ) ),
-				'_dns_v4_faq_eyebrow'         => array( 'type' => 'text', 'label' => __( 'Eyebrow (small text above the heading)', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_title'           => array( 'type' => 'text', 'label' => __( 'Heading (the main editor above is the intro text under it)', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_lines_eyebrow'   => array( 'type' => 'text', 'label' => __( 'Products section: eyebrow', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_lines_title'     => array( 'type' => 'text', 'label' => __( 'Products section: heading', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_lines_text'      => array( 'type' => 'textarea', 'label' => __( 'Products section: text', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_company_eyebrow' => array( 'type' => 'text', 'label' => __( 'Company questions: eyebrow', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_company_title'   => array( 'type' => 'text', 'label' => __( 'Company questions: heading', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_company_text'    => array( 'type' => 'textarea', 'label' => __( 'Company questions: text', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_cta_eyebrow'     => array( 'type' => 'text', 'label' => __( 'Contact band at the bottom: eyebrow (shown on every FAQ page)', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_cta_title'       => array( 'type' => 'text', 'label' => __( 'Contact band: heading', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_cta_text'        => array( 'type' => 'textarea', 'label' => __( 'Contact band: text', 'dns-theme-v4' ) ),
-			),
-		),
 	);
 }
 
@@ -112,12 +95,54 @@ add_action(
 				foreach ( $groups[ $template ]['fields'] as $key => $f ) {
 					dns_v4_meta_field( $post->ID, $key, $f );
 				}
+				if ( 'page-templates/blog-landing.php' === $template && current_user_can( 'manage_options' ) ) {
+					dns_v4_blog_site_settings_fields();
+				}
 				echo '</div>';
 			},
 			'page',
 			'normal',
 			'high'
 		);
+	}
+);
+
+/**
+ * Blog settings for the whole site, shown in the Blog landing box. They are
+ * stored with the site options (not on this page), so every blog article
+ * follows them, and every Blog Landing page (each language) shows the same value.
+ *
+ * @return void
+ */
+function dns_v4_blog_site_settings_fields() {
+	echo '<p style="margin:16px 0 6px;font-weight:600">' . esc_html__( 'Blog settings (whole site)', 'dns-theme-v4' ) . '</p>';
+	echo '<input type="hidden" name="dns_v4_site[_shown]" value="1">';
+	echo '<label><input type="checkbox" name="dns_v4_site[blog_author]" value="1"' . checked( (bool) dns_v4_opt_source( 'blog_author' ), true, false ) . '> ';
+	echo esc_html__( 'Show the author on blog articles (each article can still override this in its “Author” box)', 'dns-theme-v4' ) . '</label>';
+}
+
+// Save those site-wide blog settings when the Blog landing page is saved.
+add_action(
+	'save_post_page',
+	function ( $post_id ) {
+		if ( empty( $_POST['dns_v4_site']['_shown'] ) || ! isset( $_POST['dns_v4_meta_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['dns_v4_meta_nonce'] ), 'dns_v4_meta' ) ) {
+			return;
+		}
+		if ( wp_is_post_revision( $post_id ) || ! current_user_can( 'manage_options' ) || 'page-templates/blog-landing.php' !== get_page_template_slug( $post_id ) ) {
+			return;
+		}
+		$value   = empty( $_POST['dns_v4_site']['blog_author'] ) ? 0 : 1;
+		$options = dns_v4_in_lang(
+			dns_v4_default_lang(),
+			function () {
+				return get_option( 'dns_v4_options', array() );
+			}
+		);
+		$options = is_array( $options ) ? $options : array();
+		if ( ! isset( $options['blog_author'] ) || (int) $options['blog_author'] !== $value ) {
+			$options['blog_author'] = $value;
+			update_option( 'dns_v4_options', $options );
+		}
 	}
 );
 

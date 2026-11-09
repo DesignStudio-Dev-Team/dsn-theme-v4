@@ -1,15 +1,14 @@
 <?php
 /**
- * Category-path addresses for blog posts and FAQs: an item's address follows
- * its category and the category's parents.
+ * Category-path addresses for blog posts: a post's address follows its
+ * category and the category's parents.
  *
  *  - Blog:  /blog/<category>/<sub-category>/<post>/  (categories: /blog/<category>/<sub>/)
- *  - FAQs:  /faqs/<product line>/<topic>/<faq>/       (set up in inc/faq.php)
  *
  * An item in several categories uses its deepest one (a sub-category before
  * its parent), the first created on a tie; for posts, a primary category set
  * by an SEO plugin through `post_link_category` wins. Old addresses
- * (/<post>/, /category/<slug>/, /faq/<faq>/, a wrong category path) are sent
+ * (/<post>/, /category/<slug>/, a wrong category path) are sent
  * to the current one with a 301, so links and bookmarks keep working.
  *
  * The blog part only applies with pretty permalinks (Settings → Permalinks
@@ -79,7 +78,7 @@ function dns_v4_term_by_path( $path, $taxonomy ) {
  * The term an item's address is built from: its deepest term in the
  * taxonomy, the first created on a tie.
  *
- * @param WP_Post $post     Post or FAQ.
+ * @param WP_Post $post     Post.
  * @param string  $taxonomy Taxonomy.
  * @return WP_Term|null
  */

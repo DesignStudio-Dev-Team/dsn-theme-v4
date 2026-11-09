@@ -429,3 +429,84 @@ add_action(
 		);
 	}
 );
+
+// ── Admin: "what are Leads?" note on the Leads list ─────────────────────────
+
+/**
+ * Where leads came from in the last 90 days, grouped by form, busiest first.
+ *
+ * @return array label => count (at most 3).
+ */
+function dns_v4_lead_source_counts() {
+	global $wpdb;
+	$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->prepare(
+			"SELECT m.meta_value AS source, COUNT(*) AS n FROM {$wpdb->postmeta} m
+			INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id
+			WHERE p.post_type = 'dns_v4_lead' AND m.meta_key = '_lead_source' AND p.post_date_gmt >= %s
+			GROUP BY m.meta_value",
+			gmdate( 'Y-m-d H:i:s', time() - 90 * DAY_IN_SECONDS )
+		)
+	);
+	$out = array();
+	foreach ( (array) $rows as $row ) {
+		$source = (string) $row->source;
+		if ( 0 === strpos( $source, 'gravity-form-' ) ) {
+			$form  = class_exists( 'GFAPI' ) ? GFAPI::get_form( (int) substr( $source, 13 ) ) : null;
+			$label = $form ? $form['title'] : __( 'Gravity Forms', 'dns-theme-v4' );
+		} else {
+			$form  = dns_v4_dashboard_form( $source );
+			$label = $form['title'];
+		}
+		$out[ $label ] = ( isset( $out[ $label ] ) ? $out[ $label ] : 0 ) + (int) $row->n;
+	}
+	arsort( $out );
+	return array_slice( $out, 0, 3, true );
+}
+
+// At the top of Leads → All Leads: what a lead is and what happens to it,
+// using this site's real settings.
+add_action(
+	'admin_notices',
+	function () {
+		$screen = get_current_screen();
+		if ( ! $screen || 'edit-dns_v4_lead' !== $screen->id ) {
+			return;
+		}
+		$settings = '<a href="' . esc_url( function_exists( 'dns_v4_lead_settings_url' ) ? dns_v4_lead_settings_url() : admin_url( 'edit.php?post_type=dns_v4_lead&page=dns-v4-lead-settings' ) ) . '">' . esc_html__( 'change', 'dns-theme-v4' ) . '</a>';
+		$to       = array_filter( array_map( 'trim', explode( ',', (string) dns_v4_opt( 'lead_email_to' ) ) ), 'is_email' );
+		// Gravity Forms entries land here only when the theme draws the forms (inc/gravity-forms.php).
+		$gf = class_exists( 'GFAPI' ) && dns_v4_opt( 'gf_native' );
+
+		$items   = array();
+		$items[] = esc_html__( 'Saved here. Set its status as you follow up: New, Contacted, Quoted, Won or Lost.', 'dns-theme-v4' );
+		$items[] = $to
+			/* translators: %s: email addresses */
+			? sprintf( esc_html__( 'Emailed to %s', 'dns-theme-v4' ), '<strong>' . esc_html( implode( ', ', $to ) ) . '</strong>' ) . ' (' . $settings . ')'
+			: '<strong style="color:#b32d2e">' . esc_html__( 'Not emailed to anyone yet.', 'dns-theme-v4' ) . '</strong> ' . sprintf( /* translators: %s: link */ esc_html__( 'Add an address (%s).', 'dns-theme-v4' ), $settings );
+		if ( $gf ) {
+			$items[ count( $items ) - 1 ] .= ' ' . esc_html__( '(Gravity Forms sends its own emails.)', 'dns-theme-v4' );
+		}
+		if ( wp_http_validate_url( (string) dns_v4_opt( 'lead_webhook' ) ) ) {
+			$items[] = esc_html__( 'Sent to your CRM.', 'dns-theme-v4' );
+		}
+		if ( dns_v4_dashboard_active() ) {
+			$items[] = esc_html__( 'Copied to the DesignStudio Lead Dashboard.', 'dns-theme-v4' );
+		}
+
+		$sources = dns_v4_lead_source_counts();
+		echo '<div class="notice notice-info"><p><strong>' . esc_html__( 'Leads are the requests people send through your website’s forms', 'dns-theme-v4' ) . '</strong> ' . ( $gf ? esc_html__( '(quote requests, the Hot Tub Finder quiz, special-offer signups and Gravity Forms). Each new lead is:', 'dns-theme-v4' ) : esc_html__( '(quote requests, the Hot Tub Finder quiz and special-offer signups). Each new lead is:', 'dns-theme-v4' ) ) . '</p><ul style="list-style:disc;margin:0 0 8px 20px">';
+		foreach ( $items as $item ) {
+			echo '<li>' . $item . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts above.
+		}
+		echo '</ul>';
+		if ( $sources ) {
+			$parts = array();
+			foreach ( $sources as $label => $count ) {
+				$parts[] = esc_html( $label ) . ' (' . (int) $count . ')';
+			}
+			echo '<p>' . esc_html__( 'Last 90 days, most came from:', 'dns-theme-v4' ) . ' ' . implode( ', ', $parts ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		echo '</div>';
+	}
+);

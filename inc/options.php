@@ -110,15 +110,6 @@ function dns_v4_choices() {
 			'cta'     => __( 'Conversion — big lead form band', 'dns-theme-v4' ),
 			'minimal' => __( 'Minimal — single row', 'dns-theme-v4' ),
 		),
-		'blog_layout'    => array(
-			'magazine' => __( 'Magazine — featured post + grid', 'dns-theme-v4' ),
-			'grid'     => __( 'Grid', 'dns-theme-v4' ),
-			'list'     => __( 'List', 'dns-theme-v4' ),
-		),
-		'faq_landing'    => array(
-			'concierge' => __( 'Concierge — a guided, chat-style answer finder + product cards', 'dns-theme-v4' ),
-			'explorer'  => __( 'Explorer — instant answers, product tabs, popular questions', 'dns-theme-v4' ),
-		),
 		'palette'        => array(
 			'brand'     => __( 'Brand — your site colors', 'dns-theme-v4' ),
 			'midnight'  => __( 'Midnight Luxe — navy & champagne gold', 'dns-theme-v4' ),
@@ -234,12 +225,9 @@ function dns_v4_defaults() {
 		'shop_layout'         => 'sidebar',
 		'product_layout'      => 'sticky',
 		'footer_layout'       => 'mega',
-		'blog_layout'         => 'magazine',
 		'blog_author'         => 1,
-		'faq_landing'         => 'concierge',
 
 		// Content types.
-		'faq_enabled'         => 1,
 		'portfolio_enabled'   => 0,
 		'portfolio_name'      => __( 'Portfolio', 'dns-theme-v4' ),
 		'portfolio_singular'  => __( 'Story', 'dns-theme-v4' ),
@@ -624,7 +612,7 @@ function dns_v4_home_page_id() {
 function dns_v4_home_keys() {
 	return array(
 		'home_order', 'home_disabled',
-		'hero_eyebrow', 'hero_title', 'hero_subtitle', 'hero_cta_text', 'hero_cta2_text', 'hero_cta2_link',
+		'hero_layout', 'hero_eyebrow', 'hero_title', 'hero_subtitle', 'hero_cta_text', 'hero_cta2_text', 'hero_cta2_link',
 		'hero_media_type', 'hero_image', 'hero_video', 'hero_form_title', 'hero_form_text', 'hero_slides',
 		'trust_items', 'why_title', 'why_text', 'why_items',
 		'offer_eyebrow', 'offer_title', 'offer_text', 'offer_end', 'offer_image',

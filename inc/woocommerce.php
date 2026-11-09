@@ -162,3 +162,87 @@ add_action(
 		}
 	}
 );
+
+// ── Admin: shop & category page settings on every product category's edit screen ──
+
+/**
+ * The shared shop / category page settings shown on product category edit
+ * screens. They are site options (dns_v4_options), not stored on the category:
+ * changing them on any category changes the shop and every category.
+ *
+ * @return array key => array( label, type, choices )
+ */
+function dns_v4_category_screen_settings() {
+	$c = dns_v4_choices();
+	return array(
+		'shop_layout'   => array( __( 'Page layout', 'dns-theme-v4' ), 'select', $c['shop_layout'] ),
+		'shop_per_page' => array( __( 'Products per page', 'dns-theme-v4' ), 'number', array() ),
+		'card_style'    => array( __( 'Product card style (also used on the homepage, in related products and in search results)', 'dns-theme-v4' ), 'select', $c['card_style'] ),
+	);
+}
+
+add_action(
+	'product_cat_edit_form_fields',
+	function () {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		wp_nonce_field( 'dns_v4_cat_settings', 'dns_v4_cat_settings_nonce' );
+		echo '<tr class="form-field"><th colspan="2" style="padding-top:28px"><h2 style="margin:0">' . esc_html__( 'Shop & category pages', 'dns-theme-v4' ) . '</h2>';
+		echo '<p class="description" style="font-weight:400">' . esc_html__( 'These settings are shared: they change the shop page and every product category, not only this one.', 'dns-theme-v4' ) . '</p></th></tr>';
+		foreach ( dns_v4_category_screen_settings() as $key => $field ) {
+			$id    = 'dns-v4-' . $key;
+			$value = dns_v4_opt_source( $key );
+			echo '<tr class="form-field"><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $field[0] ) . '</label></th><td>';
+			if ( 'select' === $field[1] ) {
+				echo '<select id="' . esc_attr( $id ) . '" name="dns_v4_cat_settings[' . esc_attr( $key ) . ']">';
+				foreach ( $field[2] as $choice => $label ) {
+					echo '<option value="' . esc_attr( $choice ) . '"' . selected( $value, $choice, false ) . '>' . esc_html( $label ) . '</option>';
+				}
+				echo '</select>';
+			} else {
+				echo '<input type="number" min="4" max="100" style="width:90px" id="' . esc_attr( $id ) . '" name="dns_v4_cat_settings[' . esc_attr( $key ) . ']" value="' . (int) $value . '">';
+			}
+			echo '</td></tr>';
+		}
+	},
+	20
+);
+
+add_action(
+	'edited_product_cat',
+	function () {
+		if ( empty( $_POST['dns_v4_cat_settings'] ) || ! isset( $_POST['dns_v4_cat_settings_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['dns_v4_cat_settings_nonce'] ), 'dns_v4_cat_settings' ) || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$in      = (array) wp_unslash( $_POST['dns_v4_cat_settings'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- validated per key below.
+		$options = dns_v4_in_lang(
+			dns_v4_default_lang(),
+			function () {
+				return get_option( 'dns_v4_options', array() );
+			}
+		);
+		$options = is_array( $options ) ? $options : array();
+		$changed = false;
+		foreach ( dns_v4_category_screen_settings() as $key => $field ) {
+			if ( ! isset( $in[ $key ] ) ) {
+				continue;
+			}
+			if ( 'select' === $field[1] ) {
+				$value = sanitize_key( $in[ $key ] );
+				if ( ! isset( $field[2][ $value ] ) ) {
+					continue;
+				}
+			} else {
+				$value = min( 100, max( 4, absint( $in[ $key ] ) ) );
+			}
+			if ( ! isset( $options[ $key ] ) || (string) $options[ $key ] !== (string) $value ) {
+				$options[ $key ] = $value;
+				$changed         = true;
+			}
+		}
+		if ( $changed ) {
+			update_option( 'dns_v4_options', $options );
+		}
+	}
+);

@@ -5643,3 +5643,215 @@ msgstr ""
 #: inc/gravity-forms.php
 msgid "Page URL"
 msgstr ""
+
+#: inc/locations.php
+msgid "Homepage"
+msgstr ""
+
+#: inc/locations.php
+msgid "Their own pages (%s)"
+msgstr ""
+
+#: inc/locations.php
+msgid "These locations aren’t on your website yet."
+msgstr ""
+
+#: inc/locations.php
+msgid "Publish a showroom to show it."
+msgstr ""
+
+#: inc/locations.php
+msgid "Your published locations show up on:"
+msgstr ""
+
+#: inc/leads.php
+msgid "change"
+msgstr ""
+
+#: inc/leads.php
+msgid "Saved here. Set its status as you follow up: New, Contacted, Quoted, Won or Lost."
+msgstr ""
+
+#: inc/leads.php
+msgid "Emailed to %s"
+msgstr ""
+
+#: inc/leads.php
+msgid "Not emailed to anyone yet."
+msgstr ""
+
+#: inc/leads.php
+msgid "Add an address (%s)."
+msgstr ""
+
+#: inc/leads.php
+msgid "(Gravity Forms sends its own emails.)"
+msgstr ""
+
+#: inc/leads.php
+msgid "Sent to your CRM."
+msgstr ""
+
+#: inc/leads.php
+msgid "Copied to the DesignStudio Lead Dashboard."
+msgstr ""
+
+#: inc/leads.php
+msgid "Leads are the requests people send through your website’s forms"
+msgstr ""
+
+#: inc/leads.php
+msgid "(quote requests, the Hot Tub Finder quiz, special-offer signups and Gravity Forms). Each new lead is:"
+msgstr ""
+
+#: inc/leads.php
+msgid "(quote requests, the Hot Tub Finder quiz and special-offer signups). Each new lead is:"
+msgstr ""
+
+#: inc/leads.php
+msgid "Last 90 days, most came from:"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Who gets new leads"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Every new lead is saved under All Leads and emailed to these people right away."
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Email new leads to (separate several addresses with commas)"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Also send each lead to your CRM — webhook address (optional; leave empty if you don’t use one)"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Your quote form"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "The form that opens from every “Explore My Options” button."
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Which form to use"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Gravity Forms shortcode, e.g. [gravityform id=\"1\"]"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Button text"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "“What are you interested in?” choices (one per line)"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Message shown after sending"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Small print under the form"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Where visitors find the form"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Extra buttons and a popup that open the quote form."
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Floating “Explore My Options” button (computers)"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Bar at the bottom of phones: Call · Quote · Visit"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Special-offer popup when a visitor is about to leave"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Popup headline"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Popup text"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Popup button"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Popup image"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "The short quiz that recommends a hot tub and asks for contact details at the end."
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Leave this on unless a Gravity Form looks or works wrong on the website."
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Show Gravity Forms in the website’s own style (faster pages; their leads also appear under All Leads)"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Lead settings"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Type texts in the site’s main language."
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Translate them"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Save settings"
+msgstr ""
+
+#: inc/admin/lead-settings.php
+msgid "Choose layouts and design, and manage homepage content. Changes apply instantly across the site. Lead settings are under Leads → Settings."
+msgstr ""
+
+#: inc/admin
+msgid "Hero layout"
+msgstr ""
+
+#: inc/admin
+msgid "Blog settings (whole site)"
+msgstr ""
+
+#: inc/admin
+msgid "Show the author on blog articles (each article can still override this in its “Author” box)"
+msgstr ""
+
+#: inc/admin
+msgid "Colors, fonts, header and footer are under DesignStudio v4 Options → Settings."
+msgstr ""
+
+#: inc/woocommerce.php
+msgid "Page layout"
+msgstr ""
+
+#: inc/woocommerce.php
+msgid "Product card style (also used on the homepage, in related products and in search results)"
+msgstr ""
+
+#: inc/woocommerce.php
+msgid "These settings are shared: they change the shop page and every product category, not only this one."
+msgstr ""
