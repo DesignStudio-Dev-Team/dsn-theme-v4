@@ -5391,3 +5391,7 @@ msgstr "L’extension de sécurité est protégée"
 #: inc/security.php
 msgid "Protected"
 msgstr "Protégée"
+
+#: inc/gravity-forms.php
+msgid "Page URL"
+msgstr "URL de la page"

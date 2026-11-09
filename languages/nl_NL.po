@@ -5391,3 +5391,7 @@ msgstr "Beveiligingsplugin is beschermd"
 #: inc/security.php
 msgid "Protected"
 msgstr "Beschermd"
+
+#: inc/gravity-forms.php
+msgid "Page URL"
+msgstr "Pagina-URL"

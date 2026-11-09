@@ -5639,3 +5639,7 @@ msgstr ""
 #: inc/security.php
 msgid "Protected"
 msgstr ""
+
+#: inc/gravity-forms.php
+msgid "Page URL"
+msgstr ""

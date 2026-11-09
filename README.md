@@ -324,6 +324,7 @@ Gravity Forms' own front end runs on jQuery: page navigation, conditional logic,
   - Column layouts.
 - **Assets:** Gravity Forms' scripts and theme CSS are kept off the page.
 - **Leads inbox:** each submission is also copied into the Leads inbox, without a second email.
+- **Page URL on every form.** Every form gets a hidden "Page URL" field, so each entry and notification email shows the page the visitor filled the form in on. It's added the first time a form is shown or saved, at the top of the form. Forms that already have one, such as the field the previous theme added, keep theirs. If you delete the field in the form editor, it isn't added back. The address is checked when the form is saved: only pages of this website count, and anything else is replaced with the real page. Ad-tracking parts (`utm_…`, `gclid`, `fbclid`…) are removed, and useful ones like `?model=…` are kept. This works for forms drawn by the theme and by Gravity Forms itself. Code: the "Page URL" section of `inc/gravity-forms.php`.
 - **Automatic fallback:** forms that use features the renderer doesn't support get Gravity Forms' own output, and jQuery loads on those pages only. Those features are file upload, CAPTCHA, pricing and calculations, "Other" choices on radio buttons, save & continue, login-required, scheduled and entry-limited forms.
 
 ## Light / dark mode
@@ -367,6 +368,10 @@ After changing theme strings, regenerate `languages/dns-theme-v4.pot` (e.g. `wp 
 - **Emergency switch:** if a server's IP detection is wrong and staff keep getting logged out, add `define( 'DNS_V4_IP_LOCK', false );` to `wp-config.php`.
 
 Code: `inc/security.php` (session IP lock, long staff logins, protected security plugins, raw HTML for administrators only; `dns_v4_client_ip()` is used for rate limits in `inc/rest.php`, `inc/gravity-forms.php` and `inc/portfolio.php`).
+
+## Update emails
+
+WordPress, plugin and theme auto-update emails are switched off, so dealers don't get an email every time something updates. So are the "new WordPress version available" email and WP Activity Log's weekly summary. Only WordPress's "critical" email still goes out: it means a core update failed and the site may be down. Code: the "Update emails" section of `inc/setup.php`.
 
 ## Development
 
