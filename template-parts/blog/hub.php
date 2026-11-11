@@ -31,7 +31,7 @@ $dns_v4_pagin = 'mt-12 flex flex-wrap justify-center gap-1.5 [&_.page-numbers]:i
 		<div class="container-x relative grid grid-cols-[minmax(0,1fr)] gap-8 pb-28 pt-12 sm:pt-16 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-16">
 			<div>
 				<?php if ( $dns_v4_d['cat_slug'] ) : ?>
-					<a class="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:underline" href="<?php echo esc_url( $dns_v4_d['home_url'] ); ?>"><?php dns_v4_the_icon( 'arrow-l', 'h-4 w-4' ); ?><?php esc_html_e( 'All articles', 'dns-theme-v4' ); ?></a>
+					<a class="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-action hover:underline" href="<?php echo esc_url( $dns_v4_d['home_url'] ); ?>"><?php dns_v4_the_icon( 'arrow-l', 'h-4 w-4' ); ?><?php esc_html_e( 'All articles', 'dns-theme-v4' ); ?></a>
 				<?php endif; ?>
 				<p class="eyebrow flex items-center gap-2 text-white"><span class="h-2 w-2 rounded-full bg-accent"></span><?php echo $dns_v4_d['cat_slug'] ? esc_html__( 'Category', 'dns-theme-v4' ) : esc_html__( 'The blog', 'dns-theme-v4' ); ?></p>
 				<h1 class="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
@@ -70,7 +70,7 @@ $dns_v4_pagin = 'mt-12 flex flex-wrap justify-center gap-1.5 [&_.page-numbers]:i
 							setup_postdata( $dns_v4_tp );
 							$dns_v4_tcats = get_the_category();
 							?>
-							<article id="hub-slide-<?php echo (int) $dns_v4_i; ?>" class="invisible absolute inset-0 opacity-0 transition-[opacity,visibility] duration-500 data-[active=true]:visible data-[active=true]:z-10 data-[active=true]:opacity-100" data-hub-slide data-active="<?php echo 0 === $dns_v4_i ? 'true' : 'false'; ?>" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: slide number, 2: total slides */ __( '%1$d of %2$d', 'dns-theme-v4' ), $dns_v4_i + 1, count( $dns_v4_top ) ) ); ?>"<?php echo 0 === $dns_v4_i ? '' : ' aria-hidden="true"'; ?>>
+							<div id="hub-slide-<?php echo (int) $dns_v4_i; ?>" class="invisible absolute inset-0 opacity-0 transition-[opacity,visibility] duration-500 data-[active=true]:visible data-[active=true]:z-10 data-[active=true]:opacity-100" data-hub-slide data-active="<?php echo 0 === $dns_v4_i ? 'true' : 'false'; ?>" role="tabpanel" aria-roledescription="slide" aria-label="<?php echo esc_attr( sprintf( /* translators: 1: slide number, 2: total slides */ __( '%1$d of %2$d', 'dns-theme-v4' ), $dns_v4_i + 1, count( $dns_v4_top ) ) ); ?>"<?php echo 0 === $dns_v4_i ? '' : ' aria-hidden="true"'; ?>>
 								<?php if ( has_post_thumbnail() ) : ?>
 									<?php
 									the_post_thumbnail(
@@ -92,7 +92,7 @@ $dns_v4_pagin = 'mt-12 flex flex-wrap justify-center gap-1.5 [&_.page-numbers]:i
 									<h3 class="mt-2 font-display text-2xl leading-tight text-white text-balance sm:text-4xl"><a class="text-white after:absolute after:inset-0 after:z-10 focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-white" href="<?php the_permalink(); ?>"<?php echo 0 === $dns_v4_i ? '' : ' tabindex="-1"'; ?> data-hub-slide-link><?php the_title(); ?></a></h3>
 									<p class="mt-3 hidden text-base leading-relaxed text-white/90 text-pretty sm:block"><?php echo dns_v4_nbsp_tail( wp_trim_words( get_the_excerpt(), 30 ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?></p>
 								</div>
-							</article>
+							</div>
 							<?php
 						endforeach;
 						wp_reset_postdata();
@@ -109,7 +109,7 @@ $dns_v4_pagin = 'mt-12 flex flex-wrap justify-center gap-1.5 [&_.page-numbers]:i
 
 					<ol class="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0" role="tablist" aria-label="<?php esc_attr_e( 'Choose article', 'dns-theme-v4' ); ?>">
 						<?php foreach ( $dns_v4_top as $dns_v4_i => $dns_v4_tp ) : ?>
-							<li class="flex min-w-[17rem] flex-1 snap-start lg:min-w-0">
+							<li class="flex min-w-[17rem] flex-1 snap-start lg:min-w-0" role="presentation">
 								<button type="button" role="tab" class="group relative grid flex-1 grid-cols-[2.25rem_1fr] items-center gap-x-3 overflow-hidden rounded-card border border-ink/10 bg-white p-4 pb-5 text-left text-ink transition hover:border-primary aria-selected:border-primary aria-selected:shadow-soft" data-hub-tab data-i="<?php echo (int) $dns_v4_i; ?>" aria-selected="<?php echo 0 === $dns_v4_i ? 'true' : 'false'; ?>" aria-controls="hub-slide-<?php echo (int) $dns_v4_i; ?>">
 									<span class="font-display text-2xl font-bold text-ink/65 group-aria-selected:text-primary"><?php echo esc_html( sprintf( '%02d', $dns_v4_i + 1 ) ); ?></span>
 									<span class="line-clamp-2 text-[15px] font-bold leading-snug"><?php echo esc_html( get_the_title( $dns_v4_tp ) ); ?></span>
@@ -168,7 +168,7 @@ $dns_v4_pagin = 'mt-12 flex flex-wrap justify-center gap-1.5 [&_.page-numbers]:i
 
 				<p class="py-14 text-center text-lg text-ink/70" data-hub-empty hidden>
 					<?php esc_html_e( 'Nothing here yet.', 'dns-theme-v4' ); ?>
-					<a class="font-semibold text-primary underline underline-offset-4 hover:text-accent" href="<?php echo esc_url( $dns_v4_d['page_url'] ); ?>" data-hub-reset><?php esc_html_e( 'Reset filters', 'dns-theme-v4' ); ?></a>
+					<a class="font-semibold text-action underline underline-offset-4" href="<?php echo esc_url( $dns_v4_d['page_url'] ); ?>" data-hub-reset><?php esc_html_e( 'Reset filters', 'dns-theme-v4' ); ?></a>
 				</p>
 			</section>
 

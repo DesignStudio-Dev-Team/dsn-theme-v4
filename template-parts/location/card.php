@@ -46,7 +46,7 @@ if ( ! $dns_v4_l ) {
 		<div class="relative z-10 mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6 text-sm font-semibold">
 			<?php $dns_v4_phone = $dns_v4_l['phone'] ? $dns_v4_l['phone'] : dns_v4_opt( 'phone' ); ?>
 			<?php if ( $dns_v4_phone ) : ?>
-				<a class="inline-flex items-center gap-1.5 text-ink hover:text-primary" href="<?php echo esc_url( dns_v4_tel( $dns_v4_phone ) ); ?>" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4' ); ?><?php echo esc_html( $dns_v4_phone ); ?></a>
+				<a class="inline-flex items-center gap-1.5 text-action hover:underline" href="<?php echo esc_url( dns_v4_tel( $dns_v4_phone ) ); ?>" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4' ); ?><?php echo esc_html( $dns_v4_phone ); ?></a>
 			<?php endif; ?>
 			<?php if ( $dns_v4_l['map'] ) : ?>
 				<a class="inline-flex items-center gap-1 text-action hover:underline" href="<?php echo esc_url( $dns_v4_l['map'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Directions', 'dns-theme-v4' ); ?><?php dns_v4_the_icon( 'arrow', 'h-3.5 w-3.5' ); ?></a>

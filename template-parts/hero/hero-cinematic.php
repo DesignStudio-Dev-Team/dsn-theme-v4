@@ -1,44 +1,44 @@
 <?php
 /**
- * Hero: Cinematic — full-bleed video/image, centered statement, quick links.
+ * Hero: Cinematic — full-screen video/image (at most 800px tall) with the
+ * headline, subtitle and one button in a frosted panel near the bottom. The
+ * quote button lives in the header and the floating corner button, so the
+ * hero's one action is the finder.
+ *
+ * "Find My Perfect Hot Tub, Fast" swaps the panel's copy for the finder quiz
+ * in place (assets/js/app.js, "Cinematic hero finder"); without JavaScript
+ * the link jumps to the #finder section. Styles: .hero-cine* and
+ * .quiz--glass in assets/src/app.css.
  *
  * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$dns_v4_links = array();
-foreach ( array( 'highlife-collection', 'limelight-collection', 'hot-spot-collection', 'freeflow-collection' ) as $dns_v4_slug ) {
-	$dns_v4_t = dns_v4_cat( $dns_v4_slug );
-	if ( $dns_v4_t ) {
-		$dns_v4_links[] = $dns_v4_t;
-	}
-}
+$dns_v4_finder = dns_v4_opt( 'hero_cta2_text' ) ? dns_v4_opt( 'hero_cta2_text' ) : __( 'Find My Perfect Hot Tub, Fast', 'dns-theme-v4' );
+$dns_v4_link   = dns_v4_opt( 'hero_cta2_link' ) ? dns_v4_opt( 'hero_cta2_link' ) : '#finder';
+// The finder opens in the panel only when the button points at the finder.
+$dns_v4_inline = false !== strpos( $dns_v4_link, '#finder' );
 ?>
-<section class="hero hero--cinematic relative isolate flex min-h-[88vh] flex-col overflow-hidden bg-ink lg:min-h-[94vh]">
-	<?php dns_v4_hero_media( 'absolute inset-0 -z-20 h-full w-full scale-105 object-cover' ); ?>
-	<div class="absolute inset-0 -z-10 bg-ink/45"></div>
-	<div class="absolute inset-0 -z-10 bg-gradient-to-b from-ink/60 via-transparent to-ink/90"></div>
+<section class="hero hero--cinematic hero-cine<?php echo dns_v4_header_is_overlay() ? ' hero-cine--overlay' : ''; ?> relative isolate bg-ink" aria-label="<?php esc_attr_e( 'Welcome', 'dns-theme-v4' ); ?>">
+	<?php dns_v4_hero_media( 'absolute inset-0 -z-20 h-full w-full object-cover' ); ?>
+	<div class="hero-cine__shade" aria-hidden="true"></div>
 
-	<div class="container-x flex flex-1 flex-col items-center justify-center py-24 text-center <?php echo dns_v4_header_is_overlay() ? 'pt-40' : ''; ?>">
-		<div class="max-w-4xl">
-			<?php get_template_part( 'template-parts/hero/parts', null, array( 'dark' => true, 'align' => 'center', 'size' => 'xxl' ) ); ?>
-		</div>
-	</div>
-
-	<?php if ( $dns_v4_links ) : ?>
-		<div class="relative border-t border-white/15 bg-ink/40 backdrop-blur-md">
-			<div class="container-x grid grid-cols-2 lg:grid-cols-4">
-				<?php foreach ( $dns_v4_links as $dns_v4_i => $dns_v4_t ) : ?>
-					<a href="<?php echo esc_url( get_term_link( $dns_v4_t ) ); ?>" class="group flex items-center justify-between gap-3 border-white/10 px-2 py-5 text-white sm:px-5 <?php echo $dns_v4_i % 2 ? 'border-l' : ''; ?> <?php echo $dns_v4_i > 1 ? 'border-t lg:border-t-0' : ''; ?> <?php echo 2 === $dns_v4_i ? 'lg:border-l' : ''; ?>">
-						<span>
-							<span class="block text-[11px] uppercase tracking-[.2em] text-white/55"><?php echo esc_html( sprintf( /* translators: %d count */ _n( '%d model', '%d models', $dns_v4_t->count, 'dns-theme-v4' ), $dns_v4_t->count ) ); ?></span>
-							<span class="mt-1 block font-display text-lg sm:text-xl"><?php echo esc_html( html_entity_decode( $dns_v4_t->name ) ); ?></span>
-						</span>
-						<span class="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/25 transition group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent"><?php dns_v4_the_icon( 'arrow', 'h-4 w-4' ); ?></span>
-					</a>
-				<?php endforeach; ?>
+	<div class="hero-cine__panel hero-in" style="--d:120ms">
+		<div class="hero-cine__intro" data-hero-intro>
+			<div class="min-w-0">
+				<h1 class="hero-cine__title"><?php echo esc_html( dns_v4_opt( 'hero_title' ) ); ?></h1>
+				<?php if ( dns_v4_opt( 'hero_subtitle' ) ) : ?>
+					<p class="hero-cine__sub"><?php echo esc_html( dns_v4_opt( 'hero_subtitle' ) ); ?></p>
+				<?php endif; ?>
 			</div>
+			<a href="<?php echo esc_url( $dns_v4_link ); ?>" class="btn btn-accent btn-lg hero-cine__cta" data-track="hero-find"<?php echo $dns_v4_inline ? ' data-hero-finder' : ''; ?>><?php echo esc_html( $dns_v4_finder ); ?><?php dns_v4_the_icon( 'arrow', 'h-5 w-5' ); ?></a>
 		</div>
-	<?php endif; ?>
+		<?php if ( $dns_v4_inline ) : ?>
+			<div class="hero-cine__finder" data-hero-quiz hidden>
+				<button type="button" class="hero-cine__close" data-hero-close aria-label="<?php esc_attr_e( 'Close the hot tub finder', 'dns-theme-v4' ); ?>"><?php dns_v4_the_icon( 'close', 'h-5 w-5' ); ?></button>
+				<?php get_template_part( 'template-parts/home/quiz', null, array( 'inline' => true ) ); ?>
+			</div>
+		<?php endif; ?>
+	</div>
 </section>

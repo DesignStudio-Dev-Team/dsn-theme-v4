@@ -88,7 +88,7 @@ while ( have_posts() ) :
 			<div class="container-x">
 				<div class="flex items-end justify-between gap-4">
 					<h2 class="font-display text-3xl text-ink sm:text-4xl"><?php esc_html_e( 'All products', 'dns-theme-v4' ); ?></h2>
-					<a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>" class="text-sm font-semibold text-primary hover:text-accent"><?php esc_html_e( 'Filter & sort', 'dns-theme-v4' ); ?> →</a>
+					<a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>" class="text-sm font-semibold text-action hover:underline"><?php esc_html_e( 'Filter & sort', 'dns-theme-v4' ); ?> →</a>
 				</div>
 				<ul class="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
 					<?php

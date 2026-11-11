@@ -307,11 +307,21 @@ function dns_v4_hero_media( $class = 'absolute inset-0 h-full w-full object-cove
 	if ( 'video' === $type && $video ) {
 		$poster = $image ? wp_get_attachment_image_url( $image, 'full' ) : '';
 		printf(
-			'<video class="%1$s" autoplay muted loop playsinline preload="metadata" poster="%2$s" aria-hidden="true"><source src="%3$s" type="%4$s"></video>',
+			'<video class="%1$s" autoplay muted loop playsinline preload="metadata" poster="%2$s" aria-hidden="true" data-bg-video><source src="%3$s" type="%4$s"></video>',
 			esc_attr( $class ),
 			esc_url( $poster ),
 			esc_url( wp_get_attachment_url( $video ) ),
 			esc_attr( get_post_mime_type( $video ) )
+		);
+		// A looping video must be pausable (WCAG 2.2.2). app.js wires it up and starts it
+		// paused for visitors who ask their device to reduce motion.
+		printf(
+			'<button type="button" class="video-toggle group %1$s" data-video-toggle data-paused="false" aria-label="%2$s" data-label-pause="%2$s" data-label-play="%3$s">%4$s%5$s</button>',
+			dns_v4_header_is_overlay() ? 'video-toggle--below-header' : '',
+			esc_attr__( 'Pause background video', 'dns-theme-v4' ),
+			esc_attr__( 'Play background video', 'dns-theme-v4' ),
+			dns_v4_icon( 'pause', 'h-4 w-4 group-data-[paused=true]:hidden', 2 ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			dns_v4_icon( 'play', 'hidden h-4 w-4 group-data-[paused=true]:block', 2 ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		);
 		return;
 	}

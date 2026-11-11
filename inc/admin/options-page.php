@@ -395,6 +395,8 @@ function dns_v4_render_options_page() {
 			</div>
 		</header>
 
+		<?php dns_v4_contrast_notice(); ?>
+
 		<?php if ( dns_v4_is_multilingual() ) : ?>
 			<?php $dns_v4_langs = dns_v4_languages(); ?>
 			<div class="notice notice-info inline dns-v4-notice">

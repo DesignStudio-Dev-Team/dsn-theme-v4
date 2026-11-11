@@ -35,6 +35,28 @@ Pages that use these templates render without being reassigned, and editors stil
 | Corners | Soft · Round/pill · Sharp |
 | Navigation | Smart (built from product categories) · WordPress menu (with logos, sliders, videos and buttons — see *Menus*) |
 
+**Links are always in your link (action) colour.** Every text link (in your posts and pages, breadcrumbs, phone and email links, "See all" links, the top bar and the footer) uses the action colour from your palette. On dark sections and the footer it automatically switches to a lighter shade of that colour so it stays easy to read. Buttons, menus, logos and card titles keep their own styles. Code: the link rules in `assets/src/app.css`, the `action-*` colours in `dns_v4_mode_tokens()` (`inc/options.php`).
+
+**Accessible by design (ADA / WCAG 2.2 AA).** Every page type passes an automated accessibility check on phones, tablets and desktops, in light and dark mode, and the theme keeps it that way as you change settings:
+
+- **Readable text and buttons with any palette:** grey and white text never get fainter than your colours allow, and button colours adjust slightly so their text stays readable.
+- **Keyboard and screen reader friendly:** menus, the mega menu, the quote form, search and the mobile menu all work with the keyboard (Tab, arrow keys, Escape), and focus always goes back where it came from. The Hot Tub Finder announces each step.
+- **Motion you can stop:** background videos have a pause button and stay still for visitors who turned on "reduce motion"; sliders stop once a visitor uses their arrows.
+- **Images in your posts:** a linked image without a description gets one automatically from its Media Library details.
+- **Menus that fit:** when your menu is long, the header first tightens its spacing and only then switches to the ☰ menu.
+
+Code: `inc/accessibility.php`, the colour tokens in `inc/options.php` and `tailwind.config.js`.
+
+**Links stay ADA-compliant (WCAG 2.1 AA), whatever colours you pick:**
+
+- **Always readable:** link colours are worked out from your palette to reach at least 4.5:1 contrast on every background they appear on, in light and dark mode. If a palette makes that impossible, links fall back to black or white rather than become hard to read.
+- **Not by colour alone:** links inside sentences are always underlined, so people who can't tell colours apart still see them.
+- **Warning in the admin:** if your colours would still leave some links below the AA contrast, DesignStudio v4 Options shows a red notice saying which ones and how to fix it.
+- **Visible keyboard focus:** the focus outline turns white on dark sections.
+- **For developers:** `tools/link-audit.js` checks every link on a page (paste it into the browser console); run it before each release. Code: `inc/accessibility.php`.
+
+**No orphan words, anywhere.** No heading, paragraph, list item, label or button ends with one word alone on its last line, on any page or screen size and in every browser. This includes your own blog posts, pages and FAQs, with nothing to set. Headings balance their lines; the last two words of each text block stay together, unless the box is too narrow for them, in which case they wrap normally rather than spill out. Code: `inc/typography.php`, the base styles in `assets/src/app.css` and the "No orphan words" module in `assets/js/app.js`.
+
 ## Homepage content
 
 The homepage's text, images, section order, trust bar, why-us items, offer banner, testimonials and final call to action are edited on the homepage itself: open the page set under **Settings → Reading → Homepage** (e.g. *Pages → Home*) and use the **Homepage content** box below the editor. Values are stored as `_dns_v4_home` meta on that page (`inc/admin/home-meta.php`). Fields not saved there yet fall back to the defaults. Layout and design choices (hero layout, header, colors, fonts) stay in **DesignStudio v4 Options → Settings**.
@@ -61,6 +83,15 @@ The homepage's text, images, section order, trust bar, why-us items, offer banne
 
 Code: `template-parts/hero/hero-split.php`, the "Hero form" module in `assets/js/app.js`.
 
+**Cinematic video hero** (the same design as the Lakeland Pools site):
+
+- **Full-screen video or image**, at most 800px tall and sized so the whole text panel fits on the first screen (promotion bars included). Only a soft shade at the top and bottom keeps the menu and text readable; the footage isn't darkened.
+- **Frosted text panel** near the bottom: headline and subtitle on the left, **one button** on the right, "Find My Perfect Hot Tub, Fast" (the Second button's text, if you've set one). The quote button stays in the header and the floating corner button. On desktop the panel hangs just below the video, over empty space, so it never covers the next section. On phones it sits inside the video, clear of the bottom action bar.
+- **Finder in the panel:** the button opens the Hot Tub Finder right inside the panel, one question at a time, ending with a compact name/email/phone row and the matching models as small tiles. The × closes it again. Without JavaScript (or when the Second button links somewhere else) the button simply goes to that link or the finder section.
+- Leads from it are marked *hero-finder*.
+
+Code: `template-parts/hero/hero-cinematic.php`, `template-parts/home/quiz.php` (`inline` mode), the "Cinematic hero finder" module in `assets/js/app.js`, `.hero-cine*` / `.quiz--glass` in `assets/src/app.css`.
+
 ## Menus
 
 Set **DesignStudio v4 Options → Layouts → Main navigation** to *WordPress menu*, then build the menu under **Appearance → Menus** and assign it to **Primary**. The layout of each top item is picked automatically:
@@ -84,6 +115,7 @@ Set **DesignStudio v4 Options → Layouts → Main navigation** to *WordPress me
 - **Hide navigation title:** only works when the item has an image, a video or price signs. Only the image or the signs show (e.g. just $$$$$), and screen readers still announce the title.
 - **Display as a button:** the link becomes a button, in any menu.
 - **Style as a column title:** for links inside a mega menu column. The link shows like the column's heading. Drag it below other links to start a second group in the same column.
+- **Divider line above this item:** a light grey line above the link, to separate groups of links in a mega menu column or a dropdown.
 
 **Other menu features:**
 

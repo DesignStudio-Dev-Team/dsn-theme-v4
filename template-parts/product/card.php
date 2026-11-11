@@ -1,8 +1,10 @@
 <?php
 /**
  * Product card. Style (elevated / minimal / outline) comes from the
- * `cards-*` body class. Quote products get "Get price", priced products get
- * a Store API add-to-cart button that also works without JS.
+ * `cards-*` body class. Quote products get "Request {product} pricing" (it
+ * wraps onto two lines in narrow cards; the whole card links to the
+ * product, so there's no separate Details button), priced products get a
+ * Store API add-to-cart button that also works without JS.
  *
  * @package DNS_V4
  */
@@ -52,19 +54,20 @@ $dns_v4_sub    = $dns_v4_meta['collection'] ? $dns_v4_meta['collection'] : wp_st
 
 	<div class="product-card__body flex flex-1 flex-col">
 		<?php if ( $dns_v4_sub ) : ?>
-			<p class="text-[11px] font-semibold uppercase tracking-[.16em] text-ink/45"><?php echo esc_html( $dns_v4_sub ); ?></p>
+			<p class="truncate text-[11px] font-semibold uppercase tracking-[.16em] text-ink/45" title="<?php echo esc_attr( $dns_v4_sub ); ?>"><?php echo esc_html( $dns_v4_sub ); ?></p>
 		<?php endif; ?>
-		<h3 class="mt-1 font-display text-xl leading-snug text-ink">
+		<h3 class="mt-1 font-display text-[15px] leading-snug text-ink sm:text-xl">
 			<a href="<?php echo esc_url( $dns_v4_p->get_permalink() ); ?>" class="after:absolute after:inset-0 after:content-[''] focus:outline-none"><?php echo esc_html( $dns_v4_p->get_name() ); ?></a>
 		</h3>
-		<div class="mt-2 flex-1 text-[15px] text-ink">
-			<?php dns_v4_price_block( $dns_v4_p ); ?>
+		<?php // Quote products show no price line: the "Request {product} pricing" button says it. The div stays as the spacer that lines buttons up. ?>
+		<div class="<?php echo $dns_v4_quote ? '' : 'mt-2 '; ?>flex-1 text-[15px] text-ink">
+			<?php if ( ! $dns_v4_quote ) : ?>
+				<?php dns_v4_price_block( $dns_v4_p ); ?>
+			<?php endif; ?>
 		</div>
 		<div class="relative z-10 mt-4 flex gap-2">
 			<?php if ( $dns_v4_quote ) : ?>
-				<?php echo dns_v4_quote_button( __( 'Get price', 'dns-theme-v4' ), 'btn btn-accent btn-sm min-w-0 flex-1 px-3', array( 'product' => $dns_v4_p->get_name(), 'image' => $dns_v4_img_id ? wp_get_attachment_image_url( $dns_v4_img_id, 'thumbnail' ) : '', 'interest' => dns_v4_interest( 'Hot Tubs' ), 'source' => 'product-card' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				<a href="<?php echo esc_url( $dns_v4_p->get_permalink() ); ?>" class="btn btn-outline btn-sm hidden sm:inline-flex"><?php esc_html_e( 'Details', 'dns-theme-v4' ); ?></a>
-			<?php elseif ( $dns_v4_p->is_purchasable() && $dns_v4_p->is_in_stock() && $dns_v4_p->is_type( 'simple' ) ) : ?>
+				<?php /* translators: %s: product name, e.g. Grandee */ echo dns_v4_quote_button( sprintf( __( 'Request %s pricing', 'dns-theme-v4' ), $dns_v4_p->get_name() ), 'btn btn-accent btn-sm h-auto min-w-0 flex-1 whitespace-normal px-3 py-2 text-center leading-tight', array( 'product' => $dns_v4_p->get_name(), 'image' => $dns_v4_img_id ? wp_get_attachment_image_url( $dns_v4_img_id, 'thumbnail' ) : '', 'interest' => dns_v4_interest( 'Hot Tubs' ), 'source' => 'product-card' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>			<?php elseif ( $dns_v4_p->is_purchasable() && $dns_v4_p->is_in_stock() && $dns_v4_p->is_type( 'simple' ) ) : ?>
 				<a href="<?php echo esc_url( $dns_v4_p->add_to_cart_url() ); ?>" class="btn btn-primary btn-sm min-w-0 flex-1 px-3" data-add-to-cart="<?php echo esc_attr( $dns_v4_id ); ?>" rel="nofollow"><?php dns_v4_the_icon( 'plus', 'h-4 w-4', 2.25 ); ?><span><?php esc_html_e( 'Add to cart', 'dns-theme-v4' ); ?></span></a>
 			<?php else : ?>
 				<a href="<?php echo esc_url( $dns_v4_p->get_permalink() ); ?>" class="btn btn-outline btn-sm flex-1"><?php echo esc_html( $dns_v4_p->is_in_stock() ? __( 'View options', 'dns-theme-v4' ) : __( 'Out of stock', 'dns-theme-v4' ) ); ?></a>

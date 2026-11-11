@@ -691,7 +691,7 @@ function dns_v4_home_source( $key ) {
 /**
  * Resolved design palette.
  *
- * @return array{primary:string,accent:string,ink:string,surface:string,on_accent:string}
+ * @return array{primary:string,accent:string,ink:string,surface:string,on_accent:string,accent_ui:string}
  */
 function dns_v4_palette() {
 	$palettes = array(
@@ -714,7 +714,15 @@ function dns_v4_palette() {
 	$key = dns_v4_opt( 'palette' );
 	$p   = isset( $palettes[ $key ] ) ? $palettes[ $key ] : $palettes['brand'];
 
-	$p['on_accent'] = dns_v4_luminance( $p['accent'] ) > 0.45 ? $p['ink'] : '#ffffff';
+	// Button text on the accent: white or ink, whichever reads better. The button colour
+	// (accent_ui) is then nudged away from that text until it reaches 4.5:1 (WCAG AA), so
+	// "Explore My Options" and every accent button stay readable with any palette.
+	$accent         = dns_v4_hex_to_rgb( $p['accent'] );
+	$ink_rgb        = dns_v4_hex_to_rgb( $p['ink'] );
+	$white          = array( 255, 255, 255 );
+	$use_white      = dns_v4_contrast( $white, $accent ) >= dns_v4_contrast( $ink_rgb, $accent );
+	$p['on_accent'] = $use_white ? '#ffffff' : $p['ink'];
+	$p['accent_ui'] = vsprintf( '#%02x%02x%02x', dns_v4_readable( $p['accent'], $use_white ? $white : $ink_rgb, $use_white ? array( 0, 0, 0 ) : $white ) );
 	return $p;
 }
 
@@ -786,23 +794,85 @@ function dns_v4_mix( $hex, $target, $amount ) {
 }
 
 /**
+ * Backgrounds each link (action) colour is used on, per colour mode. One
+ * list feeds both the colours themselves (dns_v4_mode_tokens()) and the
+ * contrast check run when the options are saved (inc/accessibility.php), so
+ * the two can never disagree.
+ *
+ * @return array{light:array,dark:array} mode => token => label => RGB.
+ */
+function dns_v4_link_backgrounds() {
+	$p     = dns_v4_palette();
+	$ink   = dns_v4_hex_to_rgb( $p['ink'] );
+	$black = array( 0, 0, 0 );
+	$white = array( 255, 255, 255 );
+	$brand = array(
+		__( 'Primary-colour band', 'dns-theme-v4' )            => dns_v4_hex_to_rgb( $p['primary'] ),
+		__( 'Lightened corner of a primary band', 'dns-theme-v4' ) => dns_v4_mix( $p['primary'], $white, 0.15 ),
+	);
+	return array(
+		'light' => array(
+			'action-text'  => array(
+				__( 'Page', 'dns-theme-v4' )         => $white,
+				__( 'Tinted band', 'dns-theme-v4' )  => dns_v4_hex_to_rgb( $p['surface'] ),
+			),
+			'action-deep'  => array(
+				__( 'Dark section', 'dns-theme-v4' )              => $ink,
+				__( 'Tinted card in a dark section', 'dns-theme-v4' ) => dns_v4_mix( $p['ink'], $white, 0.1 ),
+			),
+			'action-brand' => $brand,
+		),
+		'dark'  => array(
+			'action-text'  => array(
+				__( 'Card', 'dns-theme-v4' )        => dns_v4_mix( $p['ink'], $white, 0.06 ),
+				__( 'Page', 'dns-theme-v4' )        => dns_v4_mix( $p['ink'], $black, 0.38 ),
+				__( 'Tinted band', 'dns-theme-v4' ) => dns_v4_mix( $p['ink'], $black, 0.18 ),
+			),
+			'action-deep'  => array(
+				__( 'Dark section', 'dns-theme-v4' )              => dns_v4_mix( $p['ink'], $black, 0.55 ),
+				__( 'Tinted card in a dark section', 'dns-theme-v4' ) => dns_v4_mix( $p['ink'], $white, 0.1 ),
+			),
+			'action-brand' => $brand,
+		),
+	);
+}
+
+/**
  * CSS variable sets for light and dark mode, derived from the active palette
  * so every palette (including Custom) gets a matching dark theme.
  *
  * Tokens: text, deep (dark sections), line (borders), card (bg-white),
  * page (body), surface (tinted bands), primary-text (links/eyebrows),
- * action-text (text links in the accent "action" color, adjusted until it is
- * readable on the card background).
+ * action-text (text links in the accent "action" color), action-card (the
+ * same on a white/tinted card inside a dark section), action-deep /
+ * action-brand (links on dark bg-ink and on primary-colour sections; app.css
+ * swaps them in). Every action colour reaches 4.5:1 (WCAG AA) on all the
+ * backgrounds dns_v4_link_backgrounds() lists for it.
  *
  * @return array{light:array,dark:array}
  */
 function dns_v4_mode_tokens() {
-	$p         = dns_v4_palette();
+	static $cache = array();
+	$p   = dns_v4_palette();
+	$key = md5( wp_json_encode( $p ) );
+	if ( isset( $cache[ $key ] ) ) {
+		return $cache[ $key ];
+	}
 	$ink       = dns_v4_hex_to_rgb( $p['ink'] );
 	$black     = array( 0, 0, 0 );
 	$white     = array( 255, 255, 255 );
 	$dark_card = dns_v4_mix( $p['ink'], $white, 0.06 );
-	return array(
+	$bgs       = dns_v4_link_backgrounds();
+	$links     = function ( $mode, $toward ) use ( $p, $bgs, $white ) {
+		$text = dns_v4_readable( $p['accent'], array_values( $bgs[ $mode ]['action-text'] ), $toward );
+		return array(
+			'action-text'  => $text,
+			'action-card'  => $text,
+			'action-deep'  => dns_v4_readable( $p['accent'], array_values( $bgs[ $mode ]['action-deep'] ), $white ),
+			'action-brand' => dns_v4_readable( $p['accent'], array_values( $bgs[ $mode ]['action-brand'] ), $white ),
+		);
+	};
+	$cache[ $key ] = array(
 		'light' => array(
 			'text'         => $ink,
 			'deep'         => $ink,
@@ -811,8 +881,11 @@ function dns_v4_mode_tokens() {
 			'page'         => $white,
 			'surface'      => dns_v4_hex_to_rgb( $p['surface'] ),
 			'primary-text' => dns_v4_hex_to_rgb( $p['primary'] ),
-			'action-text'  => dns_v4_readable( $p['accent'], $white, $ink ),
-		),
+			// Faintest allowed grey (text-ink/…) and white (text-white/…) text: tailwind.config.js
+			// raises any lower opacity to these, so muted text always reaches 4.5:1.
+			'text-min'     => dns_v4_min_alpha( $ink, array( $white, dns_v4_hex_to_rgb( $p['surface'] ) ) ),
+			'white-min'    => dns_v4_min_alpha( $white, array( $ink, dns_v4_mix( $p['ink'], $white, 0.1 ), dns_v4_hex_to_rgb( $p['primary'] ) ) ),
+		) + $links( 'light', $ink ),
 		'dark'  => array(
 			'text'         => dns_v4_mix( $p['surface'], $white, 0.5 ),
 			'deep'         => dns_v4_mix( $p['ink'], $black, 0.55 ),
@@ -821,32 +894,84 @@ function dns_v4_mode_tokens() {
 			'page'         => dns_v4_mix( $p['ink'], $black, 0.38 ),
 			'surface'      => dns_v4_mix( $p['ink'], $black, 0.18 ),
 			'primary-text' => dns_v4_mix( $p['primary'], $white, 0.5 ),
-			'action-text'  => dns_v4_readable( $p['accent'], $dark_card, $white ),
-		),
+			'text-min'     => dns_v4_min_alpha( dns_v4_mix( $p['surface'], $white, 0.5 ), array( $dark_card, dns_v4_mix( $p['ink'], $black, 0.38 ), dns_v4_mix( $p['ink'], $black, 0.18 ) ) ),
+			'white-min'    => dns_v4_min_alpha( $white, array( dns_v4_mix( $p['ink'], $black, 0.55 ), dns_v4_mix( $p['ink'], $white, 0.1 ), dns_v4_hex_to_rgb( $p['primary'] ) ) ),
+		) + $links( 'dark', $white ),
 	);
+	return $cache[ $key ];
+}
+
+/**
+ * Lowest opacity at which $fg text, blended onto each background, still
+ * reaches 4.5:1 on all of them (1 when even full opacity can't).
+ *
+ * @param int[]   $fg  Text RGB.
+ * @param int[][] $bgs Background RGBs.
+ * @return float
+ */
+function dns_v4_min_alpha( $fg, $bgs ) {
+	for ( $a = 0.30; $a <= 1.0001; $a += 0.01 ) {
+		$ok = true;
+		foreach ( $bgs as $b ) {
+			$mix = array();
+			foreach ( $fg as $i => $c ) {
+				$mix[] = (int) round( $c * $a + $b[ $i ] * ( 1 - $a ) );
+			}
+			if ( dns_v4_contrast( $mix, $b ) < 4.5 ) {
+				$ok = false;
+				break;
+			}
+		}
+		if ( $ok ) {
+			return min( 1, round( $a + 0.01, 2 ) ); // A hair of margin for rounding in browsers.
+		}
+	}
+	return 1;
+}
+
+/**
+ * WCAG contrast ratio between two RGB colours (1 to 21).
+ *
+ * @param int[] $a RGB.
+ * @param int[] $b RGB.
+ * @return float
+ */
+function dns_v4_contrast( $a, $b ) {
+	$la = dns_v4_luminance( vsprintf( '%02x%02x%02x', $a ) );
+	$lb = dns_v4_luminance( vsprintf( '%02x%02x%02x', $b ) );
+	return ( max( $la, $lb ) + 0.05 ) / ( min( $la, $lb ) + 0.05 );
 }
 
 /**
  * A color mixed toward $toward in small steps until it reaches a 4.5:1
- * contrast ratio (WCAG AA for text) on $bg.
+ * contrast ratio (WCAG AA for text) on every background given.
  *
- * @param string $hex    Base color.
- * @param int[]  $bg     Background RGB.
- * @param int[]  $toward RGB to mix toward (ink on light, white on dark).
+ * Guaranteed floor: when no mix passes (an unusual palette, e.g. a light
+ * ink colour), it returns black or white, whichever reads better on the
+ * hardest background. On any single background one of the two always
+ * reaches at least 4.58:1, so a link is never shipped below AA there.
+ *
+ * @param string      $hex    Base color.
+ * @param int[]|int[][] $bg   Background RGB, or a list of them.
+ * @param int[]       $toward RGB to mix toward (ink on light, white on dark).
  * @return int[] RGB.
  */
 function dns_v4_readable( $hex, $bg, $toward ) {
-	$lum = function ( $rgb ) {
-		return dns_v4_luminance( vsprintf( '%02x%02x%02x', $rgb ) );
+	$bgs   = is_array( reset( $bg ) ) ? array_values( $bg ) : array( $bg );
+	$worst = function ( $rgb ) use ( $bgs ) {
+		$min = 21;
+		foreach ( $bgs as $b ) {
+			$min = min( $min, dns_v4_contrast( $rgb, $b ) );
+		}
+		return $min;
 	};
-	$bg_lum = $lum( $bg );
-	for ( $amount = 0; $amount <= 1; $amount += 0.05 ) {
-		$rgb   = dns_v4_mix( $hex, $toward, $amount );
-		$l     = $lum( $rgb );
-		$ratio = ( max( $l, $bg_lum ) + 0.05 ) / ( min( $l, $bg_lum ) + 0.05 );
-		if ( $ratio >= 4.5 ) {
+	for ( $amount = 0; $amount <= 1.0001; $amount += 0.05 ) {
+		$rgb = dns_v4_mix( $hex, $toward, min( 1, $amount ) );
+		if ( $worst( $rgb ) >= 4.5 ) {
 			return $rgb;
 		}
 	}
-	return $toward;
+	$black = array( 0, 0, 0 );
+	$white = array( 255, 255, 255 );
+	return $worst( $black ) >= $worst( $white ) ? $black : $white;
 }

@@ -66,7 +66,7 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 					<li><a href="<?php echo esc_url( dns_v4_map_url() ); ?>" target="_blank" rel="noopener" class="footer-link"><?php echo esc_html( dns_v4_opt( 'address_line1' ) ); ?><br><?php echo esc_html( dns_v4_opt( 'address_line2' ) ); ?></a></li>
 				<?php endif; ?>
 				<?php if ( dns_v4_opt( 'phone' ) ) : ?>
-					<li><a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="text-lg font-semibold text-white hover:text-accent" data-track="call"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a></li>
+					<li><a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="text-lg font-semibold text-action hover:underline" data-track="call"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a></li>
 				<?php endif; ?>
 				<?php if ( dns_v4_opt( 'email' ) ) : ?>
 					<li><a href="mailto:<?php echo esc_attr( dns_v4_opt( 'email' ) ); ?>" class="footer-link"><?php echo esc_html( dns_v4_opt( 'email' ) ); ?></a></li>
@@ -75,7 +75,7 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 					<li class="text-sm"><?php echo esc_html( $dns_v4_h ); ?></li>
 				<?php endforeach; ?>
 				<?php if ( dns_v4_showrooms() ) : ?>
-					<li><a href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_LOCATION_CPT ) ); ?>" class="footer-link inline-flex items-center gap-1.5 font-semibold text-white"><?php /* translators: %s: locations name, e.g. Locations */ echo esc_html( sprintf( __( 'All %s', 'dns-theme-v4' ), dns_v4_locations_label() ) ); ?><?php dns_v4_the_icon( 'arrow', 'h-3.5 w-3.5' ); ?></a></li>
+					<li><a href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_LOCATION_CPT ) ); ?>" class="footer-link inline-flex items-center gap-1.5 font-semibold"><?php /* translators: %s: locations name, e.g. Locations */ echo esc_html( sprintf( __( 'All %s', 'dns-theme-v4' ), dns_v4_locations_label() ) ); ?><?php dns_v4_the_icon( 'arrow', 'h-3.5 w-3.5' ); ?></a></li>
 				<?php endif; ?>
 			</ul>
 		</div>

@@ -18,7 +18,7 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 	<div class="container-x flex h-10 items-center justify-between gap-6">
 		<div class="flex items-center gap-6">
 			<?php if ( dns_v4_opt( 'phone' ) ) : ?>
-				<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="inline-flex items-center gap-2 font-semibold hover:text-accent" data-track="call">
+				<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="inline-flex items-center gap-2 font-semibold text-action hover:underline" data-track="call">
 					<?php dns_v4_the_icon( 'phone', 'h-3.5 w-3.5' ); ?><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?>
 				</a>
 			<?php endif; ?>
@@ -28,7 +28,7 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 						<span class="promo-slide<?php echo 0 === $dns_v4_i ? ' is-active' : ''; ?>" data-promo-slide>
 							<?php dns_v4_the_icon( $dns_v4_slide['icon'], 'h-3.5 w-3.5 shrink-0 text-accent' ); ?>
 							<?php if ( $dns_v4_slide['link'] ) : ?>
-								<a href="<?php echo esc_url( $dns_v4_slide['link'] ); ?>" class="font-semibold hover:text-accent hover:underline"><?php echo esc_html( $dns_v4_slide['text'] ); ?></a>
+								<a href="<?php echo esc_url( $dns_v4_slide['link'] ); ?>" class="font-semibold text-action hover:underline"><?php echo esc_html( $dns_v4_slide['text'] ); ?></a>
 							<?php else : ?>
 								<span><?php echo esc_html( $dns_v4_slide['text'] ); ?></span>
 							<?php endif; ?>
@@ -37,7 +37,7 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 				</div>
 			<?php else : ?>
 				<?php if ( dns_v4_opt( 'address_line1' ) ) : ?>
-					<a href="<?php echo esc_url( dns_v4_map_url() ); ?>" class="inline-flex items-center gap-2 hover:text-accent" target="_blank" rel="noopener">
+					<a href="<?php echo esc_url( dns_v4_map_url() ); ?>" class="inline-flex items-center gap-2 text-action hover:underline" target="_blank" rel="noopener">
 						<?php dns_v4_the_icon( 'pin', 'h-3.5 w-3.5' ); ?><?php echo esc_html( trim( dns_v4_opt( 'address_line1' ) . ', ' . dns_v4_opt( 'address_line2' ), ', ' ) ); ?>
 					</a>
 				<?php endif; ?>

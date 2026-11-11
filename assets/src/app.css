@@ -27,7 +27,35 @@
 	html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(110px + var(--dns-v4-adminbar)); }
 	body { @apply bg-white font-body text-[16px] leading-normal text-ink; text-rendering: optimizeLegibility; }
 	h1, h2, h3, h4 { @apply font-display font-medium; font-optical-sizing: auto; }
-	::selection { @apply bg-primary/20 text-ink; }
+	/* No orphan words anywhere. Headings and short interface text (cards, lists, labels) balance
+	   their lines, which also fixes two-line text (Chrome's "pretty" leaves those alone). Long
+	   article text uses "pretty", which avoids a lone last word without narrowing every line. */
+	h1, h2, h3, h4, h5, h6, legend, .font-display, .eyebrow, .btn,
+	p, li, dt, dd, blockquote, figcaption, label, summary, td, th { text-wrap: balance; }
+	/* Every text link uses the action colour. Links without their own colour class (content,
+	   widgets, WordPress blocks) get it here; templates use `text-action`. Inside dark (bg-ink)
+	   and primary-colour sections the action colour swaps to a lighter version that stays
+	   readable there, and a white card inside them swaps back. Tokens: dns_v4_mode_tokens(). */
+	.bg-ink, .site-footer, .hero-cine__panel, .site-header--overlay .topbar { --c-action-text: var(--c-action-deep); } /* the see-through top bar sits on the hero's dark top shade */
+	.bg-primary { --c-action-text: var(--c-action-brand); }
+	.bg-white, .bg-surface { --c-action-text: var(--c-action-card); }
+	a:not([class]), .wp-block-latest-posts a, .widget a, .wp-block-categories a, .wp-block-archives a { color: rgb(var(--c-action-text)); }
+	a:not([class]):hover, .wp-block-latest-posts a:hover, .widget a:hover { text-decoration: underline; }
+	/* Links inside running text are always underlined, so they never rely on colour alone
+	   (WCAG 1.4.1): in dark mode the link colour is too close to the body text to tell apart
+	   by colour. Stand-alone links (lists, "See all", phone numbers) keep underline-on-hover;
+	   button-like links (.btn, chips, rounded pills) and card titles are left alone. */
+	:where(p:not(.font-display), td, dd, figcaption, blockquote, .prose-dns-v4 li, [data-breadcrumb]) a:not(.btn):not(.chip):not(.icon-btn):not([class*="rounded"]) { text-decoration-line: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+	/* WordPress pagination (the_posts_pagination): its class argument takes one class only. */
+	nav.navigation.pager { margin-top: 3.5rem; }
+	/* Keyboard focus stays visible on dark sections too (WCAG 2.4.7): a white ring there. */
+	:is(.bg-ink, .bg-primary, .site-footer, .hero-cine__panel) :focus-visible { --tw-ring-color: rgb(255 255 255); --tw-ring-offset-color: rgb(var(--c-deep)); }
+	.prose-dns-v4 :is(p, li, dd, blockquote, figcaption, td, th) { text-wrap: pretty; }
+	/* Selected text uses the accent button colours everywhere (light and dark sections, both
+	   modes): accent_ui + on-accent are guaranteed 4.5:1 for every palette (dns_v4_palette()).
+	   Text already on an accent background gets the ink colours instead, so it stays visible. */
+	::selection { background-color: rgb(var(--c-accent)); color: rgb(var(--c-on-accent)); }
+	:is(.bg-accent, .btn-accent, .btn-accent *, .bg-accent *)::selection { background-color: rgb(var(--c-deep)); color: #fff; }
 	:focus-visible { @apply outline-none ring-2 ring-primary ring-offset-2; }
 	img, video { @apply max-w-full; }
 	[hidden] { display: none !important; }
@@ -55,7 +83,7 @@
 	.btn { @apply inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-btn px-6 text-[15px] font-semibold leading-none tracking-[.01em] transition duration-200 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-60; }
 	.btn-sm { @apply min-h-[40px] px-4 text-sm; }
 	.btn-lg { @apply min-h-[54px] px-7 text-base; }
-	.btn-accent { @apply bg-accent text-on-accent shadow-[0_8px_24px_-8px_rgb(var(--c-accent)/.6)] hover:-translate-y-px hover:brightness-110 hover:shadow-[0_12px_28px_-8px_rgb(var(--c-accent)/.7)]; }
+	.btn-accent { @apply bg-accent text-on-accent shadow-[0_8px_24px_-8px_rgb(var(--c-accent)/.6)] hover:-translate-y-px hover:shadow-[0_12px_28px_-8px_rgb(var(--c-accent)/.7)]; } /* no brightness change on hover: it would lower the text contrast */
 	.btn-primary { @apply bg-primary text-white hover:bg-ink; }
 	.btn-outline { @apply border border-ink/15 bg-white text-ink hover:border-ink hover:bg-ink hover:text-white; }
 	.btn-ghost-light { @apply border border-white/30 bg-white/5 text-white backdrop-blur hover:border-white hover:bg-white hover:text-ink; }
@@ -164,6 +192,17 @@
 		.site-header .dns-v4-logo .dns-v4-logo__img { height: calc(var(--logo-h, 44px) * .85) !important; max-width: 170px !important; }
 		.header-bar .icon-btn { @apply h-10 w-10; }
 	}
+	/* Pause/play button on background videos (inc/helpers.php dns_v4_hero_media()). */
+	.video-toggle { @apply absolute right-4 top-4 z-30 grid h-11 w-11 place-items-center rounded-full bg-ink/60 text-white ring-1 ring-white/25 backdrop-blur transition hover:bg-ink/80; }
+	.video-toggle--below-header { top: calc(var(--header-h, 80px) + 1rem); }
+	/* When the menu doesn't fit at any desktop width, app.js first adds .nav-tight: the same
+	   tighter spacing small laptops get (above), so the full menu stays visible where it can. */
+	.nav-tight .header-bar .nav-link { padding-left: .5rem; padding-right: .5rem; font-size: 14px; }
+	.nav-tight .header-bar .dns-v4-nav { gap: 0; }
+	.nav-tight .header-bar > .container-x { gap: .75rem; }
+	.nav-tight .header-bar > .container-x > div:last-child { gap: .125rem; }
+	.nav-tight .site-header .dns-v4-logo .dns-v4-logo__img { height: calc(var(--logo-h, 44px) * .85) !important; max-width: 170px !important; }
+	.nav-tight .header-bar .icon-btn { height: 2.5rem; width: 2.5rem; }
 	/* Safety net: when a long menu still doesn't fit on a desktop screen, app.js adds .nav-overflow
 	   and the header uses the menu button + drawer (as on tablets) instead of overflowing. */
 	.nav-overflow .header-bar nav { display: none !important; }
@@ -187,11 +226,14 @@
 	.toast { @apply fixed bottom-24 left-1/2 z-[95] flex -translate-x-1/2 items-center gap-3 rounded-full bg-ink px-5 py-3 text-sm font-medium text-white shadow-2xl lg:bottom-8; animation: dns-v4-rise .3s ease; }
 
 	/* Mobile action bar + floating quote */
-	.mobile-bar { @apply fixed inset-x-0 bottom-0 z-[60] grid grid-cols-[1fr_1.6fr_1fr] items-center gap-2 border-t border-ink/10 bg-white/95 px-3 pt-2 backdrop-blur-md transition-transform duration-300; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+	.mobile-bar { @apply fixed inset-x-0 bottom-0 z-[60] grid grid-cols-[1fr_2.2fr_1fr] items-center gap-2 border-t border-ink/10 bg-white/95 px-3 pt-2 backdrop-blur-md transition-transform duration-300; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
 	.mobile-bar.is-hidden { @apply translate-y-full; }
 	.mobile-bar__item { @apply flex flex-col items-center gap-0.5 py-1 text-[11px] font-semibold text-ink/70; }
-	.mobile-bar__cta { @apply flex h-12 items-center justify-center gap-2 rounded-btn bg-accent text-sm font-bold text-on-accent shadow-[0_8px_20px_-8px_rgb(var(--c-accent)/.7)]; }
+	/* One line, always: the label shrinks a little on narrow phones, and the icon goes first on the narrowest. */
+	.mobile-bar__cta { @apply flex h-12 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-btn bg-accent px-3 text-[clamp(12.5px,3.7vw,14px)] font-bold text-on-accent shadow-[0_8px_20px_-8px_rgb(var(--c-accent)/.7)]; }
 	.has-mobile-bar { @apply pb-[76px] lg:pb-0; }
+	.mobile-bar__cta svg { @apply h-4 w-4 shrink-0; }
+	@media (max-width: 359.98px) { .mobile-bar__cta svg { display: none; } }
 	.floating-quote { @apply fixed bottom-6 right-6 z-[55] hidden translate-y-24 items-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-on-accent opacity-0 shadow-[0_16px_40px_-10px_rgb(var(--c-accent)/.8)] transition duration-500 hover:-translate-y-0.5 lg:inline-flex; }
 	.floating-quote.is-visible { @apply translate-y-0 opacity-100; }
 
@@ -200,10 +242,10 @@
 	.product-card__body { @apply pt-4; }
 	.cards-elevated .product-card { @apply rounded-card bg-white p-2.5 shadow-soft ring-1 ring-ink/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift; }
 	.cards-elevated .product-card__media { @apply rounded-[calc(var(--radius)-4px)]; }
-	.cards-elevated .product-card__body { @apply px-2.5 pb-2.5; }
+	.cards-elevated .product-card__body { @apply px-1.5 pb-1.5 sm:px-2.5 sm:pb-2.5; } /* phones: two cards a row, so every pixel of title width counts */
 	.cards-outline .product-card { @apply rounded-card border border-ink/15 bg-white p-2.5 transition hover:border-ink; }
 	.cards-outline .product-card__media { @apply rounded-[calc(var(--radius)-4px)] bg-white; }
-	.cards-outline .product-card__body { @apply px-2.5 pb-2.5; }
+	.cards-outline .product-card__body { @apply px-1.5 pb-1.5 sm:px-2.5 sm:pb-2.5; }
 	.cards-minimal .product-card__media { @apply transition group-hover:bg-primary/10; }
 	.save-btn { @apply z-10 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink/60 shadow-sm ring-1 ring-ink/5 backdrop-blur transition hover:scale-110 hover:text-accent; }
 	.save-btn--lg { @apply h-11 w-11; }
@@ -232,7 +274,7 @@
 
 	/* Footer */
 	.footer-heading { @apply text-xs font-bold uppercase tracking-[.2em] text-white/45; }
-	.footer-link { @apply text-white/70 transition hover:text-white; }
+	.footer-link { @apply text-action transition hover:underline; }
 
 	/* Hero entrance: pure CSS so it never delays first paint / LCP. */
 	.hero-in { animation: dns-v4-rise .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0ms); }
@@ -241,6 +283,76 @@
 	.js .hero-form:not(.is-open) { visibility: hidden; opacity: 0; }
 	@media (max-width: 1023.98px) { .js .hero-form:not(.is-open) { display: none; } }
 	.hero-form.is-open { animation: dns-v4-slide-in .8s cubic-bezier(.2,.8,.2,1) both; }
+
+	/* Cinematic hero (template-parts/hero/hero-cinematic.php): full-screen media at most 800px tall,
+	   a soft shade at the top and bottom only (no blanket darkening), and a frosted panel near the bottom.
+	   Desktop: the panel hangs 60px below the media into space the hero keeps free, so it never covers
+	   the next section. Below lg: the panel sits inside the media, clear of the mobile action bar. */
+	/* --hero-top: how far down the page the hero starts (a solid header, promo bars, the admin bar);
+	   app.js measures it so the whole panel fits on the first screen. */
+	.hero-cine { --hero-top: var(--header-h); --hero-hang: 0px; height: min(calc(100svh - var(--hero-top) - var(--hero-hang)), 800px); min-height: 560px; }
+	.hero-cine--overlay { --hero-top: 0px; }
+	.hero-cine__shade { @apply pointer-events-none absolute inset-0 -z-10;
+		background: linear-gradient(180deg, rgb(var(--c-ink) / .5) 0, rgb(var(--c-ink) / 0) 22%),
+			linear-gradient(0deg, rgb(var(--c-ink) / .78) 0, rgb(var(--c-ink) / .42) 22%, rgb(var(--c-ink) / .12) 40%, rgb(var(--c-ink) / 0) 55%); }
+	.hero-cine__panel { @apply absolute inset-x-0 mx-auto rounded-card text-white;
+		bottom: 92px; width: min(1010px, calc(100% - 32px)); padding: 18px 16px;
+		background: rgb(var(--c-ink) / .62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+		border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 24px 60px -24px rgb(0 0 0 / .55); }
+	.hero-cine__intro { @apply flex flex-col items-start gap-4; }
+	.hero-cine__intro[hidden], .hero-cine__finder[hidden] { display: none; }
+	.hero-cine__title { @apply m-0 font-display text-[28px] leading-[1.1] tracking-tight text-white text-balance sm:text-[32px] lg:text-[44px]; }
+	.hero-cine__sub { @apply mt-2 max-w-[46rem] text-base leading-snug text-white text-pretty sm:text-lg; }
+	.hero-cine__cta { @apply w-full shrink-0 sm:w-auto sm:px-10; } /* the one hero action: a wide, easy target */
+	.hero-cine__close { @apply absolute right-3.5 top-3.5 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20; }
+	@media (min-width: 640px) { .hero-cine__panel { padding: 22px 24px; } }
+	@media (min-width: 1024px) {
+		.hero-cine { --hero-hang: 76px; margin-bottom: 60px; } /* hang + a 16px gap above the fold */
+		.hero-cine__panel { bottom: -60px; padding: 28px 40px; }
+		.hero-cine__intro { @apply flex-row items-center justify-between gap-8; }
+	}
+	@media (max-width: 639.98px) { .hero-cine { min-height: 620px; } }
+
+	/* Finder quiz inside the hero panel: light-on-glass, compact so the panel stays near the bottom.
+	   Selectors are structural (no utility class names), so Tailwind's @apply never sees a cycle. */
+	.quiz--glass { @apply text-white; }
+	.quiz--glass > :first-child, .quiz--glass > :nth-child(2) { margin-right: 52px; } /* step counter and progress: clear of the close button */
+	.quiz--glass > :first-child, .quiz--glass [data-quiz-back] { @apply text-white/80; }
+	.quiz--glass > :nth-child(2) { background: rgb(255 255 255 / .2); } /* progress track */
+	.quiz--glass .quiz-step { @apply mt-3.5; }
+	.quiz--glass .quiz-step legend, .quiz--glass .quiz-step > p:first-child { @apply p-0 text-xl leading-tight text-white sm:text-2xl; }
+	.quiz--glass .quiz-step > p + p { @apply text-white/80; }
+	.quiz--glass fieldset > div { margin-top: .875rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+	@media (min-width: 640px) { .quiz--glass fieldset > div { gap: .75rem; } }
+	@media (min-width: 1024px) { .quiz--glass fieldset > div { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+	.quiz--glass .quiz-option { @apply gap-3 rounded-btn border border-white/30 bg-white/10 px-3 py-2 text-[15px] leading-tight text-white hover:translate-y-0 hover:border-white hover:bg-white/20 hover:shadow-none sm:px-3.5 sm:py-2.5 sm:text-base; }
+	.quiz--glass .quiz-option.is-active { @apply border-white bg-white/20; }
+	.quiz--glass .quiz-option > span:first-child { width: 2.25rem; height: 2.25rem; background: rgb(255 255 255 / .15); color: #fff; }
+	@media (max-width: 639.98px) { .quiz--glass .quiz-option > span:first-child { display: none; } } /* phones: text-only options */
+	.quiz--glass [data-quiz-form] { @apply mt-3; }
+	.quiz--glass [data-quiz-skip] { @apply mt-1.5 text-white/75; }
+	/* Lead step: fields in one row with the button beside them (stacked on phones). */
+	.quiz--glass .lead-form { @apply grid items-end gap-x-3 lg:grid-cols-[minmax(0,1fr)_auto]; }
+	.quiz--glass .lead-form > :not(.lead-form__fields):not(button) { grid-column: 1 / -1; }
+	.quiz--glass .lead-form > p:first-of-type { display: none; } /* the asterisks are enough here */
+	@media (min-width: 640px) { .quiz--glass .lead-form__fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+	.quiz--glass .lead-form__fields > .field { grid-column: auto; }
+	.quiz--glass .lead-form > button[type="submit"] { @apply mt-3 w-full lg:col-start-2 lg:row-start-1 lg:mt-0 lg:w-auto; }
+	@media (min-width: 1024px) { .quiz--glass .lead-form__fields { grid-row: 1; } }
+	.quiz--glass .lead-form > p { @apply mt-2; }
+	.quiz--glass [data-lead-success] p { @apply text-white; }
+	/* Results: compact tiles (photo left, collection and name right) instead of tall cards. */
+	.quiz--glass [data-quiz-results] { @apply mt-3; }
+	.quiz--glass [data-quiz-results] > p:first-child { display: none; }
+	.quiz--glass [data-quiz-results] > p:nth-child(2) { @apply mt-0 text-xl text-white sm:text-2xl; }
+	.quiz--glass [data-quiz-list] { @apply mt-3 gap-3; }
+	.quiz--glass [data-quiz-list] > a { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; column-gap: .75rem; padding: .625rem; border-radius: var(--radius-btn); background: #fff; text-align: left; }
+	.quiz--glass [data-quiz-list] > a > span { margin: 0; }
+	.quiz--glass [data-quiz-list] > a > span:first-child { grid-row: span 2 / span 2; width: 64px; height: 54px; aspect-ratio: auto; }
+	.quiz--glass [data-quiz-list] > a > span:nth-child(2) { align-self: end; }
+	.quiz--glass [data-quiz-list] > a > span:nth-child(3) { align-self: start; font-size: 1rem; line-height: 1.25; }
+	.quiz--glass [data-quiz-results] > div:last-child { @apply mt-3 sm:flex-row; }
+	.quiz--glass [data-quiz-results] .btn-outline { @apply border-white/50 bg-transparent text-white hover:border-white; }
 
 	/* Reveal on scroll */
 	.js .reveal { @apply translate-y-5 opacity-0 transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)]; transition-delay: var(--d, 0ms); }
@@ -252,7 +364,8 @@
 	.prose-dns-v4 h2 { @apply mt-12 font-display text-3xl leading-tight text-ink; }
 	.prose-dns-v4 h3 { @apply mt-10 font-display text-2xl leading-snug text-ink; }
 	.prose-dns-v4 h4 { @apply mt-8 text-lg font-semibold text-ink; }
-	.prose-dns-v4 a { @apply font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary; }
+	.prose-dns-v4 a { @apply font-medium text-action underline underline-offset-4; text-decoration-color: rgb(var(--c-action-text) / .35); }
+	.prose-dns-v4 a:hover { text-decoration-color: currentColor; }
 	.prose-dns-v4 ul { @apply list-disc pl-6 marker:text-primary; }
 	.prose-dns-v4 ol { @apply list-decimal pl-6 marker:text-primary; }
 	.prose-dns-v4 li + li { @apply mt-2; }

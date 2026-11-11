@@ -12,10 +12,10 @@ defined( 'ABSPATH' ) || exit;
 		<?php dns_v4_logo( 'light' ); ?>
 		<div class="flex flex-col items-center gap-2 text-sm text-white/70 sm:flex-row sm:gap-6">
 			<?php if ( dns_v4_opt( 'address_line1' ) ) : ?>
-				<a href="<?php echo esc_url( dns_v4_map_url() ); ?>" target="_blank" rel="noopener" class="hover:text-white"><?php echo esc_html( trim( dns_v4_opt( 'address_line1' ) . ', ' . dns_v4_opt( 'address_line2' ), ', ' ) ); ?></a>
+				<a href="<?php echo esc_url( dns_v4_map_url() ); ?>" target="_blank" rel="noopener" class="text-action hover:underline"><?php echo esc_html( trim( dns_v4_opt( 'address_line1' ) . ', ' . dns_v4_opt( 'address_line2' ), ', ' ) ); ?></a>
 			<?php endif; ?>
 			<?php if ( dns_v4_opt( 'phone' ) ) : ?>
-				<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="font-semibold text-white hover:text-accent" data-track="call"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a>
+				<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="font-semibold text-action hover:underline" data-track="call"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a>
 			<?php endif; ?>
 		</div>
 		<p class="text-sm text-white/50">&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></p>

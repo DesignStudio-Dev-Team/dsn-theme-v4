@@ -43,7 +43,7 @@ $dns_v4_icon   = 'grid h-9 w-9 place-items-center rounded-full bg-white text-ink
 	<div class="flex min-w-0 flex-col gap-2">
 		<p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold uppercase tracking-[.12em]">
 			<?php if ( $dns_v4_cats ) : ?>
-				<a href="<?php echo esc_url( get_category_link( $dns_v4_cats[0]->term_id ) ); ?>" class="relative z-10 text-primary hover:text-accent hover:underline"><?php echo esc_html( $dns_v4_cats[0]->name ); ?></a>
+				<a href="<?php echo esc_url( get_category_link( $dns_v4_cats[0]->term_id ) ); ?>" class="relative z-10 text-action hover:underline"><?php echo esc_html( $dns_v4_cats[0]->name ); ?></a>
 			<?php endif; ?>
 			<span class="font-semibold normal-case tracking-normal text-ink/70"><?php echo esc_html( sprintf( /* translators: %d: minutes */ __( '%d min read', 'dns-theme-v4' ), dns_v4_reading_time() ) ); ?></span>
 		</p>

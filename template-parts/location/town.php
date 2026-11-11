@@ -27,10 +27,10 @@ $dns_v4_map_title = sprintf( __( 'Map of %s', 'dns-theme-v4' ), $dns_v4_s['name'
 		<div class="pointer-events-none absolute -right-32 -top-40 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.5),transparent_65%)]" aria-hidden="true"></div>
 		<div class="container-x grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
 			<div>
-				<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>">
-					<a class="hover:text-white hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
-					<a class="hover:text-white hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_LOCATION_CPT ) ); ?>"><?php echo esc_html( $dns_v4_name ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
-					<a class="hover:text-white hover:underline" href="<?php echo esc_url( $dns_v4_s['url'] ); ?>"><?php echo esc_html( $dns_v4_s['name'] ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
+				<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
+					<a class="text-action hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
+					<a class="text-action hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_LOCATION_CPT ) ); ?>"><?php echo esc_html( $dns_v4_name ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
+					<a class="text-action hover:underline" href="<?php echo esc_url( $dns_v4_s['url'] ); ?>"><?php echo esc_html( $dns_v4_s['name'] ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
 					<span aria-current="page"><?php echo esc_html( $dns_v4_t['name'] ); ?></span>
 				</nav>
 				<p class="eyebrow mt-6 text-accent"><?php /* translators: %s: town, e.g. Eden Prairie, MN */ echo esc_html( sprintf( __( 'Serving %s', 'dns-theme-v4' ), $dns_v4_t['place'] ) ); ?></p>
@@ -68,7 +68,7 @@ $dns_v4_map_title = sprintf( __( 'Map of %s', 'dns-theme-v4' ), $dns_v4_s['name'
 					<?php endforeach; ?>
 				</ul>
 				<?php if ( $dns_v4_phone ) : ?>
-					<a class="mt-5 inline-flex items-center gap-2 text-lg font-semibold text-ink hover:text-primary" href="<?php echo esc_url( dns_v4_tel( $dns_v4_phone ) ); ?>" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-5 w-5 text-primary' ); ?><?php echo esc_html( $dns_v4_phone ); ?></a>
+					<a class="mt-5 inline-flex items-center gap-2 text-lg font-semibold text-action hover:underline" href="<?php echo esc_url( dns_v4_tel( $dns_v4_phone ) ); ?>" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-5 w-5 text-primary' ); ?><?php echo esc_html( $dns_v4_phone ); ?></a>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -107,14 +107,14 @@ $dns_v4_map_title = sprintf( __( 'Map of %s', 'dns-theme-v4' ), $dns_v4_s['name'
 			</div>
 
 			<?php if ( $dns_v4_embed ) : ?>
-				<aside class="lg:sticky lg:top-[calc(var(--header-h,80px)+1.5rem)] lg:self-start">
+				<div class="lg:sticky lg:top-[calc(var(--header-h,80px)+1.5rem)] lg:self-start">
 					<div class="overflow-hidden rounded-card ring-1 ring-ink/10">
 						<iframe class="block aspect-square h-auto w-full" src="<?php echo esc_url( $dns_v4_embed ); ?>" title="<?php echo esc_attr( $dns_v4_map_title ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 					</div>
 					<?php if ( $dns_v4_t['map'] ) : ?>
 						<a class="btn btn-outline mt-4 w-full" href="<?php echo esc_url( $dns_v4_t['map'] ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get directions', 'dns-theme-v4' ); ?></a>
 					<?php endif; ?>
-				</aside>
+				</div>
 			<?php endif; ?>
 		</div>
 	</div>

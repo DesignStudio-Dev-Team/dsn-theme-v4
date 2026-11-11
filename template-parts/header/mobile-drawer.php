@@ -35,7 +35,7 @@ defined( 'ABSPATH' ) || exit;
 				</div>
 			</div>
 			<?php if ( dns_v4_opt( 'address_line1' ) ) : ?>
-				<a href="<?php echo esc_url( dns_v4_map_url() ); ?>" target="_blank" rel="noopener" class="mt-4 flex items-start gap-3 text-sm text-ink/70">
+				<a href="<?php echo esc_url( dns_v4_map_url() ); ?>" target="_blank" rel="noopener" class="mt-4 flex items-start gap-3 text-sm text-action hover:underline">
 					<?php dns_v4_the_icon( 'pin', 'mt-0.5 h-4 w-4 shrink-0 text-primary' ); ?>
 					<span><?php echo esc_html( dns_v4_opt( 'address_line1' ) ); ?><br><?php echo esc_html( dns_v4_opt( 'address_line2' ) ); ?></span>
 				</a>

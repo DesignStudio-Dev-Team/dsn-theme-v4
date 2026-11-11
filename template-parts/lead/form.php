@@ -78,6 +78,6 @@ $dns_v4_opt  = ' <span class="font-normal opacity-60">' . esc_html__( '(optional
 	<p class="mt-4 font-display text-2xl <?php echo $dns_v4_dark ? 'text-white' : 'text-ink'; ?>"><?php esc_html_e( 'You’re all set!', 'dns-theme-v4' ); ?></p>
 	<p class="mt-2 <?php echo $dns_v4_dark ? 'text-white/70' : 'text-ink/65'; ?>" data-lead-success-text><?php echo esc_html( dns_v4_opt( 'lead_thanks' ) ); ?></p>
 	<?php if ( dns_v4_opt( 'phone' ) ) : ?>
-		<p class="mt-4 text-sm <?php echo $dns_v4_dark ? 'text-white/60' : 'text-ink/55'; ?>"><?php esc_html_e( 'Can’t wait?', 'dns-theme-v4' ); ?> <a class="font-semibold text-primary underline" href="<?php echo esc_url( dns_v4_tel() ); ?>"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a></p>
+		<p class="mt-4 text-sm <?php echo $dns_v4_dark ? 'text-white/60' : 'text-ink/55'; ?>"><?php esc_html_e( 'Can’t wait?', 'dns-theme-v4' ); ?> <a class="font-semibold text-action underline" href="<?php echo esc_url( dns_v4_tel() ); ?>"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a></p>
 	<?php endif; ?>
 </div>

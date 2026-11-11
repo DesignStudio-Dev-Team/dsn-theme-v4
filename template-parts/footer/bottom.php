@@ -13,15 +13,15 @@ $dns_v4_privacy = get_privacy_policy_url();
 	<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. <?php esc_html_e( 'All rights reserved.', 'dns-theme-v4' ); ?></p>
 	<ul class="flex flex-wrap gap-x-6 gap-y-2">
 		<?php if ( has_nav_menu( 'footer-legal' ) ) : ?>
-			<?php dns_v4_menu_links( 'footer-legal', 'hover:text-white' ); ?>
+			<?php dns_v4_menu_links( 'footer-legal', 'text-action hover:underline' ); ?>
 		<?php else : ?>
 			<?php if ( $dns_v4_privacy ) : ?>
-				<li><a class="hover:text-white" href="<?php echo esc_url( $dns_v4_privacy ); ?>"><?php esc_html_e( 'Privacy', 'dns-theme-v4' ); ?></a></li>
+				<li><a class="text-action hover:underline" href="<?php echo esc_url( $dns_v4_privacy ); ?>"><?php esc_html_e( 'Privacy', 'dns-theme-v4' ); ?></a></li>
 			<?php endif; ?>
 			<?php if ( function_exists( 'wc_get_page_permalink' ) ) : ?>
-				<li><a class="hover:text-white" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Shop', 'dns-theme-v4' ); ?></a></li>
+				<li><a class="text-action hover:underline" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>"><?php esc_html_e( 'Shop', 'dns-theme-v4' ); ?></a></li>
 			<?php endif; ?>
 		<?php endif; ?>
-		<li><a class="hover:text-white" href="#main" data-scroll-top><?php esc_html_e( 'Back to top', 'dns-theme-v4' ); ?> ↑</a></li>
+		<li><a class="text-action hover:underline" href="#main" data-scroll-top><?php esc_html_e( 'Back to top', 'dns-theme-v4' ); ?> ↑</a></li>
 	</ul>
 </div>

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DesignStudio v4 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 19:26+0530\n"
+"POT-Creation-Date: 2026-11-11 19:21+0530\n"
 "PO-Revision-Date: 2026-10-12 00:00+0000\n"
 "Last-Translator: DesignStudio\n"
 "Language-Team: Dutch\n"
@@ -121,6 +121,32 @@ msgstr[1] "%d reacties"
 #: header.php:20
 msgid "Skip to content"
 msgstr "Naar inhoud springen"
+
+#: inc/accessibility.php:49
+msgid "Accent buttons"
+msgstr "Accentknoppen"
+
+#: inc/accessibility.php:65
+msgid "Some links would be hard to read with these colours (below the ADA / WCAG AA contrast of 4.5:1):"
+msgstr "Sommige links zijn met deze kleuren moeilijk leesbaar (onder het ADA / WCAG AA-contrast van 4.5:1):"
+
+#. translators: 1: Light mode / Dark mode, 2: background, e.g. Tinted band, 3: contrast ratio, e.g. 3.9
+#: inc/accessibility.php:70
+#, php-format
+msgid "%1$s, links on: %2$s — %3$s:1"
+msgstr "%1$s, links op: %2$s — %3$s:1"
+
+#: inc/accessibility.php:71 template-parts/header/mode-toggle.php:20
+msgid "Dark mode"
+msgstr "Donkere modus"
+
+#: inc/accessibility.php:71
+msgid "Light mode"
+msgstr "Lichte modus"
+
+#: inc/accessibility.php:77
+msgid "Choose a darker Accent colour, or a palette whose Ink and Surface colours differ more, under Design → Color palette."
+msgstr "Kies een donkerdere accentkleur, of een palet waarin de inkt- en vlakkleur meer verschillen, onder Ontwerp → Kleurenpalet."
 
 #: inc/admin/home-meta.php:20
 msgid "Sections — order & visibility"
@@ -764,55 +790,55 @@ msgid "View site"
 msgstr "Site bekijken"
 
 #. translators: %s: name of the site's default language
-#: inc/admin/options-page.php:405
+#: inc/admin/options-page.php:407
 #, php-format
 msgid "Enter text here in %s, the site’s default language. Translate it in WPML → String Translation (domain “admin_texts_dns_v4_options”). Sample text you haven’t changed is translated automatically."
 msgstr "Voer hier tekst in in de standaardtaal van de site (%s). Vertaal deze in WPML → String Translation (domein “admin_texts_dns_v4_options”). Voorbeeldtekst die je niet hebt gewijzigd, wordt automatisch vertaald."
 
-#: inc/admin/options-page.php:409
+#: inc/admin/options-page.php:411
 msgid "Translate options text"
 msgstr "Optieteksten vertalen"
 
 #. translators: %s: link to the homepage's edit screen
-#: inc/admin/options-page.php:419
+#: inc/admin/options-page.php:421
 #, php-format
 msgid "Homepage content (hero, section order, trust bar, why-us, offer, testimonials and final call to action) is edited on the homepage itself: %s."
 msgstr ""
 
-#: inc/admin/options-page.php:424
+#: inc/admin/options-page.php:426
 msgid "Homepage content is edited on the page set as your homepage — choose one under Settings → Reading → \"A static page\"."
 msgstr ""
 
-#: inc/admin/options-page.php:445
+#: inc/admin/options-page.php:447
 msgid "Save changes"
 msgstr "Wijzigingen opslaan"
 
-#: inc/admin/options-page.php:549
+#: inc/admin/options-page.php:551
 msgid "Move down"
 msgstr "Omlaag"
 
-#: inc/admin/options-page.php:549
+#: inc/admin/options-page.php:551
 msgid "Move up"
 msgstr "Omhoog"
 
-#: inc/admin/options-page.php:567
+#: inc/admin/options-page.php:569
 msgid "Add row"
 msgstr ""
 
 #. translators: %d: maximum number of rows
-#: inc/admin/options-page.php:568
+#: inc/admin/options-page.php:570
 #, php-format
 msgid "Maximum of %d reached."
 msgstr ""
 
-#: inc/admin/options-page.php:661 inc/admin/options-page.php:677
-#: inc/assets.php:133 inc/authors.php:72 inc/menu-items.php:368
+#: inc/admin/options-page.php:663 inc/admin/options-page.php:679
+#: inc/assets.php:133 inc/authors.php:72 inc/menu-items.php:372
 #: inc/meta-boxes.php:170 inc/notifications/notifications.php:72
 #: inc/video-library.php:360
 msgid "Remove"
 msgstr "Verwijderen"
 
-#: inc/admin/options-page.php:677 inc/meta-boxes.php:170
+#: inc/admin/options-page.php:679 inc/meta-boxes.php:170
 msgid "Choose"
 msgstr "Kiezen"
 
@@ -873,27 +899,25 @@ msgstr "Overschakelen naar lichte modus"
 msgid "Request pricing"
 msgstr "Prijs aanvragen"
 
-#: inc/assets.php:144 inc/woocommerce.php:107
-msgid "Request today’s price"
-msgstr "Vraag de prijs van vandaag aan"
-
-#: inc/assets.php:145
+#: inc/assets.php:144
 msgid "Shop now"
 msgstr "Nu shoppen"
 
-#: inc/assets.php:146 woocommerce/single-product.php:153
+#: inc/assets.php:145 woocommerce/single-product.php:153
 msgid "Quantity"
 msgstr "Aantal"
 
-#: inc/assets.php:147 template-parts/product/card.php:68
+#: inc/assets.php:146 template-parts/product/card.php:71
 #: woocommerce/single-product.php:156
 msgid "Add to cart"
 msgstr "In winkelwagen"
 
+#. translators: %s: product name, e.g. Grandee
 #: inc/assets.php:148 template-parts/hero/hero-showcase.php:38
-#: template-parts/product/card.php:65
-msgid "Get price"
-msgstr "Prijs aanvragen"
+#: template-parts/product/card.php:70
+#, php-format
+msgid "Request %s pricing"
+msgstr "Prijs van %s aanvragen"
 
 #: inc/assets.php:149 template-parts/hero/hero-split.php:33
 #: template-parts/lead/exit-popup.php:15
@@ -1214,9 +1238,17 @@ msgstr "3–6 maanden"
 msgid "ASAP"
 msgstr "Zo snel mogelijk"
 
-#: inc/helpers.php:198 template-parts/home/quiz.php:48
+#: inc/helpers.php:198 template-parts/home/quiz.php:52
 msgid "Just researching"
 msgstr "Ik oriënteer me nog"
+
+#: inc/helpers.php:321
+msgid "Pause background video"
+msgstr "Achtergrondvideo pauzeren"
+
+#: inc/helpers.php:322
+msgid "Play background video"
+msgstr "Achtergrondvideo afspelen"
 
 #: inc/lead-dashboard.php:36
 msgid "Hot Tub Finder quiz"
@@ -1269,7 +1301,7 @@ msgstr "Formulier"
 msgid "Language"
 msgstr "Taal"
 
-#: inc/leads.php:30
+#: inc/leads.php:30 inc/options.php:816 inc/options.php:828
 msgid "Page"
 msgstr "Pagina"
 
@@ -1619,91 +1651,95 @@ msgid "Featured"
 msgstr "Uitgelicht"
 
 #. translators: 1: price level, 2: highest price level
-#: inc/menu-items.php:159
+#: inc/menu-items.php:162
 #, php-format
 msgid "Price level %1$d of %2$d"
 msgstr "Prijsniveau %1$d van %2$d"
 
-#: inc/menu-items.php:264
+#: inc/menu-items.php:267
 msgid "Icon (footer and top bar menus)"
 msgstr "Pictogram (menu’s in footer en bovenbalk)"
 
-#: inc/menu-items.php:266 inc/menu-items.php:281
+#: inc/menu-items.php:269 inc/menu-items.php:284
 msgid "— None —"
 msgstr "— Geen —"
 
 #. translators: %s: currency symbol, e.g. $
-#: inc/menu-items.php:278
+#: inc/menu-items.php:281
 #, php-format
 msgid "Price signs (%s)"
 msgstr "Prijstekens (%s)"
 
-#: inc/menu-items.php:288
+#: inc/menu-items.php:291
 msgid "Grey at the end"
 msgstr "Grijs aan het eind"
 
-#: inc/menu-items.php:295
+#: inc/menu-items.php:298
 msgid "Shown after the title: 5 signs with 2 grey shows $$$$$ with the last two grey. The other signs use the menu link’s colour."
 msgstr "Getoond na de titel: 5 tekens met 2 grijs toont $$$$$ met de laatste twee grijs. De andere tekens hebben de kleur van de menulink."
 
-#: inc/menu-items.php:299
+#: inc/menu-items.php:302
 msgid "Media (shown in mega menu columns; a logo also shows in other menus)"
 msgstr "Media (getoond in kolommen van het megamenu; een logo ook in andere menu’s)"
 
-#: inc/menu-items.php:303
+#: inc/menu-items.php:306
 msgid "Brand logo"
 msgstr "Merklogo"
 
-#: inc/menu-items.php:304
+#: inc/menu-items.php:307
 msgid "Slider"
 msgstr "Slider"
 
-#: inc/menu-items.php:305 inc/meta-boxes.php:25 inc/options.php:251
+#: inc/menu-items.php:308 inc/meta-boxes.php:25 inc/options.php:251
 #: inc/video-library.php:54
 msgid "Video"
 msgstr "Video"
 
-#: inc/menu-items.php:313
+#: inc/menu-items.php:316
 msgid "One image — e.g. a brand or product logo."
 msgstr "Eén afbeelding — bijv. een merk- of productlogo."
 
-#: inc/menu-items.php:317
+#: inc/menu-items.php:320
 msgid "Pick 2 or more images (Ctrl/Cmd-click) to fade between as a slideshow."
 msgstr "Kies 2 of meer afbeeldingen (Ctrl/Cmd-klik) die als diavoorstelling in elkaar overvloeien."
 
-#: inc/menu-items.php:321
+#: inc/menu-items.php:324
 msgid "Mega menu columns only — plays muted on a loop while the menu is open."
 msgstr "Alleen in kolommen van het megamenu — speelt zonder geluid in een lus zolang het menu open is."
 
-#: inc/menu-items.php:329
+#: inc/menu-items.php:332
 msgid "Full width image (fills the mega menu column instead of the compact size)"
 msgstr "Afbeelding op volle breedte (vult de kolom van het megamenu in plaats van het compacte formaat)"
 
-#: inc/menu-items.php:330
+#: inc/menu-items.php:333
 msgid "Add a light background behind the image"
 msgstr "Lichte achtergrond achter de afbeelding"
 
-#: inc/menu-items.php:331
+#: inc/menu-items.php:334
 msgid "Hide navigation title (only when the item has an image, video or price signs — screen readers still hear the title)"
 msgstr "Navigatietitel verbergen (alleen als het item een afbeelding, video of prijstekens heeft — schermlezers horen de titel nog steeds)"
 
-#: inc/menu-items.php:332
+#: inc/menu-items.php:335
 msgid "Display as a button"
 msgstr "Als knop tonen"
 
-#: inc/menu-items.php:333
+#: inc/menu-items.php:336
 msgid "Style as a column title (mega menu column links only — drag it below other links to start a second heading in the same column)"
 msgstr "Als kolomtitel tonen (alleen links in kolommen van het megamenu — sleep hem onder andere links om een tweede kop in dezelfde kolom te starten)"
 
-#: inc/menu-items.php:367
+#: inc/menu-items.php:337
+msgid "Divider line above this item (light grey line between links in mega menu columns and dropdowns)"
+msgstr "Scheidingslijn boven dit item (lichtgrijze lijn tussen links in megamenukolommen en dropdowns)"
+
+#: inc/menu-items.php:371
 msgid "Select image"
 msgstr "Afbeelding kiezen"
 
-#: inc/menu-items.php:367
+#: inc/menu-items.php:371
 msgid "Select images"
 msgstr "Afbeeldingen kiezen"
 
-#: inc/menu-items.php:367
+#: inc/menu-items.php:371
 msgid "Select video"
 msgstr "Video kiezen"
 
@@ -2030,22 +2066,22 @@ msgstr "Shop wateronderhoud"
 msgid "Visit Us"
 msgstr "Bezoek ons"
 
-#: inc/navigation.php:413
+#: inc/navigation.php:427
 msgid "View all"
 msgstr "Alles bekijken"
 
-#: inc/navigation.php:544
+#: inc/navigation.php:559
 #, php-format
 msgid "Back to %s"
 msgstr "Terug naar %s"
 
 #. translators: %s: parent menu item, e.g. "Hot Tubs"
-#: inc/navigation.php:544
+#: inc/navigation.php:559
 msgid "Back to Menu"
 msgstr "Terug naar menu"
 
 #. translators: %s: menu section, e.g. "Hot Tubs"
-#: inc/navigation.php:549
+#: inc/navigation.php:564
 #, php-format
 msgid "View all %s"
 msgstr "Alle %s bekijken"
@@ -2693,7 +2729,7 @@ msgstr "Je eigen privéresort, geleverd in je achtertuin."
 msgid "A hot tub is an investment in your health and your family’s happiness. Shop local for honest advice, help with financing, and delivery, setup and water care with every purchase."
 msgstr "Een hottub is een investering in je gezondheid en het geluk van je gezin. Koop lokaal voor eerlijk advies, hulp bij de financiering, en levering, installatie en waterverzorging bij elke aankoop."
 
-#: inc/options.php:276
+#: inc/options.php:276 template-parts/hero/hero-cinematic.php:18
 msgid "Find My Perfect Hot Tub, Fast"
 msgstr "Vind snel mijn perfecte hottub"
 
@@ -2888,6 +2924,30 @@ msgstr "Vind je perfecte spa in 60 seconden"
 #: inc/options.php:353
 msgid "Answer four quick questions and we’ll match you with the models that fit your space, your crew and your budget."
 msgstr "Beantwoord vier korte vragen en we koppelen je aan de modellen die passen bij je ruimte, je gezin en je budget."
+
+#: inc/options.php:810
+msgid "Primary-colour band"
+msgstr "Band in de hoofdkleur"
+
+#: inc/options.php:811
+msgid "Lightened corner of a primary band"
+msgstr "Lichtere hoek van een band in de hoofdkleur"
+
+#: inc/options.php:817 inc/options.php:829
+msgid "Tinted band"
+msgstr "Getinte band"
+
+#: inc/options.php:820 inc/options.php:832
+msgid "Dark section"
+msgstr "Donkere sectie"
+
+#: inc/options.php:821 inc/options.php:833
+msgid "Tinted card in a dark section"
+msgstr "Getinte kaart in een donkere sectie"
+
+#: inc/options.php:827
+msgid "Card"
+msgstr "Kaart"
 
 #: inc/portfolio.php:117
 msgid "Towns"
@@ -3229,13 +3289,17 @@ msgstr "Waar"
 msgid "View"
 msgstr "Bekijken"
 
-#: inc/woocommerce.php:66 template-parts/product/card.php:25
+#: inc/woocommerce.php:66 template-parts/product/card.php:27
 msgid "Sale"
 msgstr "Sale"
 
 #: inc/woocommerce.php:74
 msgid "Call for today’s price"
 msgstr "Bel voor de prijs van vandaag"
+
+#: inc/woocommerce.php:107
+msgid "Request today’s price"
+msgstr "Vraag de prijs van vandaag aan"
 
 #. translators: %s monthly amount
 #: inc/woocommerce.php:114
@@ -3655,7 +3719,7 @@ msgid "Get honest answers, today’s pricing and financing help from our local t
 msgstr "Krijg eerlijke antwoorden, de prijs van vandaag en hulp bij financiering van ons lokale team."
 
 #: single.php:131 template-parts/footer/columns.php:51
-#: template-parts/home/quiz.php:58
+#: template-parts/home/quiz.php:63
 msgid "Hot tub finder"
 msgstr "Spa-zoeker"
 
@@ -4027,7 +4091,7 @@ msgid "Online · answers instantly"
 msgstr ""
 
 #: template-parts/faq/landing-concierge.php:160
-#: template-parts/home/quiz.php:102
+#: template-parts/home/quiz.php:108
 msgid "Start over"
 msgstr "Opnieuw beginnen"
 
@@ -4286,19 +4350,19 @@ msgstr "Praat met een lokale expert"
 msgid "Pricing, availability and financing help."
 msgstr "Prijzen, beschikbaarheid en hulp bij financiering."
 
-#: template-parts/header/mode-toggle.php:20
-msgid "Dark mode"
-msgstr "Donkere modus"
+#: template-parts/header/notification-bars.php:63
+msgid "Announcements"
+msgstr "Aankondigingen"
 
-#: template-parts/header/notification-bars.php:85
+#: template-parts/header/notification-bars.php:87
 msgid "Previous announcement"
 msgstr ""
 
-#: template-parts/header/notification-bars.php:88
+#: template-parts/header/notification-bars.php:90
 msgid "Next announcement"
 msgstr ""
 
-#: template-parts/header/notification-bars.php:94
+#: template-parts/header/notification-bars.php:96
 msgid "Dismiss"
 msgstr "Verbergen"
 
@@ -4326,14 +4390,13 @@ msgstr "Hulpnavigatie, links"
 msgid "Service"
 msgstr "Service"
 
-#. translators: %d count
-#: template-parts/hero/hero-cinematic.php:35
-#: template-parts/home/collections.php:40
-#, php-format
-msgid "%d model"
-msgid_plural "%d models"
-msgstr[0] "%d model"
-msgstr[1] "%d modellen"
+#: template-parts/hero/hero-cinematic.php:23
+msgid "Welcome"
+msgstr "Welkom"
+
+#: template-parts/hero/hero-cinematic.php:39
+msgid "Close the hot tub finder"
+msgstr "Hottub-zoeker sluiten"
 
 #: template-parts/hero/hero-split.php:39
 msgid "Free"
@@ -4358,6 +4421,14 @@ msgstr "Plug-and-play-spa’s die bijna overal passen."
 #: template-parts/home/collections.php:29
 msgid "A hot tub for every backyard — and every budget."
 msgstr "Een spa voor elke tuin — en elk budget."
+
+#. translators: %d count
+#: template-parts/home/collections.php:40
+#, php-format
+msgid "%d model"
+msgid_plural "%d models"
+msgstr[0] "%d model"
+msgstr[1] "%d modellen"
 
 #: template-parts/home/collections.php:43
 msgid "Explore"
@@ -4455,121 +4526,121 @@ msgstr "Min"
 msgid "Sec"
 msgstr "Sec"
 
-#: template-parts/home/quiz.php:14
+#: template-parts/home/quiz.php:18
 msgid "How will you use it most?"
 msgstr "Waarvoor ga je de spa het meest gebruiken?"
 
-#: template-parts/home/quiz.php:16
+#: template-parts/home/quiz.php:20
 msgid "Unwind & sleep better"
 msgstr "Ontspannen & beter slapen"
 
-#: template-parts/home/quiz.php:17
+#: template-parts/home/quiz.php:21
 msgid "Soothe sore muscles"
 msgstr "Pijnlijke spieren verlichten"
 
-#: template-parts/home/quiz.php:18
+#: template-parts/home/quiz.php:22
 msgid "Family time & entertaining"
 msgstr "Familietijd & gasten ontvangen"
 
-#: template-parts/home/quiz.php:19
+#: template-parts/home/quiz.php:23
 msgid "Simple plug-and-play soak"
 msgstr "Simpel plug-and-play-badplezier"
 
-#: template-parts/home/quiz.php:24
+#: template-parts/home/quiz.php:28
 msgid "How many people will usually soak?"
 msgstr "Met hoeveel personen gebruik je de spa meestal?"
 
-#: template-parts/home/quiz.php:26
-msgid "2–3 people"
-msgstr "2–3 personen"
+#: template-parts/home/quiz.php:30
+msgid "1–3 people"
+msgstr "1–3 personen"
 
-#: template-parts/home/quiz.php:27
+#: template-parts/home/quiz.php:31
 msgid "4–5 people"
 msgstr "4–5 personen"
 
-#: template-parts/home/quiz.php:28
+#: template-parts/home/quiz.php:32
 msgid "6–7+ people"
 msgstr "6–7+ personen"
 
-#: template-parts/home/quiz.php:33
+#: template-parts/home/quiz.php:37
 msgid "What matters most to you?"
 msgstr "Wat vind je het belangrijkst?"
 
-#: template-parts/home/quiz.php:35
+#: template-parts/home/quiz.php:39
 msgid "Best value — essential comfort"
 msgstr "Beste prijs-kwaliteit — essentieel comfort"
 
-#: template-parts/home/quiz.php:36
+#: template-parts/home/quiz.php:40
 msgid "Great features for the price"
 msgstr "Mooie features voor de prijs"
 
-#: template-parts/home/quiz.php:37
+#: template-parts/home/quiz.php:41
 msgid "Premium jets & efficiency"
 msgstr "Premium jets & efficiëntie"
 
-#: template-parts/home/quiz.php:38
+#: template-parts/home/quiz.php:42
 msgid "Only the very best"
 msgstr "Alleen het allerbeste"
 
-#: template-parts/home/quiz.php:43
+#: template-parts/home/quiz.php:47
 msgid "When would you like to be soaking?"
 msgstr "Wanneer wil je in je spa genieten?"
 
-#: template-parts/home/quiz.php:45
+#: template-parts/home/quiz.php:49
 msgid "As soon as possible"
 msgstr "Zo snel mogelijk"
 
-#: template-parts/home/quiz.php:46
+#: template-parts/home/quiz.php:50
 msgid "In the next 1–3 months"
 msgstr "In de komende 1–3 maanden"
 
-#: template-parts/home/quiz.php:47
+#: template-parts/home/quiz.php:51
 msgid "Later this year"
 msgstr "Later dit jaar"
 
-#: template-parts/home/quiz.php:60
+#: template-parts/home/quiz.php:65
 msgid "No obligation — ever"
 msgstr "Altijd vrijblijvend"
 
-#: template-parts/home/quiz.php:60
+#: template-parts/home/quiz.php:65
 msgid "Personal model matches"
 msgstr "Persoonlijk modeladvies"
 
-#: template-parts/home/quiz.php:60
+#: template-parts/home/quiz.php:65
 msgid "Today’s pricing & promotions"
 msgstr "Prijzen & promoties van vandaag"
 
 #. translators: 1: step, 2: total
-#: template-parts/home/quiz.php:68
+#: template-parts/home/quiz.php:74
 #, php-format
 msgid "Step %1$d of %2$d"
 msgstr "Stap %1$d van %2$d"
 
-#: template-parts/home/quiz.php:69
+#: template-parts/home/quiz.php:75
 msgid "Back"
 msgstr "Terug"
 
-#: template-parts/home/quiz.php:88
+#: template-parts/home/quiz.php:94
 msgid "Your matches are ready!"
 msgstr "Je matches staan klaar!"
 
-#: template-parts/home/quiz.php:89
+#: template-parts/home/quiz.php:95
 msgid "Where should we send your personalized picks and pricing?"
 msgstr "Waar mogen we je persoonlijke selectie en prijzen naartoe sturen?"
 
-#: template-parts/home/quiz.php:91
+#: template-parts/home/quiz.php:97
 msgid "Show my matches"
 msgstr "Toon mijn matches"
 
-#: template-parts/home/quiz.php:93
+#: template-parts/home/quiz.php:99
 msgid "Just show me the results"
 msgstr "Toon me gewoon de resultaten"
 
-#: template-parts/home/quiz.php:97
+#: template-parts/home/quiz.php:103
 msgid "Recommended for you"
 msgstr "Aanbevolen voor jou"
 
-#: template-parts/home/quiz.php:98
+#: template-parts/home/quiz.php:104
 msgid "Models that fit your life"
 msgstr "Modellen die bij je leven passen"
 
@@ -5043,25 +5114,21 @@ msgstr "Ik geef %s toestemming om mijn verhaal, voornaam of bijnaam, woonplaats 
 msgid "Send my story"
 msgstr "Verstuur mijn verhaal"
 
-#: template-parts/product/card.php:28
+#: template-parts/product/card.php:30
 msgid "Floor model"
 msgstr "Showroommodel"
 
 #. translators: %s product
-#: template-parts/product/card.php:50
+#: template-parts/product/card.php:52
 #, php-format
 msgid "Save %s"
 msgstr "Bespaar %s"
 
-#: template-parts/product/card.php:66
-msgid "Details"
-msgstr "Details"
-
-#: template-parts/product/card.php:70
+#: template-parts/product/card.php:73
 msgid "Out of stock"
 msgstr "Uitverkocht"
 
-#: template-parts/product/card.php:70
+#: template-parts/product/card.php:73
 msgid "View options"
 msgstr "Opties bekijken"
 
@@ -5368,6 +5435,15 @@ msgstr "Vergelijkbare modellen vergelijken"
 #: woocommerce/single-product.php:248
 msgid "Frequently bought together"
 msgstr "Vaak samen gekocht"
+
+#~ msgid "Get price"
+#~ msgstr "Prijs aanvragen"
+
+#~ msgid "Details"
+#~ msgstr "Details"
+
+#~ msgid "2–3 people"
+#~ msgstr "2–3 personen"
 
 #~ msgid "Hide navigation title (only when the item has an image or video — the title becomes its alt text, so it stays accessible)"
 #~ msgstr "Navigatietitel verbergen (alleen als het item een afbeelding of video heeft — de titel wordt de alt-tekst, zodat hij toegankelijk blijft)"

@@ -150,16 +150,20 @@
 	onScroll();
 
 	// Header fit: when the desktop menu (logo + links + icons) is wider than the
-	// header row, switch to the menu button and drawer instead of overflowing.
+	// header row, first tighten its spacing (.nav-tight, the small-laptop look);
+	// only if it still doesn't fit, switch to the menu button and drawer.
 	const headerRow = header && $( '.header-bar > .container-x', header );
 	const fitHeader = () => {
 		if ( ! headerRow ) {
 			return;
 		}
-		root.classList.remove( 'nav-overflow' );
+		root.classList.remove( 'nav-overflow', 'nav-tight' );
 		const navs = $$( 'nav', headerRow ).filter( ( n ) => n.offsetParent !== null );
-		const tooWide = headerRow.scrollWidth > headerRow.clientWidth + 1 || navs.some( ( n ) => n.scrollWidth > n.clientWidth + 1 );
-		root.classList.toggle( 'nav-overflow', navs.length > 0 && tooWide );
+		const tooWide = () => headerRow.scrollWidth > headerRow.clientWidth + 1 || navs.some( ( n ) => n.scrollWidth > n.clientWidth + 1 );
+		if ( navs.length && tooWide() ) {
+			root.classList.add( 'nav-tight' );
+			root.classList.toggle( 'nav-overflow', tooWide() );
+		}
 		setHeaderVars();
 	};
 	let fitTimer;
@@ -180,7 +184,8 @@
 	// Menu videos (Appearance → Menus → Media → Video) only play while their panel is open.
 	const playVideos = ( panel, play ) => {
 		$$( '[data-menu-video]', panel ).forEach( ( v ) => {
-			if ( play ) {
+			// Reduced motion: menu videos stay on their first frame.
+			if ( play && ! window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
 				const p = v.play();
 				if ( p && p.catch ) {
 					p.catch( () => {} );
@@ -459,17 +464,19 @@
 		if ( ! d ) {
 			return null;
 		}
-		$$( '.drawer.is-open' ).forEach( ( o ) => o !== d && closeDrawer( o, true ) );
+		$$( '.drawer:not([hidden])' ).forEach( ( o ) => o !== d && closeDrawer( o, true ) );
 		lastFocus = document.activeElement;
 		d.hidden = false;
 		lockScroll( true );
-		requestAnimationFrame( () => {
-			d.classList.add( 'is-open' );
+		requestAnimationFrame( () => d.classList.add( 'is-open' ) );
+		// Keyboard focus moves into the drawer (WCAG 2.4.3). Not tied to the animation frame,
+		// which browsers can delay, so focus never stays behind the open panel.
+		setTimeout( () => {
 			const f = focusables( $( '.drawer__panel', d ) );
 			if ( f.length ) {
-				setTimeout( () => f[ 0 ].focus( { preventScroll: true } ), 60 );
+				f[ 0 ].focus( { preventScroll: true } );
 			}
-		} );
+		}, 60 );
 		$$( `[data-drawer-open="${ name }"]` ).forEach( ( b ) => b.setAttribute( 'aria-expanded', 'true' ) );
 		const bar = $( '[data-mobile-bar]' );
 		if ( bar ) {
@@ -510,14 +517,15 @@
 		if ( e.key === 'Escape' ) {
 			closeNav();
 			closeLang();
-			$$( '.drawer.is-open' ).forEach( ( d ) => closeDrawer( d ) );
+			// An open drawer is one that isn't hidden (is-open only drives the slide-in animation).
+			$$( '.drawer:not([hidden])' ).forEach( ( d ) => closeDrawer( d ) );
 			closeSearch();
 			closeModal();
 			closeLightbox();
 		}
 		// Trap focus inside an open drawer / modal.
 		if ( e.key === 'Tab' ) {
-			const scope = $( '.drawer.is-open .drawer__panel' ) || $( '.modal:not([hidden]) .modal__panel' );
+			const scope = $( '.drawer:not([hidden]) .drawer__panel' ) || $( '.modal:not([hidden]) .modal__panel' ) || $( '[data-search]:not([hidden])' );
 			if ( ! scope ) {
 				return;
 			}
@@ -600,14 +608,20 @@
 	const search = $( '[data-search]' );
 	const searchInput = $( '[data-search-input]' );
 	const searchResults = $( '[data-search-results]' );
+	let searchOpener = null;
 	function closeSearch() {
 		if ( search && ! search.hidden ) {
 			search.hidden = true;
 			lockScroll( false );
+			// Back to the button that opened it, so keyboard users don't lose their place (WCAG 2.4.3).
+			if ( searchOpener && searchOpener.focus ) {
+				searchOpener.focus( { preventScroll: true } );
+			}
 		}
 	}
 	on( document, 'click', ( e ) => {
 		if ( e.target.closest( '[data-search-open]' ) && search ) {
+			searchOpener = e.target.closest( '[data-search-open]' );
 			search.hidden = false;
 			lockScroll( true );
 			setTimeout( () => searchInput && searchInput.focus(), 40 );
@@ -1341,7 +1355,7 @@
 	if ( exitModal && L.exitPopup ) {
 		const WEEK = 7 * 864e5;
 		const seen = store.get( 'dns_v4_exit_seen', 0 );
-		const eligible = () => ! store.get( 'dns_v4_lead' ) && Date.now() - seen > WEEK && ! $( '.drawer.is-open' ) && exitModal.hidden;
+		const eligible = () => ! store.get( 'dns_v4_lead' ) && Date.now() - seen > WEEK && ! $( '.drawer:not([hidden])' ) && exitModal.hidden;
 		const show = () => {
 			if ( ! eligible() ) {
 				return;
@@ -1459,19 +1473,28 @@
 		const counter = $( '[data-quiz-counter]', quiz );
 		const back = $( '[data-quiz-back]', quiz );
 		const results = $( '[data-quiz-results]', quiz );
-		const counterTpl = counter ? counter.textContent.replace( /\d+/, '%1' ).replace( /\d+/, '%2' ) : '';
+		// "Step 1 of 5" → "Step {n} of {t}" (placeholders without digits, so the second replace can't hit the first).
+		const counterTpl = counter ? counter.textContent.replace( /\d+/, '{n}' ).replace( /\d+/, '{t}' ) : '';
 		let current = 0;
 		quiz._answers = {};
 
 		const go = ( n ) => {
+			// The answered question disappears: keep keyboard focus in the quiz on the new one (WCAG 2.4.3).
+			const hadFocus = quiz.contains( document.activeElement );
 			current = n;
 			steps.forEach( ( s, i ) => ( s.hidden = i !== n ) );
 			results.hidden = true;
 			bar.style.width = ( ( n + 1 ) / steps.length ) * 100 + '%';
 			if ( counter ) {
-				counter.textContent = counterTpl.replace( '%1', n + 1 ).replace( '%2', steps.length );
+				counter.textContent = counterTpl.replace( '{n}', n + 1 ).replace( '{t}', steps.length );
 			}
 			back.disabled = n === 0;
+			if ( hadFocus ) {
+				const target = $( '[data-quiz-answer], input:not([type=hidden]), button', steps[ n ] );
+				if ( target ) {
+					target.focus( { preventScroll: true } );
+				}
+			}
 		};
 		const showResults = async () => {
 			steps.forEach( ( s ) => ( s.hidden = true ) );
@@ -1526,6 +1549,75 @@
 		} );
 		on( quiz, 'dns-v4:lead', showResults );
 	} );
+
+	/* ------------------------------------------------------------------
+	 * No orphan words: inc/typography.php joins each block's last two
+	 * words with a non-breaking space. Where that joined pair is wider than
+	 * its box (a narrow card on a small phone), let it break again so the
+	 * text never runs out of its box.
+	 * ---------------------------------------------------------------- */
+	const unglue = () => {
+		$$( 'h1,h2,h3,h4,h5,h6,p,li,dd,dt,figcaption,blockquote,legend,label,summary,td,th,button' ).forEach( ( el ) => {
+			if ( el.scrollWidth <= el.clientWidth + 1 || ! el.textContent.includes( ' ' ) ) {
+				return;
+			}
+			const walker = document.createTreeWalker( el, NodeFilter.SHOW_TEXT );
+			let last = null;
+			let n;
+			while ( ( n = walker.nextNode() ) ) {
+				if ( n.data.includes( ' ' ) ) {
+					last = n;
+				}
+			}
+			if ( last ) {
+				const i = last.data.lastIndexOf( ' ' );
+				last.data = last.data.slice( 0, i ) + ' ' + last.data.slice( i + 1 );
+			}
+		} );
+	};
+	on( window, 'load', unglue );
+	let unglueTimer;
+	on( window, 'resize', () => {
+		clearTimeout( unglueTimer );
+		unglueTimer = setTimeout( unglue, 200 );
+	}, { passive: true } );
+
+	/* ------------------------------------------------------------------
+	 * Cinematic hero finder: "Find My Perfect Hot Tub, Fast" swaps the
+	 * glass panel's copy for the finder quiz in place (the link jumps to
+	 * the #finder section without JS).
+	 * ---------------------------------------------------------------- */
+	const heroCine = $( '.hero-cine' );
+	if ( heroCine ) {
+		const fit = () => heroCine.style.setProperty( '--hero-top', Math.max( 0, heroCine.getBoundingClientRect().top + window.scrollY ) + 'px' );
+		fit();
+		on( window, 'resize', fit, { passive: true } );
+		on( window, 'load', fit );
+	}
+	const heroIntro = $( '[data-hero-intro]' );
+	const heroQuiz = $( '[data-hero-quiz]' );
+	const heroFind = $( '[data-hero-finder]' );
+	if ( heroIntro && heroQuiz && heroFind ) {
+		on( heroFind, 'click', ( e ) => {
+			e.preventDefault();
+			const restart = $( '[data-quiz-restart]', heroQuiz );
+			if ( restart ) {
+				restart.click(); // Start from step 1 each time it opens.
+			}
+			heroIntro.hidden = true;
+			heroQuiz.hidden = false;
+			const first = $( '.quiz-option', heroQuiz );
+			if ( first ) {
+				first.focus( { preventScroll: true } );
+			}
+			track( 'dns_v4_quiz_open', { place: 'hero' } );
+		} );
+		on( $( '[data-hero-close]', heroQuiz ), 'click', () => {
+			heroQuiz.hidden = true;
+			heroIntro.hidden = false;
+			heroFind.focus();
+		} );
+	}
 
 	/* ------------------------------------------------------------------
 	 * Financing calculator
@@ -1715,22 +1807,33 @@
 				timer = setInterval( () => show( i + 1 ), Number( s.dataset.autoplay ) );
 			}
 		};
+		// Once a visitor takes control (arrows / dots) the slider stops moving on its own,
+		// which also gives touch users a way to stop it (WCAG 2.2.2). Hover and keyboard
+		// focus pause it meanwhile.
+		let userStopped = false;
+		const takeOver = () => {
+			userStopped = true;
+			clearInterval( timer );
+		};
+		const resume = () => ! userStopped && auto();
 		on( $( '[data-slide-next]', s ), 'click', () => {
 			show( i + 1 );
-			auto();
+			takeOver();
 		} );
 		on( $( '[data-slide-prev]', s ), 'click', () => {
 			show( i - 1 );
-			auto();
+			takeOver();
 		} );
 		dots.forEach( ( d, k ) =>
 			on( d, 'click', () => {
 				show( k );
-				auto();
+				takeOver();
 			} )
 		);
 		on( s, 'mouseenter', () => clearInterval( timer ) );
-		on( s, 'mouseleave', auto );
+		on( s, 'mouseleave', resume );
+		on( s, 'focusin', () => clearInterval( timer ) );
+		on( s, 'focusout', resume );
 		auto();
 	} );
 
@@ -2074,8 +2177,8 @@
 						<div class="product-card__media relative overflow-hidden"><a href="${ esc( p.permalink ) }" class="block aspect-square">${ p.images && p.images[ 0 ] ? `<img src="${ esc( p.images[ 0 ].src ) }" alt="" class="h-full w-full object-contain p-5" loading="lazy">` : '' }</a>
 						<button type="button" class="save-btn is-saved absolute right-3 top-3" data-save="${ p.id }" aria-pressed="true" aria-label="${ esc( i18n.remove ) }"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></button></div>
 						<div class="product-card__body flex flex-1 flex-col"><h3 class="font-display text-xl text-ink"><a href="${ esc( p.permalink ) }">${ p.name }</a></h3>
-						<p class="mt-2 flex-1 text-[15px] font-semibold ${ priced ? 'text-ink' : 'text-primary' }">${ priced ? money( p.prices.price, p.prices ) : esc( i18n.requestPrice ) }</p>
-						<div class="mt-4">${ priced && p.is_purchasable ? `<a href="${ esc( p.add_to_cart.url ) }" class="btn btn-primary btn-sm w-full" data-add-to-cart="${ p.id }">${ esc( i18n.addToCart ) }</a>` : `<button type="button" class="btn btn-accent btn-sm w-full" data-quote data-product="${ esc( p.name ) }" data-source="wishlist">${ esc( i18n.getPrice ) }</button>` }</div></div></article></li>`;
+						${ priced ? `<p class="mt-2 flex-1 text-[15px] font-semibold text-ink">${ money( p.prices.price, p.prices ) }</p>` : '<div class="flex-1"></div>' }
+						<div class="mt-4">${ priced && p.is_purchasable ? `<a href="${ esc( p.add_to_cart.url ) }" class="btn btn-primary btn-sm w-full" data-add-to-cart="${ p.id }">${ esc( i18n.addToCart ) }</a>` : `<button type="button" class="btn btn-accent btn-sm h-auto w-full whitespace-normal py-2 text-center leading-tight" data-quote data-product="${ esc( p.name ) }" data-source="wishlist">${ esc( i18n.getPrice ).replace( '%s', p.name ) }</button>` }</div></div></article></li>`;
 				} )
 				.join( '' );
 			const cta = $( '[data-saved-cta] [data-quote]' );
@@ -2120,11 +2223,39 @@
 		reveals.forEach( ( el ) => el.classList.add( 'is-in' ) );
 	}
 
-	// Pause background videos when off-screen (battery / data).
+	// Background video pause button (WCAG 2.2.2 Pause, Stop, Hide). Visitors who ask
+	// their device to reduce motion get the video paused from the start.
+	const reduceMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	$$( '[data-video-toggle]' ).forEach( ( btn ) => {
+		const v = btn.parentElement && $( 'video[data-bg-video]', btn.parentElement );
+		if ( ! v ) {
+			btn.hidden = true;
+			return;
+		}
+		const set = ( paused ) => {
+			btn.dataset.paused = paused ? 'true' : 'false';
+			btn.setAttribute( 'aria-label', paused ? btn.dataset.labelPlay : btn.dataset.labelPause );
+			v.dataset.userPaused = paused ? '1' : '';
+			if ( paused ) {
+				v.pause();
+			} else {
+				const p = v.play();
+				if ( p && p.catch ) {
+					p.catch( () => {} );
+				}
+			}
+		};
+		if ( reduceMotion ) {
+			set( true );
+		}
+		on( btn, 'click', () => set( btn.dataset.paused !== 'true' ) );
+	} );
+
+	// Pause background videos when off-screen (battery / data); never restart one the visitor paused.
 	if ( 'IntersectionObserver' in window ) {
 		const vio = new IntersectionObserver( ( entries ) =>
 			entries.forEach( ( en ) => {
-				if ( en.isIntersecting ) {
+				if ( en.isIntersecting && en.target.dataset.userPaused !== '1' ) {
 					const p = en.target.play();
 					if ( p && p.catch ) {
 						p.catch( () => {} );

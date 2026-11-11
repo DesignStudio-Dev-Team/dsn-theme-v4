@@ -71,11 +71,11 @@ if ( ! $dns_v4_desc ) {
 	<div class="container-x <?php echo 'sidebar' === $dns_v4_layout ? 'grid gap-10 lg:grid-cols-[260px_1fr]' : ''; ?>">
 
 		<?php if ( 'sidebar' === $dns_v4_layout ) : ?>
-			<aside class="hidden lg:block" aria-label="<?php esc_attr_e( 'Filters', 'dns-theme-v4' ); ?>">
+			<section class="hidden lg:block" aria-label="<?php esc_attr_e( 'Filters', 'dns-theme-v4' ); ?>">
 				<div class="sticky top-[calc(7rem+var(--dns-v4-adminbar))] space-y-8">
 					<?php get_template_part( 'template-parts/product/filters', null, array( 'base' => $dns_v4_base, 'is_tubs' => $dns_v4_is_tubs, 'min' => $dns_v4_min, 'max' => $dns_v4_max ) ); ?>
 				</div>
-			</aside>
+			</section>
 		<?php endif; ?>
 
 		<div class="min-w-0">

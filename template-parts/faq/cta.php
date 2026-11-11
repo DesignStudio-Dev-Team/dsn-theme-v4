@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 		<div>
 			<?php dns_v4_section_heading( dns_v4_faq_copy( 'cta_eyebrow', __( 'Still curious?', 'dns-theme-v4' ) ), dns_v4_faq_copy( 'cta_title', __( 'Get your answer from a real person', 'dns-theme-v4' ) ), dns_v4_faq_copy( 'cta_text', __( 'Tell us what you’re wondering and one of our specialists will reply fast — no pressure, no obligation.', 'dns-theme-v4' ) ), 'left', true ); ?>
 			<?php if ( dns_v4_opt( 'phone' ) ) : ?>
-				<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="mt-8 inline-flex items-center gap-4 text-white" data-track="call">
+				<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="mt-8 inline-flex items-center gap-4 text-action hover:underline" data-track="call">
 					<span class="grid h-14 w-14 place-items-center rounded-full bg-white/10 ring-1 ring-white/20"><?php dns_v4_the_icon( 'phone', 'h-6 w-6 text-accent' ); ?></span>
 					<span><span class="block text-sm text-white/60"><?php esc_html_e( 'Prefer to talk? Call us', 'dns-theme-v4' ); ?></span><span class="font-display text-2xl"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></span></span>
 				</a>

@@ -21,7 +21,7 @@ $dns_v4_mins   = max( 1, (int) round( str_word_count( wp_strip_all_tags( get_the
 	<div class="<?php echo 'list' === $dns_v4_layout ? 'flex-1 sm:py-2' : 'pt-5'; ?>">
 		<p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[.14em] text-ink/45">
 			<?php if ( $dns_v4_cat ) : ?>
-				<a href="<?php echo esc_url( get_category_link( $dns_v4_cat[0] ) ); ?>" class="relative z-10 text-primary hover:text-accent"><?php echo esc_html( $dns_v4_cat[0]->name ); ?></a>
+				<a href="<?php echo esc_url( get_category_link( $dns_v4_cat[0] ) ); ?>" class="relative z-10 text-action hover:underline"><?php echo esc_html( $dns_v4_cat[0]->name ); ?></a>
 			<?php endif; ?>
 			<span><?php echo esc_html( sprintf( /* translators: %d minutes */ __( '%d min read', 'dns-theme-v4' ), $dns_v4_mins ) ); ?></span>
 		</p>
