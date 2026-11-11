@@ -5447,3 +5447,27 @@ msgstr "Vaak samen gekocht"
 
 #~ msgid "Hide navigation title (only when the item has an image or video — the title becomes its alt text, so it stays accessible)"
 #~ msgstr "Navigatietitel verbergen (alleen als het item een afbeelding of video heeft — de titel wordt de alt-tekst, zodat hij toegankelijk blijft)"
+
+#: inc/security.php
+msgid "You were logged out because your login session was used from a different internet connection (IP address). Please log in again."
+msgstr "Je bent uitgelogd omdat je inlogsessie werd gebruikt vanaf een andere internetverbinding (IP-adres). Log opnieuw in."
+
+#: inc/security.php
+msgid "<strong>Error:</strong> The username, email address or password is incorrect."
+msgstr "<strong>Fout:</strong> De gebruikersnaam, het e-mailadres of het wachtwoord is onjuist."
+
+#: inc/security.php
+msgid "This security plugin protects the website and can’t be turned off or deleted. Please contact DesignStudio if it needs to change."
+msgstr "Deze beveiligingsplugin beschermt de website en kan niet worden uitgeschakeld of verwijderd. Neem contact op met DesignStudio als er iets moet veranderen."
+
+#: inc/security.php
+msgid "Security plugin is protected"
+msgstr "Beveiligingsplugin is beschermd"
+
+#: inc/security.php
+msgid "Protected"
+msgstr "Beschermd"
+
+#: inc/gravity-forms.php
+msgid "Page URL"
+msgstr "Pagina-URL"

@@ -95,3 +95,24 @@ add_filter(
 // Remove emoji scripts (performance).
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );
+
+// ── Update emails ───────────────────────────────────────────────────────────
+
+// Dealers don't need an email every time WordPress, a plugin or a theme updates
+// itself; DesignStudio looks after updates. Only WordPress's "critical" email
+// still goes out: it means a core update failed and the site may be down.
+add_filter( 'auto_plugin_update_send_email', '__return_false' );
+add_filter( 'auto_theme_update_send_email', '__return_false' );
+add_filter( 'send_core_update_notification_email', '__return_false' );
+add_filter( 'automatic_updates_send_debug_email', '__return_false' );
+add_filter(
+	'auto_core_update_send_email',
+	function ( $send, $type ) {
+		return 'critical' === $type ? $send : false;
+	},
+	10,
+	2
+);
+
+// WP Activity Log's weekly summary email.
+add_filter( 'wsal_disable_weekly_report', '__return_true' );
