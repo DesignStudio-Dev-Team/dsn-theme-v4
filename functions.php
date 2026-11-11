@@ -15,6 +15,8 @@ require DNS_V4_DIR . '/inc/i18n.php';
 require DNS_V4_DIR . '/inc/options.php';
 require DNS_V4_DIR . '/inc/helpers.php';
 require DNS_V4_DIR . '/inc/security.php';
+require DNS_V4_DIR . '/inc/typography.php';
+require DNS_V4_DIR . '/inc/accessibility.php';
 require DNS_V4_DIR . '/inc/icons.php';
 require DNS_V4_DIR . '/inc/notifications/notifications.php';
 require DNS_V4_DIR . '/inc/setup.php';
