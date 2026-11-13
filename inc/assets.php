@@ -150,6 +150,27 @@ function dns_v4_js_config() {
 			'photoViewer'    => __( 'Photo viewer', 'dns-theme-v4' ),
 			'prevPhoto'      => __( 'Previous photo', 'dns-theme-v4' ),
 			'nextPhoto'      => __( 'Next photo', 'dns-theme-v4' ),
+			// Promotions (live countdown pills, filters, Copy buttons).
+			/* translators: %d: number of days */
+			'promoEndsDays'    => __( 'Ends in %d days', 'dns-theme-v4' ),
+			/* translators: 1: hours, 2: minutes */
+			'promoEndsHours'   => __( 'Ends in %1$d h %2$s min', 'dns-theme-v4' ),
+			/* translators: 1: minutes, 2: seconds */
+			'promoEndsMins'    => __( 'Ends in %1$d min %2$s s', 'dns-theme-v4' ),
+			/* translators: %d: number of days */
+			'promoStartsDays'  => __( 'Starts in %d days', 'dns-theme-v4' ),
+			/* translators: 1: hours, 2: minutes */
+			'promoStartsHours' => __( 'Starts in %1$d h %2$s min', 'dns-theme-v4' ),
+			/* translators: 1: minutes, 2: seconds */
+			'promoStartsMins'  => __( 'Starts in %1$d min %2$s s', 'dns-theme-v4' ),
+			'promoEnded'       => __( 'This offer has ended.', 'dns-theme-v4' ),
+			'promoStarted'     => __( 'It’s on! Refresh the page to see the offer.', 'dns-theme-v4' ),
+			/* translators: %d: number of offers */
+			'promoShown'       => __( '%d offers shown', 'dns-theme-v4' ),
+			'promoShown1'      => __( '1 offer shown', 'dns-theme-v4' ),
+			'copied'           => __( 'Copied — paste it when you check out or mention it to our team.', 'dns-theme-v4' ),
+			'copiedShort'      => __( 'Copied', 'dns-theme-v4' ),
+			'copyFailed'       => __( 'Couldn’t copy. Select the text and copy it instead.', 'dns-theme-v4' ),
 		),
 	);
 }

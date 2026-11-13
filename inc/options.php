@@ -81,72 +81,77 @@ function dns_v4_legacy_offer_title() {
  */
 function dns_v4_choices() {
 	return array(
-		'header_layout'  => array(
+		'header_layout'   => array(
 			'classic'  => __( 'Classic — logo left, menu, CTA right', 'dns-theme-v4' ),
 			'centered' => __( 'Boutique — centered logo, split navigation', 'dns-theme-v4' ),
 			'overlay'  => __( 'Cinematic — transparent over the hero', 'dns-theme-v4' ),
 		),
-		'hero_layout'    => array(
+		'promotions_shop' => array(
+			'sale'     => __( 'Every product with a sale price, plus the “On Sale Now” category', 'dns-theme-v4' ),
+			'category' => __( 'Only products in the “On Sale Now” category', 'dns-theme-v4' ),
+			'off'      => __( 'Don’t show sale products', 'dns-theme-v4' ),
+		),
+		'hero_layout'     => array(
 			'split'     => __( 'Split + Lead Form — highest conversion', 'dns-theme-v4' ),
 			'cinematic' => __( 'Cinematic — full-bleed video / image', 'dns-theme-v4' ),
 			'showcase'  => __( 'Showcase — featured models slider', 'dns-theme-v4' ),
 			'editorial' => __( 'Editorial — headline + image mosaic', 'dns-theme-v4' ),
 		),
-		'card_style'     => array(
+		'card_style'      => array(
 			'elevated' => __( 'Elevated — soft card with shadow', 'dns-theme-v4' ),
 			'minimal'  => __( 'Minimal — image on tint, no border', 'dns-theme-v4' ),
 			'outline'  => __( 'Outline — crisp bordered card', 'dns-theme-v4' ),
 		),
-		'shop_layout'    => array(
+		'shop_layout'     => array(
 			'sidebar' => __( 'Sidebar filters', 'dns-theme-v4' ),
 			'top'     => __( 'Top filter bar (full-width grid)', 'dns-theme-v4' ),
 		),
-		'product_layout' => array(
+		'product_layout'  => array(
 			'sticky'  => __( 'Gallery left, sticky details right', 'dns-theme-v4' ),
 			'stacked' => __( 'Wide gallery on top, details below', 'dns-theme-v4' ),
 		),
-		'footer_layout'  => array(
+		'footer_layout'   => array(
 			'mega'    => __( 'Mega — CTA band, showrooms, 4 columns', 'dns-theme-v4' ),
 			'cta'     => __( 'Conversion — big lead form band', 'dns-theme-v4' ),
 			'minimal' => __( 'Minimal — single row', 'dns-theme-v4' ),
 		),
-		'blog_layout'    => array(
+		'blog_layout'     => array(
 			'magazine' => __( 'Magazine — featured post + grid', 'dns-theme-v4' ),
 			'grid'     => __( 'Grid', 'dns-theme-v4' ),
 			'list'     => __( 'List', 'dns-theme-v4' ),
 		),
-		'faq_landing'    => array(
+		'faq_landing'     => array(
 			'concierge' => __( 'Concierge — a guided, chat-style answer finder + product cards', 'dns-theme-v4' ),
 			'explorer'  => __( 'Explorer — instant answers, product tabs, popular questions', 'dns-theme-v4' ),
 		),
-		'palette'        => array(
+		'palette'         => array(
 			'brand'     => __( 'Brand — your site colors', 'dns-theme-v4' ),
 			'midnight'  => __( 'Midnight Luxe — navy & champagne gold', 'dns-theme-v4' ),
 			'coastal'   => __( 'Coastal — ocean blue & sunset', 'dns-theme-v4' ),
 			'evergreen' => __( 'Evergreen — forest & copper', 'dns-theme-v4' ),
 			'custom'    => __( 'Custom — pick below', 'dns-theme-v4' ),
 		),
-		'color_mode'     => array(
+		'color_mode'      => array(
 			'light' => __( 'Light — bright, airy showroom feel', 'dns-theme-v4' ),
 			'dark'  => __( 'Dark — moody, high-end evening look', 'dns-theme-v4' ),
 			'auto'  => __( 'Auto — follow each visitor’s device setting', 'dns-theme-v4' ),
 		),
-		'font_pair'      => array(
+		'font_pair'       => array(
 			'luxe'    => __( 'Luxe — Fraunces / Inter', 'dns-theme-v4' ),
 			'modern'  => __( 'Modern — Manrope / Inter', 'dns-theme-v4' ),
 			'classic' => __( 'Classic — Playfair Display / Lato', 'dns-theme-v4' ),
 			'brand'   => __( 'Brand — Montserrat / Inter', 'dns-theme-v4' ),
 		),
-		'radius'         => array(
+		'radius'          => array(
 			'soft'  => __( 'Soft corners', 'dns-theme-v4' ),
 			'round' => __( 'Round / pill buttons', 'dns-theme-v4' ),
 			'sharp' => __( 'Sharp / architectural', 'dns-theme-v4' ),
 		),
-		'nav_source'     => array(
+		'nav_source'      => array(
 			'auto' => __( 'Smart — built from your product categories & pages', 'dns-theme-v4' ),
 			'menu' => __( 'WordPress menu (Appearance → Menus → Primary)', 'dns-theme-v4' ),
 		),
-		'lead_form_mode' => array(
+		'lead_form_mode'  => array(
 			'native'  => __( 'DesignStudio v4 quick form (short, fast, saves to Leads)', 'dns-theme-v4' ),
 			'gravity' => __( 'Gravity Forms shortcode', 'dns-theme-v4' ),
 		),
@@ -251,10 +256,21 @@ function dns_v4_defaults() {
 		'video_singular'      => __( 'Video', 'dns-theme-v4' ),
 		'video_slug'          => 'videos',
 		'video_intro'         => __( 'Short videos from our team: buying tips, how-tos, water care and backyard ideas.', 'dns-theme-v4' ),
-		'locations_name'      => __( 'Locations', 'dns-theme-v4' ),
-		'locations_singular'  => __( 'Location', 'dns-theme-v4' ),
-		'locations_slug'      => 'locations',
-		'locations_intro'     => __( 'Come sit in the spas, compare models and talk to a local team that will help with financing, delivery and service for years to come.', 'dns-theme-v4' ),
+		'locations_enabled'     => 1,
+		'locations_name'        => __( 'Locations', 'dns-theme-v4' ),
+		'locations_singular'    => __( 'Location', 'dns-theme-v4' ),
+		'locations_slug'        => 'locations',
+		'locations_intro'       => __( 'Come sit in the spas, compare models and talk to a local team that will help with financing, delivery and service for years to come.', 'dns-theme-v4' ),
+		'promotions_enabled'    => 1,
+		'promotions_name'       => __( 'Promotions', 'dns-theme-v4' ),
+		'promotions_singular'   => __( 'Promotion', 'dns-theme-v4' ),
+		'promotions_slug'       => 'promotions',
+		'promotions_intro'      => __( 'Current sales, financing offers and in-store events from your local team. Every offer has a clear end date, so you always know how long you have.', 'dns-theme-v4' ),
+		'promotions_form'       => '', // Default form shortcode on promotion pages ('' = the theme's quote form).
+		'promotions_shop'       => 'sale',
+		'promotions_shop_title' => __( 'On sale now', 'dns-theme-v4' ),
+		'promotions_shop_text'  => __( 'Water care, chemicals and accessories at sale prices, while supplies last.', 'dns-theme-v4' ),
+		'promotions_terms'      => __( 'While supplies last.', 'dns-theme-v4' ) . "\n" . __( 'Cannot be combined with other offers.', 'dns-theme-v4' ) . "\n" . __( 'Certain restrictions may apply; contact the store for details.', 'dns-theme-v4' ),
 
 		// Design.
 		'palette'             => 'brand',

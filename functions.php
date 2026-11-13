@@ -17,6 +17,7 @@ require DNS_V4_DIR . '/inc/helpers.php';
 require DNS_V4_DIR . '/inc/security.php';
 require DNS_V4_DIR . '/inc/typography.php';
 require DNS_V4_DIR . '/inc/accessibility.php';
+require DNS_V4_DIR . '/inc/admin-bar.php';
 require DNS_V4_DIR . '/inc/icons.php';
 require DNS_V4_DIR . '/inc/notifications/notifications.php';
 require DNS_V4_DIR . '/inc/setup.php';
@@ -36,6 +37,7 @@ require DNS_V4_DIR . '/inc/faq.php';
 require DNS_V4_DIR . '/inc/portfolio.php';
 require DNS_V4_DIR . '/inc/video-library.php';
 require DNS_V4_DIR . '/inc/locations.php';
+require DNS_V4_DIR . '/inc/promotions.php';
 require DNS_V4_DIR . '/inc/blog-hub.php';
 require DNS_V4_DIR . '/inc/post-toc.php';
 

@@ -544,7 +544,13 @@ function dsn_get_active_notification_bars() {
 		$active[] = $row;
 	}
 
-	return $active;
+	/**
+	 * Filters the bars due to show. Promotions use it to show their bar only
+	 * while the promotion runs, to the minute (inc/promotions.php).
+	 *
+	 * @param array $active Bars.
+	 */
+	return apply_filters( 'dns_v4_active_notification_bars', $active );
 }
 
 /**

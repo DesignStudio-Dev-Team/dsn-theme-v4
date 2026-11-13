@@ -17,7 +17,7 @@ $dns_v4_uid  = wp_unique_id( 'lf-' );
 $dns_v4_dark = 'dark' === $dns_v4_a['theme'];
 $dns_v4_ints = dns_v4_interests();
 $dns_v4_req  = '<span class="font-bold text-action" aria-hidden="true">*</span>';
-$dns_v4_opt  = ' <span class="font-normal opacity-60">' . esc_html__( '(optional)', 'dns-theme-v4' ) . '</span>';
+$dns_v4_opt  = ' <span class="font-normal text-ink/60">' . esc_html__( '(optional)', 'dns-theme-v4' ) . '</span>';
 ?>
 <form class="lead-form <?php echo $dns_v4_dark ? 'lead-form--dark' : ''; ?>" data-lead-form novalidate>
 	<input type="hidden" name="source" value="<?php echo esc_attr( $dns_v4_a['source'] ); ?>">

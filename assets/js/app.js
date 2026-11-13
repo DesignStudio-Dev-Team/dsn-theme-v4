@@ -4,7 +4,8 @@
  * Modules: header, navigation (mega menus + keyboard, menu media, top bar
  * dropdowns, mobile drill-down), drawers, search, announcements, quote
  * drawer, lead forms, exit offer, hero form slide-in, quiz, financing,
- * countdown, sliders & carousels, gallery, Store API cart, saved items,
+ * countdown, promotions, sliders & carousels, gallery, Store API cart, saved items,
+ * admin toolbar toggle,
  * small UI helpers.
  */
 ( function () {
@@ -1776,6 +1777,225 @@
 	} );
 
 	/* ------------------------------------------------------------------
+	 * Promotions: live countdowns and "time left" pills, progress bars,
+	 * offers folding away at their end time, filter chips by kind, and
+	 * Copy buttons (promo codes, links) with a toast and a spark burst.
+	 * Everything is drawn on the server first; this only keeps it live.
+	 * ---------------------------------------------------------------- */
+	const fmtStr = ( s, ...a ) => a.reduce( ( str, v, i ) => str.replace( new RegExp( `%${ i + 1 }\\$[sd]` ), () => v ).replace( /%[sd]/, () => v ), s || '' );
+	const promoCalm = !! ( window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches );
+	const promoTimers = $$( '[data-promo-timer]' );
+	const promoText = ( ms, mode ) => {
+		const start = mode === 'start';
+		const d = Math.floor( ms / 864e5 );
+		const h = Math.floor( ( ms / 36e5 ) % 24 );
+		const m = Math.floor( ( ms / 6e4 ) % 60 );
+		const s = Math.floor( ( ms / 1e3 ) % 60 );
+		if ( d >= 2 ) {
+			return fmtStr( start ? i18n.promoStartsDays : i18n.promoEndsDays, d );
+		}
+		if ( d === 1 || h > 0 ) {
+			return fmtStr( start ? i18n.promoStartsHours : i18n.promoEndsHours, d * 24 + h, String( m ).padStart( 2, '0' ) );
+		}
+		return fmtStr( start ? i18n.promoStartsMins : i18n.promoEndsMins, m, String( s ).padStart( 2, '0' ) );
+	};
+	const promoGrid = $( '[data-promo-grid]' );
+	const promoCount = $( '[data-promo-count]' );
+	const promoRefilter = () => {
+		if ( ! promoGrid ) {
+			return;
+		}
+		const active = $( '[data-promo-filter][aria-pressed="true"]' );
+		const kind = active ? active.dataset.promoFilter : 'all';
+		let shown = 0;
+		$$( '[data-promo-kind]', promoGrid ).forEach( ( li ) => {
+			const show = ! li.dataset.promoGone && ( kind === 'all' || li.dataset.promoKind === kind );
+			li.hidden = ! show;
+			shown += show ? 1 : 0;
+		} );
+		// Chip counts follow offers that ended while the page was open.
+		$$( '[data-promo-filter]' ).forEach( ( chip ) => {
+			const k = chip.dataset.promoFilter;
+			const n = $$( '[data-promo-kind]', promoGrid ).filter( ( li ) => ! li.dataset.promoGone && ( k === 'all' || li.dataset.promoKind === k ) ).length;
+			const num = $( '.tabular-nums', chip );
+			if ( num ) {
+				num.textContent = n;
+			}
+			chip.hidden = k !== 'all' && ! n;
+		} );
+		if ( promoCount ) {
+			promoCount.textContent = fmtStr( shown === 1 ? i18n.promoShown1 : i18n.promoShown, shown );
+		}
+	};
+	const promoEnd = ( el, mode ) => {
+		const item = el.closest( '[data-promo-item]' );
+		const done = $( '[data-promo-done]', el );
+		if ( mode === 'start' ) {
+			// A teaser that just started: say so (the offer itself appears on refresh).
+			if ( done ) {
+				done.textContent = i18n.promoStarted;
+				done.classList.remove( 'hidden' );
+			} else {
+				const left = $( '[data-promo-left]', el );
+				if ( left ) {
+					left.textContent = i18n.promoStarted;
+				}
+			}
+			return;
+		}
+		if ( item && item.closest( 'li' ) ) {
+			// A card: fold it away and update the filters.
+			item.classList.add( 'is-ended' );
+			setTimeout( () => {
+				const li = item.closest( 'li' );
+				li.dataset.promoGone = '1';
+				li.hidden = true;
+				promoRefilter();
+			}, 550 );
+		} else if ( done ) {
+			// The spotlight or a promotion page: the offer is over.
+			$$( '[aria-hidden="true"]', el ).forEach( ( g ) => ( g.hidden = true ) );
+			done.textContent = i18n.promoEnded;
+			done.classList.remove( 'hidden' );
+			// Its code is no longer good.
+			$$( '.promo-code', item || el.closest( 'section' ) || document ).forEach( ( c ) => ( c.hidden = true ) );
+		}
+	};
+	promoTimers.forEach( ( el ) => {
+		const to = Number( el.dataset.to );
+		const mode = el.dataset.mode;
+		if ( ! to ) {
+			return;
+		}
+		const short = el.hasAttribute( 'data-short' );
+		const left = $( '[data-promo-left]', el );
+		const parts = { d: $( '[data-cd="d"]', el ), h: $( '[data-cd="h"]', el ), m: $( '[data-cd="m"]', el ), s: $( '[data-cd="s"]', el ) };
+		let timer = 0;
+		let fast = false;
+		const tick = () => {
+			const ms = Math.max( 0, to - Date.now() );
+			// Seconds only in the big boxes or a pill's last hour (and when motion is welcome); otherwise every 30s.
+			const wantFast = ! promoCalm && ( ! short || ms < 36e5 );
+			if ( wantFast !== fast || ! timer ) {
+				fast = wantFast;
+				clearInterval( timer );
+				timer = setInterval( tick, fast ? 1000 : 30000 );
+			}
+			if ( short && left ) {
+				// Whole days stay as the server wrote them; the last day counts down live.
+				if ( ms < 2 * 864e5 ) {
+					left.textContent = promoText( ms, mode );
+				}
+				if ( mode === 'end' && ms < 3 * 864e5 && ! el.classList.contains( 'is-soon' ) ) {
+					el.classList.add( 'is-soon', 'bg-accent', 'text-on-accent' );
+					el.classList.remove( 'bg-ink/85', 'text-white' );
+				}
+			} else {
+				const v = { d: Math.floor( ms / 864e5 ), h: Math.floor( ( ms / 36e5 ) % 24 ), m: Math.floor( ( ms / 6e4 ) % 60 ), s: Math.floor( ( ms / 1e3 ) % 60 ) };
+				Object.keys( parts ).forEach( ( k ) => {
+					const p = parts[ k ];
+					const txt = String( v[ k ] ).padStart( 2, '0' );
+					if ( p && p.textContent !== txt ) {
+						p.textContent = txt;
+						if ( ! promoCalm ) {
+							p.classList.remove( 'is-tick' );
+							void p.offsetWidth; // Restart the animation.
+							p.classList.add( 'is-tick' );
+						}
+					}
+				} );
+			}
+			if ( ! ms ) {
+				clearInterval( timer );
+				promoEnd( el, mode );
+			}
+		};
+		tick();
+	} );
+	$$( '[data-promo-progress]' ).forEach( ( bar ) => {
+		const from = Number( bar.dataset.from );
+		const to = Number( bar.dataset.to );
+		const set = () => ( bar.style.width = Math.max( 0, Math.min( 100, ( ( Date.now() - from ) / ( to - from ) ) * 100 ) ) + '%' );
+		if ( from && to > from ) {
+			setInterval( set, 60000 );
+		}
+	} );
+	on( document, 'click', ( e ) => {
+		const chip = e.target.closest( '[data-promo-filter]' );
+		if ( ! chip ) {
+			return;
+		}
+		$$( '[data-promo-filter]' ).forEach( ( c ) => {
+			const on2 = c === chip;
+			c.setAttribute( 'aria-pressed', on2 ? 'true' : 'false' );
+			c.classList.toggle( 'chip--active', on2 );
+			c.classList.toggle( 'bg-white', ! on2 );
+		} );
+		promoRefilter();
+		track( 'dns_v4_promo_filter', { kind: chip.dataset.promoFilter } );
+	} );
+
+	// Copy buttons ([data-copy="text"]): promo codes and page links.
+	// The old way, for browsers (or embedded views) that refuse the Clipboard API.
+	const copyOld = ( text ) =>
+		new Promise( ( resolve, reject ) => {
+			const ta = document.createElement( 'textarea' );
+			ta.value = text;
+			ta.setAttribute( 'readonly', '' );
+			ta.style.cssText = 'position:fixed;top:-100px;opacity:0';
+			document.body.appendChild( ta );
+			ta.select();
+			try {
+				document.execCommand( 'copy' ) ? resolve() : reject();
+			} catch ( ex ) {
+				reject( ex );
+			}
+			ta.remove();
+		} );
+	const copyText = ( text ) =>
+		navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText( text ).catch( () => copyOld( text ) ) : copyOld( text );
+	on( document, 'click', ( e ) => {
+		const btn = e.target.closest( '[data-copy]' );
+		if ( ! btn ) {
+			return;
+		}
+		e.preventDefault();
+		const label = $( '[data-copy-label]', btn );
+		const was = label ? label.textContent : '';
+		copyText( btn.dataset.copy ).then( () => {
+			toast( btn.dataset.copyDone || i18n.copied );
+			btn.classList.add( 'is-copied' );
+			const check = $( 'svg.hidden', btn );
+			if ( check ) {
+				check.classList.remove( 'hidden' );
+			}
+			if ( label ) {
+				label.textContent = i18n.copiedShort;
+			}
+			if ( ! promoCalm ) {
+				for ( let k = 0; k < 10; k++ ) {
+					const spark = document.createElement( 'span' );
+					spark.className = 'promo-spark';
+					spark.setAttribute( 'aria-hidden', 'true' );
+					spark.style.setProperty( '--a', k * 36 + 'deg' );
+					btn.appendChild( spark );
+					setTimeout( () => spark.remove(), 750 );
+				}
+			}
+			setTimeout( () => {
+				btn.classList.remove( 'is-copied' );
+				if ( check ) {
+					check.classList.add( 'hidden' );
+				}
+				if ( label ) {
+					label.textContent = was;
+				}
+			}, 2200 );
+			track( 'dns_v4_promo_copy', { text: btn.closest( '.promo-code' ) ? 'code' : 'link' } );
+		} ).catch( () => toast( i18n.copyFailed ) );
+	} );
+
+	/* ------------------------------------------------------------------
 	 * Fade slider (hero showcase)
 	 * ---------------------------------------------------------------- */
 	$$( '[data-slider]' ).forEach( ( s ) => {
@@ -2266,5 +2486,33 @@
 			} )
 		);
 		$$( 'video[autoplay]' ).forEach( ( v ) => vio.observe( v ) );
+	}
+
+	/* ------------------------------------------------------------------
+	 * Admin toolbar (logged-in users only, inc/admin-bar.php): "Hide
+	 * toolbar" in the toolbar hides it; the "Toolbar" tab brings it back.
+	 * Remembered in this browser; the head script applies it before paint.
+	 * ---------------------------------------------------------------- */
+	const barShow = $( '[data-adminbar-show]' );
+	const barHide = $( '#wp-admin-bar-dns-v4-hide-bar > .ab-item' );
+	if ( barShow && barHide ) {
+		const setBar = ( hidden ) => {
+			document.documentElement.classList.toggle( 'dns-v4-bar-off', hidden );
+			try {
+				if ( hidden ) {
+					window.localStorage.setItem( 'dns_v4_adminbar', 'hidden' );
+				} else {
+					window.localStorage.removeItem( 'dns_v4_adminbar' );
+				}
+			} catch ( ex ) {}
+			// Keep keyboard focus on the control that undoes it.
+			( hidden ? barShow : barHide ).focus();
+		};
+		barHide.setAttribute( 'role', 'button' );
+		on( barHide, 'click', ( e ) => {
+			e.preventDefault();
+			setBar( true );
+		} );
+		on( barShow, 'click', () => setBar( false ) );
 	}
 }() );

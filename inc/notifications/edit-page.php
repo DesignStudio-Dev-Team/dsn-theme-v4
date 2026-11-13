@@ -214,6 +214,10 @@ function dsn_render_notification_list_table() {
 						</td>
 						<td>
 							<a href="<?php echo esc_url( $edit_url ); ?>"><strong><?php echo esc_html( $preview ); ?></strong></a>
+							<?php $dns_v4_promo_id = function_exists( 'dns_v4_promotion_for_bar' ) ? dns_v4_promotion_for_bar( $row['id'] ) : 0; ?>
+							<?php if ( $dns_v4_promo_id && get_post( $dns_v4_promo_id ) ) : ?>
+								<br><span class="description"><?php esc_html_e( 'From the promotion', 'dns-theme-v4' ); ?> <a href="<?php echo esc_url( get_edit_post_link( $dns_v4_promo_id ) ); ?>"><?php echo esc_html( get_the_title( $dns_v4_promo_id ) ); ?></a></span>
+							<?php endif; ?>
 						</td>
 						<td><?php echo esc_html( $schedule ); ?></td>
 						<td>
@@ -264,6 +268,13 @@ function dsn_render_notification_edit_page() {
 			<input type="hidden" name="notification_id" value="<?php echo esc_attr( $is_new ? '' : $row['id'] ); ?>" />
 			<?php wp_nonce_field( 'dsn_save_notification_' . ( $is_new ? 'new' : $row['id'] ) ); ?>
 
+			<?php $dns_v4_promo_id = ( ! $is_new && function_exists( 'dns_v4_promotion_for_bar' ) ) ? dns_v4_promotion_for_bar( $row['id'] ) : 0; ?>
+			<?php if ( $dns_v4_promo_id && get_post( $dns_v4_promo_id ) ) : ?>
+				<div class="notice notice-info inline"><p>
+					<?php esc_html_e( 'This bar belongs to a promotion. Its message, link and dates follow the promotion each time it is saved, and it shows only while the promotion runs. Change its colours, animation and size here.', 'dns-theme-v4' ); ?>
+					<a href="<?php echo esc_url( get_edit_post_link( $dns_v4_promo_id ) ); ?>"><?php echo esc_html( get_the_title( $dns_v4_promo_id ) ); ?></a>
+				</p></div>
+			<?php endif; ?>
 			<?php dsn_render_notification_fields( $row ); ?>
 
 			<?php submit_button( __( 'Save Notification Bar', 'dns-theme-v4' ) ); ?>

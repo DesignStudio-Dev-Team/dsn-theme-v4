@@ -1,6 +1,7 @@
 /**
  * Theme admin — tabs, media pickers (single, multiple, image or video),
- * menu item media type, homepage section ordering, location showroom/town fields.
+ * menu item media type, homepage section ordering, location showroom/town fields,
+ * promotion dates and fields.
  * Vanilla JS; the media picker uses WordPress core's wp.media API.
  */
 ( function () {
@@ -187,5 +188,106 @@
 			} );
 		};
 		parent.addEventListener( 'change', swap );
+	}
+
+	// Promotions: quick end-date buttons, a plain-language status line under
+	// the dates, and fields that only show when they apply (event, bar).
+	const promo = document.querySelector( '[data-promo-admin]' );
+	if ( promo ) {
+		const t = window.DnsV4Promo || {};
+		const startEl = promo.querySelector( '[data-promo-start]' );
+		const endEl = promo.querySelector( '[data-promo-end]' );
+		const status = promo.querySelector( '[data-promo-status]' );
+		const pad = ( n ) => String( n ).padStart( 2, '0' );
+		const toInput = ( d ) => `${ d.getFullYear() }-${ pad( d.getMonth() + 1 ) }-${ pad( d.getDate() ) }T${ pad( d.getHours() ) }:${ pad( d.getMinutes() ) }`;
+		// The inputs hold site-time values; comparing them as browser-local times is
+		// close enough for a status line (the server decides the real times).
+		const read = ( el ) => ( el && el.value ? new Date( el.value ) : null );
+		const plural = ( noop, n ) => ( noop ? ( n === 1 ? noop.singular : noop.plural ) : '%d' ).replace( '%d', n );
+		const span = ( ms ) => {
+			const days = Math.round( ms / 864e5 );
+			return days >= 1 ? plural( t.days, days ) : plural( t.hours, Math.max( 1, Math.round( ms / 36e5 ) ) );
+		};
+		const update = () => {
+			const s = read( startEl );
+			const e = read( endEl );
+			const now = new Date();
+			let msg = '';
+			let warn = false;
+			if ( ! s && ! e ) {
+				msg = t.noDates;
+			} else if ( s && e && e <= s ) {
+				msg = t.order;
+				warn = true;
+			} else if ( e && e <= now ) {
+				msg = t.ended;
+				warn = true;
+			} else {
+				const parts = [];
+				if ( s && e ) {
+					parts.push( ( t.runs || '%s' ).replace( '%s', span( e - s ) ) );
+				}
+				if ( s && s > now ) {
+					parts.push( ( t.startsIn || '%s' ).replace( '%s', span( s - now ) ) );
+				} else {
+					parts.push( t.running );
+				}
+				if ( e ) {
+					parts.push( ( t.endsIn || '%s' ).replace( '%s', span( e - now ) ) );
+				}
+				msg = parts.join( ' ' );
+			}
+			if ( status ) {
+				status.textContent = msg;
+				status.classList.toggle( 'is-warn', warn );
+			}
+		};
+		[ startEl, endEl ].forEach( ( el ) => el && el.addEventListener( 'input', update ) );
+		promo.querySelectorAll( '[data-promo-quick]' ).forEach( ( btn ) => {
+			btn.addEventListener( 'click', () => {
+				const base = read( startEl ) && read( startEl ) > new Date() ? read( startEl ) : new Date();
+				const end = new Date( base );
+				const q = btn.dataset.promoQuick;
+				if ( q === 'weekend' ) {
+					end.setDate( end.getDate() + ( ( 7 - end.getDay() ) % 7 ) ); // Sunday.
+				} else if ( q === 'month' ) {
+					end.setMonth( end.getMonth() + 1, 0 );
+				} else {
+					end.setDate( end.getDate() + Number( q ) );
+				}
+				end.setHours( 23, 59, 0, 0 );
+				endEl.value = toInput( end );
+				update();
+			} );
+		} );
+		update();
+
+		const kind = promo.querySelector( '[data-promo-kind]' );
+		const eventBox = promo.querySelector( '[data-promo-event-fields]' );
+		if ( kind && eventBox ) {
+			// Kinds marked as events (Promotions → Kinds) get the Where field.
+			kind.addEventListener( 'change', () => {
+				const opt = kind.options[ kind.selectedIndex ];
+				eventBox.hidden = ! opt || opt.dataset.event !== '1';
+			} );
+		}
+		// Picking a Gravity Form fills in its shortcode (the promotion's name goes in as "offer").
+		const gf = promo.querySelector( '[data-promo-gf]' );
+		const formField = promo.querySelector( '[data-promo-form]' );
+		if ( gf && formField ) {
+			gf.addEventListener( 'change', () => {
+				if ( gf.value ) {
+					formField.value = `[gravityform id="${ gf.value }" title="false" description="false" ajax="true" field_values="offer={promotion}"]`;
+					formField.focus();
+				}
+			} );
+		}
+		const barOn = promo.querySelector( '[data-promo-bar-on]' );
+		const barBox = promo.querySelector( '[data-promo-bar-fields]' );
+		if ( barOn && barBox ) {
+			const sync = () => ( barBox.hidden = ! barOn.checked );
+			barOn.addEventListener( 'change', sync );
+			sync();
+		}
 	}
 }() );

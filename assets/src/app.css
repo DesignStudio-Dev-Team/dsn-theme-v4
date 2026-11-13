@@ -665,6 +665,55 @@ html.dark .mode-toggle .icon-moon { display: none; }
 .promo-slide.is-active { position: relative; opacity: 1; transform: none; pointer-events: auto; }
 .promo-slide.is-leaving { opacity: 0; transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) { .promo-slide { transition: none; } }
+
+/* Promotions (archive-dns_v4_promotion.php, single-dns_v4_promotion.php, template-parts/promotion/*). Unlayered so Tailwind keeps them. */
+/* Corner ribbon. */
+.promo-ribbon { z-index: 1; display: inline-block; max-width: 70%; padding: .35rem .9rem .35rem 1.1rem; border-radius: 9999px 0 0 9999px; background: rgb(var(--c-accent)); color: rgb(var(--c-on-accent)); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; box-shadow: 0 6px 18px -6px rgb(0 0 0 / .45); }
+/* Ticket stub: a dashed tear line with a half-circle notch cut into each side (the notch takes the section's colour). */
+.promo-list { --promo-notch: rgb(var(--c-surface)); }
+.promo-card__stub { position: relative; border-top: 2px dashed rgb(var(--c-ink) / .14); }
+.promo-card__stub::before, .promo-card__stub::after { content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 9999px; background: var(--promo-notch, rgb(var(--c-surface))); }
+.promo-card__stub::before { left: -10px; box-shadow: inset -2px 0 3px -2px rgb(0 0 0 / .12); }
+.promo-card__stub::after { right: -10px; box-shadow: inset 2px 0 3px -2px rgb(0 0 0 / .12); }
+/* The value strip leans in a little on hover, like a ticket being picked up. */
+.promo-card__value { transition: letter-spacing .3s ease; }
+.promo-card:hover .promo-card__value p:first-child { letter-spacing: .005em; }
+.promo-card--upcoming img { filter: saturate(.55) blur(1px); transform: scale(1.04); }
+.promo-card--upcoming:hover img { filter: none; }
+/* Time-left pill and progress bar. */
+.promo-left { box-shadow: 0 4px 14px -4px rgb(0 0 0 / .4); }
+.promo-progress { transition: width 1s linear; }
+/* Countdown: each digit drops in when it changes. */
+.promo-countdown [data-cd].is-tick { animation: dns-v4-tick .35s ease; }
+@keyframes dns-v4-tick { from { opacity: .2; translate: 0 -6px; } to { opacity: 1; translate: 0 0; } }
+/* Floating icon when a promotion has no photo. */
+.promo-orb { animation: dns-v4-float 6s ease-in-out infinite; }
+@keyframes dns-v4-float { 0%, 100% { translate: 0 0; rotate: -4deg; } 50% { translate: 0 -10px; rotate: 4deg; } }
+.promo-spotlight__img { transition: transform 6s ease; }
+.promo-spotlight:hover .promo-spotlight__img { transform: scale(1.06); }
+/* Copied! A small burst of accent sparks from the Copy button. */
+[data-copy] { position: relative; }
+[data-copy].is-copied { background-color: rgb(var(--c-ink)); color: #fff; }
+.promo-spark { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 9999px; background: rgb(var(--c-accent)); pointer-events: none; animation: dns-v4-spark .7s ease-out forwards; }
+@keyframes dns-v4-spark { from { opacity: 1; transform: translate(-50%, -50%) rotate(var(--a)) translateY(0); } to { opacity: 0; transform: translate(-50%, -50%) rotate(var(--a)) translateY(-34px) scale(.4); } }
+/* An offer that just ended folds away. */
+[data-promo-item].is-ended { opacity: 0; transform: scale(.96); transition: opacity .5s ease, transform .5s ease; }
+.promo-terms summary::-webkit-details-marker { display: none; }
+
+/* WordPress toolbar hidden by a logged-in user (inc/admin-bar.php). The extra
+   :has() matches the specificity of the toolbar-height rules in the base layer. */
+:root.dns-v4-bar-off:has(body.admin-bar) { --dns-v4-adminbar: 0px; margin-top: 0 !important; }
+.dns-v4-bar-off #wpadminbar { display: none !important; }
+.adminbar-tab { display: none; }
+/* A small pull-down tab hanging from the top-right corner, in the toolbar's own colours:
+   a chevron that slides out "Toolbar" on hover or keyboard focus. The invisible
+   ::after makes the tap area 40px tall without covering more of the page. */
+.dns-v4-bar-off .adminbar-tab { position: fixed; top: 0; right: 0; z-index: 99999; display: inline-flex; align-items: center; gap: 0; height: 24px; padding: 0 .75rem; border-radius: 0 0 0 10px; background: #1d2327; color: #f0f0f1; font: 600 12px/1 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 4px 14px -4px rgb(0 0 0 / .45); transition: height .2s ease, gap .2s ease; }
+.dns-v4-bar-off .adminbar-tab::after { content: ""; position: absolute; inset: 0 0 -16px -8px; }
+.dns-v4-bar-off .adminbar-tab__label { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .25s ease; }
+.dns-v4-bar-off .adminbar-tab:hover, .dns-v4-bar-off .adminbar-tab:focus-visible { height: 32px; gap: .375rem; }
+.dns-v4-bar-off .adminbar-tab:hover .adminbar-tab__label, .dns-v4-bar-off .adminbar-tab:focus-visible .adminbar-tab__label { max-width: 6rem; }
+.dns-v4-bar-off .adminbar-tab:focus-visible { outline: 2px solid #72aee6; outline-offset: -2px; }
 /* FAQ Explorer landing page (template-parts/faq/landing-explorer.php). */
 .faq-suggestion.is-active { background: rgb(var(--c-surface)); box-shadow: inset 3px 0 0 rgb(var(--c-accent)); }
 .faq-suggestion mark { background: rgb(var(--c-accent) / .22); color: inherit; border-radius: 3px; padding: 0 1px; }

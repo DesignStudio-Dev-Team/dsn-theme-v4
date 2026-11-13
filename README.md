@@ -164,7 +164,8 @@ Each content type can be turned on or off. Turning one off hides its pages and i
 - **FAQs:** on by default.
 - **Portfolio:** off by default. Turn it on to show your customers' stories and photos of the work you did for them.
 - **Video Library:** off by default. Turn it on to give each of your own videos a watch page Google can index.
-- **Locations:** always on (the footer uses it). Set its name, web address and intro text here.
+- **Locations:** on by default. When off, the footer, homepage "Visit us" section and contact page use the main address under Options → Contact.
+- **Promotions:** on by default. Sales and events with start and end times; each can announce itself in the notification bar.
 
 ## Portfolio
 
@@ -218,7 +219,7 @@ Code: `inc/video-library.php`, `template-parts/video/*` (`card.php`, `archive.ph
 
 ## Locations
 
-Your showrooms and the towns each one serves, as three kinds of landing page built for local search ("hot tub store near me", "hot tubs in {town}"). Edit them under the **Locations** admin menu. The name, web address and intro text are under DesignStudio v4 Options → Content → Locations (Locations is always on, because the footer uses it).
+Your showrooms and the towns each one serves, as three kinds of landing page built for local search ("hot tub store near me", "hot tubs in {town}"). Edit them under the **Locations** admin menu. The name, web address and intro text are under DesignStudio v4 Options → Content → Locations (on by default; turning it off hides the Locations pages and admin menu, and the footer, homepage and contact page fall back to the main address under Options → Contact).
 
 - **Showrooms:** add a location and leave **Page Attributes → Showroom** empty. Fill in the box under the editor:
   - street, city, state, ZIP, phone and email (blank phone or email = the main ones);
@@ -238,6 +239,48 @@ Your showrooms and the towns each one serves, as three kinds of landing page bui
 - **Lead forms:** leads from these pages are marked *locations*, *location* (a showroom page) or *town*.
 
 Code: `inc/locations.php`, `template-parts/location/*` (`card.php`, `showroom.php`, `town.php`, `lead.php`), `archive-dns_v4_location.php`, `single-dns_v4_location.php`.
+
+## Promotions
+
+Sales, financing offers, rebates, free extras, clearance and in-store events, each with a **start and end date and time**. Edit them under the **Promotions** admin menu. The name, web address and intro text are under DesignStudio v4 Options → Content → Promotions (on by default).
+
+- **It runs itself:** a promotion appears on the site at its start time and disappears at its end time, to the minute (in the site's time zone, Settings → General). At the end time it is also **moved to Draft automatically**, with a note in the editor saying when it ended. To run it again, set a new end date and publish.
+  - Old links to an ended promotion (emails, ads, social posts) open the Promotions page instead of "page not found".
+  - Publishing with an end time already past saves it as a draft and says why.
+- **Notification bar:** tick **Announce it in the notification bar** (on by default) and the promotion adds its own bar under DesignStudio v4 Options → Notification Bars.
+  - The bar shows only while the promotion runs, links to it, and is removed when it ends.
+  - Its message is the title and headline offer, or your own **Bar message** and **Bar link text**. Tick **Show the link as a button** for a button.
+  - Change the bar's colours, animation and size on the Notification Bars screen ("From the promotion …" marks these bars). Its text, link and dates follow the promotion each time you save it.
+- **The details box** (under the editor), in plain sections:
+  - **When it runs:** Starts and Ends (blank start = as soon as it's published; blank end = until you unpublish it). **Quick end** buttons set the end to this weekend, 1 week, 2 weeks, 30 days or the end of the month. A line under the dates says how long it runs and when it starts and ends, and warns about mistakes.
+  - **The offer:** kind (from your list under **Promotions → Kinds**; "Add or edit kinds" is next to the dropdown), **Headline offer** (the big line, e.g. "Save up to $2,000"), a short line under it, a **Corner ribbon** (e.g. "Best deal"), a **Promo code** visitors can copy, and the **Fine print** (one point per line; blank = the default fine print under Options → Content → Promotions, which starts as "While supplies last. / Cannot be combined with other offers. / Certain restrictions may apply; contact the store for details.").
+  - **In-store event** (shown for kinds marked as events): where it happens. Visitors get an **Add to calendar** button.
+  - **Buttons:** the main button scrolls to the promotion's form when it has its own form, otherwise opens the quote form with the promotion filled in (or goes to your own link); an optional second button.
+  - **Form:** each promotion can show its own form.
+    - **Form shortcode:** paste any form plugin's shortcode, e.g. `[gravityform id="3" title="false"]`, or use **Pick a Gravity Form** to fill it in. Write `{promotion}` where the promotion's name should go (e.g. `field_values="offer={promotion}"` fills a Gravity Forms field whose parameter name is *offer*).
+    - Blank = the **default promotion form** (Options → Content → Promotions → "Default form on promotion pages"); if that's blank too, the theme's quote form with the promotion filled in.
+    - **Form heading** and **Text beside the form** (blank = "Questions about this offer?" and a short note).
+    - **Where the form goes:** full width near the bottom of the page (default), beside the offer details under "At a glance", or no form.
+  - **Where it applies:** product categories (their models show on the promotion page) and showrooms (none ticked = every showroom).
+  - **Look:** colour (Dark, Brand colour, Light), **Spotlight** (big at the top of the Promotions page), live countdown on/off, and **Tease it before it starts** (a "Coming soon" card; the code stays hidden until it starts), and **Hide the date range on the site** (the dates, the "Ends in …" badge and the progress bar disappear from its page, cards and spotlight; it still starts and ends on time, and the big countdown keeps its own switch).
+  - Use the **Excerpt** for the one- or two-sentence summary on cards and the **Main photo** for cards and the page header.
+- **Kinds** (**Promotions → Kinds**): your own list of promotion kinds, like categories. It starts with Sale, Financing, Rebate, Free extras, Clearance & floor models, In-store event and Special offer; rename, delete or add your own (e.g. *Trade-in*, *Holiday sale*).
+  - Each kind has an **icon** (pick from the theme's icons), an **order** (lower numbers come first in the filter buttons) and an **In-store event** tick (adds the "Where" field, Add to calendar and a "Save my spot" button).
+  - Each kind has its own page, e.g. `/promotions/kind/financing/`, with only that kind's offers. Its **description** is the intro at the top. The kind badge on a promotion page links to it.
+  - A promotion whose kind is deleted shows as "Special offer" until you pick another.
+- **Promotions page** (`/promotions/`): the spotlight offer (or the one ending soonest) with a live countdown, code and buttons; every other offer as a ticket-style card with time left, a progress bar and the code to copy; filter buttons by kind; an **On sale now** shop block; "Coming soon" teasers; and a lead form. With nothing running it says so and invites visitors to ask about today's pricing.
+- **On sale now** (WooCommerce): a shop block on the Promotions page with up to 8 products (photo, sale badge, was/now price, Add to cart). Set it under Options → Content → Promotions → **Sale products**:
+  - **Every product with a sale price, plus the "On Sale Now" category** (default): any product whose WooCommerce sale price is running shows up by itself, and leaves when the sale ends.
+  - **Only products in the "On Sale Now" category**: create a product category with the web address `on-sale-now` and put the products you want in it.
+  - **Don't show sale products**.
+  - The heading and intro are editable there too. With more than 8 products and an "On Sale Now" category, a "Shop all sale items" link goes to that category.
+- **Promotion page heading:** "About this offer" shows above your text only when your text doesn't start with its own heading, so it's never shown twice.
+- **Promotion page** (`/promotions/spring-sale/`): the offer, countdown, code and buttons; your text and the fine print; an "At a glance" panel (dates, showrooms, code, add to calendar, copy link); the models in the offer; more offers; the promotion's form (at the bottom, or beside the details).
+- **Admin list:** status (Running, Scheduled, Ended), dates, kind and whether it has a bar. The Kinds list shows each kind's icon and order.
+- **For search engines:** each promotion is marked up as a sale event (or an event) with its offer, dates and showrooms; the Promotions page lists the running ones.
+- **Lead forms:** leads from the main button are marked *promotion* and show the promotion's name.
+
+Code: `inc/promotions.php`, `template-parts/promotion/*` (`card.php`, `spotlight.php`, `countdown.php`, `code.php`, `cta.php`), `archive-dns_v4_promotion.php` (also used for kind pages via `taxonomy-dns_v4_promo_kind.php`), `single-dns_v4_promotion.php`, the "Promotions" block in `assets/js/app.js` and in `assets/js/admin.js`.
 
 ## Editing contact details and footer addresses
 
@@ -358,6 +401,17 @@ Gravity Forms' own front end runs on jQuery: page navigation, conditional logic,
 - **Leads inbox:** each submission is also copied into the Leads inbox, without a second email.
 - **Page URL on every form.** Every form gets a hidden "Page URL" field, so each entry and notification email shows the page the visitor filled the form in on. It's added the first time a form is shown or saved, at the top of the form. Forms that already have one, such as the field the previous theme added, keep theirs. If you delete the field in the form editor, it isn't added back. The address is checked when the form is saved: only pages of this website count, and anything else is replaced with the real page. Ad-tracking parts (`utm_…`, `gclid`, `fbclid`…) are removed, and useful ones like `?model=…` are kept. This works for forms drawn by the theme and by Gravity Forms itself. Code: the "Page URL" section of `inc/gravity-forms.php`.
 - **Automatic fallback:** forms that use features the renderer doesn't support get Gravity Forms' own output, and jQuery loads on those pages only. Those features are file upload, CAPTCHA, pricing and calculations, "Other" choices on radio buttons, save & continue, login-required, scheduled and entry-limited forms.
+
+## WordPress toolbar on the site (logged-in users)
+
+When you're logged in, the black WordPress toolbar sits at the top of every page. You can hide it to see the page the way visitors do:
+
+- **Hide it:** click **Hide toolbar** (eye icon) on the right of the toolbar.
+- **Bring it back:** click the small dark tab with a down arrow (⌄) in the top-right corner of the page. It slides open to "Toolbar" when you point at it or reach it with the Tab key.
+- Your choice is remembered in that browser until you change it, and the page never flashes the toolbar on load. Each person and each browser has their own setting; visitors never see the toolbar or the tab.
+- To switch the toolbar off for good, untick **Show Toolbar when viewing site** in your WordPress profile.
+
+Code: `inc/admin-bar.php`, the "Admin toolbar" block in `assets/js/app.js`, `.adminbar-tab` in `assets/src/app.css`.
 
 ## Light / dark mode
 
