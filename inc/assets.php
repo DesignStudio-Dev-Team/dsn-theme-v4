@@ -83,7 +83,7 @@ function dns_v4_css_variables() {
 	foreach ( dns_v4_mode_tokens() as $mode => $tokens ) {
 		$decl = '';
 		foreach ( $tokens as $k => $v ) {
-			$decl .= '--c-' . $k . ':' . implode( ' ', $v ) . ';';
+			$decl .= '--c-' . $k . ':' . ( is_array( $v ) ? implode( ' ', $v ) : (float) $v ) . ';';
 		}
 		$modes .= ( 'dark' === $mode ? 'html.dark{color-scheme:dark;' : ':root{color-scheme:light;' ) . $decl . '}';
 	}
@@ -91,7 +91,7 @@ function dns_v4_css_variables() {
 	return $modes . sprintf(
 		':root{--c-primary:%1$s;--c-accent:%2$s;--c-ink:%3$s;--c-surface:%4$s;--c-on-accent:%5$s;--font-display:%6$s;--font-body:%7$s;--radius:%8$s;--radius-btn:%9$s;--logo-h:%10$dpx}',
 		$rgb( $p['primary'] ),
-		$rgb( $p['accent'] ),
+		$rgb( $p['accent_ui'] ),
 		$rgb( $p['ink'] ),
 		$rgb( $p['surface'] ),
 		$rgb( $p['on_accent'] ),
@@ -141,15 +141,36 @@ function dns_v4_js_config() {
 			'toDark'     => __( 'Switch to dark mode', 'dns-theme-v4' ),
 			'toLight'    => __( 'Switch to light mode', 'dns-theme-v4' ),
 			'requestPricing' => __( 'Request pricing', 'dns-theme-v4' ),
-			'requestPrice'   => __( 'Request today’s price', 'dns-theme-v4' ),
 			'shopNow'        => __( 'Shop now', 'dns-theme-v4' ),
 			'qty'            => __( 'Quantity', 'dns-theme-v4' ),
 			'addToCart'      => __( 'Add to cart', 'dns-theme-v4' ),
-			'getPrice'       => __( 'Get price', 'dns-theme-v4' ),
+			/* translators: %s: product name, e.g. Grandee */
+			'getPrice'       => __( 'Request %s pricing', 'dns-theme-v4' ),
 			'close'          => __( 'Close', 'dns-theme-v4' ),
 			'photoViewer'    => __( 'Photo viewer', 'dns-theme-v4' ),
 			'prevPhoto'      => __( 'Previous photo', 'dns-theme-v4' ),
 			'nextPhoto'      => __( 'Next photo', 'dns-theme-v4' ),
+			// Promotions (live countdown pills, filters, Copy buttons).
+			/* translators: %d: number of days */
+			'promoEndsDays'    => __( 'Ends in %d days', 'dns-theme-v4' ),
+			/* translators: 1: hours, 2: minutes */
+			'promoEndsHours'   => __( 'Ends in %1$d h %2$s min', 'dns-theme-v4' ),
+			/* translators: 1: minutes, 2: seconds */
+			'promoEndsMins'    => __( 'Ends in %1$d min %2$s s', 'dns-theme-v4' ),
+			/* translators: %d: number of days */
+			'promoStartsDays'  => __( 'Starts in %d days', 'dns-theme-v4' ),
+			/* translators: 1: hours, 2: minutes */
+			'promoStartsHours' => __( 'Starts in %1$d h %2$s min', 'dns-theme-v4' ),
+			/* translators: 1: minutes, 2: seconds */
+			'promoStartsMins'  => __( 'Starts in %1$d min %2$s s', 'dns-theme-v4' ),
+			'promoEnded'       => __( 'This offer has ended.', 'dns-theme-v4' ),
+			'promoStarted'     => __( 'It’s on! Refresh the page to see the offer.', 'dns-theme-v4' ),
+			/* translators: %d: number of offers */
+			'promoShown'       => __( '%d offers shown', 'dns-theme-v4' ),
+			'promoShown1'      => __( '1 offer shown', 'dns-theme-v4' ),
+			'copied'           => __( 'Copied — paste it when you check out or mention it to our team.', 'dns-theme-v4' ),
+			'copiedShort'      => __( 'Copied', 'dns-theme-v4' ),
+			'copyFailed'       => __( 'Couldn’t copy. Select the text and copy it instead.', 'dns-theme-v4' ),
 		),
 	);
 }

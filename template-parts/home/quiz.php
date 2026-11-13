@@ -3,11 +3,15 @@
  * Home: hot tub finder quiz (lead magnet). Also used by the Hot Tub Finder
  * page template.
  *
+ * Pass array( 'inline' => true ) to print only the quiz card (no section,
+ * heading or reveal): the Cinematic hero opens it inside its glass panel.
+ *
  * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
 
+$dns_v4_inline = ! empty( $args['inline'] );
 $dns_v4_steps = array(
 	array(
 		'key'      => 'use',
@@ -23,7 +27,7 @@ $dns_v4_steps = array(
 		'key'      => 'seats',
 		'question' => __( 'How many people will usually soak?', 'dns-theme-v4' ),
 		'options'  => array(
-			array( 'label' => __( '2–3 people', 'dns-theme-v4' ), 'icon' => 'user' ),
+			array( 'label' => __( '1–3 people', 'dns-theme-v4' ), 'icon' => 'user' ),
 			array( 'label' => __( '4–5 people', 'dns-theme-v4' ), 'icon' => 'users' ),
 			array( 'label' => __( '6–7+ people', 'dns-theme-v4' ), 'icon' => 'users' ),
 		),
@@ -51,6 +55,7 @@ $dns_v4_steps = array(
 );
 $dns_v4_total = count( $dns_v4_steps ) + 1;
 ?>
+<?php if ( ! $dns_v4_inline ) : ?>
 <section class="section relative isolate overflow-hidden bg-ink text-white" id="finder">
 	<div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,rgb(var(--c-primary)/.55),transparent_55%),radial-gradient(ellipse_at_top_right,rgb(var(--c-accent)/.18),transparent_50%)]"></div>
 	<div class="container-x grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
@@ -63,9 +68,10 @@ $dns_v4_total = count( $dns_v4_steps ) + 1;
 			</ul>
 		</div>
 
-		<div class="reveal quiz rounded-card bg-white p-6 text-ink shadow-2xl sm:p-9" data-quiz style="--d:120ms">
+<?php endif; ?>
+		<div class="<?php echo $dns_v4_inline ? 'quiz quiz--glass' : 'reveal quiz rounded-card bg-white p-6 text-ink shadow-2xl sm:p-9'; ?>" data-quiz<?php echo $dns_v4_inline ? '' : ' style="--d:120ms"'; ?>>
 			<div class="flex items-center justify-between text-sm text-ink/55">
-				<span data-quiz-counter><?php echo esc_html( sprintf( /* translators: 1: step, 2: total */ __( 'Step %1$d of %2$d', 'dns-theme-v4' ), 1, $dns_v4_total ) ); ?></span>
+				<span data-quiz-counter aria-live="polite"><?php echo esc_html( sprintf( /* translators: 1: step, 2: total */ __( 'Step %1$d of %2$d', 'dns-theme-v4' ), 1, $dns_v4_total ) ); ?></span>
 				<button type="button" class="font-semibold text-primary disabled:invisible" data-quiz-back disabled>← <?php esc_html_e( 'Back', 'dns-theme-v4' ); ?></button>
 			</div>
 			<div class="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/10"><div class="h-full rounded-full bg-accent transition-all duration-500" style="width:<?php echo esc_attr( 100 / $dns_v4_total ); ?>%" data-quiz-bar></div></div>
@@ -88,7 +94,7 @@ $dns_v4_total = count( $dns_v4_steps ) + 1;
 				<p class="font-display text-2xl leading-tight sm:text-3xl"><?php esc_html_e( 'Your matches are ready!', 'dns-theme-v4' ); ?></p>
 				<p class="mt-2 text-ink/60"><?php esc_html_e( 'Where should we send your personalized picks and pricing?', 'dns-theme-v4' ); ?></p>
 				<div class="mt-6" data-quiz-form>
-					<?php dns_v4_lead_form( array( 'source' => 'quiz', 'compact' => true, 'button' => __( 'Show my matches', 'dns-theme-v4' ), 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); ?>
+					<?php dns_v4_lead_form( array( 'source' => $dns_v4_inline ? 'hero-finder' : 'quiz', 'compact' => true, 'theme' => $dns_v4_inline ? 'dark' : 'light', 'button' => __( 'Show my matches', 'dns-theme-v4' ), 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); ?>
 				</div>
 				<button type="button" class="mt-4 text-sm text-ink/45 underline-offset-4 hover:underline" data-quiz-skip><?php esc_html_e( 'Just show me the results', 'dns-theme-v4' ); ?></button>
 			</div>
@@ -103,5 +109,7 @@ $dns_v4_total = count( $dns_v4_steps ) + 1;
 				</div>
 			</div>
 		</div>
+<?php if ( ! $dns_v4_inline ) : ?>
 	</div>
 </section>
+<?php endif; ?>

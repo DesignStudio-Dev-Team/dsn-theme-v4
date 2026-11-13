@@ -27,6 +27,17 @@ define( 'DNS_V4_LOCATION_CPT', 'dns_v4_location' );
 // ── Settings ──────────────────────────────────────────────────────────────────
 
 /**
+ * Are Locations turned on (DesignStudio v4 Options → Content)? When off, the
+ * Locations pages and admin menu are hidden and the footer, homepage "Visit
+ * us" section and contact page use the main address (Options → Contact).
+ *
+ * @return bool
+ */
+function dns_v4_locations_enabled() {
+	return (bool) dns_v4_opt( 'locations_enabled' );
+}
+
+/**
  * The Locations name as shown on the site.
  *
  * @param string $which 'name' (e.g. Locations, Showrooms) or 'singular' (e.g. Location).
@@ -55,7 +66,21 @@ function dns_v4_locations_slug() {
 add_action(
 	'init',
 	function () {
-		$slug     = dns_v4_locations_slug();
+		$slug = dns_v4_locations_slug();
+		// Rewrite rules follow the switch and the web address, so neither needs "Save permalinks".
+		$flag = DNS_V4_VERSION . '-loc1-' . ( dns_v4_locations_enabled() ? $slug : 'off' );
+		if ( get_option( 'dns_v4_locations_rewrite' ) !== $flag ) {
+			add_action(
+				'wp_loaded',
+				function () use ( $flag ) {
+					flush_rewrite_rules( false );
+					update_option( 'dns_v4_locations_rewrite', $flag );
+				}
+			);
+		}
+		if ( ! dns_v4_locations_enabled() ) {
+			return;
+		}
 		$name     = dns_v4_locations_label();
 		$singular = dns_v4_locations_label( 'singular' );
 		register_post_type(
@@ -91,12 +116,6 @@ add_action(
 				'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes', 'revisions' ),
 			)
 		);
-		// Rewrite rules follow the web address, so it never needs "Save permalinks".
-		$flag = DNS_V4_VERSION . '-loc1-' . $slug;
-		if ( get_option( 'dns_v4_locations_rewrite' ) !== $flag ) {
-			flush_rewrite_rules( false );
-			update_option( 'dns_v4_locations_rewrite', $flag );
-		}
 	}
 );
 
@@ -133,7 +152,7 @@ function dns_v4_is_location_page() {
 function dns_v4_location( $post ) {
 	static $cache = array();
 	$post = get_post( $post );
-	if ( ! $post || DNS_V4_LOCATION_CPT !== $post->post_type ) {
+	if ( ! $post || DNS_V4_LOCATION_CPT !== $post->post_type || ! dns_v4_locations_enabled() ) {
 		return null;
 	}
 	if ( isset( $cache[ $post->ID ] ) ) {
@@ -207,6 +226,9 @@ function dns_v4_location( $post ) {
  */
 function dns_v4_showrooms() {
 	static $cache = array();
+	if ( ! dns_v4_locations_enabled() ) {
+		return array();
+	}
 	$key = dns_v4_lang_key( 'showrooms' );
 	if ( ! isset( $cache[ $key ] ) ) {
 		$ids           = get_posts(
@@ -512,7 +534,8 @@ add_action(
  * when Location posts already exist.
  */
 function dns_v4_locations_migrate() {
-	if ( get_option( 'dns_v4_locations_migrated' ) || ! current_user_can( 'edit_posts' ) ) {
+	// Waits while Locations are off, so the copy happens when they're turned on.
+	if ( get_option( 'dns_v4_locations_migrated' ) || ! dns_v4_locations_enabled() || ! current_user_can( 'edit_posts' ) ) {
 		return;
 	}
 	update_option( 'dns_v4_locations_migrated', DNS_V4_VERSION, false );

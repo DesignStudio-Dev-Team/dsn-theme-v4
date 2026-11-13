@@ -33,9 +33,9 @@ $dns_v4_map_title = sprintf( __( 'Map of %s', 'dns-theme-v4' ), $dns_v4_l['name'
 		<div class="pointer-events-none absolute -right-32 -top-40 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.5),transparent_65%)]" aria-hidden="true"></div>
 		<div class="container-x grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
 			<div>
-				<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>">
-					<a class="hover:text-white hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
-					<a class="hover:text-white hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_LOCATION_CPT ) ); ?>"><?php echo esc_html( $dns_v4_name ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
+				<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
+					<a class="text-action hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
+					<a class="text-action hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_LOCATION_CPT ) ); ?>"><?php echo esc_html( $dns_v4_name ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
 					<span aria-current="page"><?php echo esc_html( $dns_v4_l['name'] ); ?></span>
 				</nav>
 				<p class="eyebrow mt-6 text-accent">
@@ -57,7 +57,7 @@ $dns_v4_map_title = sprintf( __( 'Map of %s', 'dns-theme-v4' ), $dns_v4_l['name'
 						<li class="flex gap-2.5"><?php dns_v4_the_icon( 'pin', 'mt-0.5 h-5 w-5 shrink-0 text-accent' ); ?><span><?php echo esc_html( $dns_v4_l['line1'] ); ?><br><?php echo esc_html( $dns_v4_l['line2'] ); ?></span></li>
 					<?php endif; ?>
 					<?php if ( $dns_v4_l['hours'] ) : ?>
-						<li class="flex gap-2.5"><?php dns_v4_the_icon( 'clock', 'mt-0.5 h-5 w-5 shrink-0 text-accent' ); ?><span><?php echo esc_html( $dns_v4_l['hours'][0] ); ?><?php if ( count( $dns_v4_l['hours'] ) > 1 ) : ?><br><a class="underline-offset-4 hover:underline" href="#hours"><?php esc_html_e( 'All hours', 'dns-theme-v4' ); ?></a><?php endif; ?></span></li>
+						<li class="flex gap-2.5"><?php dns_v4_the_icon( 'clock', 'mt-0.5 h-5 w-5 shrink-0 text-accent' ); ?><span><?php echo esc_html( $dns_v4_l['hours'][0] ); ?><?php if ( count( $dns_v4_l['hours'] ) > 1 ) : ?><br><a class="text-action underline-offset-4 hover:underline" href="#hours"><?php esc_html_e( 'All hours', 'dns-theme-v4' ); ?></a><?php endif; ?></span></li>
 					<?php endif; ?>
 				</ul>
 				<div class="mt-8 flex flex-wrap gap-3">
@@ -112,7 +112,7 @@ $dns_v4_map_title = sprintf( __( 'Map of %s', 'dns-theme-v4' ), $dns_v4_l['name'
 				<?php endif; ?>
 			</div>
 
-			<aside class="grid content-start gap-5 lg:sticky lg:top-[calc(var(--header-h,80px)+1.5rem)] lg:self-start">
+			<div class="grid content-start gap-5 lg:sticky lg:top-[calc(var(--header-h,80px)+1.5rem)] lg:self-start">
 				<div class="rounded-card bg-surface p-6 ring-1 ring-ink/5" id="hours">
 					<p class="flex items-center gap-2 font-display text-2xl text-ink"><?php dns_v4_the_icon( 'clock', 'h-5 w-5 text-primary' ); ?><?php esc_html_e( 'Showroom hours', 'dns-theme-v4' ); ?></p>
 					<?php if ( $dns_v4_l['hours'] ) : ?>
@@ -126,7 +126,7 @@ $dns_v4_map_title = sprintf( __( 'Map of %s', 'dns-theme-v4' ), $dns_v4_l['name'
 					<?php endif; ?>
 					<div class="mt-5 space-y-2 border-t border-ink/10 pt-5 text-[15px]">
 						<?php if ( $dns_v4_phone ) : ?>
-							<a class="flex items-center gap-2 font-semibold text-ink hover:text-primary" href="<?php echo esc_url( dns_v4_tel( $dns_v4_phone ) ); ?>" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4 text-primary' ); ?><?php echo esc_html( $dns_v4_phone ); ?></a>
+							<a class="flex items-center gap-2 font-semibold text-action hover:underline" href="<?php echo esc_url( dns_v4_tel( $dns_v4_phone ) ); ?>" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4 text-primary' ); ?><?php echo esc_html( $dns_v4_phone ); ?></a>
 						<?php endif; ?>
 						<?php if ( $dns_v4_email ) : ?>
 							<a class="flex items-center gap-2 text-action hover:underline" href="mailto:<?php echo esc_attr( $dns_v4_email ); ?>"><?php dns_v4_the_icon( 'mail', 'h-4 w-4' ); ?><?php echo esc_html( $dns_v4_email ); ?></a>
@@ -138,7 +138,7 @@ $dns_v4_map_title = sprintf( __( 'Map of %s', 'dns-theme-v4' ), $dns_v4_l['name'
 					<p class="mt-2 text-[15px] text-white/75"><?php esc_html_e( 'Tell us what you’re looking for and we’ll have pricing and options ready when you arrive.', 'dns-theme-v4' ); ?></p>
 					<?php echo dns_v4_quote_button( dns_v4_opt( 'quote_label' ), 'btn btn-accent mt-5 w-full', array( 'source' => 'location' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
-			</aside>
+			</div>
 		</div>
 	</div>
 </article>

@@ -54,7 +54,8 @@ function dns_v4_menu_icon_choices() {
  * @param int $item_id Nav menu item (post) ID.
  * @return array type (logo|slider|video), images (int[]), video (int),
  *               full, bg, hide_title (only true when there is media or
- *               price signs to show instead of the title), button, column_title (bool), icon,
+ *               price signs to show instead of the title), button, column_title,
+ *               divider (bool), icon,
  *               price (number of price signs, 0–5), price_grey (how many
  *               of them, at the end, are grey).
  */
@@ -92,6 +93,7 @@ function dns_v4_menu_item_data( $item_id ) {
 		'hide_title'   => '1' === get_post_meta( $item_id, '_dsn_menu_hide_title', true ) && ( $images || $video || $signs ),
 		'button'       => '1' === get_post_meta( $item_id, '_dsn_menu_is_button', true ),
 		'column_title' => '1' === get_post_meta( $item_id, '_dsn_menu_is_column_title', true ),
+		'divider'      => '1' === get_post_meta( $item_id, '_dns_v4_menu_divider', true ),
 		'icon'         => array_key_exists( $icon, dns_v4_menu_icon_choices() ) ? $icon : '',
 		'price'        => $signs,
 		'price_grey'   => min( $signs, absint( get_post_meta( $item_id, '_dns_v4_menu_price_grey', true ) ) ),
@@ -114,6 +116,7 @@ function dns_v4_menu_item_defaults() {
 		'hide_title'   => false,
 		'button'       => false,
 		'column_title' => false,
+		'divider'      => false,
 		'icon'         => '',
 		'price'        => 0,
 		'price_grey'   => 0,
@@ -331,6 +334,7 @@ function dns_v4_menu_item_fields( $item_id, $item ) {
 				'hide_title'   => array( '1' === get_post_meta( $item_id, '_dsn_menu_hide_title', true ), __( 'Hide navigation title (only when the item has an image, video or price signs — screen readers still hear the title)', 'dns-theme-v4' ) ),
 				'button'       => array( $m['button'], __( 'Display as a button', 'dns-theme-v4' ) ),
 				'column_title' => array( $m['column_title'], __( 'Style as a column title (mega menu column links only — drag it below other links to start a second heading in the same column)', 'dns-theme-v4' ) ),
+				'divider'      => array( $m['divider'], __( 'Divider line above this item (light grey line between links in mega menu columns and dropdowns)', 'dns-theme-v4' ) ),
 			) as $dns_v4_key => $dns_v4_field
 		) :
 			?>
@@ -434,6 +438,7 @@ function dns_v4_menu_item_save( $menu_id, $item_id ) {
 		'hide_title'   => '_dsn_menu_hide_title',
 		'button'       => '_dsn_menu_is_button',
 		'column_title' => '_dsn_menu_is_column_title',
+		'divider'      => '_dns_v4_menu_divider',
 	);
 	foreach ( $flags as $key => $meta ) {
 		if ( ! empty( $in[ $key ] ) ) {

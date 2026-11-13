@@ -359,6 +359,19 @@ function dns_v4_nav_label( $item, $media, $class, $title_wrap = '' ) {
 }
 
 /**
+ * Light grey divider line before a link with "Divider line above this item"
+ * on (mega menu columns and dropdowns). Decorative, so hidden from screen readers.
+ *
+ * @param array  $m     Item options.
+ * @param string $space Padding classes around the line.
+ * @return string HTML ('' when the item has no divider).
+ */
+function dns_v4_nav_divider( $m, $space ) {
+	// Padding, not margin: the list's space-y rule would override a margin.
+	return empty( $m['divider'] ) ? '' : '<li class="' . esc_attr( $space ) . '" aria-hidden="true"><span class="block h-px bg-ink/15"></span></li>';
+}
+
+/**
  * Size classes for media in a mega column: full width or compact.
  *
  * @param array  $item    Item.
@@ -403,6 +416,7 @@ function dns_v4_nav_desktop( $items, $tone = 'dark' ) {
 			echo '<div id="' . esc_attr( $id ) . '" class="nav-panel nav-dropdown" hidden><ul class="py-2">';
 			foreach ( $item['children'] as $child ) {
 				$cm = dns_v4_nav_media( $child );
+				echo dns_v4_nav_divider( $cm, 'px-4 py-1' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				if ( $cm['button'] ) {
 					echo '<li class="px-2 py-1"><a ' . dns_v4_nav_href( $child ) . ' class="btn btn-accent btn-sm w-full">' . dns_v4_nav_label( $child, 'image', 'h-5 w-auto' ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				} else {
@@ -410,7 +424,7 @@ function dns_v4_nav_desktop( $items, $tone = 'dark' ) {
 				}
 			}
 			if ( dns_v4_nav_has_url( $item ) ) {
-				echo '<li class="mt-1 border-t border-ink/10 pt-1"><a href="' . esc_url( $item['url'] ) . '" class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-primary">' . esc_html__( 'View all', 'dns-theme-v4' ) . dns_v4_icon( 'arrow', 'h-4 w-4' ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '<li class="mt-1 border-t border-ink/10 pt-1"><a href="' . esc_url( $item['url'] ) . '" class="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-action hover:underline">' . esc_html__( 'View all', 'dns-theme-v4' ) . dns_v4_icon( 'arrow', 'h-4 w-4' ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			echo '</ul></div>';
 		}
@@ -489,6 +503,7 @@ function dns_v4_mega_links( $links, $class ) {
 	foreach ( $links as $link ) {
 		$lm   = dns_v4_nav_media( $link );
 		$more = ! empty( $link['more'] );
+		echo dns_v4_nav_divider( $lm, 'py-1.5' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		if ( $lm['column_title'] ) {
 			// A second heading further down the column; padding (not margin) so space-y can't cancel it.
 			echo '<li class="pt-5">';
@@ -542,11 +557,11 @@ function dns_v4_nav_mobile( $items ) {
 			$parent = $panel['item'];
 			/* translators: %s: parent menu item, e.g. "Hot Tubs" */
 			$back = '' === $panel['up'] ? __( 'Back to Menu', 'dns-theme-v4' ) : sprintf( __( 'Back to %s', 'dns-theme-v4' ), $panel['up'] );
-			echo '<a href="#' . esc_attr( $panel['back'] ) . '" class="m-nav__back flex items-center gap-2 border-b border-ink/10 py-4 text-sm font-semibold text-primary" data-drill-to="' . esc_attr( $panel['back'] ) . '">' . dns_v4_icon( 'arrow-l', 'h-4 w-4' ) . esc_html( $back ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<a href="#' . esc_attr( $panel['back'] ) . '" class="m-nav__back flex items-center gap-2 border-b border-ink/10 py-4 text-sm font-semibold text-action" data-drill-to="' . esc_attr( $panel['back'] ) . '">' . dns_v4_icon( 'arrow-l', 'h-4 w-4' ) . esc_html( $back ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo '<p class="pt-5 font-display text-2xl text-ink">' . esc_html( $parent['title'] ) . '</p>';
 			if ( dns_v4_nav_has_url( $parent ) ) {
 				/* translators: %s: menu section, e.g. "Hot Tubs" */
-				echo '<a ' . dns_v4_nav_href( $parent ) . ' class="mt-1 inline-flex items-center gap-2 text-sm font-semibold text-primary">' . esc_html( sprintf( __( 'View all %s', 'dns-theme-v4' ), $parent['title'] ) ) . dns_v4_icon( 'arrow', 'h-4 w-4' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '<a ' . dns_v4_nav_href( $parent ) . ' class="mt-1 inline-flex items-center gap-2 text-sm font-semibold text-action hover:underline">' . esc_html( sprintf( __( 'View all %s', 'dns-theme-v4' ), $parent['title'] ) ) . dns_v4_icon( 'arrow', 'h-4 w-4' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 		}
 		$text = $root ? 'font-display text-xl text-ink' : 'text-[17px] text-ink/85';
@@ -659,12 +674,12 @@ function dns_v4_menu_links( $location, $class, $fallback = array() ) {
 function dns_v4_utility_menu( $location, $align, $fallback = array() ) {
 	foreach ( dns_v4_menu_location_items( $location, $fallback ) as $i => $item ) {
 		if ( empty( $item['children'] ) ) {
-			echo '<li>' . dns_v4_menu_link_html( $item, 'hover:text-accent' ) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<li>' . dns_v4_menu_link_html( $item, 'text-action hover:underline' ) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			continue;
 		}
 		$id = 'util-' . sanitize_key( $location ) . '-' . $i;
 		echo '<li class="group relative" data-util-menu>';
-		echo str_replace( '<a ', '<a aria-haspopup="true" aria-controls="' . esc_attr( $id ) . '" ', dns_v4_menu_link_html( $item, 'hover:text-accent', dns_v4_icon( 'chevron', 'h-3 w-3 transition-transform group-hover:rotate-180 group-focus-within:rotate-180', 2 ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo str_replace( '<a ', '<a aria-haspopup="true" aria-controls="' . esc_attr( $id ) . '" ', dns_v4_menu_link_html( $item, 'text-action hover:underline', dns_v4_icon( 'chevron', 'h-3 w-3 transition-transform group-hover:rotate-180 group-focus-within:rotate-180', 2 ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<ul id="' . esc_attr( $id ) . '" class="util-menu absolute top-full z-50 hidden min-w-[13rem] rounded-card bg-white p-2 text-[14px] text-ink shadow-lift ring-1 ring-ink/5 group-hover:block group-focus-within:block ' . ( 'right' === $align ? 'right-0' : 'left-0' ) . '">';
 		foreach ( $item['children'] as $child ) {
 			if ( dns_v4_nav_has_url( $child ) ) {

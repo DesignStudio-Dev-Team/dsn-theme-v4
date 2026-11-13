@@ -32,10 +32,10 @@ $dns_v4_img       = ! empty( $dns_v4_slides[0]['image'] ) ? (int) $dns_v4_slides
 						<p class="flex items-center gap-2 font-semibold text-ink"><?php dns_v4_the_icon( 'phone', 'h-5 w-5 text-primary' ); ?><?php esc_html_e( 'Talk to us', 'dns-theme-v4' ); ?></p>
 						<p class="mt-3 text-ink/65">
 							<?php if ( dns_v4_opt( 'phone' ) ) : ?>
-								<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="text-lg font-semibold text-ink hover:text-primary" data-track="call"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a><br>
+								<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="text-lg font-semibold text-action hover:underline" data-track="call"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a><br>
 							<?php endif; ?>
 							<?php if ( dns_v4_opt( 'email' ) ) : ?>
-								<a href="mailto:<?php echo esc_attr( dns_v4_opt( 'email' ) ); ?>" class="hover:text-primary"><?php echo esc_html( dns_v4_opt( 'email' ) ); ?></a>
+								<a href="mailto:<?php echo esc_attr( dns_v4_opt( 'email' ) ); ?>" class="text-action hover:underline"><?php echo esc_html( dns_v4_opt( 'email' ) ); ?></a>
 							<?php endif; ?>
 						</p>
 					</div>

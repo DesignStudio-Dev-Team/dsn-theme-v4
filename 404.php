@@ -10,7 +10,7 @@ get_header();
 ?>
 <section class="relative isolate overflow-hidden bg-surface">
 	<div class="container-x flex min-h-[70vh] flex-col items-center justify-center py-20 text-center">
-		<p class="font-display text-[8rem] leading-none text-primary/15 sm:text-[12rem]">404</p>
+		<p class="font-display text-[8rem] leading-none text-primary/15 before:content-[attr(data-n)] sm:text-[12rem]" data-n="404" aria-hidden="true"></p>
 		<h1 class="-mt-6 font-display text-4xl text-ink sm:text-5xl"><?php esc_html_e( 'This page drifted away.', 'dns-theme-v4' ); ?></h1>
 		<p class="mt-4 max-w-md text-lg text-ink/60"><?php esc_html_e( 'Let’s get you back to something relaxing.', 'dns-theme-v4' ); ?></p>
 		<div class="mt-8 flex flex-col gap-3 sm:flex-row">

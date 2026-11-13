@@ -32,9 +32,9 @@ while ( have_posts() ) :
 			<div class="pointer-events-none absolute -right-32 -top-40 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.5),transparent_65%)]" aria-hidden="true"></div>
 			<div class="container-x grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
 				<div>
-					<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>">
-						<a class="hover:text-white hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
-						<a class="hover:text-white hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_PORTFOLIO_CPT ) ); ?>"><?php echo esc_html( $dns_v4_name ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
+					<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
+						<a class="text-action hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
+						<a class="text-action hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_PORTFOLIO_CPT ) ); ?>"><?php echo esc_html( $dns_v4_name ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
 						<span aria-current="page"><?php echo esc_html( $dns_v4_s['name'] ); ?></span>
 					</nav>
 					<p class="eyebrow mt-6 text-accent"><?php echo esc_html( dns_v4_portfolio_label( 'singular' ) ); ?></p>
@@ -43,7 +43,7 @@ while ( have_posts() ) :
 						<?php if ( $dns_v4_s['place'] ) : ?>
 							<li class="inline-flex items-center gap-2"><?php dns_v4_the_icon( 'pin', 'h-4 w-4 text-accent' ); ?>
 								<?php if ( $dns_v4_s['town_url'] ) : ?>
-									<a class="underline-offset-4 hover:underline" href="<?php echo esc_url( $dns_v4_s['town_url'] ); ?>"><?php echo esc_html( $dns_v4_s['place'] ); ?></a>
+									<a class="text-action underline-offset-4 hover:underline" href="<?php echo esc_url( $dns_v4_s['town_url'] ); ?>"><?php echo esc_html( $dns_v4_s['place'] ); ?></a>
 								<?php else : ?>
 									<?php echo esc_html( $dns_v4_s['place'] ); ?>
 								<?php endif; ?>
@@ -91,7 +91,7 @@ while ( have_posts() ) :
 					<?php endif; ?>
 				</div>
 
-				<aside class="grid content-start gap-5 lg:sticky lg:top-[calc(var(--header-h,80px)+1.5rem)] lg:self-start">
+				<div class="grid content-start gap-5 lg:sticky lg:top-[calc(var(--header-h,80px)+1.5rem)] lg:self-start">
 					<?php if ( $dns_v4_share ) : ?>
 						<div class="rounded-card bg-surface p-6 ring-1 ring-ink/5">
 							<p class="font-display text-2xl leading-tight text-ink"><?php esc_html_e( 'One of our customers?', 'dns-theme-v4' ); ?></p>
@@ -104,10 +104,10 @@ while ( have_posts() ) :
 						<p class="mt-2 text-[15px] text-white/75"><?php esc_html_e( 'Get pricing and a free consultation from our team.', 'dns-theme-v4' ); ?></p>
 						<?php echo dns_v4_quote_button( dns_v4_opt( 'quote_label' ), 'btn btn-accent mt-5 w-full', array( 'source' => 'portfolio', 'product' => $dns_v4_s['model'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						<?php if ( dns_v4_opt( 'phone' ) ) : ?>
-							<a class="mt-4 flex items-center justify-center gap-2 font-semibold text-white hover:underline" href="<?php echo esc_url( dns_v4_tel() ); ?>" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4' ); ?><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a>
+							<a class="mt-4 flex items-center justify-center gap-2 font-semibold text-action hover:underline" href="<?php echo esc_url( dns_v4_tel() ); ?>" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4' ); ?><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a>
 						<?php endif; ?>
 					</div>
-				</aside>
+				</div>
 			</div>
 		</div>
 	</article>

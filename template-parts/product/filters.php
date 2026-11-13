@@ -71,6 +71,6 @@ $dns_v4_groups = array(
 	<p class="mt-1 text-sm text-ink/60"><?php esc_html_e( 'Our team will point you to exactly the right product.', 'dns-theme-v4' ); ?></p>
 	<?php echo dns_v4_quote_button( __( 'Ask an expert', 'dns-theme-v4' ), 'btn btn-primary btn-sm mt-4 w-full', array( 'source' => 'shop-sidebar' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 	<?php if ( dns_v4_opt( 'phone' ) ) : ?>
-		<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-primary" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4' ); ?><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a>
+		<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="mt-3 flex items-center justify-center gap-2 text-sm font-semibold text-action hover:underline" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4' ); ?><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a>
 	<?php endif; ?>
 </div>

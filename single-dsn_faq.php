@@ -76,7 +76,7 @@ while ( have_posts() ) :
 		<section class="relative isolate overflow-hidden bg-surface">
 			<div class="pointer-events-none absolute -right-32 -top-32 -z-10 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.14),transparent_65%)]"></div>
 			<div class="container-x py-12 sm:py-16">
-				<nav class="mb-5 flex flex-wrap items-center gap-2 text-sm font-semibold" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>">
+				<nav class="mb-5 flex flex-wrap items-center gap-2 text-sm font-semibold" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
 					<a class="text-action hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_FAQ_CPT ) ); ?>"><?php esc_html_e( 'FAQs', 'dns-theme-v4' ); ?></a>
 					<?php
 					// Every level of the URL: product line, topic, sub-topics…
@@ -207,7 +207,7 @@ while ( have_posts() ) :
 				</div>
 
 				<!-- Right column (wide screens) -->
-				<aside class="mt-12 md:col-span-9 md:col-start-4 xl:col-span-3 xl:col-start-auto xl:mt-0">
+				<div class="mt-12 md:col-span-9 md:col-start-4 xl:col-span-3 xl:col-start-auto xl:mt-0">
 					<div class="rounded-card bg-ink p-6 text-white xl:sticky xl:top-[calc(var(--toc-top,0px)+var(--dns-v4-adminbar)+1rem)]">
 						<p class="font-display text-xl"><?php esc_html_e( 'Can’t find your answer?', 'dns-theme-v4' ); ?></p>
 						<p class="mt-2 text-sm leading-relaxed text-white/70"><?php esc_html_e( 'One of our specialists will get back to you fast.', 'dns-theme-v4' ); ?></p>
@@ -218,7 +218,7 @@ while ( have_posts() ) :
 							<?php endif; ?>
 						</div>
 						<?php if ( $dns_v4_line ) : ?>
-							<a class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 hover:text-white hover:underline" href="<?php echo esc_url( get_term_link( $dns_v4_line ) ); ?>">
+							<a class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-action hover:underline" href="<?php echo esc_url( get_term_link( $dns_v4_line ) ); ?>">
 								<?php
 								/* translators: %s: product line, e.g. Hot Tubs */
 								echo esc_html( sprintf( __( 'All %s FAQs', 'dns-theme-v4' ), $dns_v4_line->name ) );
@@ -227,7 +227,7 @@ while ( have_posts() ) :
 							</a>
 						<?php endif; ?>
 					</div>
-				</aside>
+				</div>
 			</div>
 		</article>
 

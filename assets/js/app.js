@@ -4,7 +4,8 @@
  * Modules: header, navigation (mega menus + keyboard, menu media, top bar
  * dropdowns, mobile drill-down), drawers, search, announcements, quote
  * drawer, lead forms, exit offer, hero form slide-in, quiz, financing,
- * countdown, sliders & carousels, gallery, Store API cart, saved items,
+ * countdown, promotions, sliders & carousels, gallery, Store API cart, saved items,
+ * admin toolbar toggle,
  * small UI helpers.
  */
 ( function () {
@@ -150,16 +151,20 @@
 	onScroll();
 
 	// Header fit: when the desktop menu (logo + links + icons) is wider than the
-	// header row, switch to the menu button and drawer instead of overflowing.
+	// header row, first tighten its spacing (.nav-tight, the small-laptop look);
+	// only if it still doesn't fit, switch to the menu button and drawer.
 	const headerRow = header && $( '.header-bar > .container-x', header );
 	const fitHeader = () => {
 		if ( ! headerRow ) {
 			return;
 		}
-		root.classList.remove( 'nav-overflow' );
+		root.classList.remove( 'nav-overflow', 'nav-tight' );
 		const navs = $$( 'nav', headerRow ).filter( ( n ) => n.offsetParent !== null );
-		const tooWide = headerRow.scrollWidth > headerRow.clientWidth + 1 || navs.some( ( n ) => n.scrollWidth > n.clientWidth + 1 );
-		root.classList.toggle( 'nav-overflow', navs.length > 0 && tooWide );
+		const tooWide = () => headerRow.scrollWidth > headerRow.clientWidth + 1 || navs.some( ( n ) => n.scrollWidth > n.clientWidth + 1 );
+		if ( navs.length && tooWide() ) {
+			root.classList.add( 'nav-tight' );
+			root.classList.toggle( 'nav-overflow', tooWide() );
+		}
 		setHeaderVars();
 	};
 	let fitTimer;
@@ -180,7 +185,8 @@
 	// Menu videos (Appearance → Menus → Media → Video) only play while their panel is open.
 	const playVideos = ( panel, play ) => {
 		$$( '[data-menu-video]', panel ).forEach( ( v ) => {
-			if ( play ) {
+			// Reduced motion: menu videos stay on their first frame.
+			if ( play && ! window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
 				const p = v.play();
 				if ( p && p.catch ) {
 					p.catch( () => {} );
@@ -459,17 +465,19 @@
 		if ( ! d ) {
 			return null;
 		}
-		$$( '.drawer.is-open' ).forEach( ( o ) => o !== d && closeDrawer( o, true ) );
+		$$( '.drawer:not([hidden])' ).forEach( ( o ) => o !== d && closeDrawer( o, true ) );
 		lastFocus = document.activeElement;
 		d.hidden = false;
 		lockScroll( true );
-		requestAnimationFrame( () => {
-			d.classList.add( 'is-open' );
+		requestAnimationFrame( () => d.classList.add( 'is-open' ) );
+		// Keyboard focus moves into the drawer (WCAG 2.4.3). Not tied to the animation frame,
+		// which browsers can delay, so focus never stays behind the open panel.
+		setTimeout( () => {
 			const f = focusables( $( '.drawer__panel', d ) );
 			if ( f.length ) {
-				setTimeout( () => f[ 0 ].focus( { preventScroll: true } ), 60 );
+				f[ 0 ].focus( { preventScroll: true } );
 			}
-		} );
+		}, 60 );
 		$$( `[data-drawer-open="${ name }"]` ).forEach( ( b ) => b.setAttribute( 'aria-expanded', 'true' ) );
 		const bar = $( '[data-mobile-bar]' );
 		if ( bar ) {
@@ -510,14 +518,15 @@
 		if ( e.key === 'Escape' ) {
 			closeNav();
 			closeLang();
-			$$( '.drawer.is-open' ).forEach( ( d ) => closeDrawer( d ) );
+			// An open drawer is one that isn't hidden (is-open only drives the slide-in animation).
+			$$( '.drawer:not([hidden])' ).forEach( ( d ) => closeDrawer( d ) );
 			closeSearch();
 			closeModal();
 			closeLightbox();
 		}
 		// Trap focus inside an open drawer / modal.
 		if ( e.key === 'Tab' ) {
-			const scope = $( '.drawer.is-open .drawer__panel' ) || $( '.modal:not([hidden]) .modal__panel' );
+			const scope = $( '.drawer:not([hidden]) .drawer__panel' ) || $( '.modal:not([hidden]) .modal__panel' ) || $( '[data-search]:not([hidden])' );
 			if ( ! scope ) {
 				return;
 			}
@@ -600,14 +609,20 @@
 	const search = $( '[data-search]' );
 	const searchInput = $( '[data-search-input]' );
 	const searchResults = $( '[data-search-results]' );
+	let searchOpener = null;
 	function closeSearch() {
 		if ( search && ! search.hidden ) {
 			search.hidden = true;
 			lockScroll( false );
+			// Back to the button that opened it, so keyboard users don't lose their place (WCAG 2.4.3).
+			if ( searchOpener && searchOpener.focus ) {
+				searchOpener.focus( { preventScroll: true } );
+			}
 		}
 	}
 	on( document, 'click', ( e ) => {
 		if ( e.target.closest( '[data-search-open]' ) && search ) {
+			searchOpener = e.target.closest( '[data-search-open]' );
 			search.hidden = false;
 			lockScroll( true );
 			setTimeout( () => searchInput && searchInput.focus(), 40 );
@@ -1341,7 +1356,7 @@
 	if ( exitModal && L.exitPopup ) {
 		const WEEK = 7 * 864e5;
 		const seen = store.get( 'dns_v4_exit_seen', 0 );
-		const eligible = () => ! store.get( 'dns_v4_lead' ) && Date.now() - seen > WEEK && ! $( '.drawer.is-open' ) && exitModal.hidden;
+		const eligible = () => ! store.get( 'dns_v4_lead' ) && Date.now() - seen > WEEK && ! $( '.drawer:not([hidden])' ) && exitModal.hidden;
 		const show = () => {
 			if ( ! eligible() ) {
 				return;
@@ -1459,19 +1474,28 @@
 		const counter = $( '[data-quiz-counter]', quiz );
 		const back = $( '[data-quiz-back]', quiz );
 		const results = $( '[data-quiz-results]', quiz );
-		const counterTpl = counter ? counter.textContent.replace( /\d+/, '%1' ).replace( /\d+/, '%2' ) : '';
+		// "Step 1 of 5" → "Step {n} of {t}" (placeholders without digits, so the second replace can't hit the first).
+		const counterTpl = counter ? counter.textContent.replace( /\d+/, '{n}' ).replace( /\d+/, '{t}' ) : '';
 		let current = 0;
 		quiz._answers = {};
 
 		const go = ( n ) => {
+			// The answered question disappears: keep keyboard focus in the quiz on the new one (WCAG 2.4.3).
+			const hadFocus = quiz.contains( document.activeElement );
 			current = n;
 			steps.forEach( ( s, i ) => ( s.hidden = i !== n ) );
 			results.hidden = true;
 			bar.style.width = ( ( n + 1 ) / steps.length ) * 100 + '%';
 			if ( counter ) {
-				counter.textContent = counterTpl.replace( '%1', n + 1 ).replace( '%2', steps.length );
+				counter.textContent = counterTpl.replace( '{n}', n + 1 ).replace( '{t}', steps.length );
 			}
 			back.disabled = n === 0;
+			if ( hadFocus ) {
+				const target = $( '[data-quiz-answer], input:not([type=hidden]), button', steps[ n ] );
+				if ( target ) {
+					target.focus( { preventScroll: true } );
+				}
+			}
 		};
 		const showResults = async () => {
 			steps.forEach( ( s ) => ( s.hidden = true ) );
@@ -1526,6 +1550,75 @@
 		} );
 		on( quiz, 'dns-v4:lead', showResults );
 	} );
+
+	/* ------------------------------------------------------------------
+	 * No orphan words: inc/typography.php joins each block's last two
+	 * words with a non-breaking space. Where that joined pair is wider than
+	 * its box (a narrow card on a small phone), let it break again so the
+	 * text never runs out of its box.
+	 * ---------------------------------------------------------------- */
+	const unglue = () => {
+		$$( 'h1,h2,h3,h4,h5,h6,p,li,dd,dt,figcaption,blockquote,legend,label,summary,td,th,button' ).forEach( ( el ) => {
+			if ( el.scrollWidth <= el.clientWidth + 1 || ! el.textContent.includes( ' ' ) ) {
+				return;
+			}
+			const walker = document.createTreeWalker( el, NodeFilter.SHOW_TEXT );
+			let last = null;
+			let n;
+			while ( ( n = walker.nextNode() ) ) {
+				if ( n.data.includes( ' ' ) ) {
+					last = n;
+				}
+			}
+			if ( last ) {
+				const i = last.data.lastIndexOf( ' ' );
+				last.data = last.data.slice( 0, i ) + ' ' + last.data.slice( i + 1 );
+			}
+		} );
+	};
+	on( window, 'load', unglue );
+	let unglueTimer;
+	on( window, 'resize', () => {
+		clearTimeout( unglueTimer );
+		unglueTimer = setTimeout( unglue, 200 );
+	}, { passive: true } );
+
+	/* ------------------------------------------------------------------
+	 * Cinematic hero finder: "Find My Perfect Hot Tub, Fast" swaps the
+	 * glass panel's copy for the finder quiz in place (the link jumps to
+	 * the #finder section without JS).
+	 * ---------------------------------------------------------------- */
+	const heroCine = $( '.hero-cine' );
+	if ( heroCine ) {
+		const fit = () => heroCine.style.setProperty( '--hero-top', Math.max( 0, heroCine.getBoundingClientRect().top + window.scrollY ) + 'px' );
+		fit();
+		on( window, 'resize', fit, { passive: true } );
+		on( window, 'load', fit );
+	}
+	const heroIntro = $( '[data-hero-intro]' );
+	const heroQuiz = $( '[data-hero-quiz]' );
+	const heroFind = $( '[data-hero-finder]' );
+	if ( heroIntro && heroQuiz && heroFind ) {
+		on( heroFind, 'click', ( e ) => {
+			e.preventDefault();
+			const restart = $( '[data-quiz-restart]', heroQuiz );
+			if ( restart ) {
+				restart.click(); // Start from step 1 each time it opens.
+			}
+			heroIntro.hidden = true;
+			heroQuiz.hidden = false;
+			const first = $( '.quiz-option', heroQuiz );
+			if ( first ) {
+				first.focus( { preventScroll: true } );
+			}
+			track( 'dns_v4_quiz_open', { place: 'hero' } );
+		} );
+		on( $( '[data-hero-close]', heroQuiz ), 'click', () => {
+			heroQuiz.hidden = true;
+			heroIntro.hidden = false;
+			heroFind.focus();
+		} );
+	}
 
 	/* ------------------------------------------------------------------
 	 * Financing calculator
@@ -1684,6 +1777,225 @@
 	} );
 
 	/* ------------------------------------------------------------------
+	 * Promotions: live countdowns and "time left" pills, progress bars,
+	 * offers folding away at their end time, filter chips by kind, and
+	 * Copy buttons (promo codes, links) with a toast and a spark burst.
+	 * Everything is drawn on the server first; this only keeps it live.
+	 * ---------------------------------------------------------------- */
+	const fmtStr = ( s, ...a ) => a.reduce( ( str, v, i ) => str.replace( new RegExp( `%${ i + 1 }\\$[sd]` ), () => v ).replace( /%[sd]/, () => v ), s || '' );
+	const promoCalm = !! ( window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches );
+	const promoTimers = $$( '[data-promo-timer]' );
+	const promoText = ( ms, mode ) => {
+		const start = mode === 'start';
+		const d = Math.floor( ms / 864e5 );
+		const h = Math.floor( ( ms / 36e5 ) % 24 );
+		const m = Math.floor( ( ms / 6e4 ) % 60 );
+		const s = Math.floor( ( ms / 1e3 ) % 60 );
+		if ( d >= 2 ) {
+			return fmtStr( start ? i18n.promoStartsDays : i18n.promoEndsDays, d );
+		}
+		if ( d === 1 || h > 0 ) {
+			return fmtStr( start ? i18n.promoStartsHours : i18n.promoEndsHours, d * 24 + h, String( m ).padStart( 2, '0' ) );
+		}
+		return fmtStr( start ? i18n.promoStartsMins : i18n.promoEndsMins, m, String( s ).padStart( 2, '0' ) );
+	};
+	const promoGrid = $( '[data-promo-grid]' );
+	const promoCount = $( '[data-promo-count]' );
+	const promoRefilter = () => {
+		if ( ! promoGrid ) {
+			return;
+		}
+		const active = $( '[data-promo-filter][aria-pressed="true"]' );
+		const kind = active ? active.dataset.promoFilter : 'all';
+		let shown = 0;
+		$$( '[data-promo-kind]', promoGrid ).forEach( ( li ) => {
+			const show = ! li.dataset.promoGone && ( kind === 'all' || li.dataset.promoKind === kind );
+			li.hidden = ! show;
+			shown += show ? 1 : 0;
+		} );
+		// Chip counts follow offers that ended while the page was open.
+		$$( '[data-promo-filter]' ).forEach( ( chip ) => {
+			const k = chip.dataset.promoFilter;
+			const n = $$( '[data-promo-kind]', promoGrid ).filter( ( li ) => ! li.dataset.promoGone && ( k === 'all' || li.dataset.promoKind === k ) ).length;
+			const num = $( '.tabular-nums', chip );
+			if ( num ) {
+				num.textContent = n;
+			}
+			chip.hidden = k !== 'all' && ! n;
+		} );
+		if ( promoCount ) {
+			promoCount.textContent = fmtStr( shown === 1 ? i18n.promoShown1 : i18n.promoShown, shown );
+		}
+	};
+	const promoEnd = ( el, mode ) => {
+		const item = el.closest( '[data-promo-item]' );
+		const done = $( '[data-promo-done]', el );
+		if ( mode === 'start' ) {
+			// A teaser that just started: say so (the offer itself appears on refresh).
+			if ( done ) {
+				done.textContent = i18n.promoStarted;
+				done.classList.remove( 'hidden' );
+			} else {
+				const left = $( '[data-promo-left]', el );
+				if ( left ) {
+					left.textContent = i18n.promoStarted;
+				}
+			}
+			return;
+		}
+		if ( item && item.closest( 'li' ) ) {
+			// A card: fold it away and update the filters.
+			item.classList.add( 'is-ended' );
+			setTimeout( () => {
+				const li = item.closest( 'li' );
+				li.dataset.promoGone = '1';
+				li.hidden = true;
+				promoRefilter();
+			}, 550 );
+		} else if ( done ) {
+			// The spotlight or a promotion page: the offer is over.
+			$$( '[aria-hidden="true"]', el ).forEach( ( g ) => ( g.hidden = true ) );
+			done.textContent = i18n.promoEnded;
+			done.classList.remove( 'hidden' );
+			// Its code is no longer good.
+			$$( '.promo-code', item || el.closest( 'section' ) || document ).forEach( ( c ) => ( c.hidden = true ) );
+		}
+	};
+	promoTimers.forEach( ( el ) => {
+		const to = Number( el.dataset.to );
+		const mode = el.dataset.mode;
+		if ( ! to ) {
+			return;
+		}
+		const short = el.hasAttribute( 'data-short' );
+		const left = $( '[data-promo-left]', el );
+		const parts = { d: $( '[data-cd="d"]', el ), h: $( '[data-cd="h"]', el ), m: $( '[data-cd="m"]', el ), s: $( '[data-cd="s"]', el ) };
+		let timer = 0;
+		let fast = false;
+		const tick = () => {
+			const ms = Math.max( 0, to - Date.now() );
+			// Seconds only in the big boxes or a pill's last hour (and when motion is welcome); otherwise every 30s.
+			const wantFast = ! promoCalm && ( ! short || ms < 36e5 );
+			if ( wantFast !== fast || ! timer ) {
+				fast = wantFast;
+				clearInterval( timer );
+				timer = setInterval( tick, fast ? 1000 : 30000 );
+			}
+			if ( short && left ) {
+				// Whole days stay as the server wrote them; the last day counts down live.
+				if ( ms < 2 * 864e5 ) {
+					left.textContent = promoText( ms, mode );
+				}
+				if ( mode === 'end' && ms < 3 * 864e5 && ! el.classList.contains( 'is-soon' ) ) {
+					el.classList.add( 'is-soon', 'bg-accent', 'text-on-accent' );
+					el.classList.remove( 'bg-ink/85', 'text-white' );
+				}
+			} else {
+				const v = { d: Math.floor( ms / 864e5 ), h: Math.floor( ( ms / 36e5 ) % 24 ), m: Math.floor( ( ms / 6e4 ) % 60 ), s: Math.floor( ( ms / 1e3 ) % 60 ) };
+				Object.keys( parts ).forEach( ( k ) => {
+					const p = parts[ k ];
+					const txt = String( v[ k ] ).padStart( 2, '0' );
+					if ( p && p.textContent !== txt ) {
+						p.textContent = txt;
+						if ( ! promoCalm ) {
+							p.classList.remove( 'is-tick' );
+							void p.offsetWidth; // Restart the animation.
+							p.classList.add( 'is-tick' );
+						}
+					}
+				} );
+			}
+			if ( ! ms ) {
+				clearInterval( timer );
+				promoEnd( el, mode );
+			}
+		};
+		tick();
+	} );
+	$$( '[data-promo-progress]' ).forEach( ( bar ) => {
+		const from = Number( bar.dataset.from );
+		const to = Number( bar.dataset.to );
+		const set = () => ( bar.style.width = Math.max( 0, Math.min( 100, ( ( Date.now() - from ) / ( to - from ) ) * 100 ) ) + '%' );
+		if ( from && to > from ) {
+			setInterval( set, 60000 );
+		}
+	} );
+	on( document, 'click', ( e ) => {
+		const chip = e.target.closest( '[data-promo-filter]' );
+		if ( ! chip ) {
+			return;
+		}
+		$$( '[data-promo-filter]' ).forEach( ( c ) => {
+			const on2 = c === chip;
+			c.setAttribute( 'aria-pressed', on2 ? 'true' : 'false' );
+			c.classList.toggle( 'chip--active', on2 );
+			c.classList.toggle( 'bg-white', ! on2 );
+		} );
+		promoRefilter();
+		track( 'dns_v4_promo_filter', { kind: chip.dataset.promoFilter } );
+	} );
+
+	// Copy buttons ([data-copy="text"]): promo codes and page links.
+	// The old way, for browsers (or embedded views) that refuse the Clipboard API.
+	const copyOld = ( text ) =>
+		new Promise( ( resolve, reject ) => {
+			const ta = document.createElement( 'textarea' );
+			ta.value = text;
+			ta.setAttribute( 'readonly', '' );
+			ta.style.cssText = 'position:fixed;top:-100px;opacity:0';
+			document.body.appendChild( ta );
+			ta.select();
+			try {
+				document.execCommand( 'copy' ) ? resolve() : reject();
+			} catch ( ex ) {
+				reject( ex );
+			}
+			ta.remove();
+		} );
+	const copyText = ( text ) =>
+		navigator.clipboard && window.isSecureContext ? navigator.clipboard.writeText( text ).catch( () => copyOld( text ) ) : copyOld( text );
+	on( document, 'click', ( e ) => {
+		const btn = e.target.closest( '[data-copy]' );
+		if ( ! btn ) {
+			return;
+		}
+		e.preventDefault();
+		const label = $( '[data-copy-label]', btn );
+		const was = label ? label.textContent : '';
+		copyText( btn.dataset.copy ).then( () => {
+			toast( btn.dataset.copyDone || i18n.copied );
+			btn.classList.add( 'is-copied' );
+			const check = $( 'svg.hidden', btn );
+			if ( check ) {
+				check.classList.remove( 'hidden' );
+			}
+			if ( label ) {
+				label.textContent = i18n.copiedShort;
+			}
+			if ( ! promoCalm ) {
+				for ( let k = 0; k < 10; k++ ) {
+					const spark = document.createElement( 'span' );
+					spark.className = 'promo-spark';
+					spark.setAttribute( 'aria-hidden', 'true' );
+					spark.style.setProperty( '--a', k * 36 + 'deg' );
+					btn.appendChild( spark );
+					setTimeout( () => spark.remove(), 750 );
+				}
+			}
+			setTimeout( () => {
+				btn.classList.remove( 'is-copied' );
+				if ( check ) {
+					check.classList.add( 'hidden' );
+				}
+				if ( label ) {
+					label.textContent = was;
+				}
+			}, 2200 );
+			track( 'dns_v4_promo_copy', { text: btn.closest( '.promo-code' ) ? 'code' : 'link' } );
+		} ).catch( () => toast( i18n.copyFailed ) );
+	} );
+
+	/* ------------------------------------------------------------------
 	 * Fade slider (hero showcase)
 	 * ---------------------------------------------------------------- */
 	$$( '[data-slider]' ).forEach( ( s ) => {
@@ -1715,22 +2027,33 @@
 				timer = setInterval( () => show( i + 1 ), Number( s.dataset.autoplay ) );
 			}
 		};
+		// Once a visitor takes control (arrows / dots) the slider stops moving on its own,
+		// which also gives touch users a way to stop it (WCAG 2.2.2). Hover and keyboard
+		// focus pause it meanwhile.
+		let userStopped = false;
+		const takeOver = () => {
+			userStopped = true;
+			clearInterval( timer );
+		};
+		const resume = () => ! userStopped && auto();
 		on( $( '[data-slide-next]', s ), 'click', () => {
 			show( i + 1 );
-			auto();
+			takeOver();
 		} );
 		on( $( '[data-slide-prev]', s ), 'click', () => {
 			show( i - 1 );
-			auto();
+			takeOver();
 		} );
 		dots.forEach( ( d, k ) =>
 			on( d, 'click', () => {
 				show( k );
-				auto();
+				takeOver();
 			} )
 		);
 		on( s, 'mouseenter', () => clearInterval( timer ) );
-		on( s, 'mouseleave', auto );
+		on( s, 'mouseleave', resume );
+		on( s, 'focusin', () => clearInterval( timer ) );
+		on( s, 'focusout', resume );
 		auto();
 	} );
 
@@ -2074,8 +2397,8 @@
 						<div class="product-card__media relative overflow-hidden"><a href="${ esc( p.permalink ) }" class="block aspect-square">${ p.images && p.images[ 0 ] ? `<img src="${ esc( p.images[ 0 ].src ) }" alt="" class="h-full w-full object-contain p-5" loading="lazy">` : '' }</a>
 						<button type="button" class="save-btn is-saved absolute right-3 top-3" data-save="${ p.id }" aria-pressed="true" aria-label="${ esc( i18n.remove ) }"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></button></div>
 						<div class="product-card__body flex flex-1 flex-col"><h3 class="font-display text-xl text-ink"><a href="${ esc( p.permalink ) }">${ p.name }</a></h3>
-						<p class="mt-2 flex-1 text-[15px] font-semibold ${ priced ? 'text-ink' : 'text-primary' }">${ priced ? money( p.prices.price, p.prices ) : esc( i18n.requestPrice ) }</p>
-						<div class="mt-4">${ priced && p.is_purchasable ? `<a href="${ esc( p.add_to_cart.url ) }" class="btn btn-primary btn-sm w-full" data-add-to-cart="${ p.id }">${ esc( i18n.addToCart ) }</a>` : `<button type="button" class="btn btn-accent btn-sm w-full" data-quote data-product="${ esc( p.name ) }" data-source="wishlist">${ esc( i18n.getPrice ) }</button>` }</div></div></article></li>`;
+						${ priced ? `<p class="mt-2 flex-1 text-[15px] font-semibold text-ink">${ money( p.prices.price, p.prices ) }</p>` : '<div class="flex-1"></div>' }
+						<div class="mt-4">${ priced && p.is_purchasable ? `<a href="${ esc( p.add_to_cart.url ) }" class="btn btn-primary btn-sm w-full" data-add-to-cart="${ p.id }">${ esc( i18n.addToCart ) }</a>` : `<button type="button" class="btn btn-accent btn-sm h-auto w-full whitespace-normal py-2 text-center leading-tight" data-quote data-product="${ esc( p.name ) }" data-source="wishlist">${ esc( i18n.getPrice ).replace( '%s', p.name ) }</button>` }</div></div></article></li>`;
 				} )
 				.join( '' );
 			const cta = $( '[data-saved-cta] [data-quote]' );
@@ -2120,11 +2443,39 @@
 		reveals.forEach( ( el ) => el.classList.add( 'is-in' ) );
 	}
 
-	// Pause background videos when off-screen (battery / data).
+	// Background video pause button (WCAG 2.2.2 Pause, Stop, Hide). Visitors who ask
+	// their device to reduce motion get the video paused from the start.
+	const reduceMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	$$( '[data-video-toggle]' ).forEach( ( btn ) => {
+		const v = btn.parentElement && $( 'video[data-bg-video]', btn.parentElement );
+		if ( ! v ) {
+			btn.hidden = true;
+			return;
+		}
+		const set = ( paused ) => {
+			btn.dataset.paused = paused ? 'true' : 'false';
+			btn.setAttribute( 'aria-label', paused ? btn.dataset.labelPlay : btn.dataset.labelPause );
+			v.dataset.userPaused = paused ? '1' : '';
+			if ( paused ) {
+				v.pause();
+			} else {
+				const p = v.play();
+				if ( p && p.catch ) {
+					p.catch( () => {} );
+				}
+			}
+		};
+		if ( reduceMotion ) {
+			set( true );
+		}
+		on( btn, 'click', () => set( btn.dataset.paused !== 'true' ) );
+	} );
+
+	// Pause background videos when off-screen (battery / data); never restart one the visitor paused.
 	if ( 'IntersectionObserver' in window ) {
 		const vio = new IntersectionObserver( ( entries ) =>
 			entries.forEach( ( en ) => {
-				if ( en.isIntersecting ) {
+				if ( en.isIntersecting && en.target.dataset.userPaused !== '1' ) {
 					const p = en.target.play();
 					if ( p && p.catch ) {
 						p.catch( () => {} );
@@ -2135,5 +2486,33 @@
 			} )
 		);
 		$$( 'video[autoplay]' ).forEach( ( v ) => vio.observe( v ) );
+	}
+
+	/* ------------------------------------------------------------------
+	 * Admin toolbar (logged-in users only, inc/admin-bar.php): "Hide
+	 * toolbar" in the toolbar hides it; the "Toolbar" tab brings it back.
+	 * Remembered in this browser; the head script applies it before paint.
+	 * ---------------------------------------------------------------- */
+	const barShow = $( '[data-adminbar-show]' );
+	const barHide = $( '#wp-admin-bar-dns-v4-hide-bar > .ab-item' );
+	if ( barShow && barHide ) {
+		const setBar = ( hidden ) => {
+			document.documentElement.classList.toggle( 'dns-v4-bar-off', hidden );
+			try {
+				if ( hidden ) {
+					window.localStorage.setItem( 'dns_v4_adminbar', 'hidden' );
+				} else {
+					window.localStorage.removeItem( 'dns_v4_adminbar' );
+				}
+			} catch ( ex ) {}
+			// Keep keyboard focus on the control that undoes it.
+			( hidden ? barShow : barHide ).focus();
+		};
+		barHide.setAttribute( 'role', 'button' );
+		on( barHide, 'click', ( e ) => {
+			e.preventDefault();
+			setBar( true );
+		} );
+		on( barShow, 'click', () => setBar( false ) );
 	}
 }() );

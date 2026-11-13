@@ -81,72 +81,77 @@ function dns_v4_legacy_offer_title() {
  */
 function dns_v4_choices() {
 	return array(
-		'header_layout'  => array(
+		'header_layout'   => array(
 			'classic'  => __( 'Classic — logo left, menu, CTA right', 'dns-theme-v4' ),
 			'centered' => __( 'Boutique — centered logo, split navigation', 'dns-theme-v4' ),
 			'overlay'  => __( 'Cinematic — transparent over the hero', 'dns-theme-v4' ),
 		),
-		'hero_layout'    => array(
+		'promotions_shop' => array(
+			'sale'     => __( 'Every product with a sale price, plus the “On Sale Now” category', 'dns-theme-v4' ),
+			'category' => __( 'Only products in the “On Sale Now” category', 'dns-theme-v4' ),
+			'off'      => __( 'Don’t show sale products', 'dns-theme-v4' ),
+		),
+		'hero_layout'     => array(
 			'split'     => __( 'Split + Lead Form — highest conversion', 'dns-theme-v4' ),
 			'cinematic' => __( 'Cinematic — full-bleed video / image', 'dns-theme-v4' ),
 			'showcase'  => __( 'Showcase — featured models slider', 'dns-theme-v4' ),
 			'editorial' => __( 'Editorial — headline + image mosaic', 'dns-theme-v4' ),
 		),
-		'card_style'     => array(
+		'card_style'      => array(
 			'elevated' => __( 'Elevated — soft card with shadow', 'dns-theme-v4' ),
 			'minimal'  => __( 'Minimal — image on tint, no border', 'dns-theme-v4' ),
 			'outline'  => __( 'Outline — crisp bordered card', 'dns-theme-v4' ),
 		),
-		'shop_layout'    => array(
+		'shop_layout'     => array(
 			'sidebar' => __( 'Sidebar filters', 'dns-theme-v4' ),
 			'top'     => __( 'Top filter bar (full-width grid)', 'dns-theme-v4' ),
 		),
-		'product_layout' => array(
+		'product_layout'  => array(
 			'sticky'  => __( 'Gallery left, sticky details right', 'dns-theme-v4' ),
 			'stacked' => __( 'Wide gallery on top, details below', 'dns-theme-v4' ),
 		),
-		'footer_layout'  => array(
+		'footer_layout'   => array(
 			'mega'    => __( 'Mega — CTA band, showrooms, 4 columns', 'dns-theme-v4' ),
 			'cta'     => __( 'Conversion — big lead form band', 'dns-theme-v4' ),
 			'minimal' => __( 'Minimal — single row', 'dns-theme-v4' ),
 		),
-		'blog_layout'    => array(
+		'blog_layout'     => array(
 			'magazine' => __( 'Magazine — featured post + grid', 'dns-theme-v4' ),
 			'grid'     => __( 'Grid', 'dns-theme-v4' ),
 			'list'     => __( 'List', 'dns-theme-v4' ),
 		),
-		'faq_landing'    => array(
+		'faq_landing'     => array(
 			'concierge' => __( 'Concierge — a guided, chat-style answer finder + product cards', 'dns-theme-v4' ),
 			'explorer'  => __( 'Explorer — instant answers, product tabs, popular questions', 'dns-theme-v4' ),
 		),
-		'palette'        => array(
+		'palette'         => array(
 			'brand'     => __( 'Brand — your site colors', 'dns-theme-v4' ),
 			'midnight'  => __( 'Midnight Luxe — navy & champagne gold', 'dns-theme-v4' ),
 			'coastal'   => __( 'Coastal — ocean blue & sunset', 'dns-theme-v4' ),
 			'evergreen' => __( 'Evergreen — forest & copper', 'dns-theme-v4' ),
 			'custom'    => __( 'Custom — pick below', 'dns-theme-v4' ),
 		),
-		'color_mode'     => array(
+		'color_mode'      => array(
 			'light' => __( 'Light — bright, airy showroom feel', 'dns-theme-v4' ),
 			'dark'  => __( 'Dark — moody, high-end evening look', 'dns-theme-v4' ),
 			'auto'  => __( 'Auto — follow each visitor’s device setting', 'dns-theme-v4' ),
 		),
-		'font_pair'      => array(
+		'font_pair'       => array(
 			'luxe'    => __( 'Luxe — Fraunces / Inter', 'dns-theme-v4' ),
 			'modern'  => __( 'Modern — Manrope / Inter', 'dns-theme-v4' ),
 			'classic' => __( 'Classic — Playfair Display / Lato', 'dns-theme-v4' ),
 			'brand'   => __( 'Brand — Montserrat / Inter', 'dns-theme-v4' ),
 		),
-		'radius'         => array(
+		'radius'          => array(
 			'soft'  => __( 'Soft corners', 'dns-theme-v4' ),
 			'round' => __( 'Round / pill buttons', 'dns-theme-v4' ),
 			'sharp' => __( 'Sharp / architectural', 'dns-theme-v4' ),
 		),
-		'nav_source'     => array(
+		'nav_source'      => array(
 			'auto' => __( 'Smart — built from your product categories & pages', 'dns-theme-v4' ),
 			'menu' => __( 'WordPress menu (Appearance → Menus → Primary)', 'dns-theme-v4' ),
 		),
-		'lead_form_mode' => array(
+		'lead_form_mode'  => array(
 			'native'  => __( 'DesignStudio v4 quick form (short, fast, saves to Leads)', 'dns-theme-v4' ),
 			'gravity' => __( 'Gravity Forms shortcode', 'dns-theme-v4' ),
 		),
@@ -251,10 +256,21 @@ function dns_v4_defaults() {
 		'video_singular'      => __( 'Video', 'dns-theme-v4' ),
 		'video_slug'          => 'videos',
 		'video_intro'         => __( 'Short videos from our team: buying tips, how-tos, water care and backyard ideas.', 'dns-theme-v4' ),
-		'locations_name'      => __( 'Locations', 'dns-theme-v4' ),
-		'locations_singular'  => __( 'Location', 'dns-theme-v4' ),
-		'locations_slug'      => 'locations',
-		'locations_intro'     => __( 'Come sit in the spas, compare models and talk to a local team that will help with financing, delivery and service for years to come.', 'dns-theme-v4' ),
+		'locations_enabled'     => 1,
+		'locations_name'        => __( 'Locations', 'dns-theme-v4' ),
+		'locations_singular'    => __( 'Location', 'dns-theme-v4' ),
+		'locations_slug'        => 'locations',
+		'locations_intro'       => __( 'Come sit in the spas, compare models and talk to a local team that will help with financing, delivery and service for years to come.', 'dns-theme-v4' ),
+		'promotions_enabled'    => 1,
+		'promotions_name'       => __( 'Promotions', 'dns-theme-v4' ),
+		'promotions_singular'   => __( 'Promotion', 'dns-theme-v4' ),
+		'promotions_slug'       => 'promotions',
+		'promotions_intro'      => __( 'Current sales, financing offers and in-store events from your local team. Every offer has a clear end date, so you always know how long you have.', 'dns-theme-v4' ),
+		'promotions_form'       => '', // Default form shortcode on promotion pages ('' = the theme's quote form).
+		'promotions_shop'       => 'sale',
+		'promotions_shop_title' => __( 'On sale now', 'dns-theme-v4' ),
+		'promotions_shop_text'  => __( 'Water care, chemicals and accessories at sale prices, while supplies last.', 'dns-theme-v4' ),
+		'promotions_terms'      => __( 'While supplies last.', 'dns-theme-v4' ) . "\n" . __( 'Cannot be combined with other offers.', 'dns-theme-v4' ) . "\n" . __( 'Certain restrictions may apply; contact the store for details.', 'dns-theme-v4' ),
 
 		// Design.
 		'palette'             => 'brand',
@@ -691,7 +707,7 @@ function dns_v4_home_source( $key ) {
 /**
  * Resolved design palette.
  *
- * @return array{primary:string,accent:string,ink:string,surface:string,on_accent:string}
+ * @return array{primary:string,accent:string,ink:string,surface:string,on_accent:string,accent_ui:string}
  */
 function dns_v4_palette() {
 	$palettes = array(
@@ -714,7 +730,15 @@ function dns_v4_palette() {
 	$key = dns_v4_opt( 'palette' );
 	$p   = isset( $palettes[ $key ] ) ? $palettes[ $key ] : $palettes['brand'];
 
-	$p['on_accent'] = dns_v4_luminance( $p['accent'] ) > 0.45 ? $p['ink'] : '#ffffff';
+	// Button text on the accent: white or ink, whichever reads better. The button colour
+	// (accent_ui) is then nudged away from that text until it reaches 4.5:1 (WCAG AA), so
+	// "Explore My Options" and every accent button stay readable with any palette.
+	$accent         = dns_v4_hex_to_rgb( $p['accent'] );
+	$ink_rgb        = dns_v4_hex_to_rgb( $p['ink'] );
+	$white          = array( 255, 255, 255 );
+	$use_white      = dns_v4_contrast( $white, $accent ) >= dns_v4_contrast( $ink_rgb, $accent );
+	$p['on_accent'] = $use_white ? '#ffffff' : $p['ink'];
+	$p['accent_ui'] = vsprintf( '#%02x%02x%02x', dns_v4_readable( $p['accent'], $use_white ? $white : $ink_rgb, $use_white ? array( 0, 0, 0 ) : $white ) );
 	return $p;
 }
 
@@ -786,23 +810,85 @@ function dns_v4_mix( $hex, $target, $amount ) {
 }
 
 /**
+ * Backgrounds each link (action) colour is used on, per colour mode. One
+ * list feeds both the colours themselves (dns_v4_mode_tokens()) and the
+ * contrast check run when the options are saved (inc/accessibility.php), so
+ * the two can never disagree.
+ *
+ * @return array{light:array,dark:array} mode => token => label => RGB.
+ */
+function dns_v4_link_backgrounds() {
+	$p     = dns_v4_palette();
+	$ink   = dns_v4_hex_to_rgb( $p['ink'] );
+	$black = array( 0, 0, 0 );
+	$white = array( 255, 255, 255 );
+	$brand = array(
+		__( 'Primary-colour band', 'dns-theme-v4' )            => dns_v4_hex_to_rgb( $p['primary'] ),
+		__( 'Lightened corner of a primary band', 'dns-theme-v4' ) => dns_v4_mix( $p['primary'], $white, 0.15 ),
+	);
+	return array(
+		'light' => array(
+			'action-text'  => array(
+				__( 'Page', 'dns-theme-v4' )         => $white,
+				__( 'Tinted band', 'dns-theme-v4' )  => dns_v4_hex_to_rgb( $p['surface'] ),
+			),
+			'action-deep'  => array(
+				__( 'Dark section', 'dns-theme-v4' )              => $ink,
+				__( 'Tinted card in a dark section', 'dns-theme-v4' ) => dns_v4_mix( $p['ink'], $white, 0.1 ),
+			),
+			'action-brand' => $brand,
+		),
+		'dark'  => array(
+			'action-text'  => array(
+				__( 'Card', 'dns-theme-v4' )        => dns_v4_mix( $p['ink'], $white, 0.06 ),
+				__( 'Page', 'dns-theme-v4' )        => dns_v4_mix( $p['ink'], $black, 0.38 ),
+				__( 'Tinted band', 'dns-theme-v4' ) => dns_v4_mix( $p['ink'], $black, 0.18 ),
+			),
+			'action-deep'  => array(
+				__( 'Dark section', 'dns-theme-v4' )              => dns_v4_mix( $p['ink'], $black, 0.55 ),
+				__( 'Tinted card in a dark section', 'dns-theme-v4' ) => dns_v4_mix( $p['ink'], $white, 0.1 ),
+			),
+			'action-brand' => $brand,
+		),
+	);
+}
+
+/**
  * CSS variable sets for light and dark mode, derived from the active palette
  * so every palette (including Custom) gets a matching dark theme.
  *
  * Tokens: text, deep (dark sections), line (borders), card (bg-white),
  * page (body), surface (tinted bands), primary-text (links/eyebrows),
- * action-text (text links in the accent "action" color, adjusted until it is
- * readable on the card background).
+ * action-text (text links in the accent "action" color), action-card (the
+ * same on a white/tinted card inside a dark section), action-deep /
+ * action-brand (links on dark bg-ink and on primary-colour sections; app.css
+ * swaps them in). Every action colour reaches 4.5:1 (WCAG AA) on all the
+ * backgrounds dns_v4_link_backgrounds() lists for it.
  *
  * @return array{light:array,dark:array}
  */
 function dns_v4_mode_tokens() {
-	$p         = dns_v4_palette();
+	static $cache = array();
+	$p   = dns_v4_palette();
+	$key = md5( wp_json_encode( $p ) );
+	if ( isset( $cache[ $key ] ) ) {
+		return $cache[ $key ];
+	}
 	$ink       = dns_v4_hex_to_rgb( $p['ink'] );
 	$black     = array( 0, 0, 0 );
 	$white     = array( 255, 255, 255 );
 	$dark_card = dns_v4_mix( $p['ink'], $white, 0.06 );
-	return array(
+	$bgs       = dns_v4_link_backgrounds();
+	$links     = function ( $mode, $toward ) use ( $p, $bgs, $white ) {
+		$text = dns_v4_readable( $p['accent'], array_values( $bgs[ $mode ]['action-text'] ), $toward );
+		return array(
+			'action-text'  => $text,
+			'action-card'  => $text,
+			'action-deep'  => dns_v4_readable( $p['accent'], array_values( $bgs[ $mode ]['action-deep'] ), $white ),
+			'action-brand' => dns_v4_readable( $p['accent'], array_values( $bgs[ $mode ]['action-brand'] ), $white ),
+		);
+	};
+	$cache[ $key ] = array(
 		'light' => array(
 			'text'         => $ink,
 			'deep'         => $ink,
@@ -811,8 +897,11 @@ function dns_v4_mode_tokens() {
 			'page'         => $white,
 			'surface'      => dns_v4_hex_to_rgb( $p['surface'] ),
 			'primary-text' => dns_v4_hex_to_rgb( $p['primary'] ),
-			'action-text'  => dns_v4_readable( $p['accent'], $white, $ink ),
-		),
+			// Faintest allowed grey (text-ink/…) and white (text-white/…) text: tailwind.config.js
+			// raises any lower opacity to these, so muted text always reaches 4.5:1.
+			'text-min'     => dns_v4_min_alpha( $ink, array( $white, dns_v4_hex_to_rgb( $p['surface'] ) ) ),
+			'white-min'    => dns_v4_min_alpha( $white, array( $ink, dns_v4_mix( $p['ink'], $white, 0.1 ), dns_v4_hex_to_rgb( $p['primary'] ) ) ),
+		) + $links( 'light', $ink ),
 		'dark'  => array(
 			'text'         => dns_v4_mix( $p['surface'], $white, 0.5 ),
 			'deep'         => dns_v4_mix( $p['ink'], $black, 0.55 ),
@@ -821,32 +910,84 @@ function dns_v4_mode_tokens() {
 			'page'         => dns_v4_mix( $p['ink'], $black, 0.38 ),
 			'surface'      => dns_v4_mix( $p['ink'], $black, 0.18 ),
 			'primary-text' => dns_v4_mix( $p['primary'], $white, 0.5 ),
-			'action-text'  => dns_v4_readable( $p['accent'], $dark_card, $white ),
-		),
+			'text-min'     => dns_v4_min_alpha( dns_v4_mix( $p['surface'], $white, 0.5 ), array( $dark_card, dns_v4_mix( $p['ink'], $black, 0.38 ), dns_v4_mix( $p['ink'], $black, 0.18 ) ) ),
+			'white-min'    => dns_v4_min_alpha( $white, array( dns_v4_mix( $p['ink'], $black, 0.55 ), dns_v4_mix( $p['ink'], $white, 0.1 ), dns_v4_hex_to_rgb( $p['primary'] ) ) ),
+		) + $links( 'dark', $white ),
 	);
+	return $cache[ $key ];
+}
+
+/**
+ * Lowest opacity at which $fg text, blended onto each background, still
+ * reaches 4.5:1 on all of them (1 when even full opacity can't).
+ *
+ * @param int[]   $fg  Text RGB.
+ * @param int[][] $bgs Background RGBs.
+ * @return float
+ */
+function dns_v4_min_alpha( $fg, $bgs ) {
+	for ( $a = 0.30; $a <= 1.0001; $a += 0.01 ) {
+		$ok = true;
+		foreach ( $bgs as $b ) {
+			$mix = array();
+			foreach ( $fg as $i => $c ) {
+				$mix[] = (int) round( $c * $a + $b[ $i ] * ( 1 - $a ) );
+			}
+			if ( dns_v4_contrast( $mix, $b ) < 4.5 ) {
+				$ok = false;
+				break;
+			}
+		}
+		if ( $ok ) {
+			return min( 1, round( $a + 0.01, 2 ) ); // A hair of margin for rounding in browsers.
+		}
+	}
+	return 1;
+}
+
+/**
+ * WCAG contrast ratio between two RGB colours (1 to 21).
+ *
+ * @param int[] $a RGB.
+ * @param int[] $b RGB.
+ * @return float
+ */
+function dns_v4_contrast( $a, $b ) {
+	$la = dns_v4_luminance( vsprintf( '%02x%02x%02x', $a ) );
+	$lb = dns_v4_luminance( vsprintf( '%02x%02x%02x', $b ) );
+	return ( max( $la, $lb ) + 0.05 ) / ( min( $la, $lb ) + 0.05 );
 }
 
 /**
  * A color mixed toward $toward in small steps until it reaches a 4.5:1
- * contrast ratio (WCAG AA for text) on $bg.
+ * contrast ratio (WCAG AA for text) on every background given.
  *
- * @param string $hex    Base color.
- * @param int[]  $bg     Background RGB.
- * @param int[]  $toward RGB to mix toward (ink on light, white on dark).
+ * Guaranteed floor: when no mix passes (an unusual palette, e.g. a light
+ * ink colour), it returns black or white, whichever reads better on the
+ * hardest background. On any single background one of the two always
+ * reaches at least 4.58:1, so a link is never shipped below AA there.
+ *
+ * @param string      $hex    Base color.
+ * @param int[]|int[][] $bg   Background RGB, or a list of them.
+ * @param int[]       $toward RGB to mix toward (ink on light, white on dark).
  * @return int[] RGB.
  */
 function dns_v4_readable( $hex, $bg, $toward ) {
-	$lum = function ( $rgb ) {
-		return dns_v4_luminance( vsprintf( '%02x%02x%02x', $rgb ) );
+	$bgs   = is_array( reset( $bg ) ) ? array_values( $bg ) : array( $bg );
+	$worst = function ( $rgb ) use ( $bgs ) {
+		$min = 21;
+		foreach ( $bgs as $b ) {
+			$min = min( $min, dns_v4_contrast( $rgb, $b ) );
+		}
+		return $min;
 	};
-	$bg_lum = $lum( $bg );
-	for ( $amount = 0; $amount <= 1; $amount += 0.05 ) {
-		$rgb   = dns_v4_mix( $hex, $toward, $amount );
-		$l     = $lum( $rgb );
-		$ratio = ( max( $l, $bg_lum ) + 0.05 ) / ( min( $l, $bg_lum ) + 0.05 );
-		if ( $ratio >= 4.5 ) {
+	for ( $amount = 0; $amount <= 1.0001; $amount += 0.05 ) {
+		$rgb = dns_v4_mix( $hex, $toward, min( 1, $amount ) );
+		if ( $worst( $rgb ) >= 4.5 ) {
 			return $rgb;
 		}
 	}
-	return $toward;
+	$black = array( 0, 0, 0 );
+	$white = array( 255, 255, 255 );
+	return $worst( $black ) >= $worst( $white ) ? $black : $white;
 }

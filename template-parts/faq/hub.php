@@ -54,7 +54,7 @@ $dns_v4_intro = $dns_v4_term->description
 		<div class="pointer-events-none absolute -right-32 -top-32 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.16),transparent_65%)]"></div>
 		<div class="pointer-events-none absolute -bottom-40 -left-24 -z-10 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-accent)/.14),transparent_65%)]"></div>
 		<div class="container-x py-14 text-center sm:py-20">
-			<nav class="mb-4 flex flex-wrap items-center justify-center gap-2 text-sm font-semibold" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>">
+			<nav class="mb-4 flex flex-wrap items-center justify-center gap-2 text-sm font-semibold" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
 				<a class="inline-flex items-center gap-1.5 text-action hover:underline" href="<?php echo esc_url( $dns_v4_landing ); ?>"><?php dns_v4_the_icon( 'arrow-l', 'h-4 w-4' ); ?><?php esc_html_e( 'All FAQs', 'dns-theme-v4' ); ?></a>
 				<?php if ( ! $dns_v4_is_line ) : ?>
 					<span class="text-ink/35" aria-hidden="true">/</span>
@@ -86,7 +86,7 @@ $dns_v4_intro = $dns_v4_term->description
 	<section class="section pt-12 sm:pt-14 lg:pt-16">
 		<div class="container-x grid grid-cols-1 gap-10 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-20">
 
-			<aside class="min-w-0 lg:sticky lg:top-[calc(var(--header-h,80px)+1.5rem)] lg:self-start" aria-label="<?php esc_attr_e( 'FAQ topics', 'dns-theme-v4' ); ?>">
+			<section class="min-w-0 lg:sticky lg:top-[calc(var(--header-h,80px)+1.5rem)] lg:self-start" aria-label="<?php esc_attr_e( 'FAQ topics', 'dns-theme-v4' ); ?>">
 				<?php if ( $dns_v4_topics ) : ?>
 					<p class="eyebrow mb-4 hidden text-ink/50 lg:block"><?php esc_html_e( 'Browse by topic', 'dns-theme-v4' ); ?></p>
 					<nav class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-col lg:gap-1.5 lg:overflow-visible lg:px-0 lg:pb-0">
@@ -117,7 +117,7 @@ $dns_v4_intro = $dns_v4_term->description
 						<?php endif; ?>
 					</div>
 				</div>
-			</aside>
+			</section>
 
 			<div class="min-w-0">
 				<div class="mb-8 flex items-center justify-between gap-3">

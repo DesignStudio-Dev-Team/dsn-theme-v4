@@ -29,7 +29,7 @@ $dns_v4_locations = dns_v4_locations();
 					<div class="rounded-card border border-white/10 bg-white/[.03] p-5">
 						<p class="font-display text-lg">
 							<?php if ( $dns_v4_loc['url'] ) : ?>
-								<a class="hover:text-accent hover:underline" href="<?php echo esc_url( $dns_v4_loc['url'] ); ?>"><?php echo esc_html( $dns_v4_loc['name'] ); ?></a>
+								<a class="text-action hover:underline" href="<?php echo esc_url( $dns_v4_loc['url'] ); ?>"><?php echo esc_html( $dns_v4_loc['name'] ); ?></a>
 							<?php else : ?>
 								<?php echo esc_html( $dns_v4_loc['name'] ); ?>
 							<?php endif; ?>
@@ -37,9 +37,9 @@ $dns_v4_locations = dns_v4_locations();
 						<p class="mt-2 text-sm text-white/60"><?php echo esc_html( $dns_v4_loc['line1'] ); ?><br><?php echo esc_html( $dns_v4_loc['line2'] ); ?></p>
 						<div class="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
 							<?php if ( $dns_v4_loc['phone'] ) : ?>
-								<a href="<?php echo esc_url( dns_v4_tel( $dns_v4_loc['phone'] ) ); ?>" class="text-white hover:text-accent" data-track="call"><?php echo esc_html( $dns_v4_loc['phone'] ); ?></a>
+								<a href="<?php echo esc_url( dns_v4_tel( $dns_v4_loc['phone'] ) ); ?>" class="text-action hover:underline" data-track="call"><?php echo esc_html( $dns_v4_loc['phone'] ); ?></a>
 							<?php endif; ?>
-							<a href="<?php echo esc_url( $dns_v4_loc['map'] ); ?>" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-accent hover:text-white"><?php esc_html_e( 'Directions', 'dns-theme-v4' ); ?><?php dns_v4_the_icon( 'arrow', 'h-3.5 w-3.5' ); ?></a>
+							<a href="<?php echo esc_url( $dns_v4_loc['map'] ); ?>" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-action hover:underline"><?php esc_html_e( 'Directions', 'dns-theme-v4' ); ?><?php dns_v4_the_icon( 'arrow', 'h-3.5 w-3.5' ); ?></a>
 						</div>
 					</div>
 				<?php endforeach; ?>

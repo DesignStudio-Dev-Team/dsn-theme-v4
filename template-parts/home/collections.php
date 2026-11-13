@@ -38,7 +38,7 @@ $dns_v4_tiers = $dns_v4_value ? dns_v4_sort_tiers( (array) get_terms( array( 'ta
 						<?php echo dns_v4_img( dns_v4_term_image( $dns_v4_t ), 'dns-v4-card', array( 'class' => 'relative h-full w-full object-contain drop-shadow-xl transition duration-500 group-hover:scale-[1.04]', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</div>
 					<p class="mt-4 text-xs font-semibold uppercase tracking-[.18em] text-primary"><?php echo esc_html( sprintf( /* translators: %d count */ _n( '%d model', '%d models', $dns_v4_t->count, 'dns-theme-v4' ), $dns_v4_t->count ) ); ?></p>
-					<h3 class="mt-1.5 font-display text-2xl text-ink"><?php echo esc_html( html_entity_decode( $dns_v4_t->name ) ); ?></h3>
+					<h3 class="mt-1.5 font-display text-2xl leading-tight text-ink lg:text-[clamp(18px,1.75vw,24px)]"><?php echo esc_html( html_entity_decode( $dns_v4_t->name ) ); ?></h3>
 					<p class="mt-2 flex-1 text-[15px] leading-relaxed text-ink/60"><?php echo esc_html( isset( $dns_v4_blurbs[ dns_v4_term_slug( $dns_v4_t ) ] ) ? $dns_v4_blurbs[ dns_v4_term_slug( $dns_v4_t ) ] : wp_strip_all_tags( term_description( $dns_v4_t ) ) ); ?></p>
 					<span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink group-hover:text-primary"><?php esc_html_e( 'Explore', 'dns-theme-v4' ); ?><?php dns_v4_the_icon( 'arrow', 'h-4 w-4 transition group-hover:translate-x-1' ); ?></span>
 				</a>

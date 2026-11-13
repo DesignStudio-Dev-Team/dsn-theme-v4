@@ -53,7 +53,7 @@ add_filter(
 	'woocommerce_breadcrumb_defaults',
 	function ( $d ) {
 		$d['delimiter']   = '<span class="mx-2 text-ink/30">/</span>';
-		$d['wrap_before'] = '<nav class="text-sm text-ink/55" aria-label="' . esc_attr__( 'Breadcrumb', 'dns-theme-v4' ) . '">';
+		$d['wrap_before'] = '<nav class="text-sm text-ink/55" aria-label="' . esc_attr__( 'Breadcrumb', 'dns-theme-v4' ) . '" data-breadcrumb>';
 		$d['wrap_after']  = '</nav>';
 		return $d;
 	}

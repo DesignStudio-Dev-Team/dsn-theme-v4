@@ -57,6 +57,6 @@ the_posts_pagination(
 		'mid_size'  => 1,
 		'prev_text' => dns_v4_icon( 'arrow-l', 'h-4 w-4' ) . '<span class="sr-only">' . __( 'Previous', 'dns-theme-v4' ) . '</span>',
 		'next_text' => '<span class="sr-only">' . __( 'Next', 'dns-theme-v4' ) . '</span>' . dns_v4_icon( 'arrow', 'h-4 w-4' ),
-		'class'     => 'pager mt-16',
+		'class'     => 'pager', // One class only: WordPress strips spaces (spacing comes from app.css).
 	)
 );

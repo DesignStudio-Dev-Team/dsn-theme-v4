@@ -1,0 +1,65 @@
+<?php
+/**
+ * Spotlight: the promotion picked for the spotlight (or the one ending
+ * soonest) shown big at the top of the Promotions page — the headline offer,
+ * live countdown, code ticket and buttons beside its photo.
+ *
+ * Args: promo (dns_v4_promotion() data).
+ *
+ * @package DNS_V4
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$dns_v4_p = isset( $args['promo'] ) ? $args['promo'] : null;
+if ( ! $dns_v4_p ) {
+	return;
+}
+$dns_v4_dark  = $dns_v4_p['dark'];
+$dns_v4_fade  = array(
+	'ink'     => 'from-ink',
+	'primary' => 'from-primary',
+	'light'   => 'from-surface',
+);
+$dns_v4_label = $dns_v4_p['featured'] ? __( 'Featured offer', 'dns-theme-v4' ) : ( $dns_v4_p['end'] ? __( 'Ending soonest', 'dns-theme-v4' ) : __( 'Featured offer', 'dns-theme-v4' ) );
+// The date range, unless this promotion hides it (Promotion details → Look).
+$dns_v4_dates = $dns_v4_p['hide_dates'] ? '' : dns_v4_promotion_dates( $dns_v4_p );
+?>
+<article class="promo-spotlight reveal relative isolate grid overflow-hidden rounded-card shadow-lift lg:grid-cols-[1.15fr_1fr] <?php echo esc_attr( $dns_v4_p['tone'] ); ?>" data-promo-item>
+	<div class="pointer-events-none absolute -left-24 -top-24 -z-10 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgb(var(--c-accent)/.35),transparent_70%)]" aria-hidden="true"></div>
+	<div class="order-2 p-6 sm:p-10 lg:order-1 lg:p-12">
+		<p class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[.18em]">
+			<span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 <?php echo $dns_v4_dark ? 'bg-white/15' : 'bg-white ring-1 ring-ink/10'; ?>"><?php dns_v4_the_icon( 'sparkle', 'h-3.5 w-3.5' ); ?><?php echo esc_html( $dns_v4_label ); ?></span>
+			<span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 <?php echo $dns_v4_dark ? 'bg-white/15' : 'bg-white ring-1 ring-ink/10'; ?>"><?php dns_v4_the_icon( $dns_v4_p['icon'], 'h-3.5 w-3.5' ); ?><?php echo esc_html( $dns_v4_p['kind_label'] ); ?></span>
+		</p>
+		<h2 class="mt-5 font-display text-2xl leading-tight sm:text-3xl">
+			<a class="hover:underline" href="<?php echo esc_url( $dns_v4_p['url'] ); ?>"><?php echo esc_html( $dns_v4_p['title'] ); ?></a>
+		</h2>
+		<p class="promo-value mt-3 font-display text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1] tracking-tight text-balance"><?php echo esc_html( $dns_v4_p['value'] ); ?></p>
+		<?php if ( $dns_v4_p['subhead'] ) : ?>
+			<p class="mt-3 max-w-lg text-lg <?php echo $dns_v4_dark ? 'text-white/80' : 'text-ink/70'; ?>"><?php echo esc_html( $dns_v4_p['subhead'] ); ?></p>
+		<?php endif; ?>
+		<?php get_template_part( 'template-parts/promotion/countdown', null, array( 'promo' => $dns_v4_p, 'dark' => $dns_v4_dark ) ); ?>
+		<?php get_template_part( 'template-parts/promotion/code', null, array( 'promo' => $dns_v4_p, 'dark' => $dns_v4_dark ) ); ?>
+		<div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+			<?php get_template_part( 'template-parts/promotion/cta', null, array( 'promo' => $dns_v4_p, 'size' => 'btn-lg' ) ); ?>
+			<a href="<?php echo esc_url( $dns_v4_p['url'] ); ?>" class="btn btn-lg <?php echo $dns_v4_dark ? 'btn-ghost-light' : 'btn-outline'; ?>"><?php esc_html_e( 'Full details', 'dns-theme-v4' ); ?></a>
+		</div>
+		<?php if ( $dns_v4_dates ) : ?>
+			<p class="mt-5 inline-flex items-center gap-2 text-sm <?php echo $dns_v4_dark ? 'text-white/75' : 'text-ink/65'; ?>"><?php dns_v4_the_icon( 'calendar', 'h-4 w-4 shrink-0' ); ?><?php echo esc_html( $dns_v4_dates ); ?></p>
+		<?php endif; ?>
+	</div>
+	<div class="relative order-1 min-h-[220px] overflow-hidden sm:min-h-[300px] lg:order-2">
+		<?php if ( $dns_v4_p['thumb'] ) : ?>
+			<?php echo dns_v4_img( $dns_v4_p['thumb'], 'large', array( 'class' => 'promo-spotlight__img absolute inset-0 h-full w-full object-cover', 'alt' => '', 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<div class="absolute inset-0 bg-gradient-to-t to-transparent lg:bg-gradient-to-r <?php echo esc_attr( $dns_v4_fade[ $dns_v4_p['style'] ] ); ?>" aria-hidden="true"></div>
+		<?php else : ?>
+			<div class="absolute inset-0 grid place-items-center" aria-hidden="true">
+				<span class="promo-orb grid h-40 w-40 place-items-center rounded-full bg-accent text-on-accent shadow-lift sm:h-52 sm:w-52"><?php dns_v4_the_icon( $dns_v4_p['icon'], 'h-16 w-16 sm:h-20 sm:w-20' ); ?></span>
+			</div>
+		<?php endif; ?>
+		<?php if ( $dns_v4_p['badge'] ) : ?>
+			<span class="promo-ribbon absolute right-0 top-6"><?php echo esc_html( $dns_v4_p['badge'] ); ?></span>
+		<?php endif; ?>
+	</div>
+</article>

@@ -56,7 +56,7 @@ while ( have_posts() ) :
 						<dt class="font-semibold text-ink"><?php esc_html_e( 'Updated', 'dns-theme-v4' ); ?></dt><dd><time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php echo esc_html( get_the_modified_date() ); ?></time></dd>
 					<?php endif; ?>
 					<?php if ( $dns_v4_cat ) : ?>
-						<dt class="font-semibold text-ink"><?php esc_html_e( 'Category', 'dns-theme-v4' ); ?></dt><dd><a class="text-primary hover:underline" href="<?php echo esc_url( get_category_link( $dns_v4_cat ) ); ?>"><?php echo esc_html( $dns_v4_cat->name ); ?></a></dd>
+						<dt class="font-semibold text-ink"><?php esc_html_e( 'Category', 'dns-theme-v4' ); ?></dt><dd><a class="text-action hover:underline" href="<?php echo esc_url( get_category_link( $dns_v4_cat ) ); ?>"><?php echo esc_html( $dns_v4_cat->name ); ?></a></dd>
 					<?php endif; ?>
 					<dt class="font-semibold text-ink"><?php esc_html_e( 'Reading time', 'dns-theme-v4' ); ?></dt><dd><?php echo esc_html( sprintf( /* translators: %d: minutes */ __( '%d min read', 'dns-theme-v4' ), $dns_v4_mins ) ); ?></dd>
 				</dl>
@@ -67,7 +67,7 @@ while ( have_posts() ) :
 						<p class="mb-2 text-xl text-ink"><?php esc_html_e( 'Sections', 'dns-theme-v4' ); ?></p>
 						<ol class="m-0 max-h-[calc(100vh-14rem)] list-none overflow-y-auto rounded-btn border border-ink/15 bg-white p-0">
 							<?php foreach ( $dns_v4_items as $dns_v4_n => $dns_v4_t ) : ?>
-								<li class="border-b border-ink/10 last:border-b-0"><a class="block px-4 py-2.5 text-[15px] leading-snug text-primary transition hover:bg-primary/5 aria-[current=location]:bg-primary/10 aria-[current=location]:font-semibold" href="#<?php echo esc_attr( $dns_v4_t['id'] ); ?>" data-toc-link data-i="<?php echo (int) $dns_v4_n; ?>"><?php echo esc_html( $dns_v4_t['text'] ); ?></a></li>
+								<li class="border-b border-ink/10 last:border-b-0"><a class="block px-4 py-2.5 text-[15px] leading-snug text-action transition hover:bg-primary/5 aria-[current=location]:bg-primary/10 aria-[current=location]:font-semibold" href="#<?php echo esc_attr( $dns_v4_t['id'] ); ?>" data-toc-link data-i="<?php echo (int) $dns_v4_n; ?>"><?php echo esc_html( $dns_v4_t['text'] ); ?></a></li>
 							<?php endforeach; ?>
 						</ol>
 					</nav>
@@ -117,7 +117,7 @@ while ( have_posts() ) :
 			</div>
 
 			<!-- Right column on wide screens, under the article otherwise -->
-			<aside class="mt-12 md:col-span-9 md:col-start-4 xl:col-span-3 xl:col-start-10 xl:mt-0 xl:self-start xl:sticky xl:top-[calc(var(--toc-top,0px)+var(--dns-v4-adminbar)+1rem)]">
+			<div class="mt-12 md:col-span-9 md:col-start-4 xl:col-span-3 xl:col-start-10 xl:mt-0 xl:self-start xl:sticky xl:top-[calc(var(--toc-top,0px)+var(--dns-v4-adminbar)+1rem)]">
 				<div class="rounded-card bg-ink p-7 text-white">
 					<p class="eyebrow text-white"><?php esc_html_e( 'Talk to an expert', 'dns-theme-v4' ); ?></p>
 					<p class="mt-3 font-display text-2xl leading-tight text-balance"><?php esc_html_e( 'Questions about your backyard, budget or model?', 'dns-theme-v4' ); ?></p>
@@ -134,7 +134,7 @@ while ( have_posts() ) :
 				<?php if ( is_active_sidebar( 'sidebar-blog' ) ) : ?>
 					<div class="mt-8"><?php dynamic_sidebar( 'sidebar-blog' ); ?></div>
 				<?php endif; ?>
-			</aside>
+			</div>
 		</div>
 	</article>
 

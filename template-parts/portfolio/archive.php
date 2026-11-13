@@ -25,11 +25,11 @@ $dns_v4_share = dns_v4_portfolio_share_url();
 <section class="relative isolate overflow-hidden bg-ink text-white">
 	<div class="pointer-events-none absolute -right-32 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.5),transparent_65%)]" aria-hidden="true"></div>
 	<div class="container-x py-14 sm:py-20">
-		<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>">
-			<a class="hover:text-white hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a>
+		<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
+			<a class="text-action hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a>
 			<span class="mx-1.5" aria-hidden="true">/</span>
 			<?php if ( $dns_v4_town ) : ?>
-				<a class="hover:text-white hover:underline" href="<?php echo esc_url( $dns_v4_all ); ?>"><?php echo esc_html( $dns_v4_name ); ?></a>
+				<a class="text-action hover:underline" href="<?php echo esc_url( $dns_v4_all ); ?>"><?php echo esc_html( $dns_v4_name ); ?></a>
 				<span class="mx-1.5" aria-hidden="true">/</span><span aria-current="page"><?php echo esc_html( $dns_v4_town->name ); ?></span>
 			<?php else : ?>
 				<span aria-current="page"><?php echo esc_html( $dns_v4_name ); ?></span>
@@ -77,7 +77,7 @@ $dns_v4_share = dns_v4_portfolio_share_url();
 			the_posts_pagination(
 				array(
 					'mid_size'  => 1,
-					'class'     => 'pager mt-12',
+					'class'     => 'pager',
 					'prev_text' => __( '← Newer', 'dns-theme-v4' ),
 					'next_text' => __( 'Older →', 'dns-theme-v4' ),
 				)

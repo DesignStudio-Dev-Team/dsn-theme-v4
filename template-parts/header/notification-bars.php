@@ -59,6 +59,8 @@ if ( $dsn_dismissible ) {
 ?>
 <div
 	class="dsn-notification-group relative overflow-hidden"
+	role="region"
+	aria-label="<?php esc_attr_e( 'Announcements', 'dns-theme-v4' ); ?>"
 	data-notification-group
 	<?php if ( $dsn_is_slider ) : ?>data-notification-slider<?php endif; ?>
 	<?php if ( $dsn_dismissible ) : ?>

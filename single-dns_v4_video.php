@@ -27,11 +27,11 @@ while ( have_posts() ) :
 	<article <?php post_class(); ?>>
 		<section class="bg-ink text-white">
 			<div class="container-x pb-10 pt-6 sm:pb-12">
-				<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>">
-					<a class="hover:text-white hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
-					<a class="hover:text-white hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_VIDEO_CPT ) ); ?>"><?php echo esc_html( $dns_v4_name ); ?></a>
+				<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
+					<a class="text-action hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
+					<a class="text-action hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_VIDEO_CPT ) ); ?>"><?php echo esc_html( $dns_v4_name ); ?></a>
 					<?php if ( $dns_v4_topic ) : ?>
-						<span class="mx-1.5" aria-hidden="true">/</span><a class="hover:text-white hover:underline" href="<?php echo esc_url( get_term_link( $dns_v4_topic ) ); ?>"><?php echo esc_html( $dns_v4_topic->name ); ?></a>
+						<span class="mx-1.5" aria-hidden="true">/</span><a class="text-action hover:underline" href="<?php echo esc_url( get_term_link( $dns_v4_topic ) ); ?>"><?php echo esc_html( $dns_v4_topic->name ); ?></a>
 					<?php endif; ?>
 				</nav>
 
@@ -90,7 +90,7 @@ while ( have_posts() ) :
 					<?php endif; ?>
 				</div>
 
-				<aside class="grid content-start gap-6 lg:sticky lg:top-[calc(var(--header-h,80px)+1.5rem)] lg:self-start">
+				<div class="grid content-start gap-6 lg:sticky lg:top-[calc(var(--header-h,80px)+1.5rem)] lg:self-start">
 					<?php if ( $dns_v4_next ) : ?>
 						<div>
 							<p class="eyebrow text-ink/55"><?php esc_html_e( 'Up next', 'dns-theme-v4' ); ?></p>
@@ -106,10 +106,10 @@ while ( have_posts() ) :
 						<p class="mt-2 text-[15px] text-white/75"><?php esc_html_e( 'Our team will help you choose, price and plan.', 'dns-theme-v4' ); ?></p>
 						<?php echo dns_v4_quote_button( dns_v4_opt( 'quote_label' ), 'btn btn-accent mt-5 w-full', array( 'source' => 'video' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						<?php if ( dns_v4_opt( 'phone' ) ) : ?>
-							<a class="mt-4 flex items-center justify-center gap-2 font-semibold text-white hover:underline" href="<?php echo esc_url( dns_v4_tel() ); ?>" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4' ); ?><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a>
+							<a class="mt-4 flex items-center justify-center gap-2 font-semibold text-action hover:underline" href="<?php echo esc_url( dns_v4_tel() ); ?>" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4' ); ?><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a>
 						<?php endif; ?>
 					</div>
-				</aside>
+				</div>
 			</div>
 		</div>
 	</article>
