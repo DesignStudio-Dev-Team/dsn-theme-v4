@@ -19,32 +19,54 @@ defined( 'ABSPATH' ) || exit;
 function dns_v4_meta_groups() {
 	$align = array( 'left' => __( 'Left', 'dns-theme-v4' ), 'center' => __( 'Center', 'dns-theme-v4' ), 'right' => __( 'Right', 'dns-theme-v4' ) );
 	return array(
-		'page-templates/split-media-form.php' => array(
-			'title'  => __( 'Lead landing page', 'dns-theme-v4' ),
+		// The default page: one template, three layouts (one at a time) and extras.
+		// The keys are the previous theme's Interest / Two Columns fields, so
+		// those pages keep their content (inc/page-layouts.php moves them here).
+		''                                    => array(
+			'title'  => __( 'Page layout & extras', 'dns-theme-v4' ),
 			'fields' => array(
-				'_dsn_split_media_type'      => array( 'type' => 'select', 'label' => __( 'Media type', 'dns-theme-v4' ), 'options' => array( 'image' => __( 'Image', 'dns-theme-v4' ), 'video' => __( 'Video', 'dns-theme-v4' ) ) ),
-				'_dsn_split_image'           => array( 'type' => 'media', 'label' => __( 'Image', 'dns-theme-v4' ) ),
-				'_dsn_split_video'           => array( 'type' => 'media', 'label' => __( 'Video (mp4 / webm)', 'dns-theme-v4' ) ),
-				'_dsn_split_logo'            => array( 'type' => 'media', 'label' => __( 'Brand logo over media', 'dns-theme-v4' ) ),
-				'_dsn_split_left_text'       => array( 'type' => 'editor', 'label' => __( 'Intro text (under media)', 'dns-theme-v4' ) ),
-				'_dsn_split_right_heading'   => array( 'type' => 'text', 'label' => __( 'Form heading', 'dns-theme-v4' ) ),
-				'_dsn_split_right_text'      => array( 'type' => 'editor', 'label' => __( 'Form intro', 'dns-theme-v4' ), 'rows' => 5 ),
-				'_dsn_split_right_shortcode' => array( 'type' => 'text', 'label' => __( 'Form shortcode (blank = DesignStudio v4 quick form)', 'dns-theme-v4' ) ),
-			),
-		),
-		'page-templates/two-column.php'       => array(
-			'title'  => __( 'Two columns', 'dns-theme-v4' ),
-			'fields' => array(
-				'_dsn_two_col_hide_title'      => array( 'type' => 'checkbox', 'label' => __( 'Hide page title', 'dns-theme-v4' ) ),
-				'_dsn_two_col_title_align'     => array( 'type' => 'select', 'label' => __( 'Title alignment', 'dns-theme-v4' ), 'options' => $align ),
+				'_dns_v4_h_layout'             => array( 'type' => 'heading', 'label' => __( 'Layout', 'dns-theme-v4' ) ),
+				'_dns_v4_page_layout'          => array(
+					'type'    => 'radio',
+					'label'   => __( 'Choose one layout. Only its fields show below, and only it is used on the page.', 'dns-theme-v4' ),
+					'options' => array(
+						'standard' => __( 'Standard page — the title band and your text', 'dns-theme-v4' ),
+						'form'     => __( 'Lead page — your text, a photo or video and trust points, with a sticky lead form beside them', 'dns-theme-v4' ),
+						'columns'  => __( 'Two columns — your text, then two side-by-side columns and a call-to-action band', 'dns-theme-v4' ),
+					),
+				),
+				'_dns_v4_h_title'              => array( 'type' => 'heading', 'label' => __( 'Title', 'dns-theme-v4' ) ),
+				'_dsn_two_col_hide_title'      => array( 'type' => 'checkbox', 'label' => __( 'Hide the page title band', 'dns-theme-v4' ) ),
+				'_dsn_two_col_title_align'     => array( 'type' => 'select', 'label' => __( 'Title alignment', 'dns-theme-v4' ), 'options' => $align, 'show_if' => array( '_dsn_two_col_hide_title' => '0', '_dns_v4_page_layout' => array( 'standard', 'columns' ) ) ),
+				'_dns_v4_h_form'               => array( 'type' => 'heading', 'label' => __( 'Lead page', 'dns-theme-v4' ), 'desc' => __( 'Your text, a photo or video and trust points on the left, a sticky lead form on the right.', 'dns-theme-v4' ), 'show_if' => array( '_dns_v4_page_layout' => 'form' ) ),
+				'_dsn_split_media_type'        => array( 'type' => 'select', 'label' => __( 'Media type', 'dns-theme-v4' ), 'options' => array( 'image' => __( 'Image', 'dns-theme-v4' ), 'video' => __( 'Video', 'dns-theme-v4' ) ) ),
+				'_dsn_split_image'             => array( 'type' => 'media', 'label' => __( 'Image (also the video poster; blank = the featured image, then the homepage hero)', 'dns-theme-v4' ) ),
+				'_dsn_split_video'             => array( 'type' => 'media', 'label' => __( 'Video (mp4 / webm)', 'dns-theme-v4' ), 'show_if' => array( '_dsn_split_media_type' => 'video' ) ),
+				'_dsn_split_logo'              => array( 'type' => 'media', 'label' => __( 'Brand logo over the media', 'dns-theme-v4' ) ),
+				'_dsn_split_left_text'         => array( 'type' => 'editor', 'label' => __( 'Intro text (above your page text)', 'dns-theme-v4' ), 'rows' => 6 ),
+				'_dsn_split_right_heading'     => array( 'type' => 'text', 'label' => __( 'Form heading (blank = the hero form heading)', 'dns-theme-v4' ) ),
+				'_dsn_split_right_text'        => array( 'type' => 'editor', 'label' => __( 'Form intro', 'dns-theme-v4' ), 'rows' => 5 ),
+				'_dsn_split_right_shortcode'   => array( 'type' => 'text', 'label' => __( 'Form shortcode (blank = DesignStudio v4 quick form)', 'dns-theme-v4' ) ),
+				'_dns_v4_h_cols'               => array( 'type' => 'heading', 'label' => __( 'Two columns', 'dns-theme-v4' ), 'desc' => __( 'A heading, text and image side by side under your page text, with a call-to-action band.', 'dns-theme-v4' ), 'show_if' => array( '_dns_v4_page_layout' => 'columns' ) ),
 				'_dsn_two_col_1_heading'       => array( 'type' => 'text', 'label' => __( 'Left heading', 'dns-theme-v4' ) ),
 				'_dsn_two_col_1_heading_align' => array( 'type' => 'select', 'label' => __( 'Left heading alignment', 'dns-theme-v4' ), 'options' => $align ),
-				'_dsn_two_col_1_text'          => array( 'type' => 'editor', 'label' => __( 'Left text', 'dns-theme-v4' ) ),
+				'_dsn_two_col_1_text'          => array( 'type' => 'editor', 'label' => __( 'Left text', 'dns-theme-v4' ), 'rows' => 6 ),
 				'_dsn_two_col_1_image'         => array( 'type' => 'media', 'label' => __( 'Left image', 'dns-theme-v4' ) ),
 				'_dsn_two_col_2_heading'       => array( 'type' => 'text', 'label' => __( 'Right heading', 'dns-theme-v4' ) ),
 				'_dsn_two_col_2_heading_align' => array( 'type' => 'select', 'label' => __( 'Right heading alignment', 'dns-theme-v4' ), 'options' => $align ),
-				'_dsn_two_col_2_text'          => array( 'type' => 'editor', 'label' => __( 'Right text', 'dns-theme-v4' ) ),
+				'_dsn_two_col_2_text'          => array( 'type' => 'editor', 'label' => __( 'Right text', 'dns-theme-v4' ), 'rows' => 6 ),
 				'_dsn_two_col_2_image'         => array( 'type' => 'media', 'label' => __( 'Right image', 'dns-theme-v4' ) ),
+				'_dns_v4_h_extras'             => array( 'type' => 'heading', 'label' => __( 'Extras', 'dns-theme-v4' ), 'open' => '_dns_v4_page_quiz,_dns_v4_page_bare' ),
+				'_dns_v4_page_quiz'            => array( 'type' => 'checkbox', 'label' => __( 'Add the Hot Tub Finder quiz under the page', 'dns-theme-v4' ) ),
+				'_dns_v4_page_bare'            => array( 'type' => 'checkbox', 'label' => __( 'Campaign mode for ads and emails: logo and phone only in the header, no menu, a short footer, no exit pop-up', 'dns-theme-v4' ) ),
+			),
+		),
+		// "Custom HTML (code)": the Full Width file name is kept, so pages that use it keep working.
+		'page-templates/full-width.php'       => array(
+			'title'  => __( 'Custom HTML (code)', 'dns-theme-v4' ),
+			'fields' => array(
+				'_dns_v4_page_code'   => array( 'type' => 'code', 'label' => __( 'Page code: HTML with its own <style> and <script> (it replaces the page text above; blank = the page text, full width)', 'dns-theme-v4' ) ),
+				'_dns_v4_page_chrome' => array( 'type' => 'select', 'label' => __( 'Around the code', 'dns-theme-v4' ), 'options' => array( 'site' => __( 'The site header and footer', 'dns-theme-v4' ), 'blank' => __( 'Nothing: a blank page with only the code (paste a whole HTML document, or just the body)', 'dns-theme-v4' ) ) ),
 			),
 		),
 		'page-templates/shop.php'             => array(
@@ -63,16 +85,6 @@ function dns_v4_meta_groups() {
 			'fields' => array(
 				'_dsn_blog_landing_intro'    => array( 'type' => 'textarea', 'label' => __( 'Intro text', 'dns-theme-v4' ) ),
 				'_dsn_blog_landing_per_page' => array( 'type' => 'number', 'label' => __( 'Posts per page', 'dns-theme-v4' ) ),
-			),
-		),
-		'page-templates/landing.php'          => array(
-			'title'  => __( 'Campaign landing page', 'dns-theme-v4' ),
-			'fields' => array(
-				'_dns_v4_landing_eyebrow'  => array( 'type' => 'text', 'label' => __( 'Eyebrow', 'dns-theme-v4' ) ),
-				'_dns_v4_landing_subtitle' => array( 'type' => 'textarea', 'label' => __( 'Subtitle', 'dns-theme-v4' ) ),
-				'_dns_v4_landing_image'    => array( 'type' => 'media', 'label' => __( 'Background image', 'dns-theme-v4' ) ),
-				'_dns_v4_landing_bullets'  => array( 'type' => 'textarea', 'label' => __( 'Benefit bullets (one per line)', 'dns-theme-v4' ) ),
-				'_dns_v4_landing_form'     => array( 'type' => 'text', 'label' => __( 'Form shortcode (blank = DesignStudio v4 quick form)', 'dns-theme-v4' ) ),
 			),
 		),
 		'page-templates/faqs.php'             => array(
@@ -98,41 +110,123 @@ function dns_v4_meta_groups() {
 add_action(
 	'add_meta_boxes_page',
 	function ( $post ) {
-		$template = get_page_template_slug( $post );
-		$groups   = dns_v4_meta_groups();
-		if ( ! isset( $groups[ $template ] ) ) {
-			return;
+		$current = dns_v4_page_template_key( $post->ID );
+		$groups  = dns_v4_meta_groups();
+		// The homepage and the cart / checkout / account pages have their own layouts.
+		$special = (int) get_option( 'page_on_front' ) === (int) $post->ID;
+		if ( function_exists( 'wc_get_page_id' ) ) {
+			$special = $special || in_array( (int) $post->ID, array( (int) wc_get_page_id( 'cart' ), (int) wc_get_page_id( 'checkout' ), (int) wc_get_page_id( 'myaccount' ) ), true );
 		}
-		add_meta_box(
-			'dns_v4_template_fields',
-			$groups[ $template ]['title'],
-			function ( $post ) use ( $groups, $template ) {
-				wp_nonce_field( 'dns_v4_meta', 'dns_v4_meta_nonce' );
-				echo '<div class="dns-v4-meta">';
-				foreach ( $groups[ $template ]['fields'] as $key => $f ) {
-					dns_v4_meta_field( $post->ID, $key, $f );
-				}
-				echo '</div>';
-			},
-			'page',
-			'normal',
-			'high'
-		);
+		// One box per template; only the chosen template's box shows, and it
+		// switches as soon as the Template dropdown changes (assets/js/admin.js).
+		foreach ( $groups as $template => $group ) {
+			if ( '' === $template && $special ) {
+				continue;
+			}
+			$box_id = 'dns_v4_tpl_' . ( '' === $template ? 'default' : sanitize_key( basename( $template, '.php' ) ) );
+			add_meta_box(
+				$box_id,
+				$group['title'],
+				function ( $post ) use ( $group, $template ) {
+					static $nonce = false;
+					if ( ! $nonce ) {
+						wp_nonce_field( 'dns_v4_meta', 'dns_v4_meta_nonce' );
+						$nonce = true;
+					}
+					echo '<div class="dns-v4-meta" data-template-box="' . esc_attr( $template ) . '">';
+					// "heading" fields start a collapsible section, open when it has content.
+					$open = false;
+					foreach ( $group['fields'] as $key => $f ) {
+						if ( 'heading' === $f['type'] ) {
+							if ( $open ) {
+								echo '</details>';
+							}
+							$filled = false;
+							foreach ( isset( $f['open'] ) ? explode( ',', $f['open'] ) : array() as $k ) {
+								$val    = get_post_meta( $post->ID, $k, true );
+								$filled = $filled || ( '' !== $val && '0' !== $val && 'standard' !== $val && array() !== $val );
+							}
+							// A whole section can depend on another option too (e.g. the chosen layout).
+							$cond = '';
+							if ( ! empty( $f['show_if'] ) ) {
+								$cond = ' data-show-if="' . esc_attr( wp_json_encode( $f['show_if'] ) ) . '"' . ( dns_v4_meta_condition( $post->ID, $f['show_if'], $group['fields'] ) ? '' : ' hidden' );
+							}
+							echo '<details class="dns-v4-meta__section"' . $cond . ( ! isset( $f['open'] ) || $filled ? ' open' : '' ) . '><summary><strong>' . esc_html( $f['label'] ) . '</strong></summary>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cond is escaped above.
+							if ( ! empty( $f['desc'] ) ) {
+								echo '<p class="description">' . esc_html( $f['desc'] ) . '</p>';
+							}
+							$open = true;
+							continue;
+						}
+						dns_v4_meta_field( $post->ID, $key, $f, $group['fields'] );
+					}
+					if ( $open ) {
+						echo '</details>';
+					}
+					echo '</div>';
+				},
+				'page',
+				'normal',
+				'high'
+			);
+			if ( $template !== $current ) {
+				add_filter(
+					'postbox_classes_page_' . $box_id,
+					function ( $classes ) {
+						$classes[] = 'dns-v4-tpl-off';
+						return $classes;
+					}
+				);
+			}
+		}
 	}
 );
+
+/**
+ * Is a field's "show_if" condition met with the saved values? Fields can
+ * depend on others in their group: array( key => value or values ). A select
+ * with nothing saved counts as its first choice, a checkbox as '0'.
+ *
+ * @param int   $post_id Post.
+ * @param array $show_if key => value(s).
+ * @param array $fields  The group's fields.
+ * @return bool
+ */
+function dns_v4_meta_condition( $post_id, $show_if, $fields ) {
+	foreach ( $show_if as $key => $want ) {
+		$have = (string) get_post_meta( $post_id, $key, true );
+		if ( '' === $have && isset( $fields[ $key ] ) ) {
+			if ( in_array( $fields[ $key ]['type'], array( 'select', 'radio' ), true ) ) {
+				$have = (string) key( $fields[ $key ]['options'] );
+			} elseif ( 'checkbox' === $fields[ $key ]['type'] ) {
+				$have = '0';
+			}
+		}
+		if ( ! in_array( $have, (array) $want, true ) ) {
+			return false;
+		}
+	}
+	return true;
+}
 
 /**
  * Render a single meta field.
  *
  * @param int    $post_id Post.
  * @param string $key     Meta key.
- * @param array  $f       Field.
+ * @param array  $f       Field ('show_if' => array( key => value(s) ) shows it only then).
+ * @param array  $fields  The field's group, for show_if defaults.
  */
-function dns_v4_meta_field( $post_id, $key, $f ) {
+function dns_v4_meta_field( $post_id, $key, $f, $fields = array() ) {
 	$v    = get_post_meta( $post_id, $key, true );
 	$name = 'dns_v4_meta[' . $key . ']';
+	// Fields that only apply with another option on (assets/js/admin.js keeps them in step).
+	$cond = '';
+	if ( ! empty( $f['show_if'] ) ) {
+		$cond = ' data-show-if="' . esc_attr( wp_json_encode( $f['show_if'] ) ) . '"' . ( dns_v4_meta_condition( $post_id, $f['show_if'], $fields ) ? '' : ' hidden' );
+	}
 	if ( 'editor' === $f['type'] ) {
-		echo '<div class="dns-v4-meta__row dns-v4-meta__row--editor"><p><strong>' . esc_html( $f['label'] ) . '</strong></p>';
+		echo '<div class="dns-v4-meta__row dns-v4-meta__row--editor"' . $cond . '><p><strong>' . esc_html( $f['label'] ) . '</strong></p>';
 		wp_editor(
 			(string) $v,
 			'dns_v4_ed_' . preg_replace( '/[^a-z0-9_]/', '', strtolower( $key ) ),
@@ -148,7 +242,28 @@ function dns_v4_meta_field( $post_id, $key, $f ) {
 		echo '</div>';
 		return;
 	}
-	echo '<p class="dns-v4-meta__row"><label><strong>' . esc_html( $f['label'] ) . '</strong><br>';
+	if ( 'code' === $f['type'] ) {
+		// WordPress's own code editor (syntax colours, line numbers) when the user has it on.
+		$settings = function_exists( 'wp_enqueue_code_editor' ) ? wp_enqueue_code_editor( array( 'type' => 'text/html' ) ) : false;
+		echo '<div class="dns-v4-meta__row dns-v4-meta__row--code"' . $cond . '><p><label for="dns-v4-code"><strong>' . esc_html( $f['label'] ) . '</strong></label></p>';
+		echo '<textarea id="dns-v4-code" class="widefat code" rows="24" spellcheck="false" name="' . esc_attr( $name ) . '"' . ( $settings ? ' data-code-editor="' . esc_attr( wp_json_encode( $settings ) ) . '"' : '' ) . '>' . esc_textarea( (string) $v ) . '</textarea>';
+		if ( ! current_user_can( 'unfiltered_html' ) ) {
+			echo '<p class="description">' . esc_html__( 'Your account can’t save scripts, so <script> tags and some code are removed when you save. Ask an administrator to paste code that needs them.', 'dns-theme-v4' ) . '</p>';
+		}
+		echo '</div>';
+		return;
+	}
+	if ( 'radio' === $f['type'] ) {
+		// One choice from a list; nothing saved = the first choice.
+		$current = '' !== (string) $v ? (string) $v : (string) key( $f['options'] );
+		echo '<fieldset class="dns-v4-meta__row dns-v4-meta__radios"' . $cond . '><legend><strong>' . esc_html( $f['label'] ) . '</strong></legend>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cond is escaped above.
+		foreach ( $f['options'] as $ok => $ol ) {
+			echo '<label><input type="radio" name="' . esc_attr( $name ) . '" value="' . esc_attr( $ok ) . '"' . checked( $current, (string) $ok, false ) . '> ' . esc_html( $ol ) . '</label>';
+		}
+		echo '</fieldset>';
+		return;
+	}
+	echo '<p class="dns-v4-meta__row"' . $cond . '><label><strong>' . esc_html( $f['label'] ) . '</strong><br>';
 	switch ( $f['type'] ) {
 		case 'textarea':
 			echo '<textarea class="widefat" rows="4" name="' . esc_attr( $name ) . '">' . esc_textarea( $v ) . '</textarea>';
@@ -200,13 +315,25 @@ add_action(
 			$fields = dns_v4_product_meta_fields();
 		} else {
 			$groups   = dns_v4_meta_groups();
-			$template = get_page_template_slug( $post_id );
+			$template = dns_v4_page_template_key( $post_id );
 			$fields   = isset( $groups[ $template ] ) ? $groups[ $template ]['fields'] : array();
 		}
 		$in = isset( $_POST['dns_v4_meta'] ) ? wp_unslash( $_POST['dns_v4_meta'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		foreach ( $fields as $key => $f ) {
+			// Only fields that were on the form: switching templates keeps the other template's content.
+			if ( 'heading' === $f['type'] || ( ! array_key_exists( $key, $in ) && 'cats' !== $f['type'] ) ) {
+				continue;
+			}
 			$raw = isset( $in[ $key ] ) ? $in[ $key ] : '';
 			switch ( $f['type'] ) {
+				case 'radio':
+					$val = array_key_exists( (string) $raw, $f['options'] ) ? (string) $raw : (string) key( $f['options'] );
+					break;
+				case 'code':
+					// Code runs as written for users allowed to post HTML and scripts
+					// (administrators); for anyone else it is cleaned like post text.
+					$val = current_user_can( 'unfiltered_html' ) ? (string) $raw : wp_kses_post( (string) $raw );
+					break;
 				case 'textarea':
 				case 'editor':
 					$val = wp_kses_post( $raw );

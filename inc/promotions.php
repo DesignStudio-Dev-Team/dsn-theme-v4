@@ -547,7 +547,10 @@ function dns_v4_promotion( $post ) {
 	if ( '' === $promo['cta_text'] ) {
 		$promo['cta_text'] = $promo['is_event'] ? __( 'Save my spot', 'dns-theme-v4' ) : __( 'Claim this offer', 'dns-theme-v4' );
 	}
-	if ( '' === $promo['value'] ) {
+	// Without a headline offer the title stands in for it (notification bar,
+	// structured data), but pages and cards show the title only once.
+	$promo['has_value'] = '' !== $promo['value'];
+	if ( ! $promo['has_value'] ) {
 		$promo['value'] = $promo['title'];
 	}
 	// The form on its page: its own shortcode, else the default promotion form

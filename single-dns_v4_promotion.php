@@ -65,8 +65,13 @@ while ( have_posts() ) :
 						<span class="rounded-full bg-accent px-3 py-1 text-on-accent"><?php echo esc_html( $dns_v4_p['badge'] ); ?></span>
 					<?php endif; ?>
 				</p>
-				<h1 class="mt-4 font-display text-3xl leading-tight text-balance sm:text-4xl"><?php the_title(); ?></h1>
-				<p class="promo-value mt-3 font-display text-[clamp(2.4rem,6vw,4.75rem)] leading-[1] tracking-tight text-balance"><?php echo esc_html( $dns_v4_p['value'] ); ?></p>
+				<?php if ( $dns_v4_p['has_value'] ) : ?>
+					<h1 class="mt-4 font-display text-3xl leading-tight text-balance sm:text-4xl"><?php the_title(); ?></h1>
+					<p class="promo-value mt-3 font-display text-[clamp(2.4rem,6vw,4.75rem)] leading-[1] tracking-tight text-balance"><?php echo esc_html( $dns_v4_p['value'] ); ?></p>
+				<?php else : ?>
+					<?php // No headline offer: the title is the big line, shown once. ?>
+					<h1 class="promo-value mt-4 font-display text-[clamp(2.4rem,6vw,4.75rem)] leading-[1] tracking-tight text-balance"><?php the_title(); ?></h1>
+				<?php endif; ?>
 				<?php if ( $dns_v4_p['subhead'] ) : ?>
 					<p class="mt-4 max-w-xl text-lg <?php echo esc_attr( $dns_v4_muted ); ?>"><?php echo esc_html( $dns_v4_p['subhead'] ); ?></p>
 				<?php endif; ?>

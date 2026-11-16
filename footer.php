@@ -7,7 +7,8 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-$dns_v4_landing = is_page_template( 'page-templates/landing.php' ) && ! is_front_page();
+// Campaign mode (Page layout & extras): short footer, no exit offer or floating button.
+$dns_v4_landing = dns_v4_is_campaign_page();
 ?>
 </main>
 

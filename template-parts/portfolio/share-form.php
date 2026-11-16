@@ -16,16 +16,18 @@ $dns_v4_msgs  = array(
 	'sent'           => __( 'Thank you! We received your story. We read every one and review it before it appears on our website.', 'dns-theme-v4' ),
 	'dns_v4_invalid' => __( 'Please fill in your name, email, town and story, and give permission to publish it.', 'dns-theme-v4' ),
 	'dns_v4_photos'  => __( 'Please send up to 6 JPG, PNG or WebP photos of up to 10 MB each.', 'dns-theme-v4' ),
+	'dns_v4_avatar'  => __( 'Your photo must be a JPG, PNG or WebP file of up to 5 MB.', 'dns-theme-v4' ),
 	'dns_v4_rate'    => __( 'Too many stories sent from here. Please try again later or email us.', 'dns-theme-v4' ),
 );
 $dns_v4_i18n  = array(
-	'sending'  => __( 'Sending your story…', 'dns-theme-v4' ),
-	'sent'     => $dns_v4_msgs['sent'],
-	'error'    => __( 'We couldn’t send your story. Please try again or email us.', 'dns-theme-v4' ),
-	'tooMany'  => __( 'Please choose up to 6 photos.', 'dns-theme-v4' ),
-	'tooBig'   => __( 'Each photo can be up to 10 MB.', 'dns-theme-v4' ),
+	'sending'   => __( 'Sending your story…', 'dns-theme-v4' ),
+	'sent'      => $dns_v4_msgs['sent'],
+	'error'     => __( 'We couldn’t send your story. Please try again or email us.', 'dns-theme-v4' ),
+	'tooMany'   => __( 'Please choose up to 6 photos.', 'dns-theme-v4' ),
+	'tooBig'    => __( 'Each photo can be up to 10 MB.', 'dns-theme-v4' ),
+	'avatarBig' => __( 'Your photo can be up to 5 MB.', 'dns-theme-v4' ),
 	/* translators: %d: number of photos */
-	'selected' => __( '%d photos selected', 'dns-theme-v4' ),
+	'selected'  => __( '%d photos selected', 'dns-theme-v4' ),
 );
 $dns_v4_back = remove_query_arg( 'story', get_permalink() );
 $dns_v4_msg  = isset( $dns_v4_msgs[ $dns_v4_state ] ) ? $dns_v4_msgs[ $dns_v4_state ] : ( '' !== $dns_v4_state ? $dns_v4_i18n['error'] : '' );
@@ -70,6 +72,11 @@ $dns_v4_msg  = isset( $dns_v4_msgs[ $dns_v4_state ] ) ? $dns_v4_msgs[ $dns_v4_st
 			<label for="story-photos"><?php esc_html_e( 'Photos (up to 6, JPG, PNG or WebP, 10 MB each)', 'dns-theme-v4' ); ?></label>
 			<input class="input file:mr-4 file:rounded-full file:border-0 file:bg-surface file:px-4 file:py-2 file:font-semibold file:text-ink" id="story-photos" name="photos[]" type="file" accept="image/jpeg,image/png,image/webp" multiple data-story-photos>
 			<p class="mt-1.5 text-xs text-ink/55" data-story-photo-note><?php esc_html_e( 'Photos of your backyard are our favorite.', 'dns-theme-v4' ); ?></p>
+		</div>
+		<div class="field sm:col-span-2">
+			<label for="story-avatar"><?php esc_html_e( 'A photo of you (optional, JPG, PNG or WebP, up to 5 MB)', 'dns-theme-v4' ); ?></label>
+			<input class="input file:mr-4 file:rounded-full file:border-0 file:bg-surface file:px-4 file:py-2 file:font-semibold file:text-ink" id="story-avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="story-avatar-note">
+			<p class="mt-1.5 text-xs text-ink/55" id="story-avatar-note"><?php esc_html_e( 'Shown as a small round picture next to your name. Without one, we show the first letter of your name.', 'dns-theme-v4' ); ?></p>
 		</div>
 		<div class="field sm:col-span-2">
 			<label for="story-video"><?php esc_html_e( 'Video link (optional, YouTube or Vimeo)', 'dns-theme-v4' ); ?></label>

@@ -1,7 +1,9 @@
 /**
  * Theme admin — tabs, media pickers (single, multiple, image or video),
  * menu item media type, homepage section ordering, location showroom/town fields,
- * promotion dates and fields.
+ * promotion dates and fields, page template boxes that follow the Template
+ * dropdown and fields shown only when their option is on, code editor on
+ * Custom HTML pages.
  * Vanilla JS; the media picker uses WordPress core's wp.media API.
  */
 ( function () {
@@ -189,6 +191,114 @@
 		};
 		parent.addEventListener( 'change', swap );
 	}
+
+	// Showing or hiding fields changes the page height, and editors resize
+	// after that; keep the control the user just changed where it was on
+	// screen (now and once the editors have settled) instead of letting the
+	// page jump.
+	const keepInPlace = ( anchor, change ) => {
+		const before = anchor.getBoundingClientRect().top;
+		change();
+		const settle = () => {
+			const drift = anchor.getBoundingClientRect().top - before;
+			if ( Math.abs( drift ) > 1 ) {
+				window.scrollBy( 0, drift );
+			}
+		};
+		settle();
+		[ 50, 200, 500 ].forEach( ( ms ) => setTimeout( settle, ms ) );
+	};
+
+	// Page fields follow the Template dropdown: each template has its own box
+	// ([data-template-box]); only the chosen one shows, without saving first.
+	const tplBoxes = document.querySelectorAll( '[data-template-box]' );
+	const tplSelect = document.getElementById( 'page_template' );
+	if ( tplBoxes.length && tplSelect ) {
+		const showBox = () => {
+			const chosen = 'default' === tplSelect.value ? '' : tplSelect.value;
+			tplBoxes.forEach( ( b ) => {
+				const box = b.closest( '.postbox' );
+				if ( box ) {
+					box.classList.toggle( 'dns-v4-tpl-off', b.dataset.templateBox !== chosen );
+				}
+			} );
+			window.dispatchEvent( new Event( 'resize' ) ); // Lets editors in a newly shown box size themselves.
+			document.querySelectorAll( '[data-code-editor]' ).forEach( ( el ) => el.dnsCodeEditor && el.dnsCodeEditor.codemirror.refresh() );
+		};
+		tplSelect.addEventListener( 'change', () => keepInPlace( tplSelect, showBox ) );
+	}
+
+	// Fields that apply only with another option on ([data-show-if] = {"key":"value"
+	// or ["values"]}): e.g. the column fields only when "Show two columns" is ticked.
+	const condFields = document.querySelectorAll( '[data-show-if]' );
+	if ( condFields.length ) {
+		const valueOf = ( key ) => {
+			const els = document.querySelectorAll( `[name="dns_v4_meta[${ key }]"]` );
+			let val = '';
+			els.forEach( ( el ) => {
+				if ( 'checkbox' === el.type ) {
+					val = el.checked ? el.value : '0';
+				} else if ( 'radio' === el.type ) {
+					if ( el.checked ) {
+						val = el.value;
+					}
+				} else if ( 'hidden' !== el.type || '' === val ) {
+					val = el.value;
+				}
+			} );
+			return val;
+		};
+		const applyConditions = () => {
+			condFields.forEach( ( el ) => {
+				let rules = {};
+				try {
+					rules = JSON.parse( el.dataset.showIf );
+				} catch ( e ) {}
+				const show = Object.keys( rules ).every( ( key ) => [].concat( rules[ key ] ).indexOf( valueOf( key ) ) !== -1 );
+				if ( el.hidden === show ) {
+					el.hidden = ! show;
+					shown = shown || show;
+				}
+			} );
+			if ( shown ) {
+				window.dispatchEvent( new Event( 'resize' ) ); // Lets editors that just appeared size themselves.
+			}
+		};
+		let shown = false;
+		document.addEventListener( 'change', ( e ) => {
+			const field = e.target;
+			if ( ! field.name || 0 !== field.name.indexOf( 'dns_v4_meta[' ) ) {
+				return;
+			}
+			shown = false;
+			keepInPlace( field, applyConditions );
+			// A new layout: bring its fields into view if they're below the screen.
+			if ( 'radio' === field.type ) {
+				const key = field.name.slice( 12, -1 );
+				const section = Array.prototype.find.call( condFields, ( el ) => ! el.hidden && 'DETAILS' === el.tagName && -1 !== el.dataset.showIf.indexOf( `"${ key }"` ) );
+				if ( section ) {
+					setTimeout( () => {
+						const r = section.getBoundingClientRect();
+						if ( r.top > window.innerHeight - 80 ) {
+							section.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+						}
+					}, 550 );
+				}
+			}
+		} );
+		applyConditions();
+	}
+
+	// Custom HTML (code) pages: WordPress's code editor on the code box
+	// (settings come from wp_enqueue_code_editor(); plain textarea without it).
+	document.querySelectorAll( '[data-code-editor]' ).forEach( ( el ) => {
+		if ( ! window.wp || ! window.wp.codeEditor ) {
+			return;
+		}
+		try {
+			el.dnsCodeEditor = window.wp.codeEditor.initialize( el, JSON.parse( el.dataset.codeEditor ) );
+		} catch ( e ) {}
+	} );
 
 	// Promotions: quick end-date buttons, a plain-language status line under
 	// the dates, and fields that only show when they apply (event, bar).

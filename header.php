@@ -6,7 +6,8 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-$dns_v4_landing = is_page_template( 'page-templates/landing.php' ) && ! is_front_page();
+// Campaign mode (Page layout & extras): logo + phone header, no menu.
+$dns_v4_landing = dns_v4_is_campaign_page();
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>

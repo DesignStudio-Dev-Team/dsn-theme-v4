@@ -60,7 +60,8 @@ if ( ! $dns_v4_desc ) {
 					<a href="<?php echo esc_url( get_term_link( $dns_v4_filters['parent'] ) ); ?>" class="chip <?php echo ( $dns_v4_term && $dns_v4_term->term_id === $dns_v4_filters['parent']->term_id ) ? 'chip--active' : 'bg-white'; ?>"><?php esc_html_e( 'All', 'dns-theme-v4' ); ?></a>
 				<?php endif; ?>
 				<?php foreach ( $dns_v4_filters['terms'] as $dns_v4_t ) : ?>
-					<a href="<?php echo esc_url( get_term_link( $dns_v4_t ) ); ?>" class="chip <?php echo ( $dns_v4_term && $dns_v4_term->term_id === $dns_v4_t->term_id ) ? 'chip--active' : 'bg-white'; ?>"><?php echo esc_html( html_entity_decode( $dns_v4_t->name ) ); ?> <span class="text-ink/40"><?php echo esc_html( $dns_v4_t->count ); ?></span></a>
+					<?php $dns_v4_on = $dns_v4_term && $dns_v4_term->term_id === $dns_v4_t->term_id; ?>
+					<a href="<?php echo esc_url( get_term_link( $dns_v4_t ) ); ?>" class="chip <?php echo $dns_v4_on ? 'chip--active' : 'bg-white'; ?>"<?php echo $dns_v4_on ? ' aria-current="page"' : ''; ?>><?php echo esc_html( html_entity_decode( $dns_v4_t->name ) ); ?> <span class="<?php echo $dns_v4_on ? 'text-white/70' : 'text-ink/60'; ?>"><?php echo esc_html( $dns_v4_t->count ); ?></span></a>
 				<?php endforeach; ?>
 			</nav>
 		</div>

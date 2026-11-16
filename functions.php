@@ -31,6 +31,7 @@ require DNS_V4_DIR . '/inc/rest.php';
 require DNS_V4_DIR . '/inc/financing.php';
 require DNS_V4_DIR . '/inc/gravity-forms.php';
 require DNS_V4_DIR . '/inc/meta-boxes.php';
+require DNS_V4_DIR . '/inc/page-layouts.php';
 require DNS_V4_DIR . '/inc/authors.php';
 require DNS_V4_DIR . '/inc/permalinks.php';
 require DNS_V4_DIR . '/inc/faq.php';

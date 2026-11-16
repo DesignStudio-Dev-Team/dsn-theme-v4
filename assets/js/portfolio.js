@@ -120,10 +120,24 @@
 		} );
 	}
 
+	// Their own photo (the round avatar): one image up to 5 MB.
+	var avatar = form.querySelector( '#story-avatar' );
+	var avatarError = function () {
+		return avatar && avatar.files && avatar.files[ 0 ] && avatar.files[ 0 ].size > 5 * 1024 * 1024 ? t.avatarBig : '';
+	};
+	if ( avatar ) {
+		avatar.addEventListener( 'change', function () {
+			avatar.setCustomValidity( avatarError() );
+		} );
+	}
+
 	form.addEventListener( 'submit', function ( e ) {
 		e.preventDefault();
 		if ( photos ) {
 			photos.setCustomValidity( photoError() );
+		}
+		if ( avatar ) {
+			avatar.setCustomValidity( avatarError() );
 		}
 		if ( ! form.reportValidity() ) {
 			return;

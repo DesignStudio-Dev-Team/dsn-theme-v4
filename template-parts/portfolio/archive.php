@@ -55,10 +55,10 @@ $dns_v4_share = dns_v4_portfolio_share_url();
 	<div class="container-x">
 		<?php if ( count( $dns_v4_towns ) > 1 ) : ?>
 			<nav class="mb-10 flex flex-wrap gap-2" aria-label="<?php esc_attr_e( 'Filter by town', 'dns-theme-v4' ); ?>">
-				<a class="chip bg-white<?php echo $dns_v4_town ? '' : ' chip--active'; ?>" href="<?php echo esc_url( $dns_v4_all ); ?>"<?php echo $dns_v4_town ? '' : ' aria-current="page"'; ?>><?php esc_html_e( 'All towns', 'dns-theme-v4' ); ?></a>
+				<a class="chip <?php echo $dns_v4_town ? 'bg-white' : 'chip--active'; ?>" href="<?php echo esc_url( $dns_v4_all ); ?>"<?php echo $dns_v4_town ? '' : ' aria-current="page"'; ?>><?php esc_html_e( 'All towns', 'dns-theme-v4' ); ?></a>
 				<?php foreach ( $dns_v4_towns as $dns_v4_t ) : ?>
 					<?php $dns_v4_on = $dns_v4_town && (int) $dns_v4_town->term_id === (int) $dns_v4_t->term_id; ?>
-					<a class="chip bg-white<?php echo $dns_v4_on ? ' chip--active' : ''; ?>" href="<?php echo esc_url( get_term_link( $dns_v4_t ) ); ?>"<?php echo $dns_v4_on ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $dns_v4_t->name ); ?> <span class="text-xs opacity-60"><?php echo (int) $dns_v4_t->count; ?></span></a>
+					<a class="chip <?php echo $dns_v4_on ? 'chip--active' : 'bg-white'; ?>" href="<?php echo esc_url( get_term_link( $dns_v4_t ) ); ?>"<?php echo $dns_v4_on ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $dns_v4_t->name ); ?> <span class="text-xs <?php echo $dns_v4_on ? 'text-white/70' : 'text-ink/60'; ?>"><?php echo (int) $dns_v4_t->count; ?></span></a>
 				<?php endforeach; ?>
 			</nav>
 		<?php endif; ?>

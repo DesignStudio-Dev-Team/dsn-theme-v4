@@ -6,15 +6,25 @@ A premium WordPress + WooCommerce theme for hot tub, swim spa and sauna dealers.
 
 The theme reads the site's existing `dsn_options`: logo, phone, address, hero video and image, hero tiles, promotion bars and their dates, showrooms, social links and Gravity Forms shortcodes. Nothing needs to be entered again. Anything you save in **DesignStudio v4 Options** replaces the old value.
 
-Existing page templates keep their file names and `_dsn_*` fields:
+Existing pages keep their `_dsn_*` fields: E-Store (`shop.php`), Blog Template and Wishlist keep their templates; Interest and Two Columns pages are now the default page with the same content (see **Page templates** below).
 
-- Interest pages: `split-media-form.php`
-- Two Columns
-- E-Store: `shop.php`
-- Blog Template
-- Wishlist
+## Page templates
 
-Pages that use these templates render without being reassigned, and editors still get their meta boxes.
+Only a few templates, so it's clear which one to pick:
+
+- **Default template** — every normal page. The **Page layout & extras** box under the editor:
+  - **Layout** (pick one; only its fields show, and only it is used on the page):
+    - **Standard page** — the title band and your text.
+    - **Lead page** — your text, a photo or video (with an optional brand logo) and three trust points on the left, a sticky lead form on the right (a form shortcode, or the theme's quick form with the interest picked from the page title). This was the *Interest / Lead Page* template.
+    - **Two columns** — your text, then a heading, text and image per column side by side, and a call-to-action band. This was the *Two Columns* template.
+  - **Title:** hide the title band, or align it.
+  - **Extras:** *Add the Hot Tub Finder quiz under the page*, and **Campaign mode** for ads and emails (logo and phone only in the header, no menu, a short footer, no exit pop-up or floating button). These were the *Hot Tub Finder* and *Campaign Landing* templates.
+- **Only what applies shows.** Each template has its own box under the editor, and changing the **Template** dropdown swaps the box straight away, no save needed. Inside the box, fields appear only when they apply: the Lead page fields only with Layout *Lead page* (the video field only when the media type is Video), the column fields only with *Two columns*, the title alignment only while the title is shown. Content in a layout you're not using is kept, so switching back brings it back.
+- **Custom HTML (code)** — a page built from code (e.g. a page made with an AI coding tool). Paste the HTML, with its own `<style>` and `<script>`, into the **Custom HTML (code)** box; it runs exactly as written, full width. **Around the code:** the site header and footer, or *Nothing* — a blank page with only your code (paste a whole HTML document, or just the body). Only administrators (users allowed to post scripts) can save code that runs scripts; for anyone else scripts are removed on save. A blank page has no theme, so add your own analytics tag if you need it. With no code, the page text shows full width (what *Full Width* did — same template file, so those pages keep working).
+- **FAQs**, **Blog Landing**, **Store Landing (E-Store)**, **Share Your Story** and **Saved Items (Wishlist)** — the special pages, unchanged. FAQs, Share Your Story, Blog Landing and Saved Items are needed once per site: when a page (in that language) already uses one, it disappears from the Template dropdown on other pages; it comes back if that page is deleted.
+- **Removed:** *Two Columns*, *Interest / Lead Page*, *Campaign Landing*, *Contact & Showrooms* and *Hot Tub Finder*. Pages that used them were moved to the default template once, with their content and the matching options turned on (Interest, Campaign Landing and Contact pages get the lead form layout; Campaign Landing pages Campaign mode, with their image, form, subtitle and bullets moved into the lead form fields; Hot Tub Finder pages the quiz). The homepage keeps its own design whatever template it had. For a contact page, use the default template with the lead form layout; your showrooms are on the Locations pages.
+
+Code: `page.php`, `inc/page-layouts.php`, `template-parts/content/page-form.php`, `template-parts/content/page-columns.php`, `page-templates/full-width.php`, the field groups in `inc/meta-boxes.php`.
 
 ## Layout & design options (DesignStudio v4 Options)
 
@@ -176,7 +186,7 @@ One page per happy customer: their story in their own words, photos of the job, 
   - **Name for one item:** e.g. *Story*.
   - **Web address:** e.g. `portfolio`, `owner-stories`, `our-work`, `happy-customers`. It must not match the address of an existing page.
   - **Intro text:** shown on the Portfolio page.
-- **Adding a story:** in the new admin menu (named as above), add the customer's **name as shown** ("Megan R.", "The Andersons"), **Product**, **Town**, **State**, an optional **Video link** (YouTube or Vimeo), the **Main photo** and **More photos**. The full story goes in the editor. The **Excerpt** box holds the short quote for the cards.
+- **Adding a story:** in the new admin menu (named as above), add the customer's **name as shown** ("Megan R.", "The Andersons"), **Product**, **Town**, **State**, an optional **Video link** (YouTube or Vimeo), a **Customer photo** (a small round picture beside their name on the cards; without one, the first letter of their name is shown on a coloured circle, like Google reviews), the **Main photo** and **More photos**. The full story goes in the editor. The **Excerpt** box holds the short quote for the cards.
 - **Web addresses of stories** are made from Product and Town, e.g. `/portfolio/limelight-pulse-owner-in-vernon/`, so customers' names stay out of the address. Tick **Start each story's web address with the customer's first name** for `/portfolio/megan-limelight-pulse-owner-in-vernon/` instead. If you type your own address in the editor, it is kept.
 - **Pages:**
   - `/portfolio/`: all stories as photo cards, filtered by town.
@@ -184,7 +194,7 @@ One page per happy customer: their story in their own words, photos of the job, 
   - Each story: main photo and quote, the full story, the video, and the photos in a viewer (arrows, swipe, Esc). There are buttons to share a story or get a price, and more stories underneath.
 - **Homepage block** (the *Testimonials* section): 3 random stories. Each card has a small photo the quote wraps around (up to about 8 lines), the customer, product and town, and links to the full story. Below the cards are **See all…** and **Share your own story** links. With fewer than 3 stories (or the Portfolio off), your Testimonials list fills the rest. The headline and intro are under Homepage content → Testimonials.
 - **Share Your Story page:** created automatically the first time the Portfolio is on (you can edit its title and text like any page).
-  - **The form:** customers send their name as shown, email (kept private), town, state, what you did for them, their story, up to 6 photos, a video link and their permission to publish.
+  - **The form:** customers send their name as shown, email (kept private), town, state, what you did for them, their story, up to 6 photos, an optional photo of themselves (their round picture on the cards, up to 5 MB), a video link and their permission to publish.
   - **What happens next:** each one arrives as a **Pending** story with the photos attached, and you get an email. Nothing is public until you publish it.
   - **Spam protection:** a hidden spam trap and a limit of 3 stories per visitor every 30 minutes.
   - **Without JavaScript:** the form still works.
@@ -323,7 +333,7 @@ Code: `inc/authors.php`, `template-parts/content/author-box.php`.
 
 The theme switches WordPress to the **classic editor** for every post type and for the Widgets screen, with no plugin (`inc/classic-editor.php`). The visual editor uses the theme's fonts and colors (`assets/css/editor-style.css` plus the active palette), and opens on the Visual tab. Pages that were built with blocks keep rendering and keep their block styles; pages without blocks no longer load the block stylesheets.
 
-The long-text fields on the **Two Columns** and **Interest in Forms** templates (left/right text, intro and form intro) are visual (WYSIWYG) editors with a media button; the saved HTML is cleaned with WordPress's post filter. Existing plain-text values keep working.
+The long-text fields in **Page layout & extras** (lead form intro and form text, the two columns) are visual (WYSIWYG) editors with a media button; the saved HTML is cleaned with WordPress's post filter. Existing plain-text values keep working.
 
 ## Addresses (URLs) of blog posts and FAQs
 
@@ -352,7 +362,7 @@ The **Blog Landing** page template is an editorial hub: a hero with instant sear
 - **Quote drawer.** Any "Explore My Options" button opens it (the label is under DesignStudio v4 Options → Lead Generation → Quote button label). It fills in the product and interest automatically. The three tiles at the top say *No pressure, no obligation*, *Current promotions* and *Financing help*. The theme never promises a reply time, because leads also come in at night.
 - **Lead form fields.** Full name and email are required and marked with *. Phone, ZIP code and "When are you hoping to soak?" are optional, and nothing is pre-selected. A lead without a valid email is rejected in the browser and on the server. Code: `template-parts/lead/form.php`, `template-parts/lead/quote-drawer.php`, lead validation in `assets/js/app.js` and `dns_v4_rest_lead()` in `inc/rest.php`.
 - **Old sample text updates itself.** If your saved settings still hold the theme's original sample wording, the site shows the new wording instead. This covers saved settings and text carried over from the previous theme. It includes "Get My Price", "Find My Hot Tub", the "within one business hour" thank-you and form text, and the wet-test hero eyebrow, hero subtitle and why-us intro. In lists it swaps only the sample rows: the "Wet-test before you buy" trust item, the "Wet-test in private suites" why-us item and the wet-test sample testimonial (that one keeps its name). Anything you wrote or edited yourself is left alone. Save the options screen once to store the new text. Code: `dns_v4_retired_defaults()` and `dns_v4_retired_rows()` in `inc/options.php`.
-- **Hot Tub Finder quiz.** It's on the homepage at `#finder`, and there's also a *Hot Tub Finder* page template. It matches answers to collections and price levels and collects the lead before showing results.
+- **Hot Tub Finder quiz.** It's on the homepage at `#finder`, and any page can show it (Page layout & extras → Extras → *Add the Hot Tub Finder quiz under the page*). It matches answers to collections and price levels and collects the lead before showing results.
 - **Exit-intent offer.** On desktop it opens when the cursor leaves the window. On mobile it opens after about 40 seconds when the visitor scrolls back up. Each visitor sees it at most once per 7 days, and not at all after they become a lead.
 - **Sticky mobile bar.** Gives Call, Explore My Options and Visit buttons. Desktop gets a floating quote button instead.
 - **Products without a price** (hot tubs) become quote pages. They offer price requests, an **Ask about financing** button, a financing estimate and a comparison of similar models.
@@ -362,7 +372,7 @@ The **Blog Landing** page template is an editorial hub: a hero with instant sear
 - **Analytics.** Pushes `dataLayer` events: `generate_lead`, `dns_v4_quote_open`, `dns_v4_quiz_*`, `add_to_cart`, `dns_v4_call_click` and `add_to_wishlist`.
 - **Financing.** Includes a calculator and "as low as $X/mo" on priced items over $1,000.
 - **Countdown.** Runs to the end date of your active promotion bar.
-- **Gravity Forms.** Set any form to Gravity Forms in DesignStudio v4 Options. A form shortcode set on an Interest page always takes priority.
+- **Gravity Forms.** Set any form to Gravity Forms in DesignStudio v4 Options. A form shortcode set on a page with the lead form layout always takes priority.
 
 ## Store
 
