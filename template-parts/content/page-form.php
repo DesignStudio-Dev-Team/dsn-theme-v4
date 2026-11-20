@@ -2,7 +2,7 @@
 /**
  * Default page, "lead form beside it" layout (was the Interest / Lead page
  * template): the title, intro and page text with a photo or video and trust
- * points on the left, a sticky lead form on the right. Reads the previous
+ * points on the left, a sticky form on the right. Reads the previous
  * theme's Interest fields (_dsn_split_*), edited under Page layout & extras.
  *
  * Runs inside the loop.
@@ -29,9 +29,6 @@ if ( ! $dns_v4_video && ! $dns_v4_image ) {
 	$dns_v4_video = 'video' === dns_v4_opt( 'hero_media_type' ) ? (int) dns_v4_opt( 'hero_video' ) : 0;
 	$dns_v4_type  = $dns_v4_video ? 'video' : 'image';
 }
-// Matched on the default-language title, so translated pages pick the same interest.
-$dns_v4_title    = get_the_title( (int) apply_filters( 'wpml_object_id', $dns_v4_id, 'page', true, dns_v4_default_lang() ) );
-$dns_v4_interest = dns_v4_interest( false !== stripos( $dns_v4_title, 'sauna' ) ? 'Saunas' : ( false !== stripos( $dns_v4_title, 'plunge' ) ? 'Cold Plunge' : ( false !== stripos( $dns_v4_title, 'swim' ) ? 'Swim Spas' : 'Hot Tubs' ) ) );
 $dns_v4_hide     = '1' === get_post_meta( $dns_v4_id, '_dsn_two_col_hide_title', true );
 ?>
 <section class="relative bg-surface">
@@ -71,12 +68,8 @@ $dns_v4_hide     = '1' === get_post_meta( $dns_v4_id, '_dsn_two_col_hide_title',
 				<div class="mt-2 space-y-3 text-ink/60 [&_a]:font-medium [&_a]:text-action [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5"><?php echo $dns_v4_text ? wp_kses_post( wpautop( $dns_v4_text ) ) : '<p>' . esc_html( dns_v4_opt( 'hero_form_text' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 				<div class="mt-6">
 					<?php
-					// A form chosen on the page (e.g. a brand lead-routing Gravity Form) always wins.
-					if ( $dns_v4_sc ) {
-						dns_v4_lead_form( array( 'gravity' => $dns_v4_sc ) );
-					} else {
-						dns_v4_lead_form( array( 'source' => 'interest-page', 'interest' => $dns_v4_interest ) );
-					}
+					// A form shortcode chosen on the page always wins; else the page form (Options → Forms & Pop-ups).
+					dns_v4_form( array( 'place' => 'page', 'form' => $dns_v4_sc ) );
 					?>
 				</div>
 			</div>

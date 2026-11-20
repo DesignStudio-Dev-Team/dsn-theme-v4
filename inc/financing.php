@@ -50,7 +50,7 @@ function dns_v4_finance_products() {
 			'max'      => $max,
 			'step'     => $step,
 			'default'  => min( $max, max( $min, $def ) ),
-			'interest' => dns_v4_interest( ! empty( $r['interest'] ) ? $r['interest'] : $label ),
+			'interest' => ! empty( $r['interest'] ) ? $r['interest'] : $label,
 		);
 	}
 	return $out ? $out : dns_v4_finance_default_products();

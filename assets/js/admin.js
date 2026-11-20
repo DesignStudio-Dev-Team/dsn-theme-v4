@@ -1,5 +1,5 @@
 /**
- * Theme admin — tabs, media pickers (single, multiple, image or video),
+ * Theme admin — media pickers (single, multiple, image or video),
  * menu item media type, homepage section ordering, location showroom/town fields,
  * promotion dates and fields, page template boxes that follow the Template
  * dropdown and fields shown only when their option is on, code editor on
@@ -8,24 +8,6 @@
  */
 ( function () {
 	'use strict';
-
-	// Tabs.
-	const tabs = document.querySelectorAll( '.dns-v4-tab' );
-	tabs.forEach( ( tab ) => {
-		tab.addEventListener( 'click', () => {
-			tabs.forEach( ( t ) => t.setAttribute( 'aria-selected', t === tab ? 'true' : 'false' ) );
-			document.querySelectorAll( '.dns-v4-panel' ).forEach( ( p ) => {
-				p.hidden = p.dataset.panel !== tab.dataset.tab;
-			} );
-			const url = new URL( window.location.href );
-			url.searchParams.set( 'tab', tab.dataset.tab );
-			window.history.replaceState( null, '', url );
-			const ref = document.querySelector( 'input[name="_wp_http_referer"]' );
-			if ( ref ) {
-				ref.value = url.pathname + url.search;
-			}
-		} );
-	} );
 
 	// Repeaters you can add to and remove from (promotion messages, showrooms,
 	// financing product tabs and rate events).
@@ -233,7 +215,7 @@
 	const condFields = document.querySelectorAll( '[data-show-if]' );
 	if ( condFields.length ) {
 		const valueOf = ( key ) => {
-			const els = document.querySelectorAll( `[name="dns_v4_meta[${ key }]"]` );
+			const els = document.querySelectorAll( `[name="dns_v4_meta[${ key }]"], [name="dns_v4_options[${ key }]"]` );
 			let val = '';
 			els.forEach( ( el ) => {
 				if ( 'checkbox' === el.type ) {
@@ -267,14 +249,14 @@
 		let shown = false;
 		document.addEventListener( 'change', ( e ) => {
 			const field = e.target;
-			if ( ! field.name || 0 !== field.name.indexOf( 'dns_v4_meta[' ) ) {
+			if ( ! field.name || ! /^dns_v4_(meta|options)\[/.test( field.name ) ) {
 				return;
 			}
 			shown = false;
 			keepInPlace( field, applyConditions );
 			// A new layout: bring its fields into view if they're below the screen.
 			if ( 'radio' === field.type ) {
-				const key = field.name.slice( 12, -1 );
+				const key = field.name.replace( /^dns_v4_(meta|options)\[|\]$/g, '' );
 				const section = Array.prototype.find.call( condFields, ( el ) => ! el.hidden && 'DETAILS' === el.tagName && -1 !== el.dataset.showIf.indexOf( `"${ key }"` ) );
 				if ( section ) {
 					setTimeout( () => {
@@ -401,3 +383,12 @@
 		}
 	}
 }() );
+
+// The On / Off word beside a switch follows it.
+document.addEventListener( 'change', function ( e ) {
+	var sw = e.target.closest ? e.target.closest( '.dns-v4-switch' ) : null;
+	var label = sw && sw.nextElementSibling;
+	if ( label && label.classList.contains( 'dns-v4-switch__state' ) ) {
+		label.textContent = e.target.checked ? label.dataset.on : label.dataset.off;
+	}
+} );

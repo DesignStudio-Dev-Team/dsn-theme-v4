@@ -23,7 +23,7 @@ while ( have_posts() ) :
 	$dns_v4_rooms    = dns_v4_promotion_showrooms( $dns_v4_p );
 	$dns_v4_products = dns_v4_promotion_products( $dns_v4_p );
 	$dns_v4_more     = dns_v4_promotions( 'running', 3, $dns_v4_p['id'] );
-	// Its own fine print, else the default (Options → Content → Promotions).
+	// Its own fine print, else the default (Promotions → Settings).
 	$dns_v4_terms    = '' !== trim( $dns_v4_p['terms'] ) ? $dns_v4_p['terms'] : (string) dns_v4_opt( 'promotions_terms' );
 	$dns_v4_terms    = array_values( array_filter( array_map( 'trim', explode( "\n", $dns_v4_terms ) ) ) );
 	// The text, filtered once. When it opens with its own heading, the
@@ -178,12 +178,10 @@ while ( have_posts() ) :
 						<p class="mt-2 text-[15px] text-ink/70"><?php echo esc_html( $dns_v4_form['text'] ); ?></p>
 						<div class="mt-5">
 							<?php
-							dns_v4_lead_form(
+							dns_v4_form(
 								array(
-									'source'  => $dns_v4_form['source'],
-									'product' => $dns_v4_form['product'],
-									'gravity' => $dns_v4_form['form'],
-									'compact' => true,
+									'place' => 'page',
+									'form'  => $dns_v4_form['form'],
 								)
 							);
 							?>

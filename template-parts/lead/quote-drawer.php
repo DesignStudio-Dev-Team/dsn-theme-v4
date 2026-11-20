@@ -40,7 +40,7 @@ $dns_v4_tiles = array(
 				<span class="h-12 w-12 shrink-0 overflow-hidden rounded-btn bg-white" data-quote-product-img></span>
 				<span><span class="block text-xs uppercase tracking-wider text-ink/50"><?php esc_html_e( 'Asking about', 'dns-theme-v4' ); ?></span><strong class="font-semibold" data-quote-product-name></strong></span>
 			</p>
-			<?php dns_v4_lead_form( array( 'source' => 'drawer' ) ); ?>
+			<?php dns_v4_form( array( 'place' => 'slideout' ) ); ?>
 		</div>
 	</div>
 </div>

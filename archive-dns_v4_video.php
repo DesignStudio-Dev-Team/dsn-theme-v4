@@ -1,6 +1,6 @@
 <?php
 /**
- * Video Library (/{slug}/ — see DesignStudio v4 Options → Content).
+ * Video Library (/{slug}/ — see Options → Content Types).
  * Markup: template-parts/video/archive.php.
  *
  * @package DNS_V4

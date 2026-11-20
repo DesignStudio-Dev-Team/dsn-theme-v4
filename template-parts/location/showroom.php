@@ -14,7 +14,6 @@ defined( 'ABSPATH' ) || exit;
 $dns_v4_l      = $args['location'];
 $dns_v4_name   = dns_v4_locations_label();
 $dns_v4_phone  = $dns_v4_l['phone'] ? $dns_v4_l['phone'] : dns_v4_opt( 'phone' );
-$dns_v4_email  = $dns_v4_l['email'] ? $dns_v4_l['email'] : dns_v4_opt( 'email' );
 $dns_v4_towns  = dns_v4_location_towns( $dns_v4_l['id'] );
 $dns_v4_others = array_values(
 	array_filter(
@@ -127,9 +126,6 @@ $dns_v4_map_title = sprintf( __( 'Map of %s', 'dns-theme-v4' ), $dns_v4_l['name'
 					<div class="mt-5 space-y-2 border-t border-ink/10 pt-5 text-[15px]">
 						<?php if ( $dns_v4_phone ) : ?>
 							<a class="flex items-center gap-2 font-semibold text-action hover:underline" href="<?php echo esc_url( dns_v4_tel( $dns_v4_phone ) ); ?>" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4 text-primary' ); ?><?php echo esc_html( $dns_v4_phone ); ?></a>
-						<?php endif; ?>
-						<?php if ( $dns_v4_email ) : ?>
-							<a class="flex items-center gap-2 text-action hover:underline" href="mailto:<?php echo esc_attr( $dns_v4_email ); ?>"><?php dns_v4_the_icon( 'mail', 'h-4 w-4' ); ?><?php echo esc_html( $dns_v4_email ); ?></a>
 						<?php endif; ?>
 					</div>
 				</div>

@@ -23,7 +23,7 @@ $dns_v4_img = (int) dns_v4_opt( 'exit_image' );
 			<h2 id="exit-title" class="mt-2 font-display text-2xl leading-tight text-ink sm:text-3xl"><?php echo esc_html( dns_v4_opt( 'exit_title' ) ); ?></h2>
 			<p class="mt-3 text-ink/65"><?php echo esc_html( dns_v4_opt( 'exit_text' ) ); ?></p>
 			<div class="mt-5">
-				<?php dns_v4_lead_form( array( 'source' => 'exit-offer', 'compact' => true, 'button' => dns_v4_opt( 'exit_button' ), 'interest' => __( 'Buyer’s guide', 'dns-theme-v4' ) ) ); ?>
+				<?php dns_v4_form( array( 'place' => 'popup' ) ); ?>
 			</div>
 			<button type="button" class="mt-3 w-full text-center text-sm text-ink/45 underline-offset-4 hover:underline" data-modal-close><?php esc_html_e( 'No thanks, I’ll keep browsing', 'dns-theme-v4' ); ?></button>
 		</div>

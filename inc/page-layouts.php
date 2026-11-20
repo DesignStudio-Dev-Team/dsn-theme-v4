@@ -227,9 +227,31 @@ function dns_v4_single_use_templates() {
 add_filter(
 	'theme_page_templates',
 	function ( $templates, $theme, $post ) {
+		// The Template dropdown on the edit screen asks without a post (page_template_dropdown()):
+		// use the page being edited, or its own template would drop out of the list and
+		// saving the page would turn it into the default page.
+		// The Pages list builds one Quick Edit dropdown for every page: keep all templates in it so each
+		// page's own template shows. Saving still checks the page.
+		if ( ! $post && is_admin() && isset( $GLOBALS['pagenow'] ) && 'edit.php' === $GLOBALS['pagenow'] ) {
+			return $templates;
+		}
+		if ( ! $post ) {
+			$edited = isset( $GLOBALS['post'] ) ? get_post( $GLOBALS['post'] ) : null;
+			if ( ! $edited && is_admin() && isset( $_GET['post'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				$edited = get_post( absint( $_GET['post'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			}
+			if ( ! $edited && is_admin() && isset( $_POST['post_ID'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+				$edited = get_post( absint( $_POST['post_ID'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			}
+			$post = ( $edited && 'page' === $edited->post_type ) ? $edited : null;
+		}
 		$current = $post ? (int) $post->ID : 0;
 		foreach ( dns_v4_single_use_templates() as $template ) {
 			if ( ! isset( $templates[ $template ] ) ) {
+				continue;
+			}
+			// A page that already uses the template always keeps it.
+			if ( $post && get_page_template_slug( $post ) === $template ) {
 				continue;
 			}
 			// suppress_filters off: with WPML only pages in the language being edited count,

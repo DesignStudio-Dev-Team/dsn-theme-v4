@@ -53,7 +53,7 @@ $dns_v4_steps = array(
 		),
 	),
 );
-$dns_v4_total = count( $dns_v4_steps ) + 1;
+$dns_v4_total = count( $dns_v4_steps );
 ?>
 <?php if ( ! $dns_v4_inline ) : ?>
 <section class="section relative isolate overflow-hidden bg-ink text-white" id="finder">
@@ -90,21 +90,12 @@ $dns_v4_total = count( $dns_v4_steps ) + 1;
 				</fieldset>
 			<?php endforeach; ?>
 
-			<div class="quiz-step mt-8" data-quiz-step="<?php echo esc_attr( count( $dns_v4_steps ) ); ?>" hidden>
-				<p class="font-display text-2xl leading-tight sm:text-3xl"><?php esc_html_e( 'Your matches are ready!', 'dns-theme-v4' ); ?></p>
-				<p class="mt-2 text-ink/60"><?php esc_html_e( 'Where should we send your personalized picks and pricing?', 'dns-theme-v4' ); ?></p>
-				<div class="mt-6" data-quiz-form>
-					<?php dns_v4_lead_form( array( 'source' => $dns_v4_inline ? 'hero-finder' : 'quiz', 'compact' => true, 'theme' => $dns_v4_inline ? 'dark' : 'light', 'button' => __( 'Show my matches', 'dns-theme-v4' ), 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); ?>
-				</div>
-				<button type="button" class="mt-4 text-sm text-ink/45 underline-offset-4 hover:underline" data-quiz-skip><?php esc_html_e( 'Just show me the results', 'dns-theme-v4' ); ?></button>
-			</div>
-
 			<div class="mt-8" data-quiz-results hidden>
 				<p class="eyebrow text-primary"><?php esc_html_e( 'Recommended for you', 'dns-theme-v4' ); ?></p>
 				<p class="mt-2 font-display text-2xl sm:text-3xl"><?php esc_html_e( 'Models that fit your life', 'dns-theme-v4' ); ?></p>
 				<div class="mt-6 grid gap-4 sm:grid-cols-3" data-quiz-list></div>
 				<div class="mt-6 flex flex-col gap-3 sm:flex-row">
-					<?php echo dns_v4_quote_button( '', 'btn btn-accent flex-1', array( 'source' => 'quiz-results', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo dns_v4_quote_button( '', 'btn btn-accent flex-1', array( 'source' => 'quiz-results', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<button type="button" class="btn btn-outline" data-quiz-restart><?php esc_html_e( 'Start over', 'dns-theme-v4' ); ?></button>
 				</div>
 			</div>

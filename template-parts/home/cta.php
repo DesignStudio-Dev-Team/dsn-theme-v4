@@ -25,7 +25,7 @@ if ( 'cta' === dns_v4_opt( 'footer_layout' ) ) {
 			<?php endif; ?>
 		</div>
 		<div class="reveal rounded-card bg-white p-6 text-ink shadow-2xl sm:p-8" style="--d:120ms">
-			<?php dns_v4_lead_form( array( 'source' => 'home-cta' ) ); ?>
+			<?php dns_v4_form( array( 'place' => 'page' ) ); ?>
 		</div>
 	</div>
 </section>

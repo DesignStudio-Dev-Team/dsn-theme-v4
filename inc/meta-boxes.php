@@ -90,7 +90,6 @@ function dns_v4_meta_groups() {
 		'page-templates/faqs.php'             => array(
 			'title'  => __( 'FAQ page texts — blank fields keep the layout’s own text', 'dns-theme-v4' ),
 			'fields' => array(
-				'_dns_v4_faq_layout'          => array( 'type' => 'select', 'label' => __( 'Layout', 'dns-theme-v4' ), 'options' => array_merge( array( '' => __( 'Site setting (DesignStudio v4 Options → Layouts)', 'dns-theme-v4' ) ), dns_v4_choices()['faq_landing'] ) ),
 				'_dns_v4_faq_eyebrow'         => array( 'type' => 'text', 'label' => __( 'Eyebrow (small text above the heading)', 'dns-theme-v4' ) ),
 				'_dns_v4_faq_title'           => array( 'type' => 'text', 'label' => __( 'Heading (the main editor above is the intro text under it)', 'dns-theme-v4' ) ),
 				'_dns_v4_faq_lines_eyebrow'   => array( 'type' => 'text', 'label' => __( 'Products section: eyebrow', 'dns-theme-v4' ) ),
@@ -429,7 +428,7 @@ add_action(
 
 /**
  * Show the author section on this blog post? Follows DesignStudio v4 Options
- * → Layouts → "Show the author on blog posts" unless the post overrides it.
+ * → Blog settings → "Show the author" unless the post overrides it.
  *
  * @param int|WP_Post|null $post Post.
  * @return bool

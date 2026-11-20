@@ -3,7 +3,7 @@
  * Template Name: Share Your Story
  *
  * Customers send their story and photos for the Portfolio (DesignStudio v4
- * Options → Content). Each one becomes a PENDING story the dealer reviews
+ * Portfolio → Settings). Each one becomes a PENDING story the dealer reviews
  * before anything is public. The page title and content are the intro;
  * the form is template-parts/portfolio/share-form.php.
  *

@@ -466,7 +466,8 @@
 		save( KEY_VIEW, v );
 	};
 	viewBtns.forEach( ( b ) => on( b, 'click', () => setView( b.dataset.hubView ) ) );
-	setView( load( KEY_VIEW, 'grid' ) === 'list' ? 'list' : 'grid' );
+	// Start with the visitor's own choice, else the site's (Posts → Blog settings, rendered as data-view).
+	setView( load( KEY_VIEW, grid.dataset.view || 'grid' ) === 'list' ? 'list' : 'grid' );
 
 	const savedBtn = $( '[data-hub-saved]' );
 	on( savedBtn, 'click', () => {

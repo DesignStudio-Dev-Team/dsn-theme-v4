@@ -64,7 +64,7 @@ $dns_v4_share = dns_v4_portfolio_share_url();
 		<?php endif; ?>
 
 		<?php if ( have_posts() ) : ?>
-			<ul class="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+			<ul class="m-0 grid list-none gap-6 p-0 <?php echo esc_attr( dns_v4_grid_class( 'portfolio' ) ); ?>">
 				<?php
 				$dns_v4_i = 0;
 				while ( have_posts() ) :

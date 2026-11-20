@@ -40,7 +40,7 @@ if ( ! $dns_v4_desc ) {
 			<p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink/65"><?php echo esc_html( $dns_v4_desc ); ?></p>
 			<?php if ( $dns_v4_is_tubs ) : ?>
 				<div class="mt-7 flex flex-col gap-3 sm:flex-row">
-					<?php echo dns_v4_quote_button( __( 'Get pricing on this collection', 'dns-theme-v4' ), 'btn btn-accent', array( 'source' => 'category-hero', 'interest' => dns_v4_interest( 'Hot Tubs' ), 'product' => $dns_v4_title ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo dns_v4_quote_button( __( 'Get pricing on this collection', 'dns-theme-v4' ), 'btn btn-accent', array( 'source' => 'category-hero', 'interest' => 'Hot Tubs', 'product' => $dns_v4_title ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<a href="<?php echo esc_url( home_url( '/#finder' ) ); ?>" class="btn btn-outline"><?php dns_v4_the_icon( 'sparkle', 'h-4 w-4' ); ?><?php esc_html_e( 'Help me choose', 'dns-theme-v4' ); ?></a>
 				</div>
 			<?php endif; ?>

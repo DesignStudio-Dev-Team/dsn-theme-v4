@@ -4,7 +4,7 @@
  * Google video indexing (Search Console → Videos).
  *
  * - Turned on, named and given its web address under DesignStudio v4
- *   Options → Content (off by default). Videos are kept when it's off.
+ *   Options → Content Types (off by default). Videos are kept when it's off.
  * - Post type `dns_v4_video` at /{slug}/{video}/ (the watch page), the
  *   library at /{slug}/ and topics at /{slug}/topic/{topic}/.
  * - Self-hosted only: each video plays its MP4/WebM from the Media Library,

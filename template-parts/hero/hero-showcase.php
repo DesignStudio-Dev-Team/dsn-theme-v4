@@ -35,7 +35,7 @@ if ( count( $dns_v4_tubs ) < 3 ) {
 									<?php endif; ?>
 									<a href="<?php echo esc_url( $dns_v4_p->get_permalink() ); ?>" class="font-display text-3xl text-action hover:underline"><?php echo esc_html( $dns_v4_p->get_name() ); ?></a>
 								</span>
-								<?php /* translators: %s: product name, e.g. Grandee */ echo dns_v4_quote_button( sprintf( __( 'Request %s pricing', 'dns-theme-v4' ), $dns_v4_p->get_name() ), 'btn btn-accent btn-sm', array( 'product' => $dns_v4_p->get_name(), 'source' => 'hero-showcase', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php /* translators: %s: product name, e.g. Grandee */ echo dns_v4_quote_button( sprintf( __( 'Request %s pricing', 'dns-theme-v4' ), $dns_v4_p->get_name() ), 'btn btn-accent btn-sm', array( 'product' => $dns_v4_p->get_name(), 'source' => 'hero-showcase', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							</figcaption>
 						</figure>
 					<?php endforeach; ?>

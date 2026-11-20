@@ -40,7 +40,7 @@ define( 'DNS_V4_FAQ_COMPANY', 'company' );
 define( 'DNS_V4_FAQ_PAGE_TEMPLATE', 'page-templates/faqs.php' );
 
 /**
- * Are FAQs turned on (DesignStudio v4 Options → Content)? When off, nothing
+ * Are FAQs turned on (DesignStudio v4 Options → Content Types)? When off, nothing
  * is registered, so the FAQ pages and admin menu disappear; FAQs stay saved.
  *
  * @return bool
@@ -443,7 +443,7 @@ function dns_v4_faq_long( $post = null ) {
 /**
  * Show the author on this FAQ? Generic, syndicated answers usually don't;
  * an answer the dealer has personalised can show who wrote it. Turning off
- * "Show the author on blog posts" (DesignStudio v4 Options → Layouts) hides
+ * "Show the author on blog posts" (DesignStudio v4 Options → Content Types) hides
  * it on every FAQ too.
  *
  * @param int|WP_Post|null $post FAQ.
@@ -639,9 +639,9 @@ function dns_v4_faq_text( $text ) {
 }
 
 /**
- * The FAQ landing page layout: the FAQs page's own Layout field, else
- * DesignStudio v4 Options → Layouts, or ?faq_layout= in the URL to preview
- * and compare the layouts. Sites that had the removed Cards layout get
+ * The FAQ landing page layout: the one site setting (the cards on the FAQs
+ * page's edit screen, also under FAQs → Settings), or ?faq_layout= in the URL
+ * to preview and compare the layouts. Sites that had the removed Cards layout get
  * Concierge, which now has the product cards.
  *
  * @return string 'explorer' | 'concierge'.
@@ -652,13 +652,36 @@ function dns_v4_faq_landing_layout() {
 	if ( in_array( $preview, $choices, true ) ) {
 		return $preview;
 	}
-	$page = dns_v4_faq_page_id() ? get_post_meta( dns_v4_faq_page_id(), '_dns_v4_faq_layout', true ) : '';
-	if ( in_array( $page, $choices, true ) ) {
-		return $page;
-	}
 	$saved = dns_v4_opt( 'faq_landing' );
 	return in_array( $saved, $choices, true ) ? $saved : 'concierge';
 }
+
+// The FAQs page used to have its own Layout dropdown next to the site setting. There is one
+// control now: a layout picked on the page becomes the site setting (once), so nothing changes
+// on the site, and the page's old value is removed.
+add_action(
+	'init',
+	function () {
+		if ( get_option( 'dns_v4_faq_layout_merged' ) || ! function_exists( 'dns_v4_faq_page_id' ) ) {
+			return;
+		}
+		update_option( 'dns_v4_faq_layout_merged', 1, false );
+		global $wpdb;
+		$rows    = $wpdb->get_results( "SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = '_dns_v4_faq_layout'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$choices = array_keys( dns_v4_choices()['faq_landing'] );
+		$main    = (int) dns_v4_faq_page_id();
+		foreach ( (array) $rows as $row ) {
+			if ( (int) $row->post_id === $main && in_array( $row->meta_value, $choices, true ) ) {
+				$saved                = get_option( 'dns_v4_options', array() );
+				$saved                = is_array( $saved ) ? $saved : array();
+				$saved['faq_landing'] = $row->meta_value;
+				update_option( 'dns_v4_options', $saved );
+			}
+			delete_post_meta( (int) $row->post_id, '_dns_v4_faq_layout' );
+		}
+	},
+	20
+);
 
 /**
  * Hidden field that keeps a ?faq_layout= preview when a landing page search

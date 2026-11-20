@@ -24,7 +24,7 @@ get_template_part( 'template-parts/lead/quote-drawer' );
 if ( class_exists( 'WooCommerce' ) && dns_v4_opt( 'mini_cart' ) ) {
 	get_template_part( 'template-parts/product/cart-drawer' );
 }
-if ( dns_v4_opt( 'exit_popup' ) && ! $dns_v4_landing ) {
+if ( dns_v4_opt( 'exit_popup' ) && '' !== dns_v4_form_for( 'popup' ) && ! $dns_v4_landing ) {
 	get_template_part( 'template-parts/lead/exit-popup' );
 }
 if ( dns_v4_opt( 'sticky_mobile_bar' ) ) {

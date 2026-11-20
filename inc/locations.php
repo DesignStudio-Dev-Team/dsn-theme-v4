@@ -12,7 +12,7 @@
  * with a showroom as its parent is a town that showroom serves. Showrooms
  * also feed the footer, the homepage "Visit us" section and the contact page
  * (dns_v4_locations()). Name, web address and intro live under DesignStudio
- * v4 Options → Content. Showrooms saved in the old Contact → Showrooms list
+ * v4 Options → Content Types and Locations → Settings. Showrooms saved in the old Contact → Showrooms list
  * are copied into Location posts once.
  * Markup: archive-dns_v4_location.php, single-dns_v4_location.php,
  * template-parts/location/*.
@@ -27,9 +27,9 @@ define( 'DNS_V4_LOCATION_CPT', 'dns_v4_location' );
 // ── Settings ──────────────────────────────────────────────────────────────────
 
 /**
- * Are Locations turned on (DesignStudio v4 Options → Content)? When off, the
+ * Are Locations turned on (DesignStudio v4 Options → Content Types)? When off, the
  * Locations pages and admin menu are hidden and the footer, homepage "Visit
- * us" section and contact page use the main address (Options → Contact).
+ * us" section and contact page use the main address (Options → General).
  *
  * @return bool
  */
@@ -367,7 +367,7 @@ function dns_v4_location_meta_box( $post ) {
 		$field( 'state', __( 'State', 'dns-theme-v4' ) );
 		$field( 'zip', __( 'ZIP', 'dns-theme-v4' ) );
 		$field( 'phone', __( 'Phone', 'dns-theme-v4' ), 'text', __( 'Blank = the main phone number.', 'dns-theme-v4' ) );
-		$field( 'email', __( 'Email', 'dns-theme-v4' ), 'email' );
+		$field( 'email', __( 'Email', 'dns-theme-v4' ), 'email', __( 'Private: never shown on the website, so it can’t be harvested for spam.', 'dns-theme-v4' ) );
 		$field( 'hours', __( 'Hours', 'dns-theme-v4' ), 'textarea', __( 'One line per day or range, e.g. Mon–Fri 10am – 7pm. Blank = the main showroom hours.', 'dns-theme-v4' ) );
 		$field( 'map_url', __( 'Directions link', 'dns-theme-v4' ), 'url', __( 'Your Google Business link. Blank = a Google Maps search for the address.', 'dns-theme-v4' ) );
 		$field( 'lat', __( 'Latitude', 'dns-theme-v4' ), 'text', __( 'Optional, e.g. 44.8547 — pins the map exactly and tells search engines where you are.', 'dns-theme-v4' ) );
@@ -673,9 +673,6 @@ function dns_v4_location_schema( $loc, $full = false ) {
 	$phone = $loc['phone'] ? $loc['phone'] : dns_v4_opt( 'phone' );
 	if ( $phone ) {
 		$biz['telephone'] = $phone;
-	}
-	if ( $loc['email'] ) {
-		$biz['email'] = $loc['email'];
 	}
 	if ( $loc['thumb'] ) {
 		$biz['image'] = wp_get_attachment_image_url( $loc['thumb'], 'large' );

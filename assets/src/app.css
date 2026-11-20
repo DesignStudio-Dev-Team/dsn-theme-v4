@@ -112,7 +112,6 @@
 	.choice--block span { @apply w-full justify-center rounded-btn; }
 	.choice input:checked + span { @apply border-primary bg-primary text-white; }
 	.choice input:focus-visible + span { @apply ring-2 ring-primary ring-offset-2; }
-	.lead-form--dark .field > label { @apply text-white/75; }
 	.range { @apply h-2 cursor-pointer appearance-none rounded-full bg-ink/10; accent-color: rgb(var(--c-primary)); --range-track: rgb(var(--c-ink) / .12); }
 	html.dark .range { --range-track: rgb(255 255 255 / .16); }
 	.range::-webkit-slider-thumb { @apply h-6 w-6 appearance-none rounded-full border-4 border-white bg-primary shadow-md; }
@@ -304,6 +303,25 @@
 	.hero-cine__title { @apply m-0 font-display text-[28px] leading-[1.1] tracking-tight text-white text-balance sm:text-[32px] lg:text-[44px]; }
 	.hero-cine__sub { @apply mt-2 max-w-[46rem] text-base leading-snug text-white text-pretty sm:text-lg; }
 	.hero-cine__cta { @apply w-full shrink-0 sm:w-auto sm:px-10; } /* the one hero action: a wide, easy target */
+	/* The hero's Gravity Form inside the frosted panel (replaces the quiz). */
+	.hero-cine__form { @apply pr-10; }
+	.hero-cine__form-title { @apply m-0 font-display text-2xl leading-tight text-white sm:text-[1.7rem]; }
+	.hero-cine__form-text { @apply mb-4 mt-1 max-w-2xl text-sm text-white/80; }
+	.hero-cine__form .gfn { @apply text-white; }
+	.hero-cine__form .gfn-fields { @apply gap-y-3; }
+	.hero-cine__form .gfn-label { @apply text-white/90; }
+	.hero-cine__form .gfn-req { color: rgb(var(--c-action-text)); }
+	.hero-cine__form .gfn-field--html, .hero-cine__form .gfn-desc { @apply text-white/75; }
+	.hero-cine__form .gfn-error { color: #fecaca; }
+	.hero-cine__form .gfn-choices-inline .gfn-choice { @apply py-1.5; }
+	.hero-cine__form .gfn-confirmation { @apply text-white; }
+	.hero-cine__form [data-gfn-submit] { @apply w-full sm:w-auto; }
+	.hero-cine__form .gfn-progress { @apply mb-4; }
+	.hero-cine__form .gfn-progress__label { @apply text-white/80; }
+	.hero-cine__form .gfn-progress__track { @apply bg-white/20; }
+	.hero-cine__form .gfn-nav { @apply mt-4; }
+	.hero-cine__form .gfn-nav .btn-outline { @apply border-white/60 text-white hover:bg-white/10; }
+	.hero-cine__form .dns-v4-matches .gfn-label { @apply text-white/90; }
 	.hero-cine__close { @apply absolute right-3.5 top-3.5 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20; }
 	@media (min-width: 640px) { .hero-cine__panel { padding: 22px 24px; } }
 	@media (min-width: 1024px) {
@@ -312,6 +330,9 @@
 		.hero-cine__intro { @apply flex-row items-center justify-between gap-8; }
 	}
 	@media (max-width: 639.98px) { .hero-cine { min-height: 620px; } }
+	@media (max-width: 1023.98px) { .hero-cine__panel { max-height: calc(100% - 104px); overflow-y: auto; overscroll-behavior: contain; } }
+	@media (min-width: 1024px) { .hero-cine__panel { max-height: calc(100% + 36px); overflow-y: auto; overscroll-behavior: contain; } }
+	@media (min-width: 1024px) { .hero-cine--overlay .hero-cine__panel { max-height: calc(100% + 24px - var(--header-h, 116px)); } } /* not under the see-through header */ /* a long form (the finder with matches) scrolls inside the panel */ /* a tall form scrolls inside the panel instead of covering the header */
 
 	/* Finder quiz inside the hero panel: light-on-glass, compact so the panel stays near the bottom.
 	   Selectors are structural (no utility class names), so Tailwind's @apply never sees a cycle. */
@@ -329,18 +350,6 @@
 	.quiz--glass .quiz-option.is-active { @apply border-white bg-white/20; }
 	.quiz--glass .quiz-option > span:first-child { width: 2.25rem; height: 2.25rem; background: rgb(255 255 255 / .15); color: #fff; }
 	@media (max-width: 639.98px) { .quiz--glass .quiz-option > span:first-child { display: none; } } /* phones: text-only options */
-	.quiz--glass [data-quiz-form] { @apply mt-3; }
-	.quiz--glass [data-quiz-skip] { @apply mt-1.5 text-white/75; }
-	/* Lead step: fields in one row with the button beside them (stacked on phones). */
-	.quiz--glass .lead-form { @apply grid items-end gap-x-3 lg:grid-cols-[minmax(0,1fr)_auto]; }
-	.quiz--glass .lead-form > :not(.lead-form__fields):not(button) { grid-column: 1 / -1; }
-	.quiz--glass .lead-form > p:first-of-type { display: none; } /* the asterisks are enough here */
-	@media (min-width: 640px) { .quiz--glass .lead-form__fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-	.quiz--glass .lead-form__fields > .field { grid-column: auto; }
-	.quiz--glass .lead-form > button[type="submit"] { @apply mt-3 w-full lg:col-start-2 lg:row-start-1 lg:mt-0 lg:w-auto; }
-	@media (min-width: 1024px) { .quiz--glass .lead-form__fields { grid-row: 1; } }
-	.quiz--glass .lead-form > p { @apply mt-2; }
-	.quiz--glass [data-lead-success] p { @apply text-white; }
 	/* Results: compact tiles (photo left, collection and name right) instead of tall cards. */
 	.quiz--glass [data-quiz-results] { @apply mt-3; }
 	.quiz--glass [data-quiz-results] > p:first-child { display: none; }
@@ -570,6 +579,10 @@
 	.gfn-section__title { @apply font-display text-xl text-ink; }
 	.gfn-choices { @apply grid gap-2; }
 	@media (min-width: 640px) { .gfn-choices--cols { @apply grid-cols-2; } }
+	/* Choices in one wrapping row (give the field the CSS class gfn-choices-inline), and a full-width submit in the hero form. */
+	.gfn-choices-inline .gfn-choices { @apply flex flex-wrap gap-2; }
+	.gfn-choices-inline .gfn-choice { @apply px-3 py-2; }
+	.hero-form [data-gfn-submit] { @apply btn-lg w-full; }
 	.gfn-choice { @apply flex cursor-pointer items-start gap-3 rounded-btn border border-ink/15 bg-white px-3.5 py-3 text-[15px] leading-snug text-ink/85 transition hover:border-primary; }
 	.gfn-choice input { @apply mt-0.5 h-4 w-4 shrink-0; accent-color: rgb(var(--c-primary)); }
 	.gfn-choice:has(input:checked) { @apply border-primary bg-primary/5 text-ink; }

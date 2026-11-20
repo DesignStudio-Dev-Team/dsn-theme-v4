@@ -3,10 +3,10 @@
 .dns-v4-admin__head h1 { color: #fff; font-size: 26px; margin: 0 0 6px; padding: 0; }
 .dns-v4-admin__head p { margin: 0; opacity: .8; max-width: 560px; font-size: 14px; }
 .dns-v4-admin__links { display: flex; gap: 8px; }
-.dns-v4-tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid #dcdcde; margin-bottom: 0; }
-.dns-v4-tab { appearance: none; border: 0; background: none; padding: 12px 18px; font-size: 14px; font-weight: 600; color: #50575e; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
-.dns-v4-tab[aria-selected="true"] { color: #006a7a; border-bottom-color: #006a7a; }
-.dns-v4-panel { background: #fff; border: 1px solid #dcdcde; border-top: 0; border-radius: 0 0 12px 12px; padding: 8px 28px; }
+.dns-v4-panel { background: #fff; border: 1px solid #dcdcde; border-radius: 12px; padding: 8px 28px; }
+/* A field or heading that applies only with another setting on (data-show-if). */
+.dns-v4-field[hidden], .dns-v4-section[hidden] { display: none !important; }
+.dns-v4-admin__crumb { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-bottom: 4px; }
 .dns-v4-field { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid #f0f0f1; }
 .dns-v4-field:last-child { border-bottom: 0; }
 .dns-v4-field__label { font-weight: 600; color: #1d2327; padding-top: 6px; }
@@ -119,3 +119,74 @@
 	.dns-v4-repeater__fld.is-wide { grid-column: auto; }
 	.dns-v4-repeater.is-dynamic .dns-v4-repeater__row { grid-template-columns: 24px minmax(0, 1fr) 28px; gap: 10px; }
 }
+
+/* Cards-per-row pickers on the content types' Settings pages */
+.dns-v4-card__thumb[class*="_layout-cols"] i:nth-child(4) { background: repeating-linear-gradient(90deg, #dfe8ea 0 var(--w, 30%), transparent var(--w, 30%) calc(var(--w, 30%) + 5%)); }
+.dns-v4-card__thumb[class*="_layout-cols2"] i:nth-child(4) { --w: 47%; background: repeating-linear-gradient(90deg, #dfe8ea 0 47%, transparent 47% 53%); }
+.dns-v4-card__thumb[class*="_layout-cols4"] i:nth-child(4) { background: repeating-linear-gradient(90deg, #dfe8ea 0 22%, transparent 22% 26%); }
+
+/* =====================================================================
+ * Polish: a calmer, more modern look for every settings screen
+ * ================================================================== */
+:root, .dns-v4-admin { --dns-teal: #006a7a; --dns-deep: #0f2e33; --dns-line: #e6e9ec; --dns-soft: #f5f8f9; } /* on :root too, so the page-edit boxes (Blog settings, homepage) get them */
+.dns-v4-admin__head { position: relative; overflow: hidden; align-items: center; padding: 30px 36px; border-radius: 20px; box-shadow: 0 10px 30px -12px rgba(15,46,51,.45); background: radial-gradient(120% 140% at 100% 0%, rgba(255,255,255,.14), transparent 55%), linear-gradient(135deg, var(--dns-deep), var(--dns-teal)); }
+.dns-v4-admin__head::after { content: ""; position: absolute; right: -60px; bottom: -90px; width: 260px; height: 260px; border-radius: 50%; border: 36px solid rgba(255,255,255,.06); pointer-events: none; }
+.dns-v4-admin__head h1 { font-size: 28px; letter-spacing: -.01em; }
+.dns-v4-admin__head p { opacity: .85; line-height: 1.55; }
+.dns-v4-admin__crumb { display: inline-block; padding: 3px 10px; border-radius: 99px; background: rgba(255,255,255,.14); opacity: 1; margin-bottom: 10px; }
+.dns-v4-admin__links .button { border-radius: 99px; border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; }
+.dns-v4-admin__links .button:hover { background: rgba(255,255,255,.22); color: #fff; border-color: rgba(255,255,255,.6); }
+
+.dns-v4-panel { padding: 6px 32px 10px; border-radius: 18px; border: 1px solid var(--dns-line); box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 12px 32px -18px rgba(16,24,40,.18); }
+.dns-v4-field { padding: 22px 0; border-bottom: 1px dashed var(--dns-line); }
+.dns-v4-field__label { font-size: 13.5px; line-height: 1.45; color: #2c3338; }
+.dns-v4-section { margin: 10px -32px 0; padding: 22px 32px 12px; background: transparent; border: 0; position: relative; }
+.dns-v4-section:first-child { margin-top: 0; }
+.dns-v4-section h3 { display: flex; align-items: center; gap: 10px; font-size: 17px; letter-spacing: -.005em; }
+.dns-v4-section h3::before { content: ""; width: 4px; height: 20px; border-radius: 4px; background: linear-gradient(var(--dns-teal), #3aa2b1); }
+.dns-v4-section p { margin-left: 14px; }
+.dns-v4-section + .dns-v4-field { border-top: 0; }
+
+/* Inputs */
+.dns-v4-admin input[type=text], .dns-v4-admin input[type=url], .dns-v4-admin input[type=number], .dns-v4-admin input[type=email], .dns-v4-admin select, .dns-v4-admin textarea { border: 1px solid #cfd6db; border-radius: 10px; padding: 8px 12px; min-height: 40px; box-shadow: none; background-color: #fff; transition: border-color .15s, box-shadow .15s; }
+.dns-v4-admin textarea { padding: 10px 12px; }
+.dns-v4-admin input[type=text]:hover, .dns-v4-admin select:hover, .dns-v4-admin textarea:hover { border-color: #9fb0b7; }
+.dns-v4-admin input:focus, .dns-v4-admin select:focus, .dns-v4-admin textarea:focus { border-color: var(--dns-teal); box-shadow: 0 0 0 3px rgba(0,106,122,.18); outline: 0; }
+.dns-v4-admin .regular-text, .dns-v4-admin .large-text { max-width: 560px; width: 100%; }
+
+/* Option cards (layout pickers) */
+.dns-v4-cards { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.dns-v4-card { padding: 14px 14px 16px; border: 2px solid var(--dns-line); border-radius: 16px; background: #fff; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.dns-v4-card:hover { transform: translateY(-2px); border-color: #8fc0c9; box-shadow: 0 10px 22px -14px rgba(0,106,122,.5); }
+.dns-v4-card:has(input:checked) { border-color: var(--dns-teal); background: linear-gradient(#fff, #f3fafb); box-shadow: 0 0 0 4px rgba(0,106,122,.14); }
+.dns-v4-card:has(input:checked)::after { content: "\2713"; position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--dns-teal); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.dns-v4-card__thumb { height: 92px; border-radius: 10px; }
+.dns-v4-card__title { margin-top: 8px; font-size: 14px; color: #1d2327; }
+.dns-v4-card__desc { font-size: 12.5px; }
+
+/* Switches */
+.dns-v4-switch { width: 48px; height: 26px; }
+.dns-v4-switch span::before { width: 20px; height: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+.dns-v4-switch input:checked + span::before { transform: translateX(22px); }
+.dns-v4-switch input:checked + span { background: linear-gradient(135deg, var(--dns-teal), #1f93a5); }
+
+/* Save bar */
+.dns-v4-save { margin-top: 14px; padding: 14px 0 6px; background: linear-gradient(transparent, rgba(240,240,241,.96) 35%); backdrop-filter: blur(2px); z-index: 5; }
+.dns-v4-save .button-primary { background: var(--dns-teal); border-color: var(--dns-teal); border-radius: 99px; padding: 4px 28px; min-height: 40px; font-weight: 600; box-shadow: 0 6px 16px -8px rgba(0,106,122,.8); transition: transform .12s, box-shadow .12s, background .12s; }
+.dns-v4-save .button-primary:hover { background: #00566a; border-color: #00566a; transform: translateY(-1px); }
+.dns-v4-save .button-primary:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--dns-teal); }
+
+/* Repeater rows and the homepage / landing boxes */
+.dns-v4-repeater.is-dynamic .dns-v4-repeater__row { border-radius: 14px; background: var(--dns-soft); }
+.dns-v4-home-group { border-radius: 14px !important; overflow: hidden; }
+.dns-v4-home-group > summary { background: var(--dns-soft); }
+.dns-v4-notice { border-radius: 10px; }
+@media (max-width: 782px) { .dns-v4-admin__head { padding: 22px 20px; flex-direction: column; align-items: flex-start; } .dns-v4-panel { padding: 4px 18px 8px; } .dns-v4-section { margin: 8px -18px 0; padding: 20px 18px 10px; } }
+@media (prefers-reduced-motion: reduce) { .dns-v4-card, .dns-v4-save .button-primary { transition: none; } .dns-v4-card:hover { transform: none; } }
+
+/* Clearer chosen state for cards and switches (also inside page-edit boxes) */
+.dns-v4-card:has(input:checked) .dns-v4-card__title { color: var(--dns-teal); }
+.dns-v4-card:not(:has(input:checked)) { opacity: .92; }
+.dns-v4-field--checkbox .dns-v4-field__control { display: flex; align-items: center; gap: 10px; }
+.dns-v4-field--checkbox .dns-v4-switch + .dns-v4-switch__state { font-size: 12px; font-weight: 600; color: #646970; }
+.dns-v4-field--checkbox .dns-v4-switch:has(input:checked) + .dns-v4-switch__state { color: var(--dns-teal); }

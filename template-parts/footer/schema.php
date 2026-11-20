@@ -16,7 +16,6 @@ $dns_v4_schema  = array(
 	'name'      => get_bloginfo( 'name' ),
 	'url'       => home_url( '/' ),
 	'telephone' => dns_v4_opt( 'phone' ),
-	'email'     => dns_v4_opt( 'email' ),
 	'image'     => $dns_v4_logo_id ? wp_get_attachment_url( $dns_v4_logo_id ) : '',
 	'address'   => array(
 		'@type'         => 'PostalAddress',

@@ -54,7 +54,7 @@ if ( $dns_v4_cta2 && '' === $dns_v4_link2 ) {
 				<?php if ( $dns_v4_cta || ( $dns_v4_cta2 && $dns_v4_link2 ) ) : ?>
 					<div class="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row">
 						<?php if ( $dns_v4_cta && ( '' === $dns_v4_link || '#quote' === $dns_v4_link ) ) : ?>
-							<?php echo dns_v4_quote_button( $dns_v4_cta, 'btn btn-accent btn-lg', array( 'source' => 'offer', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php echo dns_v4_quote_button( $dns_v4_cta, 'btn btn-accent btn-lg', array( 'source' => 'offer', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						<?php elseif ( $dns_v4_cta ) : ?>
 							<a href="<?php echo esc_url( $dns_v4_link ); ?>" class="btn btn-accent btn-lg"><?php echo esc_html( $dns_v4_cta ); ?></a>
 						<?php endif; ?>

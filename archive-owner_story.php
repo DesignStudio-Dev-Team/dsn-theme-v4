@@ -1,6 +1,6 @@
 <?php
 /**
- * Portfolio archive (/{slug}/ — see DesignStudio v4 Options → Content).
+ * Portfolio archive (/{slug}/ — see Options → Content Types).
  * Markup: template-parts/portfolio/archive.php.
  *
  * @package DNS_V4
