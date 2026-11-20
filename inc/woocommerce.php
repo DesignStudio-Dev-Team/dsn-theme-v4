@@ -48,14 +48,33 @@ add_filter(
 	3
 );
 
-// The dealer's own products use the theme's template. The Watkins LDP plugin swaps in its
-// own single-product.php for every product (priority 99); products synced by Syndified /
-// Watkins LDP (they carry a dsWavesID) keep that plugin template, and this filter, running
-// after it, puts the theme's file back for every other product.
+/**
+ * Is this product synced by the Syndified or Watkins LDP plugin (rendered by its own app)?
+ *
+ * The plugins decide this themselves (`ContentOwnership::rendersSyncedPost()`, plugin
+ * version 3.26+); older versions marked synced products with a `dsWavesID` meta instead.
+ *
+ * @param int $product_id Product ID.
+ * @return bool
+ */
+function dns_v4_is_synced_product( $product_id ) {
+	$owners = array( '\DesignStudio\Syndified\Core\ContentOwnership', '\DesignStudio\Watkins\Core\ContentOwnership' );
+	foreach ( $owners as $owner ) {
+		if ( class_exists( $owner ) && method_exists( $owner, 'rendersSyncedPost' ) && $owner::rendersSyncedPost( $product_id ) ) {
+			return true;
+		}
+	}
+	return (bool) get_post_meta( $product_id, 'dsWavesID', true );
+}
+
+// The dealer's own products use the theme's template. The Syndified / Watkins LDP plugins
+// swap in their own single-product.php for every product (priority 99); synced products keep
+// that plugin template, and this filter, running after it, puts the theme's file back for
+// every other product.
 add_filter(
 	'template_include',
 	function ( $template ) {
-		if ( ! is_product() || get_post_meta( get_queried_object_id(), 'dsWavesID', true ) ) {
+		if ( ! is_product() || dns_v4_is_synced_product( get_queried_object_id() ) ) {
 			return $template;
 		}
 		$own = locate_template( 'woocommerce/single-product.php' );
