@@ -4,7 +4,7 @@ A premium WordPress + WooCommerce theme for hot tub, swim spa and sauna dealers.
 
 ## Using your existing data
 
-The theme reads the site's existing `dsn_options`: logo, phone, address, hero video and image, hero tiles, promotion bars and their dates, showrooms, social links and Gravity Forms shortcodes. Nothing needs to be entered again. Anything you save in **DesignStudio v4 Options** replaces the old value.
+The theme reads the site's existing `dsn_options`: logo, phone, address, hero video and image, hero tiles, promotion bars and their dates, showrooms, social links and Gravity Forms shortcodes. Nothing needs to be entered again. Anything you save in **Theme Settings** replaces the old value.
 
 Existing pages keep their `_dsn_*` fields: E-Store (`shop.php`), Blog Template and Wishlist keep their templates; Interest and Two Columns pages are now the default page with the same content (see **Page templates** below).
 
@@ -15,7 +15,7 @@ Only a few templates, so it's clear which one to pick:
 - **Default template** — every normal page. The **Page layout & extras** box under the editor:
   - **Layout** (pick one; only its fields show, and only it is used on the page):
     - **Standard page** — the title band and your text.
-    - **Lead page** — your text, a photo or video (with an optional brand logo) and three trust points on the left, a sticky form on the right (the page's own form shortcode, or the default page form from Options → Forms & Pop-ups). This was the *Interest / Lead Page* template.
+    - **Lead page** — your text, a photo or video (with an optional brand logo) and three trust points on the left, a sticky form on the right (the page's own form shortcode, or the default page form from Theme Settings → Forms & Pop-ups). This was the *Interest / Lead Page* template.
     - **Two columns** — your text, then a heading, text and image per column side by side, and a call-to-action band. This was the *Two Columns* template.
   - **Title:** hide the title band, or align it.
   - **Extras:** *Add the Hot Tub Finder quiz under the page*, and **Campaign mode** for ads and emails (logo and phone only in the header, no menu, a short footer, no exit pop-up or floating button). These were the *Hot Tub Finder* and *Campaign Landing* templates.
@@ -26,9 +26,9 @@ Only a few templates, so it's clear which one to pick:
 
 Code: `page.php`, `inc/page-layouts.php`, `template-parts/content/page-form.php`, `template-parts/content/page-columns.php`, `page-templates/full-width.php`, the field groups in `inc/meta-boxes.php`.
 
-## Settings (DesignStudio v4 Options)
+## Settings (Theme Settings)
 
-Settings are grouped by what they change. Each group is its own page under **DesignStudio v4 Options** in the admin menu, so you open only what you need:
+Settings are grouped by what they change. Each group is its own page under **Theme Settings** in the admin menu, so you open only what you need:
 
 | Page | What's on it |
 |---|---|
@@ -83,7 +83,7 @@ Code: `inc/accessibility.php`, the colour tokens in `inc/options.php` and `tailw
 
 - **Always readable:** link colours are worked out from your palette to reach at least 4.5:1 contrast on every background they appear on, in light and dark mode. If a palette makes that impossible, links fall back to black or white rather than become hard to read.
 - **Not by colour alone:** links inside sentences are always underlined, so people who can't tell colours apart still see them.
-- **Warning in the admin:** if your colours would still leave some links below the AA contrast, DesignStudio v4 Options shows a red notice saying which ones and how to fix it.
+- **Warning in the admin:** if your colours would still leave some links below the AA contrast, Theme Settings shows a red notice saying which ones and how to fix it.
 - **Visible keyboard focus:** the focus outline turns white on dark sections.
 - **For developers:** `tools/link-audit.js` checks every link on a page (paste it into the browser console); run it before each release. Code: `inc/accessibility.php`.
 
@@ -91,7 +91,7 @@ Code: `inc/accessibility.php`, the colour tokens in `inc/options.php` and `tailw
 
 ## Homepage content
 
-The homepage's text, images, section order, trust bar, why-us items, offer banner, testimonials and final call to action are edited on the homepage itself: open the page set under **Settings → Reading → Homepage** (e.g. *Pages → Home*) and use the **Homepage content** box below the editor. Values are stored as `_dns_v4_home` meta on that page (`inc/admin/home-meta.php`). Fields not saved there yet fall back to the defaults. Layout and design choices (hero layout, header, colors, fonts) stay in **DesignStudio v4 Options → Settings**.
+The homepage's text, images, section order, trust bar, why-us items, offer banner, testimonials and final call to action are edited on the homepage itself: open the page set under **Settings → Reading → Homepage** (e.g. *Pages → Home*) and use the **Homepage content** box below the editor. Values are stored as `_dns_v4_home` meta on that page (`inc/admin/home-meta.php`). Fields not saved there yet fall back to the defaults. Layout and design choices (hero layout, header, colors, fonts) stay in **Theme Settings → Settings**.
 
 **Hero buttons** (Homepage content): the hero has one button, **Find My Perfect Hot Tub, Fast**, which jumps to the hot tub finder. You can change its text and link. An extra quote button is optional: leave **Extra quote button** empty (the default), because **Explore My Options** is already in the header and the floating corner button.
 
@@ -120,12 +120,21 @@ Code: `template-parts/hero/hero-split.php`, the "Hero form" module in `assets/js
 - **Full-screen video or image**, at most 800px tall and sized so the whole text panel fits on the first screen (promotion bars included). Only a soft shade at the top and bottom keeps the menu and text readable; the footage isn't darkened.
 - **Frosted text panel** near the bottom: headline and subtitle on the left, **one button** on the right, "Find My Perfect Hot Tub, Fast" (the Second button's text, if you've set one). The quote button stays in the header and the floating corner button. On desktop the panel hangs just below the video, over empty space, so it never covers the next section. On phones it sits inside the video, clear of the bottom action bar.
 - **Finder in the panel:** the button opens the Hot Tub Finder right inside the panel, one question at a time, ending with a compact name/email/phone row and the matching models as small tiles. The × closes it again. Without JavaScript (or when the Second button links somewhere else) the button simply goes to that link or the finder section.
+- Leads from it are marked *hero-finder*.
+
+Code: `template-parts/hero/hero-cinematic.php`, `template-parts/home/quiz.php` (`inline` mode), the "Cinematic hero finder" module in `assets/js/app.js`, `.hero-cine*` / `.quiz--glass` in `assets/src/app.css`.
+
+**Cinematic video hero** (the same design as the Lakeland Pools site):
+
+- **Full-screen video or image**, at most 800px tall and sized so the whole text panel fits on the first screen (promotion bars included). Only a soft shade at the top and bottom keeps the menu and text readable; the footage isn't darkened.
+- **Frosted text panel** near the bottom: headline and subtitle on the left, **one button** on the right, "Find My Perfect Hot Tub, Fast" (the Second button's text, if you've set one). The quote button stays in the header and the floating corner button. On desktop the panel hangs just below the video, over empty space, so it never covers the next section. On phones it sits inside the video, clear of the bottom action bar.
+- **Finder in the panel:** the button opens the Hot Tub Finder right inside the panel, one question at a time, ending with a compact name/email/phone row and the matching models as small tiles. The × closes it again. Without JavaScript (or when the Second button links somewhere else) the button simply goes to that link or the finder section.
 
 Code: `template-parts/hero/hero-cinematic.php`, `template-parts/home/quiz.php` (`inline` mode), the "Cinematic hero finder" module in `assets/js/app.js`, `.hero-cine*` / `.quiz--glass` in `assets/src/app.css`.
 
 ## Menus
 
-Set **DesignStudio v4 Options → Header & Footer → Main navigation** to *WordPress menu*, then build the menu under **Appearance → Menus** and assign it to **Primary**. The layout of each top item is picked automatically:
+Set **Theme Settings → Header & Footer → Main navigation** to *WordPress menu*, then build the menu under **Appearance → Menus** and assign it to **Primary**. The layout of each top item is picked automatically:
 
 - **No children:** a plain link.
 - **One level of children:** a small dropdown.
@@ -146,6 +155,7 @@ Set **DesignStudio v4 Options → Header & Footer → Main navigation** to *Word
 - **Hide navigation title:** only works when the item has an image, a video or price signs. Only the image or the signs show (e.g. just $$$$$), and screen readers still announce the title.
 - **Display as a button:** the link becomes a button, in any menu.
 - **Style as a column title:** for links inside a mega menu column. The link shows like the column's heading. Drag it below other links to start a second group in the same column.
+- **Divider line above this item:** a light grey line above the link, to separate groups of links in a mega menu column or a dropdown.
 - **Divider line above this item:** a light grey line above the link, to separate groups of links in a mega menu column or a dropdown.
 
 **Other menu features:**
@@ -188,21 +198,21 @@ Code: `inc/menu-items.php` (the options), `inc/navigation.php` (all menus), the 
 
 Code: `inc/faq.php`, `inc/faq-sample-data.php`, `page-templates/faqs.php`, `template-parts/faq/*` (`landing-concierge.php`, `landing-explorer.php`, `search-results.php`, `hub.php`, `item.php`), `archive-dsn_faq.php`, `taxonomy-dsn_faq_category.php`, `single-dsn_faq.php`, `assets/js/faq.js`, `assets/js/post-toc.js`.
 
-## Content types (DesignStudio v4 Options → Content Types)
+## Content types (Theme Settings → Content Types)
 
-Each content type can be turned on or off here, and named: when a type is on, its name, web address and intro text appear under its switch. Turning one off hides its pages and its admin menu; nothing you wrote is deleted. How its page looks is on its own **Settings** page under its admin menu (FAQs → Settings, Portfolio → Settings, and so on).
+Every content type starts **switched off on a new install**; turn on the ones you use. Sites that were already running keep what they had (FAQs, Locations and Promotions stay on). Each content type can be turned on or off here, and named: when a type is on, its name, web address and intro text appear under its switch. Turning one off hides its pages and its admin menu; nothing you wrote is deleted. How its page looks is on its own **Settings** page under its admin menu (FAQs → Settings, Portfolio → Settings, and so on).
 
-- **FAQs:** on by default.
+- **FAQs:** off on a new install. Turn it on to show the questions and answers pages.
 - **Portfolio:** off by default. Turn it on to show your customers' stories and photos of the work you did for them.
 - **Video Library:** off by default. Turn it on to give each of your own videos a watch page Google can index.
-- **Locations:** on by default. When off, the footer, homepage "Visit us" section and contact page use the main address under Options → General.
-- **Promotions:** on by default. Sales and events with start and end times; each can announce itself in the notification bar.
+- **Locations:** off on a new install. When off, the footer, homepage "Visit us" section and contact page use the main address under Theme Settings → General.
+- **Promotions:** off on a new install. Sales and events with start and end times; each can announce itself in the notification bar.
 
 ## Portfolio
 
 One page per happy customer: their story in their own words, photos of the job, the product and their town. Every dealer's portfolio is their own content (it is never shared between sites), and each story is a page search engines and AI assistants can quote when someone asks "who is the best hot tub store near me?" or "who is the best pool builder in [region]?".
 
-- **Turn it on and name it:** DesignStudio v4 Options → Content Types → Portfolio.
+- **Turn it on and name it:** Theme Settings → Content Types → Portfolio.
   - **Name:** e.g. *Portfolio*, *Owner Stories*, *Our Work*, *Happy Customers*. It shows in the admin menu, the page titles and the breadcrumbs.
   - **Name for one item:** e.g. *Story*.
   - **Web address:** e.g. `portfolio`, `owner-stories`, `our-work`, `happy-customers`. It must not match the address of an existing page.
@@ -227,7 +237,7 @@ Code: `inc/portfolio.php`, `template-parts/portfolio/*` (`card.php`, `archive.ph
 
 Your own videos, each on its own **watch page** built so Google indexes it as a video (Search Console → Videos). Videos play from your **Media Library**, never from YouTube or Vimeo embeds: Google only indexes a video on your site when it plays from your own file.
 
-- **Turn it on and name it:** DesignStudio v4 Options → Content Types → Video Library.
+- **Turn it on and name it:** Theme Settings → Content Types → Video Library.
   - **Name:** e.g. *Video Library*, *Videos*, *How-To Videos*.
   - **Name for one item:** e.g. *Video*.
   - **Web address:** e.g. `videos`, `video-library`, `watch`.
@@ -250,7 +260,7 @@ Code: `inc/video-library.php`, `template-parts/video/*` (`card.php`, `archive.ph
 
 ## Locations
 
-Your showrooms and the towns each one serves, as three kinds of landing page built for local search ("hot tub store near me", "hot tubs in {town}"). Edit them under the **Locations** admin menu. The name, web address and intro text are under Locations → Settings (on by default; turning it off hides the Locations pages and admin menu, and the footer, homepage and contact page fall back to the main address under Options → General).
+Your showrooms and the towns each one serves, as three kinds of landing page built for local search ("hot tub store near me", "hot tubs in {town}"). Edit them under the **Locations** admin menu. The name, web address and intro text are under Locations → Settings (on by default; turning it off hides the Locations pages and admin menu, and the footer, homepage and contact page fall back to the main address under Theme Settings → General).
 
 - **Showrooms:** add a location and leave **Page Attributes → Showroom** empty. Fill in the box under the editor:
   - street, city, state, ZIP, phone and a private email (never shown on the website; blank phone = the main one);
@@ -264,7 +274,7 @@ Your showrooms and the towns each one serves, as three kinds of landing page bui
   - **Locations page** (`/locations/`): every showroom as a card (photo, address, hours, phone, directions, towns served) and every town, grouped by the showroom that serves it.
   - **Showroom page** (`/locations/riverton/`): address, hours, phone and directions in the header, your text and photos, a map, the towns it serves, your other showrooms and a form.
   - **Town page** (`/locations/riverton/eden-prairie/`): "Your local hot tub showroom near Eden Prairie, MN", the nearest showroom with drive time and **directions from that town**, your local text (or four reasons to buy local if you haven't written any yet), a map, customer stories from that town (when the Portfolio is on and has stories there), other towns nearby and a form.
-- **Footer and homepage:** showrooms appear in the footer's address cards (each name links to its page), in the homepage "Visit us" section and on the contact page. The footer's contact column also links to the Locations page. With no showrooms, the main address from Options → General is used.
+- **Footer and homepage:** showrooms appear in the footer's address cards (each name links to its page), in the homepage "Visit us" section and on the contact page. The footer's contact column also links to the Locations page. With no showrooms, the main address from Theme Settings → General is used.
 - **For search engines:** each showroom page has LocalBusiness data (address, phone, map, photo, coordinates and the towns it serves); each town page describes the showroom's service for that town; the Locations page lists every showroom. Every page has breadcrumbs and its own title and description.
 - **Moving from the old Showrooms list:** the showrooms entered under the old Contact → Showrooms list (or by the previous theme) are copied into Locations automatically the first time you open wp-admin. That list is no longer in the options screen.
 
@@ -277,13 +287,13 @@ Sales, financing offers, rebates, free extras, clearance and in-store events, ea
 - **It runs itself:** a promotion appears on the site at its start time and disappears at its end time, to the minute (in the site's time zone, Settings → General). At the end time it is also **moved to Draft automatically**, with a note in the editor saying when it ended. To run it again, set a new end date and publish.
   - Old links to an ended promotion (emails, ads, social posts) open the Promotions page instead of "page not found".
   - Publishing with an end time already past saves it as a draft and says why.
-- **Notification bar:** tick **Announce it in the notification bar** (on by default) and the promotion adds its own bar under DesignStudio v4 Options → Notification Bars.
+- **Notification bar:** tick **Announce it in the notification bar** (on by default) and the promotion adds its own bar under Theme Settings → Notification Bars.
   - The bar shows only while the promotion runs, links to it, and is removed when it ends.
   - Its message is the title and headline offer, or your own **Bar message** and **Bar link text**. Tick **Show the link as a button** for a button.
   - Change the bar's colours, animation and size on the Notification Bars screen ("From the promotion …" marks these bars). Its text, link and dates follow the promotion each time you save it.
 - **The details box** (under the editor), in plain sections:
   - **When it runs:** Starts and Ends (blank start = as soon as it's published; blank end = until you unpublish it). **Quick end** buttons set the end to this weekend, 1 week, 2 weeks, 30 days or the end of the month. A line under the dates says how long it runs and when it starts and ends, and warns about mistakes.
-  - **The offer:** kind (from your list under **Promotions → Kinds**; "Add or edit kinds" is next to the dropdown), **Headline offer** (the big line, e.g. "Save up to $2,000"), a short line under it, a **Corner ribbon** (e.g. "Best deal"), a **Promo code** visitors can copy, and the **Fine print** (one point per line; blank = the default fine print under Options → Content → Promotions, which starts as "While supplies last. / Cannot be combined with other offers. / Certain restrictions may apply; contact the store for details.").
+  - **The offer:** kind (from your list under **Promotions → Kinds**; "Add or edit kinds" is next to the dropdown), **Headline offer** (the big line, e.g. "Save up to $2,000"), a short line under it, a **Corner ribbon** (e.g. "Best deal"), a **Promo code** visitors can copy, and the **Fine print** (one point per line; blank = the default fine print under Theme Settings → Content → Promotions, which starts as "While supplies last. / Cannot be combined with other offers. / Certain restrictions may apply; contact the store for details.").
   - **In-store event** (shown for kinds marked as events): where it happens. Visitors get an **Add to calendar** button.
   - **Buttons:** the main button scrolls to the promotion's form when it has its own form, otherwise opens the quote form with the promotion filled in (or goes to your own link); an optional second button.
   - **Form:** each promotion can show its own form.
@@ -313,13 +323,13 @@ Code: `inc/promotions.php`, `template-parts/promotion/*` (`card.php`, `spotlight
 
 ## Editing contact details and footer addresses
 
-Everything is under **DesignStudio v4 Options → General** (the footer tagline is under **Header & Footer**): phone, email, the **main address** (top bar, footer columns and search results), showroom hours, the footer tagline, and social links. Showrooms are edited under the **Locations** admin menu (see Locations above). With two or more showrooms the footer shows a card for each; with none it uses the main address.
+Everything is under **Theme Settings → General** (the footer tagline is under **Header & Footer**): phone, email, the **main address** (top bar, footer columns and search results), showroom hours, the footer tagline, and social links. Showrooms are edited under the **Locations** admin menu (see Locations above). With two or more showrooms the footer shows a card for each; with none it uses the main address.
 
 ## Admin: repeaters and the Financing tab
 
 Lists in the options screen (promotion messages, financing product tabs and scheduled rate events) are real repeaters: **+ Add** a row, **×** to remove it, with a labelled field per column and a maximum per list. The Financing tab is split into sections: Show financing, What visitors read, What can be financed, and Terms and rates. Code: `dns_v4_admin_repeater_row()` and the schema in `inc/admin/options-page.php`, behaviour in `assets/js/admin.js`.
 
-**No clutter on the options screens.** Warnings, errors and update prompts from plugins and WordPress are hidden on DesignStudio v4 Options, Notification Bars and Edit Notification Bar, so only the theme's own messages show (such as "Notification bar saved." or a missing-message error). Every other admin screen still shows them as usual. Code: `dns_v4_is_options_screen()` in `inc/admin/options-page.php`.
+**No clutter on the options screens.** Warnings, errors and update prompts from plugins and WordPress are hidden on Theme Settings, Notification Bars and Edit Notification Bar, so only the theme's own messages show (such as "Notification bar saved." or a missing-message error). Every other admin screen still shows them as usual. Code: `dns_v4_is_options_screen()` in `inc/admin/options-page.php`.
 
 ## Single post
 
@@ -377,9 +387,9 @@ The **Blog Landing** page template is an editorial hub: a hero with instant sear
 
 ## Lead generation
 
-- **Promotion bar.** The top bar can rotate through promotion messages (each with an optional link), followed by your address and hours, one at a time, pausing on hover. Set it up under **DesignStudio v4 Options → Header & Footer → Top bar → Promotion bar** (on/off, seconds per message, up to 6 messages). It reads the previous theme's saved promotion messages until you save your own. Desktop only, like the top bar.
-- **Slide-out form.** Any "Explore My Options" button opens it (the label is under DesignStudio v4 Options → Forms & Pop-ups). The theme does not have its own lead form: the slide-out holds the form you choose (see *Forms*), and the product, page or finder answers the visitor came from are filled in when the form has fields for them. The three tiles at the top say *No pressure, no obligation*, *Current promotions* and *Financing help*. The theme never promises a reply time, because leads also come in at night.
-- **Forms.** The theme has no lead forms of its own. You choose a form for each place under **DesignStudio v4 Options → Forms & Pop-ups**: the **slide-out** (quote button), the **pop-up** (exit-intent offer) a **default page form** (used on call-to-action bands, FAQ, location, promotion and lead pages). Paste a shortcode from Gravity Forms or any other form plugin, e.g. `[gravityform id="3" title="false" description="false"]`. A page or promotion can have its own form; blank means the default. The same shortcode can only appear once on a page, so use a different form for the slide-out, the pop-up and the page form. A place with no form shows a short **"Talk to our team"** block with your phone number and the quote button, and the exit pop-up stays off until it has a form. You can put a form in that block too: paste its shortcode in **Forms & Pop-ups → “Talk to our team” block** (use a different form from the others, because a form can appear only once on a page). To record where a lead came from, give a field one of these CSS classes (Gravity Forms: field → Appearance → Custom CSS Class): `dns-v4-product`, `dns-v4-source`, `dns-v4-interest`, `dns-v4-notes`, `dns-v4-utm`, `dns-v4-referrer`. Code: `inc/forms.php`, `template-parts/lead/quote-drawer.php`, `template-parts/lead/exit-popup.php`.
+- **Promotion bar.** The top bar can rotate through promotion messages (each with an optional link), followed by your address and hours, one at a time, pausing on hover. Set it up under **Theme Settings → Header & Footer → Top bar → Promotion bar** (on/off, seconds per message, up to 6 messages). It reads the previous theme's saved promotion messages until you save your own. Desktop only, like the top bar.
+- **Slide-out form.** Any "Explore My Options" button opens it (the label is under Theme Settings → Forms & Pop-ups). The theme does not have its own lead form: the slide-out holds the form you choose (see *Forms*), and the product, page or finder answers the visitor came from are filled in when the form has fields for them. The three tiles at the top say *No pressure, no obligation*, *Current promotions* and *Financing help*. The theme never promises a reply time, because leads also come in at night.
+- **Forms.** The theme has no lead forms of its own. You choose a form for each place under **Theme Settings → Forms & Pop-ups**: the **slide-out** (quote button), the **pop-up** (exit-intent offer) a **default page form** (used on call-to-action bands, FAQ, location, promotion and lead pages). Paste a shortcode from Gravity Forms or any other form plugin, e.g. `[gravityform id="3" title="false" description="false"]`. A page or promotion can have its own form; blank means the default. The same shortcode can only appear once on a page, so use a different form for the slide-out, the pop-up and the page form. A place with no form shows a short **"Talk to our team"** block with your phone number and the quote button, and the exit pop-up stays off until it has a form. You can put a form in that block too: paste its shortcode in **Forms & Pop-ups → “Talk to our team” block** (use a different form from the others, because a form can appear only once on a page). To record where a lead came from, give a field one of these CSS classes (Gravity Forms: field → Appearance → Custom CSS Class): `dns-v4-product`, `dns-v4-source`, `dns-v4-interest`, `dns-v4-notes`, `dns-v4-utm`, `dns-v4-referrer`. Code: `inc/forms.php`, `template-parts/lead/quote-drawer.php`, `template-parts/lead/exit-popup.php`.
 - **Old sample text updates itself.** If your saved settings still hold the theme's original sample wording, the site shows the new wording instead. This covers saved settings and text carried over from the previous theme. It includes "Get My Price", "Find My Hot Tub", the "within one business hour" thank-you and form text, and the wet-test hero eyebrow, hero subtitle and why-us intro. In lists it swaps only the sample rows: the "Wet-test before you buy" trust item, the "Wet-test in private suites" why-us item and the wet-test sample testimonial (that one keeps its name). Anything you wrote or edited yourself is left alone. Save the options screen once to store the new text. Code: `dns_v4_retired_defaults()` and `dns_v4_retired_rows()` in `inc/options.php`.
 - **Hot Tub Finder quiz.** It is on the homepage at `#finder`, and any page can show it (Page layout & extras → Extras → *Add the Hot Tub Finder quiz under the page*). It matches answers to collections and price levels and shows the matches right after the last question; "Explore My Options" then opens the slide-out form with the answers in a field that has the class `dns-v4-notes`. Its title and text are edited on the homepage.
 - **Exit-intent offer.** On desktop it opens when the cursor leaves the window. On mobile it opens after about 40 seconds when the visitor scrolls back up. Each visitor sees it at most once per 7 days, and not again once the visitor has used a form.
@@ -400,7 +410,7 @@ The **Blog Landing** page template is an editorial hub: a hero with instant sear
 
 ## Financing calculator
 
-Settings are in **DesignStudio v4 Options → Financing Calculator**.
+Settings are in **Theme Settings → Financing Calculator**.
 
 - **Product tabs:** "What would you like to finance?" Each tab (Hot Tub, Swim Spa, Sauna, Cold Plunge, or anything else) sets its own *Amount financed* range, starting value and step.
 - **Term slider:** runs across the terms you list. The default is 12–72 months.
@@ -458,7 +468,7 @@ WPML decides which languages the site has. The theme follows it:
 - **Front end:** each page uses the language of the page (WPML), and the theme loads its translations for that language's locale.
 - **wp-admin:** each user sees the theme in the language set in their own profile. Languages the theme hasn't been translated into yet fall back to English.
 - **Included translations:** `languages/nl_NL` and `languages/fr_FR`. Other regional variants (`nl_BE`, `fr_BE`, `fr_CA`…) use these automatically. To override a variant, add a dedicated `nl_BE.po`/`.mo`.
-- **DesignStudio v4 Options text:** enter it in the site's default language. Translate it in **WPML → String Translation** (domain `admin_texts_dns_v4_options`). Sample text you haven't changed is translated by the theme files automatically. Strings register with WPML the first time DesignStudio v4 Options is saved. The fields are listed in `wpml-config.xml`, along with page/product custom fields (translate or copy) and the Leads post type (never translated).
+- **Theme Settings text:** enter it in the site's default language. Translate it in **WPML → String Translation** (domain `admin_texts_dns_v4_options`). Sample text you haven't changed is translated by the theme files automatically. Strings register with WPML the first time Theme Settings is saved. The fields are listed in `wpml-config.xml`, along with page/product custom fields (translate or copy) and the Leads post type (never translated).
 - **Categories and pages:** the theme refers to them by their default-language slug (e.g. `hot-spring-spas`, `contact`). On other languages it uses their translations, via `dns_v4_term()`, `dns_v4_page()` and `dns_v4_tr_id()` in `inc/i18n.php`.
 - **Language switcher:** in the top bar and the mobile menu (`template-parts/header/language-switcher.php`). It's hidden when only one language is active.
 
@@ -513,3 +523,41 @@ A Gravity Form can recommend products from its own answers, like the *Find your 
 - Add a hidden field with the CSS class **`dns-v4-recs`** and the models shown are saved with the entry, so your team sees what the visitor was shown. Fields with the classes `dns-v4-source`, `dns-v4-utm` and `dns-v4-referrer` work as described under *Forms*.
 - A ready-made example, **Hot Tub Finder** (five steps: use, people, what matters, timeline, contact), is in this site's Gravity Forms. Use it as the **hero form** on the homepage to open it from the *Find My Perfect Hot Tub, Fast* button, or as any other form.
 - This works with the theme's own Gravity Forms renderer (**Forms & Pop-ups → Render Gravity Forms without jQuery**, on by default).
+
+### Theme Settings
+
+The settings screens are under **Theme Settings** in the admin menu (it used to be called *DesignStudio v4 Options*).
+
+- **Explanations sit under the field.** Each setting has a short title; the explanation, example or tip is in small text under the field.
+- **Logo size with a live preview.** Under **Header & Footer** there is a slider for the logo size (20–140 px). The preview shows your logo at its real size in the header, on a dark background and on a phone, and changes as you drag the slider or pick another logo.
+- **Only what is in use is shown.** Settings for things this site doesn't have are left out automatically: the Shop page when WooCommerce is off, a content type's own **Settings** page (and its box on the landing page) while that type is switched off, the Gravity Forms option when Gravity Forms isn't installed, and so on. Turn a feature on and its settings appear. Nothing you saved is lost when something is hidden.
+
+### Store landing page: the product catalog
+
+Edit the page and find the **Store landing** box. Everything in it is a simple choice: tick boxes, drop-downs and a product search (no product numbers to type).
+
+- **Category pictures:** show or hide the picture tiles at the top (a round picture on a soft glow, the name, the product count and an arrow), and tick which categories they link to (none ticked = your first four main categories).
+- **Staff picks:** show or hide a row of featured products. Start typing a product's name, click it to add it (up to 8), click the × on a chip to remove it.
+- **Product catalog:** tick which categories shoppers can browse, then switch on or off each tool: **search**, **category tick boxes**, **price slider** and the **2 / 3 / 4 columns buttons**. Pick how many products sit side by side to start with and how many show on each page.
+
+What shoppers get in the catalog:
+
+- **Instant search:** type in the search box and the products update as you type, without reloading the page.
+- **Category tick boxes:** tick one or more categories to see products from any of them.
+- **Price slider:** one bar with two round handles: drag them to set the lowest and highest price. It goes up to your dearest product (rounded up) and is left out when no product has a price.
+- **Columns:** buttons for 2, 3 or 4 products per row (phones always show 2). A shopper's choice is remembered on their device.
+- **Page numbers** also change the products in place, and the address always shows the current filters, so a filtered view can be shared or reloaded. Without JavaScript everything still works as a normal form.
+- Every product in the chosen categories is listed, including products sold by quote (they have no price).
+
+### Shop and category pages: the same catalog
+
+The main shop page and every category page now look and work exactly like the Store landing page's catalog:
+
+- **Left:** the filter panel with **category tick boxes** (the main categories on the shop page, the sub-categories on a category page) and the **two-handle price slider** (it follows the dearest product in that category and is left out where nothing has a price, such as hot tub categories). A "Need a hand?" card sits under it. On a phone the filters fold into a **Filters** button.
+- **Right:** the **search box**, the number of products, **sorting**, the **2 / 3 / 4 columns buttons** and the product grid (hot tub categories keep the "Not sure yet?" quiz card inside the grid).
+- Everything updates in place as shoppers type, tick or drag, page numbers included, and the address can be shared. Without JavaScript it works as a normal form with an **Apply filters** button.
+- Theme Settings → Shop → *Shop & category pages*: **Top filter bar** puts the same filter panel above the products instead of beside them.
+
+### Page numbers look the same everywhere
+
+Archives, search results, the blog, the shop and the Store Landing page all use one pagination design: round page numbers with the current page filled in and arrow buttons for previous and next.

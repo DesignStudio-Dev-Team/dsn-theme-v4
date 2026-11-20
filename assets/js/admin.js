@@ -392,3 +392,144 @@ document.addEventListener( 'change', function ( e ) {
 		label.textContent = e.target.checked ? label.dataset.on : label.dataset.off;
 	}
 } );
+
+// Logo size: the slider drives the preview at the real size, and the preview follows the logo pickers.
+( function () {
+	document.querySelectorAll( '[data-logo-size]' ).forEach( function ( box ) {
+		var range = box.querySelector( '[data-logo-range]' );
+		var out = box.querySelector( '[data-logo-value]' );
+		var apply = function () {
+			box.style.setProperty( '--logo-h', range.value + 'px' );
+			out.textContent = range.value + ' px';
+		};
+		range.addEventListener( 'input', apply );
+		var follow = function ( field, selector ) {
+			var holder = document.querySelector( 'input[name="dns_v4_options[' + field + ']"]' );
+			var prev = holder && holder.closest( '[data-media]' ) && holder.closest( '[data-media]' ).querySelector( '[data-media-preview]' );
+			if ( ! prev ) {
+				return;
+			}
+			var update = function () {
+				var img = prev.querySelector( 'img' );
+				box.querySelectorAll( selector ).forEach( function ( el ) {
+					if ( el.tagName === 'IMG' ) {
+						if ( img ) {
+							el.src = img.src;
+						}
+						el.hidden = ! img;
+					}
+				} );
+				// A dark-background logo that is cleared falls back to the main logo shown in white.
+				if ( field === 'logo_light_id' ) {
+					var darkImg = box.querySelector( '.dns-v4-logo-prev--dark [data-logo-img]' );
+					var mainPrev = document.querySelector( 'input[name="dns_v4_options[logo_id]"]' );
+					var mainImg = mainPrev && mainPrev.closest( '[data-media]' ).querySelector( '[data-media-preview] img' );
+					if ( darkImg ) {
+						darkImg.classList.toggle( 'is-inverted', ! img );
+						if ( ! img && mainImg ) {
+							darkImg.src = mainImg.src;
+						}
+					}
+				}
+			};
+			new MutationObserver( update ).observe( prev, { childList: true, subtree: true } );
+		};
+		follow( 'logo_id', '.dns-v4-logo-prev--light [data-logo-img], .dns-v4-logo-prev--phone [data-logo-img]' );
+		follow( 'logo_light_id', '.dns-v4-logo-prev--dark [data-logo-img]' );
+	} );
+}() );
+
+// Product picker (page edit screens): search as you type, click to add a chip, x to remove.
+( function () {
+	document.querySelectorAll( '[data-product-picker]' ).forEach( function ( box ) {
+		var chips = box.querySelector( '[data-picker-chips]' );
+		var search = box.querySelector( '[data-picker-search]' );
+		var results = box.querySelector( '[data-picker-results]' );
+		var max = parseInt( box.getAttribute( 'data-max' ), 10 ) || 8;
+		var name = box.getAttribute( 'data-name' );
+		var timer = 0;
+		var seq = 0;
+		function chosen() {
+			return Array.prototype.map.call( chips.querySelectorAll( '[data-id]' ), function ( c ) {
+				return c.getAttribute( 'data-id' );
+			} );
+		}
+		function add( id, title ) {
+			if ( chosen().indexOf( String( id ) ) !== -1 || chosen().length >= max ) {
+				return;
+			}
+			var chip = document.createElement( 'span' );
+			chip.className = 'dns-v4-picker__chip';
+			chip.setAttribute( 'data-id', id );
+			chip.appendChild( document.createTextNode( title ) );
+			var input = document.createElement( 'input' );
+			input.type = 'hidden';
+			input.name = name;
+			input.value = id;
+			var x = document.createElement( 'button' );
+			x.type = 'button';
+			x.setAttribute( 'data-picker-remove', '' );
+			x.setAttribute( 'aria-label', 'Remove ' + title );
+			x.textContent = '\u00d7';
+			chip.appendChild( input );
+			chip.appendChild( x );
+			chips.appendChild( chip );
+		}
+		chips.addEventListener( 'click', function ( e ) {
+			var b = e.target.closest( '[data-picker-remove]' );
+			if ( b ) {
+				b.parentNode.parentNode.removeChild( b.parentNode );
+			}
+		} );
+		function show( items ) {
+			results.innerHTML = '';
+			if ( ! items.length ) {
+				var none = document.createElement( 'em' );
+				none.textContent = 'No products found.';
+				results.appendChild( none );
+			}
+			items.forEach( function ( it ) {
+				var b = document.createElement( 'button' );
+				b.type = 'button';
+				b.textContent = it.title;
+				b.addEventListener( 'click', function () {
+					add( it.id, it.title );
+					results.hidden = true;
+					search.value = '';
+					search.focus();
+				} );
+				results.appendChild( b );
+			} );
+			results.hidden = false;
+		}
+		search.addEventListener( 'input', function () {
+			clearTimeout( timer );
+			var q = search.value.trim();
+			if ( q.length < 2 ) {
+				results.hidden = true;
+				return;
+			}
+			timer = setTimeout( function () {
+				var mine = ++seq;
+				var url = ( window.ajaxurl || '/wp-admin/admin-ajax.php' ) + '?action=dns_v4_product_search&nonce=' + encodeURIComponent( box.getAttribute( 'data-nonce' ) ) + '&q=' + encodeURIComponent( q );
+				fetch( url, { credentials: 'same-origin' } )
+					.then( function ( r ) { return r.json(); } )
+					.then( function ( d ) {
+						if ( mine === seq && d && d.success ) {
+							show( d.data );
+						}
+					} );
+			}, 250 );
+		} );
+		document.addEventListener( 'click', function ( e ) {
+			if ( ! box.contains( e.target ) ) {
+				results.hidden = true;
+			}
+		} );
+		search.addEventListener( 'keydown', function ( e ) {
+			if ( e.key === 'Escape' ) {
+				results.hidden = true;
+			}
+		} );
+	} );
+}() );

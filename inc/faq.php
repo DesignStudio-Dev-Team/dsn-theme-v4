@@ -40,7 +40,7 @@ define( 'DNS_V4_FAQ_COMPANY', 'company' );
 define( 'DNS_V4_FAQ_PAGE_TEMPLATE', 'page-templates/faqs.php' );
 
 /**
- * Are FAQs turned on (DesignStudio v4 Options → Content Types)? When off, nothing
+ * Are FAQs turned on (Theme Settings → Content Types)? When off, nothing
  * is registered, so the FAQ pages and admin menu disappear; FAQs stay saved.
  *
  * @return bool
@@ -443,7 +443,7 @@ function dns_v4_faq_long( $post = null ) {
 /**
  * Show the author on this FAQ? Generic, syndicated answers usually don't;
  * an answer the dealer has personalised can show who wrote it. Turning off
- * "Show the author on blog posts" (DesignStudio v4 Options → Content Types) hides
+ * "Show the author on blog posts" (Theme Settings → Content Types) hides
  * it on every FAQ too.
  *
  * @param int|WP_Post|null $post FAQ.

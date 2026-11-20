@@ -43,6 +43,7 @@ require DNS_V4_DIR . '/inc/post-toc.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require DNS_V4_DIR . '/inc/woocommerce.php';
+	require DNS_V4_DIR . '/inc/shop-landing.php';
 }
 
 if ( is_admin() ) {

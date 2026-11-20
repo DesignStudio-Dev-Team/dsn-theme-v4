@@ -12,7 +12,7 @@
  * with a showroom as its parent is a town that showroom serves. Showrooms
  * also feed the footer, the homepage "Visit us" section and the contact page
  * (dns_v4_locations()). Name, web address and intro live under DesignStudio
- * v4 Options → Content Types and Locations → Settings. Showrooms saved in the old Contact → Showrooms list
+ * v4 Theme Settings → Content Types and Locations → Settings. Showrooms saved in the old Contact → Showrooms list
  * are copied into Location posts once.
  * Markup: archive-dns_v4_location.php, single-dns_v4_location.php,
  * template-parts/location/*.
@@ -27,9 +27,9 @@ define( 'DNS_V4_LOCATION_CPT', 'dns_v4_location' );
 // ── Settings ──────────────────────────────────────────────────────────────────
 
 /**
- * Are Locations turned on (DesignStudio v4 Options → Content Types)? When off, the
+ * Are Locations turned on (Theme Settings → Content Types)? When off, the
  * Locations pages and admin menu are hidden and the footer, homepage "Visit
- * us" section and contact page use the main address (Options → General).
+ * us" section and contact page use the main address (Theme Settings → General).
  *
  * @return bool
  */
@@ -529,7 +529,7 @@ add_action(
 // ── Showrooms from the old Contact → Showrooms list (copied once) ─────────────
 
 /**
- * Copy the showrooms saved in DesignStudio v4 Options (or the previous
+ * Copy the showrooms saved in Theme Settings (or the previous
  * theme) into Location posts, the first time an admin page loads. Skipped
  * when Location posts already exist.
  */

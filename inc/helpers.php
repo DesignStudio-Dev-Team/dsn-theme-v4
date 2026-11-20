@@ -427,3 +427,87 @@ function dns_v4_grid_class( $type ) {
 	$key = (string) dns_v4_opt( $type . '_layout' );
 	return isset( $layouts[ $key ] ) ? $layouts[ $key ] : $layouts['cols3'];
 }
+
+/**
+ * Split a field label into a short title and the explanation that belongs under the
+ * field. An explicit description wins; otherwise a trailing "(…)" note, text after an
+ * em dash, or the rest of a long first sentence becomes the explanation, so settings
+ * screens read as a clean title with a small hint underneath.
+ *
+ * @param string $label Full label as written in the schema.
+ * @param string $desc  Explicit description, if the field has one.
+ * @return string[] array( title, description ).
+ */
+function dns_v4_field_label_parts( $label, $desc = '' ) {
+	$label = trim( (string) $label );
+	if ( '' !== trim( (string) $desc ) ) {
+		return array( $label, trim( (string) $desc ) );
+	}
+	$title = $label;
+	$hint  = '';
+	if ( preg_match( '/^(.{6,}?)\s[—–]\s(.{8,})$/us', $label, $m ) ) {
+		$title = $m[1];
+		$hint  = trim( $m[2] );
+	} elseif ( mb_strlen( $label ) > 90 && preg_match( '/^(.{20,}?[.!?])\s+(.{12,})$/us', $label, $m ) ) {
+		$title = rtrim( $m[1], '.' );
+		$hint  = trim( $m[2] );
+	}
+	// A note in brackets at the end of the title moves under the field, in front of the rest.
+	if ( preg_match( '/^(.{3,}?)\s*\((.{12,})\)\s*$/us', $title, $m ) ) {
+		$title = rtrim( $m[1], " \t:—–-" );
+		$hint  = trim( $m[2] ) . ( '' !== $hint ? '. ' . mb_strtoupper( mb_substr( $hint, 0, 1 ) ) . mb_substr( $hint, 1 ) : '' );
+	}
+	// Examples such as "megan-limelight…" keep their lower case; sentences start with a capital.
+	if ( '' !== $hint && ! preg_match( '/^[^\s]*-[^\s]*\s/u', $hint ) ) {
+		$hint = mb_strtoupper( mb_substr( $hint, 0, 1 ) ) . mb_substr( $hint, 1 );
+	}
+	return array( $title, $hint );
+}
+
+/**
+ * The one pagination design used everywhere (archives, search, the shop, the blog hub):
+ * a centred row of round page numbers, the current one filled, with arrow buttons for
+ * Previous / Next (their words are read by screen readers). Styles: .pager in app.css;
+ * assets/js/blog-hub.js draws the same markup for its AJAX pages.
+ *
+ * @param array $args {
+ *   Optional. paginate_links() arguments, plus:
+ *   @type int    $total      Number of pages (default: the main query's).
+ *   @type int    $current    Current page (default: the main query's).
+ *   @type string $aria_label Name of the navigation landmark.
+ *   @type string $class      Extra classes for the nav.
+ *   @type string $attrs      Extra attributes for the nav (already escaped).
+ * }
+ * @return string The nav, or '' when there is only one page.
+ */
+function dns_v4_pagination( $args = array() ) {
+	global $wp_query;
+	$args  = wp_parse_args(
+		$args,
+		array(
+			'total'      => isset( $wp_query->max_num_pages ) ? (int) $wp_query->max_num_pages : 1,
+			'current'    => max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) ),
+			'aria_label' => __( 'Pagination', 'dns-theme-v4' ),
+			'class'      => '',
+			'attrs'      => '',
+		)
+	);
+	$total = (int) $args['total'];
+	if ( $total < 2 ) {
+		return '';
+	}
+	$nav_args = array_merge(
+		array(
+			'mid_size'  => 1,
+			'end_size'  => 1,
+			'prev_text' => '<span aria-hidden="true">←</span><span class="sr-only">' . esc_html__( 'Previous page', 'dns-theme-v4' ) . '</span>',
+			'next_text' => '<span class="sr-only">' . esc_html__( 'Next page', 'dns-theme-v4' ) . '</span><span aria-hidden="true">→</span>',
+		),
+		array_diff_key( $args, array_flip( array( 'aria_label', 'class', 'attrs' ) ) )
+	);
+	$links = paginate_links( $nav_args );
+	if ( ! $links ) {
+		return '';
+	}
+	return '<nav class="' . esc_attr( trim( 'pager ' . $args['class'] ) ) . '" aria-label="' . esc_attr( $args['aria_label'] ) . '"' . $args['attrs'] . '>' . $links . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core pagination markup.
+}

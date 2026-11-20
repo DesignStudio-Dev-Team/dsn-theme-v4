@@ -61,8 +61,8 @@ add_action(
 		$schema = dns_v4_options_schema();
 		$is_posts_page = (int) get_option( 'page_for_posts' ) === (int) $post->ID && $post->ID;
 		foreach ( dns_v4_landing_groups() as $template => $group ) {
-			if ( ! isset( $schema[ $group ] ) ) {
-				continue;
+			if ( ! isset( $schema[ $group ] ) || ! dns_v4_setting_available( $schema[ $group ] ) ) {
+				continue; // The content type is switched off: nothing to set here.
 			}
 			// The posts page uses no template, so its box is always on.
 			$toggle = ! ( 'blog_settings' === $group && $is_posts_page );
@@ -109,7 +109,7 @@ add_action(
 		$group  = dns_v4_landing_group_for( $post_id );
 		$posted = isset( $_POST['dns_v4_landing_group'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['dns_v4_landing_group'] ) ) : array();
 		$schema = dns_v4_options_schema();
-		if ( '' === $group || ! in_array( $group, $posted, true ) || ! isset( $schema[ $group ] ) ) {
+		if ( '' === $group || ! in_array( $group, $posted, true ) || ! isset( $schema[ $group ] ) || ! dns_v4_setting_available( $schema[ $group ] ) ) {
 			return;
 		}
 		$in  = isset( $_POST['dns_v4_options'] ) ? wp_unslash( $_POST['dns_v4_options'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cleaned per field below.

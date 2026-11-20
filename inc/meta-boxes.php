@@ -72,12 +72,20 @@ function dns_v4_meta_groups() {
 		'page-templates/shop.php'             => array(
 			'title'  => __( 'Store landing', 'dns-theme-v4' ),
 			'fields' => array(
-				'_dsn_shop_show_categories'  => array( 'type' => 'checkbox', 'label' => __( 'Show category tiles', 'dns-theme-v4' ) ),
-				'_dsn_shop_grid_categories'  => array( 'type' => 'cats', 'label' => __( 'Category tiles', 'dns-theme-v4' ) ),
-				'_dsn_shop_show_featured'    => array( 'type' => 'checkbox', 'label' => __( 'Show featured products', 'dns-theme-v4' ) ),
-				'_dsn_shop_featured_products' => array( 'type' => 'ids', 'label' => __( 'Featured product IDs (comma separated)', 'dns-theme-v4' ) ),
-				'_dsn_shop_filter_categories' => array( 'type' => 'cats', 'label' => __( 'Categories listed in the product grid', 'dns-theme-v4' ) ),
-				'_dsn_shop_per_page'         => array( 'type' => 'number', 'label' => __( 'Products per page', 'dns-theme-v4' ) ),
+				'_dns_v4_h_tiles'             => array( 'type' => 'heading', 'label' => __( 'Category pictures', 'dns-theme-v4' ) ),
+				'_dsn_shop_show_categories'   => array( 'type' => 'checkbox', 'default' => '1', 'label' => __( 'Show category pictures at the top', 'dns-theme-v4' ), 'desc' => __( 'Big picture tiles that take shoppers to a category.', 'dns-theme-v4' ) ),
+				'_dsn_shop_grid_categories'   => array( 'type' => 'cats', 'label' => __( 'Which categories?', 'dns-theme-v4' ), 'desc' => __( 'Tick the ones to show. None ticked = your first four main categories.', 'dns-theme-v4' ), 'show_if' => array( '_dsn_shop_show_categories' => '1' ) ),
+				'_dns_v4_h_picks'             => array( 'type' => 'heading', 'label' => __( 'Staff picks', 'dns-theme-v4' ) ),
+				'_dsn_shop_show_featured'     => array( 'type' => 'checkbox', 'default' => '1', 'label' => __( 'Show staff picks', 'dns-theme-v4' ), 'desc' => __( 'A row of products you want to show first.', 'dns-theme-v4' ) ),
+				'_dsn_shop_featured_products' => array( 'type' => 'products', 'label' => __( 'Which products?', 'dns-theme-v4' ), 'desc' => __( 'Start typing a product name and click it to add it. Up to 8.', 'dns-theme-v4' ), 'show_if' => array( '_dsn_shop_show_featured' => '1' ) ),
+				'_dns_v4_h_catalog'           => array( 'type' => 'heading', 'label' => __( 'Product catalog', 'dns-theme-v4' ) ),
+				'_dsn_shop_filter_categories' => array( 'type' => 'cats', 'label' => __( 'Which categories can shoppers browse here?', 'dns-theme-v4' ), 'desc' => __( 'Tick the ones to list. None ticked = every category.', 'dns-theme-v4' ) ),
+				'_dns_v4_shop_search'         => array( 'type' => 'checkbox', 'default' => '1', 'label' => __( 'Let shoppers search', 'dns-theme-v4' ), 'desc' => __( 'A search box that updates the products as they type.', 'dns-theme-v4' ) ),
+				'_dns_v4_shop_catfilter'      => array( 'type' => 'checkbox', 'default' => '1', 'label' => __( 'Let shoppers pick categories', 'dns-theme-v4' ), 'desc' => __( 'Tick boxes to show products from one or more categories.', 'dns-theme-v4' ) ),
+				'_dns_v4_shop_pricefilter'    => array( 'type' => 'checkbox', 'default' => '1', 'label' => __( 'Let shoppers filter by price', 'dns-theme-v4' ), 'desc' => __( 'A price slider. It only appears when some of your products have a price.', 'dns-theme-v4' ) ),
+				'_dns_v4_shop_colbtns'        => array( 'type' => 'checkbox', 'default' => '1', 'label' => __( 'Show the 2 / 3 / 4 columns buttons', 'dns-theme-v4' ), 'desc' => __( 'Lets shoppers choose how many products sit side by side.', 'dns-theme-v4' ) ),
+				'_dns_v4_shop_cols'           => array( 'type' => 'select', 'default' => '3', 'label' => __( 'Products side by side to start with', 'dns-theme-v4' ), 'options' => array( '2' => __( '2 (bigger pictures)', 'dns-theme-v4' ), '3' => __( '3', 'dns-theme-v4' ), '4' => __( '4 (more at once)', 'dns-theme-v4' ) ) ),
+				'_dsn_shop_per_page'          => array( 'type' => 'select', 'default' => '12', 'label' => __( 'Products on each page', 'dns-theme-v4' ), 'options' => array( '6' => '6', '8' => '8', '9' => '9', '10' => '10', '12' => '12', '15' => '15', '16' => '16', '20' => '20', '24' => '24', '30' => '30', '36' => '36' ) ),
 			),
 		),
 		'page-templates/blog-landing.php'     => array(
@@ -195,7 +203,9 @@ function dns_v4_meta_condition( $post_id, $show_if, $fields ) {
 	foreach ( $show_if as $key => $want ) {
 		$have = (string) get_post_meta( $post_id, $key, true );
 		if ( '' === $have && isset( $fields[ $key ] ) ) {
-			if ( in_array( $fields[ $key ]['type'], array( 'select', 'radio' ), true ) ) {
+			if ( isset( $fields[ $key ]['default'] ) ) {
+				$have = (string) $fields[ $key ]['default'];
+			} elseif ( in_array( $fields[ $key ]['type'], array( 'select', 'radio' ), true ) ) {
 				$have = (string) key( $fields[ $key ]['options'] );
 			} elseif ( 'checkbox' === $fields[ $key ]['type'] ) {
 				$have = '0';
@@ -218,14 +228,19 @@ function dns_v4_meta_condition( $post_id, $show_if, $fields ) {
  */
 function dns_v4_meta_field( $post_id, $key, $f, $fields = array() ) {
 	$v    = get_post_meta( $post_id, $key, true );
+	if ( ( '' === $v || array() === $v ) && isset( $f['default'] ) ) {
+		$v = $f['default'];
+	}
 	$name = 'dns_v4_meta[' . $key . ']';
 	// Fields that only apply with another option on (assets/js/admin.js keeps them in step).
 	$cond = '';
 	if ( ! empty( $f['show_if'] ) ) {
 		$cond = ' data-show-if="' . esc_attr( wp_json_encode( $f['show_if'] ) ) . '"' . ( dns_v4_meta_condition( $post_id, $f['show_if'], $fields ) ? '' : ' hidden' );
 	}
+	list( $dns_v4_title, $dns_v4_hint ) = dns_v4_field_label_parts( $f['label'], isset( $f['desc'] ) ? $f['desc'] : '' );
+	$dns_v4_hint_html = '' !== $dns_v4_hint ? '<span class="description dns-v4-field__desc">' . esc_html( $dns_v4_hint ) . '</span>' : '';
 	if ( 'editor' === $f['type'] ) {
-		echo '<div class="dns-v4-meta__row dns-v4-meta__row--editor"' . $cond . '><p><strong>' . esc_html( $f['label'] ) . '</strong></p>';
+		echo '<div class="dns-v4-meta__row dns-v4-meta__row--editor"' . $cond . '><p><strong>' . esc_html( $dns_v4_title ) . '</strong></p>';
 		wp_editor(
 			(string) $v,
 			'dns_v4_ed_' . preg_replace( '/[^a-z0-9_]/', '', strtolower( $key ) ),
@@ -238,13 +253,15 @@ function dns_v4_meta_field( $post_id, $key, $f, $fields = array() ) {
 				'quicktags'     => true,
 			)
 		);
+		echo '' !== $dns_v4_hint ? '<p class="description">' . esc_html( $dns_v4_hint ) . '</p>' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '</div>';
 		return;
 	}
 	if ( 'code' === $f['type'] ) {
 		// WordPress's own code editor (syntax colours, line numbers) when the user has it on.
 		$settings = function_exists( 'wp_enqueue_code_editor' ) ? wp_enqueue_code_editor( array( 'type' => 'text/html' ) ) : false;
-		echo '<div class="dns-v4-meta__row dns-v4-meta__row--code"' . $cond . '><p><label for="dns-v4-code"><strong>' . esc_html( $f['label'] ) . '</strong></label></p>';
+		echo '<div class="dns-v4-meta__row dns-v4-meta__row--code"' . $cond . '><p><label for="dns-v4-code"><strong>' . esc_html( $dns_v4_title ) . '</strong></label></p>';
+		echo '' !== $dns_v4_hint ? '<p class="description">' . esc_html( $dns_v4_hint ) . '</p>' : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<textarea id="dns-v4-code" class="widefat code" rows="24" spellcheck="false" name="' . esc_attr( $name ) . '"' . ( $settings ? ' data-code-editor="' . esc_attr( wp_json_encode( $settings ) ) . '"' : '' ) . '>' . esc_textarea( (string) $v ) . '</textarea>';
 		if ( ! current_user_can( 'unfiltered_html' ) ) {
 			echo '<p class="description">' . esc_html__( 'Your account can’t save scripts, so <script> tags and some code are removed when you save. Ask an administrator to paste code that needs them.', 'dns-theme-v4' ) . '</p>';
@@ -255,14 +272,14 @@ function dns_v4_meta_field( $post_id, $key, $f, $fields = array() ) {
 	if ( 'radio' === $f['type'] ) {
 		// One choice from a list; nothing saved = the first choice.
 		$current = '' !== (string) $v ? (string) $v : (string) key( $f['options'] );
-		echo '<fieldset class="dns-v4-meta__row dns-v4-meta__radios"' . $cond . '><legend><strong>' . esc_html( $f['label'] ) . '</strong></legend>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cond is escaped above.
+		echo '<fieldset class="dns-v4-meta__row dns-v4-meta__radios"' . $cond . '><legend><strong>' . esc_html( $dns_v4_title ) . '</strong></legend>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cond is escaped above.
 		foreach ( $f['options'] as $ok => $ol ) {
 			echo '<label><input type="radio" name="' . esc_attr( $name ) . '" value="' . esc_attr( $ok ) . '"' . checked( $current, (string) $ok, false ) . '> ' . esc_html( $ol ) . '</label>';
 		}
 		echo '</fieldset>';
 		return;
 	}
-	echo '<p class="dns-v4-meta__row"' . $cond . '><label><strong>' . esc_html( $f['label'] ) . '</strong><br>';
+	echo '<p class="dns-v4-meta__row"' . $cond . '><label><strong>' . esc_html( $dns_v4_title ) . '</strong><br>';
 	switch ( $f['type'] ) {
 		case 'textarea':
 			echo '<textarea class="widefat" rows="4" name="' . esc_attr( $name ) . '">' . esc_textarea( $v ) . '</textarea>';
@@ -285,11 +302,12 @@ function dns_v4_meta_field( $post_id, $key, $f, $fields = array() ) {
 			break;
 		case 'cats':
 			$sel = array_map( 'intval', (array) $v );
-			echo '<select multiple size="8" style="min-width:320px" name="' . esc_attr( $name ) . '[]">';
-			foreach ( get_terms( array( 'taxonomy' => 'product_cat', 'hide_empty' => false ) ) as $t ) {
-				echo '<option value="' . esc_attr( $t->term_id ) . '"' . ( in_array( $t->term_id, $sel, true ) ? ' selected' : '' ) . '>' . esc_html( html_entity_decode( $t->name ) ) . '</option>';
-			}
-			echo '</select><br><small>' . esc_html__( 'Ctrl/Cmd-click to select several.', 'dns-theme-v4' ) . '</small>';
+			echo '<span class="dns-v4-checklist" data-checklist>';
+			dns_v4_meta_category_checks( $name . '[]', $sel );
+			echo '</span>';
+			break;
+		case 'products':
+			dns_v4_meta_product_picker( $name . '[]', array_map( 'intval', (array) $v ), isset( $f['max'] ) ? (int) $f['max'] : 8 );
 			break;
 		case 'ids':
 			echo '<input type="text" class="widefat" name="' . esc_attr( $name ) . '" value="' . esc_attr( implode( ',', array_map( 'intval', (array) $v ) ) ) . '">';
@@ -300,7 +318,7 @@ function dns_v4_meta_field( $post_id, $key, $f, $fields = array() ) {
 		default:
 			echo '<input type="text" class="widefat" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '">';
 	}
-	echo '</label></p>';
+	echo '</label>' . ( '' !== $dns_v4_hint ? '<br>' . $dns_v4_hint_html : '' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 }
 
 add_action(
@@ -320,7 +338,7 @@ add_action(
 		$in = isset( $_POST['dns_v4_meta'] ) ? wp_unslash( $_POST['dns_v4_meta'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		foreach ( $fields as $key => $f ) {
 			// Only fields that were on the form: switching templates keeps the other template's content.
-			if ( 'heading' === $f['type'] || ( ! array_key_exists( $key, $in ) && 'cats' !== $f['type'] ) ) {
+			if ( 'heading' === $f['type'] || ( ! array_key_exists( $key, $in ) && ! in_array( $f['type'], array( 'cats', 'products' ), true ) ) ) {
 				continue;
 			}
 			$raw = isset( $in[ $key ] ) ? $in[ $key ] : '';
@@ -346,6 +364,9 @@ add_action(
 					break;
 				case 'cats':
 					$val = array_values( array_filter( array_map( 'absint', (array) $raw ) ) );
+					break;
+				case 'products':
+					$val = array_slice( array_values( array_unique( array_filter( array_map( 'absint', (array) $raw ) ) ) ), 0, 8 );
 					break;
 				case 'ids':
 					$val = array_values( array_filter( array_map( 'absint', explode( ',', (string) $raw ) ) ) );
@@ -427,7 +448,7 @@ add_action(
 // ── Blog posts: author section ────────────────────────────────────────────────
 
 /**
- * Show the author section on this blog post? Follows DesignStudio v4 Options
+ * Show the author section on this blog post? Follows Theme Settings
  * → Blog settings → "Show the author" unless the post overrides it.
  *
  * @param int|WP_Post|null $post Post.
@@ -480,5 +501,79 @@ add_action(
 		}
 		$value = isset( $_POST['dns_v4_author_display'] ) ? sanitize_key( wp_unslash( $_POST['dns_v4_author_display'] ) ) : '';
 		update_post_meta( $post_id, '_dns_v4_author_display', in_array( $value, array( 'show', 'hide' ), true ) ? $value : '' );
+	}
+);
+
+/**
+ * Product categories as a list of tick boxes (sub-categories indented).
+ *
+ * @param string $name     Input name (ends with []).
+ * @param int[]  $selected Ticked term IDs.
+ * @param int    $parent   Parent term (0 = top level).
+ * @param int    $depth    Indent level.
+ */
+function dns_v4_meta_category_checks( $name, $selected, $parent = 0, $depth = 0 ) {
+	$terms = get_terms( array( 'taxonomy' => 'product_cat', 'parent' => $parent, 'hide_empty' => false, 'exclude' => $parent ? array() : array( (int) get_option( 'default_product_cat' ) ) ) );
+	if ( ! $terms || is_wp_error( $terms ) ) {
+		if ( ! $depth && ! $parent ) {
+			echo '<em>' . esc_html__( 'No product categories yet.', 'dns-theme-v4' ) . '</em>';
+		}
+		return;
+	}
+	foreach ( $terms as $t ) {
+		echo '<label class="dns-v4-checklist__row" style="padding-left:' . (int) ( $depth * 18 ) . 'px"><input type="checkbox" name="' . esc_attr( $name ) . '" value="' . (int) $t->term_id . '"' . checked( in_array( (int) $t->term_id, $selected, true ), true, false ) . '> ' . esc_html( html_entity_decode( $t->name ) ) . ' <small>(' . (int) $t->count . ')</small></label>';
+		dns_v4_meta_category_checks( $name, $selected, (int) $t->term_id, $depth + 1 );
+	}
+}
+
+/**
+ * A product picker: type a name, click a result, it becomes a removable chip.
+ * assets/js/admin.js talks to the dns_v4_product_search action below.
+ *
+ * @param string $name  Input name (ends with []).
+ * @param int[]  $ids   Chosen product IDs.
+ * @param int    $max   Most products that can be chosen.
+ */
+function dns_v4_meta_product_picker( $name, $ids, $max = 8 ) {
+	echo '<span class="dns-v4-picker" data-product-picker data-name="' . esc_attr( $name ) . '" data-max="' . (int) $max . '" data-nonce="' . esc_attr( wp_create_nonce( 'dns_v4_product_search' ) ) . '">';
+	echo '<span class="dns-v4-picker__chips" data-picker-chips>';
+	foreach ( $ids as $id ) {
+		$title = get_the_title( $id );
+		if ( '' === $title ) {
+			continue;
+		}
+		echo '<span class="dns-v4-picker__chip" data-id="' . (int) $id . '">' . esc_html( html_entity_decode( $title ) ) . '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . (int) $id . '"><button type="button" aria-label="' . esc_attr( sprintf( /* translators: %s: product name */ __( 'Remove %s', 'dns-theme-v4' ), html_entity_decode( $title ) ) ) . '" data-picker-remove>×</button></span>';
+	}
+	echo '</span>';
+	echo '<input type="search" class="widefat" placeholder="' . esc_attr__( 'Type a product name…', 'dns-theme-v4' ) . '" autocomplete="off" data-picker-search aria-label="' . esc_attr__( 'Search products', 'dns-theme-v4' ) . '">';
+	echo '<span class="dns-v4-picker__results" data-picker-results hidden></span>';
+	echo '</span>';
+}
+
+// Product search for the picker: editors only, with a nonce, a few results at a time.
+add_action(
+	'wp_ajax_dns_v4_product_search',
+	function () {
+		check_ajax_referer( 'dns_v4_product_search', 'nonce' );
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			wp_send_json_error( null, 403 );
+		}
+		$q   = isset( $_GET['q'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_GET['q'] ) ), 0, 60 ) : '';
+		$out = array();
+		if ( '' !== $q ) {
+			$ids = get_posts(
+				array(
+					'post_type'      => 'product',
+					'post_status'    => 'publish',
+					'posts_per_page' => 10,
+					's'              => $q,
+					'fields'         => 'ids',
+				)
+			);
+			foreach ( $ids as $id ) {
+				$out[] = array( 'id' => (int) $id, 'title' => html_entity_decode( get_the_title( $id ) ) );
+			}
+		}
+		wp_send_json_success( $out );
 	}
 );

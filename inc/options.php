@@ -248,7 +248,7 @@ function dns_v4_defaults() {
 		'promotions_layout'   => 'cols3',
 
 		// Content types.
-		'faq_enabled'         => 1,
+		'faq_enabled'         => 0,
 		'portfolio_enabled'   => 0,
 		'portfolio_name'      => __( 'Portfolio', 'dns-theme-v4' ),
 		'portfolio_singular'  => __( 'Story', 'dns-theme-v4' ),
@@ -260,12 +260,12 @@ function dns_v4_defaults() {
 		'video_singular'      => __( 'Video', 'dns-theme-v4' ),
 		'video_slug'          => 'videos',
 		'video_intro'         => __( 'Short videos from our team: buying tips, how-tos, water care and backyard ideas.', 'dns-theme-v4' ),
-		'locations_enabled'     => 1,
+		'locations_enabled'     => 0,
 		'locations_name'        => __( 'Locations', 'dns-theme-v4' ),
 		'locations_singular'    => __( 'Location', 'dns-theme-v4' ),
 		'locations_slug'        => 'locations',
 		'locations_intro'       => __( 'Come sit in the spas, compare models and talk to a local team that will help with financing, delivery and service for years to come.', 'dns-theme-v4' ),
-		'promotions_enabled'    => 1,
+		'promotions_enabled'    => 0,
 		'promotions_name'       => __( 'Promotions', 'dns-theme-v4' ),
 		'promotions_singular'   => __( 'Promotion', 'dns-theme-v4' ),
 		'promotions_slug'       => 'promotions',
@@ -382,7 +382,7 @@ function dns_v4_defaults() {
 
 /**
  * Default option values in the site's default (source) language — what the
- * DesignStudio v4 Options screen shows and saves, whatever the admin's own language,
+ * Theme Settings screen shows and saves, whatever the admin's own language,
  * so WPML String Translation always receives source-language originals.
  *
  * @return array
@@ -651,7 +651,7 @@ function dns_v4_home_keys() {
 
 /**
  * Saved homepage content (`_dns_v4_home` meta on the homepage). Keys that
- * haven't been saved there yet fall through to DesignStudio v4 Options / defaults.
+ * haven't been saved there yet fall through to Theme Settings / defaults.
  *
  * @return array
  */
@@ -991,3 +991,28 @@ function dns_v4_readable( $hex, $bg, $toward ) {
 	$white = array( 255, 255, 255 );
 	return $worst( $black ) >= $worst( $white ) ? $black : $white;
 }
+
+// Every optional content type starts switched off on a new install. Sites that were already running
+// keep what they had: FAQs, Locations and Promotions used to be on unless switched off, so those
+// values are saved once (an existing site is one that already has theme or previous-theme settings).
+add_action(
+	'after_setup_theme',
+	function () {
+		if ( get_option( 'dns_v4_ct_off_by_default' ) ) {
+			return;
+		}
+		update_option( 'dns_v4_ct_off_by_default', 1, false );
+		$existing = get_option( 'dns_v4_options', null );
+		if ( ! is_array( $existing ) && ! is_array( get_option( 'dsn_options', null ) ) ) {
+			return; // New install: they stay off until the dealer turns them on.
+		}
+		$saved = is_array( $existing ) ? $existing : array();
+		foreach ( array( 'faq_enabled', 'locations_enabled', 'promotions_enabled' ) as $key ) {
+			if ( ! array_key_exists( $key, $saved ) ) {
+				$saved[ $key ] = 1;
+			}
+		}
+		update_option( 'dns_v4_options', $saved );
+	},
+	0
+);

@@ -61,14 +61,7 @@ $dns_v4_all    = get_post_type_archive_link( DNS_V4_VIDEO_CPT );
 				<?php endwhile; ?>
 			</ul>
 			<?php
-			the_posts_pagination(
-				array(
-					'mid_size'  => 1,
-					'class'     => 'pager',
-					'prev_text' => __( '← Newer', 'dns-theme-v4' ),
-					'next_text' => __( 'Older →', 'dns-theme-v4' ),
-				)
-			);
+			echo dns_v4_pagination( array( 'class' => 'mt-14' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			?>
 		<?php else : ?>
 			<div class="mx-auto max-w-xl rounded-card border border-dashed border-ink/20 bg-white p-10 text-center">

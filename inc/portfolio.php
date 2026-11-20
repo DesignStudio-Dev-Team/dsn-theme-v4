@@ -7,7 +7,7 @@
  * builder near [town]".
  *
  * - Turned on, named and given its web address under DesignStudio v4
- *   Options → Content Types (off by default). Stories are kept when it's off.
+ *   Theme Settings → Content Types (off by default). Stories are kept when it's off.
  * - Post type `owner_story` at /{slug}/{product}-owner-in-{town}/ (the
  *   customer's first name can lead the address), archive at /{slug}/, and
  *   a page per town at /{slug}/town/{town}/ (town only, never an address).

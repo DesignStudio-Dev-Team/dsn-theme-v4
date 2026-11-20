@@ -6,7 +6,7 @@
  * dns_v4_mode_tokens(), which already aims for 4.5:1 on every background in
  * dns_v4_link_backgrounds() and falls back to black or white when the
  * palette can't get there. This module re-checks the result and warns on
- * DesignStudio v4 Options when anything is still below AA, so a palette
+ * Theme Settings when anything is still below AA, so a palette
  * change can never quietly ship unreadable links.
  *
  * The other two safeguards live elsewhere: links inside running text are
@@ -54,7 +54,7 @@ function dns_v4_link_contrast_report() {
 }
 
 /**
- * Warning on DesignStudio v4 Options when a link colour is below AA. Printed
+ * Warning on Theme Settings when a link colour is below AA. Printed
  * inside the page (the options screens hide other notices).
  */
 function dns_v4_contrast_notice() {

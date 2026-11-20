@@ -1,6 +1,6 @@
 <?php
 /**
- * Video Library (/{slug}/ — see Options → Content Types).
+ * Video Library (/{slug}/ — see Theme Settings → Content Types).
  * Markup: template-parts/video/archive.php.
  *
  * @package DNS_V4

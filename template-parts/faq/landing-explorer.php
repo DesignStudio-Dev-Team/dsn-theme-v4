@@ -62,10 +62,13 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 ?>
 <div class="dns-v4-faq" data-faq-root>
 
-	<section class="relative isolate overflow-hidden bg-ink text-white">
-		<div class="pointer-events-none absolute -right-40 -top-40 -z-10 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.55),transparent_65%)]"></div>
-		<div class="pointer-events-none absolute -bottom-56 -left-40 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-accent)/.35),transparent_65%)]"></div>
-		<div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgb(255_255_255/.07)_1px,transparent_1px)] [background-size:22px_22px]"></div>
+	<?php // The banner's glow shapes are clipped in their own layer, so the search suggestions can drop below the banner (z-20 keeps them over the next section). ?>
+	<section class="relative isolate z-20 bg-ink text-white">
+		<div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+			<div class="absolute -right-40 -top-40 h-[640px] w-[640px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.55),transparent_65%)]"></div>
+			<div class="absolute -bottom-56 -left-40 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-accent)/.35),transparent_65%)]"></div>
+			<div class="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/.07)_1px,transparent_1px)] [background-size:22px_22px]"></div>
+		</div>
 		<div class="container-x py-16 text-center sm:py-24">
 			<p class="eyebrow text-accent hero-in"><?php echo esc_html( dns_v4_faq_copy( 'eyebrow', __( 'Help center', 'dns-theme-v4' ) ) ); ?></p>
 			<h1 class="hero-in mx-auto mt-3 max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl" style="--d:80ms"><?php echo esc_html( dns_v4_faq_copy( 'title', __( 'How can we help?', 'dns-theme-v4' ) ) ); ?></h1>

@@ -1,11 +1,46 @@
 <?php
 /**
- * DesignStudio v4 Options (top-level admin menu).
+ * Theme Settings (top-level admin menu).
  *
  * @package DNS_V4
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/**
+ * Is a setting (or a whole group of settings) in use on this site? Settings for things that
+ * are not there are left out of Theme Settings altogether, so the screens only show what can
+ * matter: a field or group with 'requires' => token is shown only when the token is true.
+ * Tokens: 'woocommerce', 'multilingual', 'gravityforms', or the key of an on/off setting
+ * (e.g. 'portfolio_enabled'). An array needs all of them.
+ *
+ * @param array $def Field or group definition.
+ * @return bool
+ */
+function dns_v4_setting_available( $def ) {
+	if ( empty( $def['requires'] ) ) {
+		return true;
+	}
+	foreach ( (array) $def['requires'] as $token ) {
+		switch ( $token ) {
+			case 'woocommerce':
+				$ok = class_exists( 'WooCommerce' );
+				break;
+			case 'multilingual':
+				$ok = dns_v4_is_multilingual();
+				break;
+			case 'gravityforms':
+				$ok = class_exists( 'GFAPI' );
+				break;
+			default:
+				$ok = (bool) dns_v4_opt( (string) $token );
+		}
+		if ( ! $ok ) {
+			return false;
+		}
+	}
+	return true;
+}
 
 /**
  * Options schema grouped by tab.
@@ -65,7 +100,7 @@ function dns_v4_options_schema() {
 				'sec_logo'             => array( 'type' => 'heading', 'label' => __( 'Logo', 'dns-theme-v4' ) ),
 				'logo_id'              => array( 'type' => 'media', 'label' => __( 'Logo', 'dns-theme-v4' ) ),
 				'logo_light_id'        => array( 'type' => 'media', 'label' => __( 'Logo for dark backgrounds (optional — otherwise the logo is shown in white)', 'dns-theme-v4' ) ),
-				'logo_height'          => array( 'type' => 'number', 'label' => __( 'Logo height (px)', 'dns-theme-v4' ) ),
+				'logo_height'          => array( 'type' => 'logosize', 'label' => __( 'Logo size', 'dns-theme-v4' ), 'desc' => __( 'Drag to make the logo bigger or smaller. The preview shows it at the real size, in the header and on a dark background, on a computer and on a phone.', 'dns-theme-v4' ) ),
 				'sec_topbar'           => array( 'type' => 'heading', 'label' => __( 'Top bar', 'dns-theme-v4' ) ),
 				'topbar'               => array( 'type' => 'checkbox', 'label' => __( 'Top bar with phone & address', 'dns-theme-v4' ) ),
 				'topbar_social'        => array( 'type' => 'checkbox', 'label' => __( 'Show social icons in the top bar', 'dns-theme-v4' ), 'show_if' => array( 'topbar' => '1' ) ),
@@ -78,6 +113,7 @@ function dns_v4_options_schema() {
 			),
 		),
 		'shop' => array(
+			'requires' => 'woocommerce',
 			'label'  => __( 'Shop', 'dns-theme-v4' ),
 			'slug'   => 'dns-v4-options-shop',
 			'desc'   => __( 'How products, categories and the cart look and behave (WooCommerce).', 'dns-theme-v4' ),
@@ -87,10 +123,10 @@ function dns_v4_options_schema() {
 				'shop_layout'           => array( 'type' => 'cards', 'label' => __( 'Shop & category pages', 'dns-theme-v4' ), 'options' => $c['shop_layout'] ),
 				'product_layout'        => array( 'type' => 'cards', 'label' => __( 'Product page', 'dns-theme-v4' ), 'options' => $c['product_layout'] ),
 				'sec_cart'              => array( 'type' => 'heading', 'label' => __( 'Cart & ordering', 'dns-theme-v4' ) ),
-				'quote_unpriced'        => array( 'type' => 'checkbox', 'label' => __( 'Products without a price are sold by quote (show the quote button instead of Add to cart)', 'dns-theme-v4' ) ),
-				'mini_cart'             => array( 'type' => 'checkbox', 'label' => __( 'Slide-out cart drawer', 'dns-theme-v4' ) ),
-				'free_ship_threshold'   => array( 'type' => 'number', 'label' => __( 'Free-shipping progress bar threshold ($, 0 = off)', 'dns-theme-v4' ), 'show_if' => array( 'mini_cart' => '1' ) ),
-				'shop_per_page'         => array( 'type' => 'number', 'label' => __( 'Products per page', 'dns-theme-v4' ) ),
+				'quote_unpriced'        => array( 'type' => 'checkbox', 'label' => __( 'Products without a price are sold by quote (show the quote button instead of Add to cart)', 'dns-theme-v4' ), 'requires' => 'woocommerce' ),
+				'mini_cart'             => array( 'type' => 'checkbox', 'label' => __( 'Slide-out cart drawer', 'dns-theme-v4' ), 'requires' => 'woocommerce' ),
+				'free_ship_threshold'   => array( 'type' => 'number', 'label' => __( 'Free-shipping progress bar threshold ($, 0 = off)', 'dns-theme-v4' ), 'show_if' => array( 'mini_cart' => '1' ), 'requires' => 'woocommerce' ),
+				'shop_per_page'         => array( 'type' => 'number', 'label' => __( 'Products per page', 'dns-theme-v4' ), 'requires' => 'woocommerce' ),
 			),
 		),
 		'financing' => array(
@@ -155,23 +191,24 @@ function dns_v4_options_schema() {
 			'desc'   => __( 'Pick the form for each place: Gravity Forms or any form plugin’s shortcode. The theme draws no forms of its own. Without one, visitors see your phone and email.', 'dns-theme-v4' ),
 			'fields' => array(
 				'sec_slideout'        => array( 'type' => 'heading', 'label' => __( 'Slide-out form', 'dns-theme-v4' ), 'desc' => __( 'Opens from every “Explore My Options” button. To fill in the product, page or interest a visitor came from, give a form field one of these CSS classes (Gravity Forms: field → Appearance → Custom CSS Class): dns-v4-product, dns-v4-source, dns-v4-interest, dns-v4-notes, dns-v4-utm, dns-v4-referrer.', 'dns-theme-v4' ) ),
-				'form_slideout'       => array( 'type' => 'text', 'label' => __( 'Slide-out form: a form shortcode, e.g. [gravityform id="3" title="false"] (blank = your phone and email instead)', 'dns-theme-v4' ) ),
+				'form_slideout'       => array( 'type' => 'text', 'label' => __( 'Slide-out form', 'dns-theme-v4' ), 'desc' => __( 'A form shortcode, e.g. [gravityform id="3" title="false"]. Blank = your phone number and a short note instead.', 'dns-theme-v4' )  ),
 				'quote_label'         => array( 'type' => 'text', 'label' => __( 'Quote button label', 'dns-theme-v4' ) ),
 				'sticky_mobile_bar'   => array( 'type' => 'checkbox', 'label' => __( 'Sticky mobile action bar (Call · Quote · Visit)', 'dns-theme-v4' ) ),
 				'floating_quote'      => array( 'type' => 'checkbox', 'label' => __( 'Floating quote button (“Explore My Options”) on desktop', 'dns-theme-v4' ) ),
 				'sec_popup'           => array( 'type' => 'heading', 'label' => __( 'Pop-up form', 'dns-theme-v4' ), 'desc' => __( 'The exit-intent offer: shown once a week when a visitor is about to leave. It needs its own form; use a different form from the slide-out, since the same form can’t be on a page twice.', 'dns-theme-v4' ) ),
 				'exit_popup'          => array( 'type' => 'checkbox', 'label' => __( 'Exit-intent offer popup', 'dns-theme-v4' ) ),
-				'form_popup'          => array( 'type' => 'text', 'label' => __( 'Pop-up form: a form shortcode (no form = no pop-up)', 'dns-theme-v4' ), 'show_if' => array( 'exit_popup' => '1' ) ),
+				'form_popup'          => array( 'type' => 'text', 'label' => __( 'Pop-up form', 'dns-theme-v4' ), 'desc' => __( 'A form shortcode. No form = no pop-up.', 'dns-theme-v4' ), 'show_if' => array( 'exit_popup' => '1' )  ),
 				'exit_title'          => array( 'type' => 'text', 'label' => __( 'Exit offer: headline', 'dns-theme-v4' ), 'show_if' => array( 'exit_popup' => '1' ), 'show_if' => array( 'exit_popup' => '1' ) ),
 				'exit_text'           => array( 'type' => 'textarea', 'label' => __( 'Exit offer: text', 'dns-theme-v4' ), 'show_if' => array( 'exit_popup' => '1' ), 'show_if' => array( 'exit_popup' => '1' ) ),
 				'exit_image'          => array( 'type' => 'media', 'label' => __( 'Exit offer: image', 'dns-theme-v4' ), 'show_if' => array( 'exit_popup' => '1' ), 'show_if' => array( 'exit_popup' => '1' ) ),
 				'sec_page_forms'      => array( 'type' => 'heading', 'label' => __( 'Forms in page sections', 'dns-theme-v4' ), 'desc' => __( 'The banners on the homepage, FAQ and footer, location pages, promotions and lead pages. A promotion or a page can use its own form instead. A form can only be on a page once; further places show an “Explore My Options” button.', 'dns-theme-v4' ) ),
-				'form_default'        => array( 'type' => 'text', 'label' => __( 'Page form: a form shortcode (blank = your phone and email, with an “Explore My Options” button)', 'dns-theme-v4' ) ),
-				'form_talk'          => array( 'type' => 'text', 'label' => __( '“Talk to our team” block: a form shortcode shown inside the block that appears wherever a place has no form of its own (blank = just your phone number and the quote button). A form shows only once per page, so use a different form from the ones above', 'dns-theme-v4' ) ),
-				'gf_native'           => array( 'type' => 'checkbox', 'label' => __( 'Render Gravity Forms without jQuery — DesignStudio v4 draws the form, Gravity Forms still validates, saves entries, sends notifications and runs feeds. Forms using unsupported features (file upload, CAPTCHA, pricing, save & continue) automatically use Gravity Forms’ own output.', 'dns-theme-v4' ) ),
+				'form_default'        => array( 'type' => 'text', 'label' => __( 'Page form', 'dns-theme-v4' ), 'desc' => __( 'A form shortcode. Blank = your phone number, with an “Explore My Options” button.', 'dns-theme-v4' )  ),
+				'form_talk'          => array( 'type' => 'text', 'label' => __( '“Talk to our team” block form', 'dns-theme-v4' ), 'desc' => __( 'A form shortcode shown inside that block, wherever a place has no form of its own. A form shows only once per page, so use a different form from the ones above. Blank = just your phone number and the quote button.', 'dns-theme-v4' )  ),
+				'gf_native'           => array( 'type' => 'checkbox', 'label' => __( 'Render Gravity Forms without jQuery — DesignStudio v4 draws the form, Gravity Forms still validates, saves entries, sends notifications and runs feeds. Forms using unsupported features (file upload, CAPTCHA, pricing, save & continue) automatically use Gravity Forms’ own output.', 'dns-theme-v4' ), 'requires' => 'gravityforms' ),
 			),
 		),
 		'faq_settings' => array(
+			'requires' => 'faq_enabled',
 			'label'  => __( 'Settings', 'dns-theme-v4' ),
 			'slug'   => 'dns-v4-faq-settings',
 			'parent' => 'edit.php?post_type=' . DNS_V4_FAQ_CPT,
@@ -182,6 +219,7 @@ function dns_v4_options_schema() {
 			),
 		),
 		'portfolio_settings' => array(
+			'requires' => 'portfolio_enabled',
 			'label'  => __( 'Settings', 'dns-theme-v4' ),
 			'slug'   => 'dns-v4-portfolio-settings',
 			'parent' => 'edit.php?post_type=' . DNS_V4_PORTFOLIO_CPT,
@@ -192,6 +230,7 @@ function dns_v4_options_schema() {
 			),
 		),
 		'video_settings' => array(
+			'requires' => 'video_enabled',
 			'label'  => __( 'Settings', 'dns-theme-v4' ),
 			'slug'   => 'dns-v4-video-settings',
 			'parent' => 'edit.php?post_type=' . DNS_V4_VIDEO_CPT,
@@ -202,6 +241,7 @@ function dns_v4_options_schema() {
 			),
 		),
 		'locations_settings' => array(
+			'requires' => 'locations_enabled',
 			'label'  => __( 'Settings', 'dns-theme-v4' ),
 			'slug'   => 'dns-v4-locations-settings',
 			'parent' => 'edit.php?post_type=' . DNS_V4_LOCATION_CPT,
@@ -212,6 +252,7 @@ function dns_v4_options_schema() {
 			),
 		),
 		'promotions_settings' => array(
+			'requires' => 'promotions_enabled',
 			'label'  => __( 'Settings', 'dns-theme-v4' ),
 			'slug'   => 'dns-v4-promotions-settings',
 			'parent' => 'edit.php?post_type=' . DNS_V4_PROMO_CPT,
@@ -220,12 +261,12 @@ function dns_v4_options_schema() {
 			'fields' => array(
 				'promotions_layout' => array( 'type' => 'cards', 'label' => __( 'Offers on the page: cards per row', 'dns-theme-v4' ), 'options' => $c['grid_layout'] ),
 				'sec_promo_sale'          => array( 'type' => 'heading', 'label' => __( 'Sale products', 'dns-theme-v4' ) ),
-				'promotions_shop'         => array( 'type' => 'select', 'label' => __( 'Sale products on the Promotions page (an “On sale now” shop block; WooCommerce)', 'dns-theme-v4' ), 'options' => $c['promotions_shop'] ),
-				'promotions_shop_title'   => array( 'type' => 'text', 'label' => __( 'Sale products: heading', 'dns-theme-v4' ) ),
-				'promotions_shop_text'    => array( 'type' => 'textarea', 'label' => __( 'Sale products: intro text', 'dns-theme-v4' ) ),
+				'promotions_shop'         => array( 'type' => 'select', 'label' => __( 'Sale products on the Promotions page (an “On sale now” shop block; WooCommerce)', 'dns-theme-v4' ), 'options' => $c['promotions_shop'], 'requires' => 'woocommerce' ),
+				'promotions_shop_title'   => array( 'type' => 'text', 'label' => __( 'Sale products: heading', 'dns-theme-v4' ), 'requires' => 'woocommerce' ),
+				'promotions_shop_text'    => array( 'type' => 'textarea', 'label' => __( 'Sale products: intro text', 'dns-theme-v4' ), 'requires' => 'woocommerce' ),
 				'sec_promo_defaults'      => array( 'type' => 'heading', 'label' => __( 'Defaults for each promotion', 'dns-theme-v4' ) ),
 				'promotions_terms'        => array( 'type' => 'textarea', 'label' => __( 'Default fine print on promotion pages, one point per line (used when a promotion’s own Fine print is blank; empty both = no Fine print section)', 'dns-theme-v4' ) ),
-				'promotions_form'         => array( 'type' => 'text', 'label' => __( 'Default form on promotion pages: a form shortcode, e.g. [gravityform id="3" title="false"] (blank = the page form under Forms & Pop-ups). Each promotion can use its own form instead.', 'dns-theme-v4' ) ),
+				'promotions_form'         => array( 'type' => 'text', 'label' => __( 'Default form on promotion pages', 'dns-theme-v4' ), 'desc' => __( 'A form shortcode, e.g. [gravityform id="3" title="false"]. Blank = the page form under Forms & Pop-ups. Each promotion can use its own form instead.', 'dns-theme-v4' )  ),
 			),
 		),
 		'blog_settings' => array(
@@ -262,7 +303,7 @@ function dns_v4_home_fields() {
 		'hero_media_type' => array( 'type' => 'select', 'label' => __( 'Hero media', 'dns-theme-v4' ), 'options' => array( 'image' => 'Image', 'video' => 'Video' ) ),
 		'hero_image'      => array( 'type' => 'media', 'label' => __( 'Hero image (also video poster)', 'dns-theme-v4' ) ),
 		'hero_video'      => array( 'type' => 'media', 'label' => __( 'Hero video', 'dns-theme-v4' ) ),
-		'form_hero'       => array( 'type' => 'text', 'label' => __( 'Hero form: a form shortcode, e.g. [gravityform id="5" title="false"] (Cinematic hero: opens in the panel when a visitor clicks the hero button, in place of the quiz. Split hero: slides in beside the hero. Blank = the page form from Options → Forms & Pop-ups; the Cinematic hero then keeps the quiz)', 'dns-theme-v4' ) ),
+		'form_hero'       => array( 'type' => 'text', 'label' => __( 'Hero form', 'dns-theme-v4' ), 'desc' => __( 'A form shortcode, e.g. [gravityform id="5" title="false"]. Cinematic hero: opens in the panel when a visitor clicks the hero button, in place of the quiz. Split hero: slides in beside the hero. Blank = the page form from Forms & Pop-ups (the Cinematic hero then keeps the quiz).', 'dns-theme-v4' )  ),
 		'hero_form_title' => array( 'type' => 'text', 'label' => __( 'Hero form: title', 'dns-theme-v4' ) ),
 		'hero_form_text'  => array( 'type' => 'text', 'label' => __( 'Hero form: intro', 'dns-theme-v4' ) ),
 		'hero_slides'     => array( 'type' => 'repeater', 'label' => __( 'Editorial / showcase tiles', 'dns-theme-v4' ), 'rows' => 4, 'sub' => array( 'image' => 'media', 'title' => 'text', 'link' => 'text' ) ),
@@ -289,21 +330,24 @@ function dns_v4_home_fields() {
 	);
 }
 
-// One menu item per group of settings. Most are under DesignStudio v4 Options
+// One menu item per group of settings. Most are under Theme Settings
 // (the Notification Bars page is added after them by inc/notifications/); a
 // group with a 'parent' is that content type's own Settings page and sits
 // under its menu (FAQs, Portfolio, Video Library, Locations, Promotions, Posts).
 add_action(
 	'admin_menu',
 	function () {
-		add_menu_page( __( 'DesignStudio v4 Options', 'dns-theme-v4' ), __( 'DesignStudio v4 Options', 'dns-theme-v4' ), 'edit_theme_options', 'dns-v4-options', '', 'dashicons-admin-customizer', 59 ); // No callback here: General (same slug) draws the page, otherwise it is drawn twice.
+		add_menu_page( __( 'Theme Settings', 'dns-theme-v4' ), __( 'Theme Settings', 'dns-theme-v4' ), 'edit_theme_options', 'dns-v4-options', '', 'dashicons-admin-customizer', 59 ); // No callback here: General (same slug) draws the page, otherwise it is drawn twice.
 		foreach ( dns_v4_options_schema() as $group => $g ) {
+			if ( ! dns_v4_setting_available( $g ) ) {
+				continue; // Not in use on this site: no menu item.
+			}
 			// The first group is the menu's own page (otherwise WordPress repeats the menu title).
 			add_submenu_page(
 				isset( $g['parent'] ) ? $g['parent'] : 'dns-v4-options',
 				isset( $g['title'] ) ? $g['title'] : sprintf(
 					/* translators: %s: name of a group of settings, e.g. Header & Footer */
-					__( 'DesignStudio v4 Options: %s', 'dns-theme-v4' ),
+					__( 'Theme Settings: %s', 'dns-theme-v4' ),
 					$g['label']
 				),
 				$g['label'],
@@ -477,7 +521,7 @@ function dns_v4_sanitize_options( $in ) {
 }
 
 /**
- * Sanitize submitted values for a set of fields (shared by DesignStudio v4 Options
+ * Sanitize submitted values for a set of fields (shared by Theme Settings
  * and the homepage meta box).
  *
  * @param array $in     Submitted values.
@@ -488,8 +532,8 @@ function dns_v4_sanitize_fields( $in, $fields ) {
 	$in  = is_array( $in ) ? $in : array();
 	$out = array();
 	foreach ( $fields as $key => $f ) {
-		if ( 'heading' === $f['type'] ) {
-			continue; // A section title in the screen, not a setting.
+		if ( 'heading' === $f['type'] || ! dns_v4_setting_available( $f ) ) {
+			continue; // A section title, or a setting that is not offered on this site: left as it is.
 		}
 		$raw = isset( $in[ $key ] ) ? $in[ $key ] : null;
 		switch ( $f['type'] ) {
@@ -504,6 +548,9 @@ function dns_v4_sanitize_fields( $in, $fields ) {
 			case 'number':
 			case 'media':
 				$out[ $key ] = absint( $raw );
+				break;
+			case 'logosize':
+				$out[ $key ] = max( 20, min( 140, absint( $raw ) ) );
 				break;
 			case 'color':
 				$out[ $key ] = sanitize_hex_color( (string) $raw ) ? sanitize_hex_color( (string) $raw ) : dns_v4_defaults()[ $key ];
@@ -606,7 +653,7 @@ function dns_v4_render_options_page( $group = 'general' ) {
 	<div class="wrap dns-v4-admin">
 		<header class="dns-v4-admin__head">
 			<div>
-				<span class="dns-v4-admin__crumb"><?php echo isset( $g['parent'] ) ? esc_html__( 'Content settings', 'dns-theme-v4' ) : esc_html__( 'DesignStudio v4 Options', 'dns-theme-v4' ); ?></span>
+				<span class="dns-v4-admin__crumb"><?php echo isset( $g['parent'] ) ? esc_html__( 'Content settings', 'dns-theme-v4' ) : esc_html__( 'Theme Settings', 'dns-theme-v4' ); ?></span>
 				<h1><?php echo esc_html( isset( $g['title'] ) ? $g['title'] : $g['label'] ); ?></h1>
 				<p><?php echo esc_html( $g['desc'] ); ?></p>
 			</div>
@@ -664,6 +711,9 @@ function dns_v4_render_options_page( $group = 'general' ) {
  * @param array  $f   Field.
  */
 function dns_v4_render_option_field( $key, $f, $prefix = 'dns_v4_options' ) {
+	if ( ! dns_v4_setting_available( $f ) ) {
+		return;
+	}
 	$v    = 'dns_v4_options' === $prefix ? dns_v4_opt_source( $key ) : dns_v4_home_source( $key );
 	$name = $prefix . '[' . $key . ']';
 	$cond = 'dns_v4_options' === $prefix ? dns_v4_option_condition_attrs( $f ) : '';
@@ -672,7 +722,10 @@ function dns_v4_render_option_field( $key, $f, $prefix = 'dns_v4_options' ) {
 		return;
 	}
 	echo '<div class="dns-v4-field dns-v4-field--' . esc_attr( $f['type'] ) . ( ! empty( $f['dynamic'] ) ? ' dns-v4-field--dynamic' : '' ) . '"' . $cond . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $cond is escaped in dns_v4_option_condition_attrs().
-	echo '<div class="dns-v4-field__label">' . esc_html( $f['label'] ) . '</div><div class="dns-v4-field__control">';
+	list( $dns_v4_title, $dns_v4_hint ) = dns_v4_field_label_parts( $f['label'], isset( $f['desc'] ) ? $f['desc'] : '' );
+	$dns_v4_hint_html = '' !== $dns_v4_hint ? '<p class="description dns-v4-field__desc">' . esc_html( $dns_v4_hint ) . '</p>' : '';
+	// Repeaters use the full width, so their hint sits under the title; every other field has it under the control.
+	echo '<div class="dns-v4-field__label">' . esc_html( $dns_v4_title ) . ( ! empty( $f['dynamic'] ) ? $dns_v4_hint_html : '' ) . '</div><div class="dns-v4-field__control">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 
 	switch ( $f['type'] ) {
 		case 'cards':
@@ -732,6 +785,10 @@ function dns_v4_render_option_field( $key, $f, $prefix = 'dns_v4_options' ) {
 
 		case 'number':
 			echo '<input type="number" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '" class="small-text" min="0">';
+			break;
+
+		case 'logosize':
+			dns_v4_admin_logo_size_control( $name, (int) $v );
 			break;
 
 		case 'color':
@@ -817,6 +874,7 @@ function dns_v4_render_option_field( $key, $f, $prefix = 'dns_v4_options' ) {
 		default:
 			echo '<input type="' . ( 'url' === $f['type'] ? 'url' : 'text' ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '" class="regular-text">';
 	}
+	echo empty( $f['dynamic'] ) ? $dns_v4_hint_html : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 	echo '</div></div>';
 }
 
@@ -885,4 +943,45 @@ function dns_v4_admin_media_input( $name, $id ) {
 	echo '<span class="dns-v4-media" data-media><input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( $id ? $id : '' ) . '" data-media-input>';
 	echo '<span class="dns-v4-media__preview" data-media-preview>' . ( $url ? '<img src="' . esc_url( $url ) . '" alt="">' : '' ) . '</span>';
 	echo '<button type="button" class="button" data-media-pick>' . esc_html__( 'Choose', 'dns-theme-v4' ) . '</button><button type="button" class="button-link" data-media-clear>' . esc_html__( 'Remove', 'dns-theme-v4' ) . '</button></span>';
+}
+
+/**
+ * The logo size control: a slider with the number beside it and a live preview of the
+ * logo at its real size (assets/js/admin.js keeps it in step with the slider and with
+ * the logo pickers above it).
+ *
+ * @param string $name  Input name.
+ * @param int    $value Height in px.
+ */
+function dns_v4_admin_logo_size_control( $name, $value ) {
+	$value = max( 20, min( 140, $value ? $value : 44 ) );
+	$main  = (int) dns_v4_opt_source( 'logo_id' );
+	$dark  = (int) dns_v4_opt_source( 'logo_light_id' );
+	$url   = $main ? wp_get_attachment_image_url( $main, 'medium' ) : '';
+	$durl  = $dark ? wp_get_attachment_image_url( $dark, 'medium' ) : '';
+	$img   = function ( $src, $class ) {
+		return $src ? '<img src="' . esc_url( $src ) . '" alt="" class="' . esc_attr( $class ) . '" data-logo-img>' : '<span class="dns-v4-logo-prev__name" data-logo-name>' . esc_html( get_bloginfo( 'name' ) ) . '</span>';
+	};
+	?>
+	<div class="dns-v4-logosize" data-logo-size style="--logo-h:<?php echo (int) $value; ?>px">
+		<div class="dns-v4-logosize__slider">
+			<input type="range" min="20" max="140" step="1" value="<?php echo (int) $value; ?>" name="<?php echo esc_attr( $name ); ?>" data-logo-range aria-label="<?php esc_attr_e( 'Logo size in pixels', 'dns-theme-v4' ); ?>">
+			<output data-logo-value><?php echo (int) $value; ?> px</output>
+		</div>
+		<div class="dns-v4-logosize__previews">
+			<div class="dns-v4-logo-prev dns-v4-logo-prev--light">
+				<span class="dns-v4-logo-prev__label"><?php esc_html_e( 'Computer · header', 'dns-theme-v4' ); ?></span>
+				<div class="dns-v4-logo-prev__bar"><?php echo $img( $url, 'dns-v4-logo-prev__img dns-v4-logo-prev__img--desktop' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><i></i><i></i><i></i><b></b></div>
+			</div>
+			<div class="dns-v4-logo-prev dns-v4-logo-prev--dark">
+				<span class="dns-v4-logo-prev__label"><?php esc_html_e( 'Dark background', 'dns-theme-v4' ); ?></span>
+				<div class="dns-v4-logo-prev__bar"><?php echo $img( $durl ? $durl : $url, 'dns-v4-logo-prev__img dns-v4-logo-prev__img--desktop' . ( $durl ? '' : ' is-inverted' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><i></i><i></i><i></i><b></b></div>
+			</div>
+			<div class="dns-v4-logo-prev dns-v4-logo-prev--phone">
+				<span class="dns-v4-logo-prev__label"><?php esc_html_e( 'Phone · header', 'dns-theme-v4' ); ?></span>
+				<div class="dns-v4-logo-prev__bar"><?php echo $img( $url, 'dns-v4-logo-prev__img dns-v4-logo-prev__img--phone' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><i></i><b></b></div>
+			</div>
+		</div>
+	</div>
+	<?php
 }

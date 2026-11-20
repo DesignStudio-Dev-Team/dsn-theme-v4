@@ -52,11 +52,4 @@ if ( ! have_posts() ) {
 	?>
 </div>
 <?php
-the_posts_pagination(
-	array(
-		'mid_size'  => 1,
-		'prev_text' => dns_v4_icon( 'arrow-l', 'h-4 w-4' ) . '<span class="sr-only">' . __( 'Previous', 'dns-theme-v4' ) . '</span>',
-		'next_text' => '<span class="sr-only">' . __( 'Next', 'dns-theme-v4' ) . '</span>' . dns_v4_icon( 'arrow', 'h-4 w-4' ),
-		'class'     => 'pager', // One class only: WordPress strips spaces (spacing comes from app.css).
-	)
-);
+echo dns_v4_pagination( array( 'class' => 'mt-14' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

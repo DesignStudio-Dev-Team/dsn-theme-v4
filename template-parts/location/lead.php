@@ -1,7 +1,7 @@
 <?php
 /**
  * Band at the foot of the Locations and Promotions pages: why shop local, and
- * the page form (Options → Forms & Pop-ups, or a form shortcode of its own).
+ * the page form (Theme Settings → Forms & Pop-ups, or a form shortcode of its own).
  *
  * Args: title, text, eyebrow, form (a form shortcode instead of the page
  * form), id (the section's anchor).

@@ -20,7 +20,7 @@ $dns_v4_d     = dns_v4_blog_hub_data();
 $dns_v4_top   = $dns_v4_d['top_posts'];
 $dns_v4_btn   = 'grid h-10 w-10 place-items-center rounded-full bg-white text-ink shadow-soft transition hover:scale-105';
 $dns_v4_glow  = 'absolute rounded-full';
-$dns_v4_pagin = 'mt-12 flex flex-wrap justify-center gap-1.5 [&_.page-numbers]:inline-flex [&_.page-numbers]:min-h-[2.6rem] [&_.page-numbers]:min-w-[2.6rem] [&_.page-numbers]:items-center [&_.page-numbers]:justify-center [&_.page-numbers]:gap-1 [&_.page-numbers]:rounded-btn [&_.page-numbers]:border [&_.page-numbers]:border-ink/15 [&_.page-numbers]:bg-white [&_.page-numbers]:px-3 [&_.page-numbers]:text-sm [&_.page-numbers]:font-semibold [&_.page-numbers]:text-ink [&_a.page-numbers:hover]:border-primary [&_a.page-numbers:hover]:text-primary [&_.page-numbers.current]:border-ink [&_.page-numbers.current]:bg-ink [&_.page-numbers.current]:text-white [&_.dots]:border-transparent [&_.dots]:bg-transparent';
+$dns_v4_pagin = 'pager mt-12';
 ?>
 <div id="hub" data-hub data-site="<?php echo esc_attr( home_url( '/' ) ); ?>" data-per="<?php echo (int) $dns_v4_d['per_page']; ?>" data-cat="<?php echo esc_attr( $dns_v4_d['cat_slug'] ); ?>" data-confirm="<?php esc_attr_e( 'This article will be removed from your saved items.', 'dns-theme-v4' ); ?>">
 
@@ -175,7 +175,7 @@ $dns_v4_pagin = 'mt-12 flex flex-wrap justify-center gap-1.5 [&_.page-numbers]:i
 				</p>
 			</section>
 
-			<nav class="<?php echo esc_attr( $dns_v4_pagin ); ?>" aria-label="<?php esc_attr_e( 'Blog pages', 'dns-theme-v4' ); ?>" data-hub-pager data-prev="<?php esc_attr_e( 'Previous', 'dns-theme-v4' ); ?>" data-next="<?php esc_attr_e( 'Next', 'dns-theme-v4' ); ?>">
+			<nav class="<?php echo esc_attr( $dns_v4_pagin ); ?>" aria-label="<?php esc_attr_e( 'Blog pages', 'dns-theme-v4' ); ?>" data-hub-pager data-prev="<?php esc_attr_e( 'Previous page', 'dns-theme-v4' ); ?>" data-next="<?php esc_attr_e( 'Next page', 'dns-theme-v4' ); ?>">
 				<?php
 				if ( $dns_v4_d['total_pages'] > 1 ) {
 					echo str_replace( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core pagination markup.
@@ -189,8 +189,8 @@ $dns_v4_pagin = 'mt-12 flex flex-wrap justify-center gap-1.5 [&_.page-numbers]:i
 								'total'     => $dns_v4_d['total_pages'],
 								'mid_size'  => 1,
 								'end_size'  => 1,
-								'prev_text' => '<span aria-hidden="true">&larr;</span> ' . esc_html__( 'Previous', 'dns-theme-v4' ),
-								'next_text' => esc_html__( 'Next', 'dns-theme-v4' ) . ' <span aria-hidden="true">&rarr;</span>',
+								'prev_text' => '<span aria-hidden="true">←</span><span class="sr-only">' . esc_html__( 'Previous page', 'dns-theme-v4' ) . '</span>',
+								'next_text' => '<span class="sr-only">' . esc_html__( 'Next page', 'dns-theme-v4' ) . '</span><span aria-hidden="true">→</span>',
 								'add_args'  => false,
 							)
 						)

@@ -67,6 +67,11 @@
 		<custom-field action="copy">_dsn_shop_featured_products</custom-field>
 		<custom-field action="copy">_dsn_shop_filter_categories</custom-field>
 		<custom-field action="copy">_dsn_shop_per_page</custom-field>
+		<custom-field action="copy">_dns_v4_shop_search</custom-field>
+		<custom-field action="copy">_dns_v4_shop_catfilter</custom-field>
+		<custom-field action="copy">_dns_v4_shop_pricefilter</custom-field>
+		<custom-field action="copy">_dns_v4_shop_colbtns</custom-field>
+		<custom-field action="copy">_dns_v4_shop_cols</custom-field>
 
 		<!-- Blog landing -->
 		<custom-field action="translate">_dsn_blog_landing_intro</custom-field>
@@ -195,7 +200,7 @@
 		</key>
 	</custom-fields-texts>
 
-	<!-- DesignStudio v4 Options text → WPML String Translation (domain admin_texts_dns_v4_options). -->
+	<!-- Theme Settings text → WPML String Translation (domain admin_texts_dns_v4_options). -->
 	<admin-texts>
 		<key name="dns_v4_options">
 			<key name="hero_eyebrow" />

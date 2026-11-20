@@ -190,3 +190,45 @@
 .dns-v4-field--checkbox .dns-v4-field__control { display: flex; align-items: center; gap: 10px; }
 .dns-v4-field--checkbox .dns-v4-switch + .dns-v4-switch__state { font-size: 12px; font-weight: 600; color: #646970; }
 .dns-v4-field--checkbox .dns-v4-switch:has(input:checked) + .dns-v4-switch__state { color: var(--dns-teal); }
+
+/* The explanation of a setting sits under the field, not in its label */
+.dns-v4-field__desc { margin: 8px 0 0 !important; max-width: 640px; color: #646970; font-size: 13px; line-height: 1.55; }
+.dns-v4-field--dynamic .dns-v4-field__label .dns-v4-field__desc { font-weight: 400; margin-top: 4px !important; max-width: 760px; }
+.dns-v4-field--checkbox .dns-v4-field__control { flex-wrap: wrap; }
+.dns-v4-field--checkbox .dns-v4-field__control .dns-v4-field__desc { flex: 0 0 100%; max-width: none; box-sizing: border-box; padding-right: max(0px, calc(100% - 640px)); }
+.dns-v4-meta__row .dns-v4-field__desc { display: block; margin-top: 4px !important; font-weight: 400; }
+
+/* Logo size: slider + live preview at the real size */
+.dns-v4-logosize { max-width: 760px; }
+.dns-v4-logosize__slider { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.dns-v4-logosize__slider input[type=range] { flex: 1; max-width: 420px; accent-color: var(--dns-teal, #006a7a); height: 28px; cursor: pointer; }
+.dns-v4-logosize__slider output { min-width: 58px; padding: 4px 10px; border-radius: 99px; background: #e8f3f5; color: #00566a; font-weight: 600; font-size: 13px; text-align: center; }
+.dns-v4-logosize__previews { display: grid; gap: 12px; }
+.dns-v4-logo-prev__label { display: block; margin-bottom: 4px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #646970; }
+.dns-v4-logo-prev__bar { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 18px; border: 1px solid #dcdcde; border-radius: 12px; background: #fff; overflow: hidden; }
+.dns-v4-logo-prev--dark .dns-v4-logo-prev__bar { background: #0f2e33; border-color: #0f2e33; color: #fff; }
+.dns-v4-logo-prev--phone { max-width: 360px; }
+.dns-v4-logo-prev__bar i { width: 46px; height: 8px; border-radius: 4px; background: #d7dde0; }
+.dns-v4-logo-prev--dark .dns-v4-logo-prev__bar i { background: rgba(255,255,255,.28); }
+.dns-v4-logo-prev__bar b { margin-left: auto; width: 96px; height: 30px; border-radius: 99px; background: #c1481f; }
+.dns-v4-logo-prev__bar i:first-of-type { margin-left: 18px; }
+.dns-v4-logo-prev__img { width: auto; object-fit: contain; flex: none; display: block; }
+.dns-v4-logo-prev__img--desktop { height: var(--logo-h, 44px); max-width: 260px; }
+.dns-v4-logo-prev__img--phone { height: calc(var(--logo-h, 44px) * .78); max-width: 44vw; }
+.dns-v4-logo-prev__img.is-inverted { filter: brightness(0) invert(1); }
+.dns-v4-logo-prev__name { font-size: calc(var(--logo-h, 44px) * .55); font-weight: 600; line-height: 1; }
+
+/* Simple pickers on page edit screens: tick boxes for categories, a product search */
+.dns-v4-checklist { display: block; max-height: 220px; overflow: auto; padding: 8px 12px; background: #fff; border: 1px solid #dcdcde; border-radius: 10px; }
+.dns-v4-checklist__row { display: block; padding: 3px 0; line-height: 1.5; }
+.dns-v4-checklist__row small { color: #787c82; }
+.dns-v4-picker { position: relative; display: block; max-width: 560px; }
+.dns-v4-picker__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.dns-v4-picker__chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 4px 4px 10px; border-radius: 99px; background: #e8f3f5; color: #00566a; font-size: 13px; font-weight: 600; }
+.dns-v4-picker__chip button { appearance: none; border: 0; width: 22px; height: 22px; border-radius: 50%; background: rgba(0,86,106,.12); color: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
+.dns-v4-picker__chip button:hover, .dns-v4-picker__chip button:focus-visible { background: #b32d2e; color: #fff; }
+.dns-v4-picker__results { position: absolute; z-index: 20; left: 0; right: 0; margin-top: 2px; background: #fff; border: 1px solid #c3c4c7; border-radius: 10px; box-shadow: 0 10px 24px -12px rgba(0,0,0,.35); overflow: hidden; }
+.dns-v4-picker__results[hidden] { display: none; }
+.dns-v4-picker__results button { display: block; width: 100%; padding: 8px 12px; text-align: left; border: 0; border-bottom: 1px solid #f0f0f1; background: transparent; cursor: pointer; font-size: 13px; }
+.dns-v4-picker__results button:hover, .dns-v4-picker__results button:focus-visible { background: #e8f3f5; }
+.dns-v4-picker__results em { display: block; padding: 8px 12px; color: #646970; }

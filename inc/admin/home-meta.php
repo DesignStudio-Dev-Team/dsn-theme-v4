@@ -6,7 +6,7 @@
  * bar, why-us, offer, testimonials and final call to action; saved as
  * `_dns_v4_home` meta on that page and read through dns_v4_opt() (see
  * dns_v4_home_meta()). Values not saved here yet fall back to the old
- * DesignStudio v4 Options values, so existing sites keep their choices.
+ * Theme Settings values, so existing sites keep their choices.
  *
  * @package DNS_V4
  */
@@ -50,7 +50,7 @@ function dns_v4_render_home_meta_box() {
 	$open   = false;
 	$first  = true;
 	echo '<div class="dns-v4-home-meta">';
-	echo '<p class="description">' . esc_html__( 'Everything on the homepage is edited here. Colors and fonts are under DesignStudio v4 Options → Design.', 'dns-theme-v4' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Everything on the homepage is edited here. Colors and fonts are under Theme Settings → Design.', 'dns-theme-v4' ) . '</p>';
 	foreach ( dns_v4_home_fields() as $key => $f ) {
 		if ( isset( $groups[ $key ] ) ) {
 			if ( $open ) {

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: DesignStudio v4 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-17 23:04+0530\n"
+"POT-Creation-Date: 2026-11-20 23:18+0530\n"
 "PO-Revision-Date: 2026-10-12 00:00+0000\n"
 "Last-Translator: DesignStudio\n"
 "Language-Team: Dutch\n"
@@ -33,7 +33,8 @@ msgid "Browse hot tubs"
 msgstr "Bekijk spa’s"
 
 #: 404.php:22 template-parts/content/none.php:15
-#: template-parts/product/filters.php:72
+#: template-parts/product/catalog-filters.php:69
+#: template-parts/product/filters.php:51
 msgid "Ask an expert"
 msgstr "Vraag het een expert"
 
@@ -267,7 +268,7 @@ msgstr "Hero"
 msgid "Hot Tub Finder"
 msgstr "Hot Tub Finder"
 
-#: inc/admin/home-meta.php:26 inc/admin/options-page.php:271
+#: inc/admin/home-meta.php:26 inc/admin/options-page.php:312
 #: inc/options.php:169
 msgid "Trust bar"
 msgstr "Vertrouwensbalk"
@@ -294,8 +295,8 @@ msgid "Homepage content"
 msgstr "Inhoud van de homepage"
 
 #: inc/admin/home-meta.php:53
-msgid "Everything on the homepage is edited here. Colors and fonts are under DesignStudio v4 Options → Design."
-msgstr "Alles op de homepage bewerk je hier. Kleuren en lettertypen staan onder DesignStudio v4 Opties → Ontwerp."
+msgid "Everything on the homepage is edited here. Colors and fonts are under Theme Settings → Design."
+msgstr ""
 
 #: inc/admin/landing-settings.php:77
 msgid "These settings apply to the whole blog, not just this page. They are the same as Posts → Blog settings."
@@ -305,832 +306,868 @@ msgstr "Deze instellingen gelden voor de hele blog, niet alleen voor deze pagina
 msgid "These settings apply to the whole site, not just this page. They are the same as FAQs → Settings."
 msgstr ""
 
-#: inc/admin/options-page.php:19
+#: inc/admin/options-page.php:54
 msgid "General"
 msgstr "Algemeen"
 
-#: inc/admin/options-page.php:21
+#: inc/admin/options-page.php:56
 msgid "Your business details: phone, address, hours and social links. They appear in the header, footer, contact blocks and search results. Your email is never shown on the website."
 msgstr ""
 
-#: inc/admin/options-page.php:23
+#: inc/admin/options-page.php:58
 msgid "Contact details"
 msgstr "Contactgegevens"
 
-#: inc/admin/options-page.php:24 inc/locations.php:369 inc/menu-items.php:35
+#: inc/admin/options-page.php:59 inc/locations.php:369 inc/menu-items.php:35
 msgid "Phone"
 msgstr "Telefoon"
 
-#: inc/admin/options-page.php:25
+#: inc/admin/options-page.php:60
 msgid "Email (private: used for notifications, never shown on the website, so it can’t be harvested for spam)"
 msgstr "E-mail (privé: voor meldingen, nooit zichtbaar op de website, zodat het niet voor spam wordt verzameld)"
 
-#: inc/admin/options-page.php:26
+#: inc/admin/options-page.php:61
 msgid "Main address, line 1 (top bar, footer and search results)"
 msgstr ""
 
-#: inc/admin/options-page.php:27
+#: inc/admin/options-page.php:62
 msgid "Main address, line 2 (city, state, ZIP)"
 msgstr ""
 
-#: inc/admin/options-page.php:28
+#: inc/admin/options-page.php:63
 msgid "Directions link (blank = Google Maps search)"
 msgstr "Routelink (leeg = zoeken in Google Maps)"
 
-#: inc/admin/options-page.php:29 template-parts/home/showrooms.php:23
+#: inc/admin/options-page.php:64 template-parts/home/showrooms.php:23
 #: template-parts/location/showroom.php:116
 msgid "Showroom hours"
 msgstr "Openingstijden showroom"
 
-#: inc/admin/options-page.php:30
+#: inc/admin/options-page.php:65
 msgid "Social links"
 msgstr "Sociale links"
 
-#: inc/admin/options-page.php:35
+#: inc/admin/options-page.php:70
 msgid "Google Business"
 msgstr "Google Business"
 
-#: inc/admin/options-page.php:39
+#: inc/admin/options-page.php:74
 msgid "Design"
 msgstr "Design"
 
-#: inc/admin/options-page.php:41
+#: inc/admin/options-page.php:76
 msgid "Colors, fonts and corners. Light and dark mode both follow these."
 msgstr ""
 
-#: inc/admin/options-page.php:43
+#: inc/admin/options-page.php:78
 msgid "Colors"
 msgstr "Kleuren"
 
-#: inc/admin/options-page.php:44
+#: inc/admin/options-page.php:79
 msgid "Color mode"
 msgstr "Kleurmodus"
 
-#: inc/admin/options-page.php:45
+#: inc/admin/options-page.php:80
 msgid "Let visitors switch light / dark (sun & moon button, remembered per visitor)"
 msgstr "Laat bezoekers wisselen tussen licht / donker (zon- en maanknop, per bezoeker onthouden)"
 
-#: inc/admin/options-page.php:46
+#: inc/admin/options-page.php:81
 msgid "Color palette (each has a matching dark version)"
 msgstr "Kleurenpalet (elk met een bijpassende donkere versie)"
 
-#: inc/admin/options-page.php:47
+#: inc/admin/options-page.php:82
 msgid "Custom: primary"
 msgstr "Aangepast: primair"
 
-#: inc/admin/options-page.php:48
+#: inc/admin/options-page.php:83
 msgid "Custom: accent (buttons)"
 msgstr "Aangepast: accent (knoppen)"
 
-#: inc/admin/options-page.php:49
+#: inc/admin/options-page.php:84
 msgid "Custom: ink (text & dark sections)"
 msgstr "Aangepast: inkt (tekst & donkere secties)"
 
-#: inc/admin/options-page.php:50
+#: inc/admin/options-page.php:85
 msgid "Custom: surface (tinted sections)"
 msgstr "Aangepast: oppervlak (getinte secties)"
 
-#: inc/admin/options-page.php:51
+#: inc/admin/options-page.php:86
 msgid "Fonts & shapes"
 msgstr "Lettertypen & vormen"
 
-#: inc/admin/options-page.php:52
+#: inc/admin/options-page.php:87
 msgid "Typography"
 msgstr "Typografie"
 
-#: inc/admin/options-page.php:53
+#: inc/admin/options-page.php:88
 msgid "Corner style"
 msgstr "Hoekstijl"
 
-#: inc/admin/options-page.php:57
+#: inc/admin/options-page.php:92
 msgid "Header & Footer"
 msgstr "Header & footer"
 
-#: inc/admin/options-page.php:59
+#: inc/admin/options-page.php:94
 msgid "The logo, how the top of every page looks, and the footer. Notification bars are managed on their own page below."
 msgstr ""
 
-#: inc/admin/options-page.php:61 inc/admin/options-page.php:62
+#: inc/admin/options-page.php:96 inc/admin/options-page.php:97
 msgid "Header"
 msgstr "Header"
 
-#: inc/admin/options-page.php:63
+#: inc/admin/options-page.php:98
 msgid "Main navigation"
 msgstr "Hoofdnavigatie"
 
-#: inc/admin/options-page.php:64
+#: inc/admin/options-page.php:99
 msgid "Sticky header"
 msgstr "Vaste header"
 
-#: inc/admin/options-page.php:65 inc/admin/options-page.php:66
+#: inc/admin/options-page.php:100 inc/admin/options-page.php:101
 msgid "Logo"
 msgstr "Logo"
 
-#: inc/admin/options-page.php:67
+#: inc/admin/options-page.php:102
 msgid "Logo for dark backgrounds (optional — otherwise the logo is shown in white)"
 msgstr "Logo voor donkere achtergronden (optioneel — anders wordt het logo in wit getoond)"
 
-#: inc/admin/options-page.php:68
-msgid "Logo height (px)"
-msgstr "Logohoogte (px)"
+#: inc/admin/options-page.php:103
+msgid "Drag to make the logo bigger or smaller. The preview shows it at the real size, in the header and on a dark background, on a computer and on a phone."
+msgstr ""
 
-#: inc/admin/options-page.php:69
+#: inc/admin/options-page.php:103
+msgid "Logo size"
+msgstr "Logoformaat"
+
+#: inc/admin/options-page.php:104
 msgid "Top bar"
 msgstr "Topbalk"
 
-#: inc/admin/options-page.php:70
+#: inc/admin/options-page.php:105
 msgid "Top bar with phone & address"
 msgstr "Bovenbalk met telefoon & adres"
 
-#: inc/admin/options-page.php:71
+#: inc/admin/options-page.php:106
 msgid "Show social icons in the top bar"
 msgstr "Sociale iconen tonen in de topbalk"
 
-#: inc/admin/options-page.php:72
+#: inc/admin/options-page.php:107
 msgid "Rotating promotion bar in the top bar — the messages below take turns on the left, followed by your address and hours"
 msgstr ""
 
-#: inc/admin/options-page.php:73
+#: inc/admin/options-page.php:108
 msgid "Promotion bar: seconds each message stays (2–60)"
 msgstr ""
 
-#: inc/admin/options-page.php:74
+#: inc/admin/options-page.php:109
 msgid "Add message"
 msgstr ""
 
-#: inc/admin/options-page.php:74
+#: inc/admin/options-page.php:109
 msgid "Promotion messages — they take turns in the top bar. The link is optional and makes the message clickable."
 msgstr ""
 
-#: inc/admin/options-page.php:75 inc/admin/options-page.php:76
+#: inc/admin/options-page.php:110 inc/admin/options-page.php:111
 msgid "Footer"
 msgstr "Footer"
 
-#: inc/admin/options-page.php:77
+#: inc/admin/options-page.php:112
 msgid "Footer tagline"
 msgstr "Footer-tagline"
 
-#: inc/admin/options-page.php:81 template-parts/footer/bottom.php:22
+#: inc/admin/options-page.php:117 template-parts/footer/bottom.php:22
 #: template-parts/footer/columns.php:37
 msgid "Shop"
 msgstr "Shop"
 
-#: inc/admin/options-page.php:83
+#: inc/admin/options-page.php:119
 msgid "How products, categories and the cart look and behave (WooCommerce)."
 msgstr "Hoe producten, categorieën en het winkelmandje eruitzien en werken (WooCommerce)."
 
-#: inc/admin/options-page.php:85
+#: inc/admin/options-page.php:121
 msgid "Layouts"
 msgstr "Lay-outs"
 
-#: inc/admin/options-page.php:86
+#: inc/admin/options-page.php:122
 msgid "Product cards"
 msgstr "Productkaarten"
 
-#: inc/admin/options-page.php:87
+#: inc/admin/options-page.php:123
 msgid "Shop & category pages"
 msgstr "Winkel- en categoriepagina’s"
 
-#: inc/admin/options-page.php:88
+#: inc/admin/options-page.php:124
 msgid "Product page"
 msgstr "Productpagina"
 
-#: inc/admin/options-page.php:89
+#: inc/admin/options-page.php:125
 msgid "Cart & ordering"
 msgstr "Winkelmand & bestellen"
 
-#: inc/admin/options-page.php:90
+#: inc/admin/options-page.php:126
 msgid "Products without a price are sold by quote (show the quote button instead of Add to cart)"
 msgstr "Producten zonder prijs worden op offerte verkocht (toon de offerteknop in plaats van In winkelwagen)"
 
-#: inc/admin/options-page.php:91
+#: inc/admin/options-page.php:127
 msgid "Slide-out cart drawer"
 msgstr "Uitschuivende winkelwagen"
 
-#: inc/admin/options-page.php:92
+#: inc/admin/options-page.php:128
 msgid "Free-shipping progress bar threshold ($, 0 = off)"
 msgstr "Drempel voortgangsbalk gratis verzending ($, 0 = uit)"
 
-#: inc/admin/options-page.php:93 inc/meta-boxes.php:80
+#: inc/admin/options-page.php:129
 msgid "Products per page"
 msgstr "Producten per pagina"
 
-#: inc/admin/options-page.php:97
+#: inc/admin/options-page.php:133
 msgid "Financing Calculator"
 msgstr "Financieringscalculator"
 
-#: inc/admin/options-page.php:99
+#: inc/admin/options-page.php:135
 msgid "The payment calculator, the “as low as” estimates and your rates. Turn it on to edit the rest."
 msgstr "De betaalcalculator, de “vanaf”-schattingen en je rentes. Zet hem aan om de rest te bewerken."
 
-#: inc/admin/options-page.php:101
+#: inc/admin/options-page.php:137
 msgid "Show the financing calculator and “as low as” estimates"
 msgstr ""
 
-#: inc/admin/options-page.php:102
+#: inc/admin/options-page.php:138
 msgid "Lead with the benefit to the buyer, not the price."
 msgstr ""
 
-#: inc/admin/options-page.php:102
+#: inc/admin/options-page.php:138
 msgid "What visitors read"
 msgstr ""
 
-#: inc/admin/options-page.php:103
+#: inc/admin/options-page.php:139
 msgid "Eyebrow"
 msgstr "Bovenregel"
 
-#: inc/admin/options-page.php:104
+#: inc/admin/options-page.php:140
 msgid "Headline"
 msgstr ""
 
-#: inc/admin/options-page.php:105 inc/meta-boxes.php:86
+#: inc/admin/options-page.php:141 inc/meta-boxes.php:94
 msgid "Intro text"
 msgstr "Introtekst"
 
-#: inc/admin/options-page.php:106
+#: inc/admin/options-page.php:142
 msgid "Benefit bullets (one per line)"
 msgstr "Voordelen in opsomming (één per regel)"
 
-#: inc/admin/options-page.php:107
+#: inc/admin/options-page.php:143
 msgid "Button label (opens the quote form with the estimate attached)"
 msgstr ""
 
-#: inc/admin/options-page.php:108
+#: inc/admin/options-page.php:144
 msgid "Disclaimer"
 msgstr ""
 
-#: inc/admin/options-page.php:109
+#: inc/admin/options-page.php:145
 msgid "One tab per product. Min and Max set the “Amount financed” slider range for that tab."
 msgstr ""
 
-#: inc/admin/options-page.php:109
+#: inc/admin/options-page.php:145
 msgid "What can be financed"
 msgstr ""
 
-#: inc/admin/options-page.php:110
+#: inc/admin/options-page.php:146
 msgid "Add product tab"
 msgstr ""
 
-#: inc/admin/options-page.php:110
+#: inc/admin/options-page.php:146
 msgid "Product tabs"
 msgstr ""
 
-#: inc/admin/options-page.php:111
+#: inc/admin/options-page.php:147
 msgid "Terms and rates"
 msgstr ""
 
-#: inc/admin/options-page.php:111
+#: inc/admin/options-page.php:147
 msgid "The term slider runs across the terms you list. The APR below applies unless a scheduled rate event is active."
 msgstr ""
 
-#: inc/admin/options-page.php:112
+#: inc/admin/options-page.php:148
 msgid "Terms offered, in months (comma-separated)"
 msgstr ""
 
-#: inc/admin/options-page.php:113
+#: inc/admin/options-page.php:149
 msgid "Term selected by default (months)"
 msgstr ""
 
-#: inc/admin/options-page.php:114
+#: inc/admin/options-page.php:150
 msgid "Default APR (%)"
 msgstr ""
 
-#: inc/admin/options-page.php:115
+#: inc/admin/options-page.php:151
 msgid "Add rate event"
 msgstr ""
 
-#: inc/admin/options-page.php:115
+#: inc/admin/options-page.php:151
 msgid "Scheduled rate events — set it and forget it. Between the dates the APR changes automatically; leave “Max term” blank to apply to every term."
 msgstr ""
 
-#: inc/admin/options-page.php:119
+#: inc/admin/options-page.php:155
 msgid "Content Types"
 msgstr "Inhoudstypen"
 
-#: inc/admin/options-page.php:121
+#: inc/admin/options-page.php:157
 msgid "Turn content types on or off, and name them: each type that is on shows its name, web address and intro text here. A type that is off hides its pages and admin menu; nothing you wrote is deleted. How its page looks is on its Settings page, under its menu."
 msgstr ""
 
-#: inc/admin/options-page.php:123 inc/faq.php:69 inc/faq.php:79
+#: inc/admin/options-page.php:159 inc/faq.php:69 inc/faq.php:79
 #: single-dsn_faq.php:80
 msgid "FAQs"
 msgstr "FAQ’s"
 
-#: inc/admin/options-page.php:123
+#: inc/admin/options-page.php:159
 msgid "Questions and answers by product line, at /faqs/."
 msgstr "Vragen en antwoorden per productlijn, op /faqs/."
 
-#: inc/admin/options-page.php:124
+#: inc/admin/options-page.php:160
 msgid "Turn on FAQs (when off, the FAQ pages and the FAQs admin menu are hidden; your FAQs are kept)"
 msgstr "FAQ’s aanzetten (uit: de FAQ-pagina’s en het FAQ-menu zijn verborgen; je FAQ’s blijven bewaard)"
 
-#: inc/admin/options-page.php:125 inc/options.php:253 inc/portfolio.php:57
+#: inc/admin/options-page.php:161 inc/options.php:253 inc/portfolio.php:57
 msgid "Portfolio"
 msgstr "Portfolio"
 
-#: inc/admin/options-page.php:125
+#: inc/admin/options-page.php:161
 msgid "Your customers’ stories and photos of the work you did for them — one page per customer, written for your business only. Customers can send theirs with the “Share Your Story” form."
 msgstr "De verhalen van je klanten en foto’s van het werk dat je voor hen deed — één pagina per klant, alleen voor jouw bedrijf. Klanten kunnen het hunne sturen via het formulier “Deel je verhaal”."
 
-#: inc/admin/options-page.php:126
+#: inc/admin/options-page.php:162
 msgid "Turn on the Portfolio (when off, its pages and admin menu are hidden; your stories are kept)"
 msgstr "Portfolio aanzetten (uit: de pagina’s en het menu zijn verborgen; je verhalen blijven bewaard)"
 
-#: inc/admin/options-page.php:127
+#: inc/admin/options-page.php:163
 msgid "Name shown on the site (e.g. Portfolio, Owner Stories, Our Work, Happy Customers)"
 msgstr "Naam op de site (bijv. Portfolio, Klantverhalen, Ons werk, Tevreden klanten)"
 
-#: inc/admin/options-page.php:128
+#: inc/admin/options-page.php:164
 msgid "Name for one item (e.g. Story, Project)"
 msgstr "Naam voor één item (bijv. Verhaal, Project)"
 
-#: inc/admin/options-page.php:129
+#: inc/admin/options-page.php:165
 msgid "Web address (e.g. portfolio, owner-stories, our-work, happy-customers) — must not match the address of an existing page"
 msgstr "Webadres (bijv. portfolio, klantverhalen, ons-werk) — mag niet gelijk zijn aan het adres van een bestaande pagina"
 
-#: inc/admin/options-page.php:130
+#: inc/admin/options-page.php:166
 msgid "Start each story’s web address with the customer’s first name (megan-limelight-owner-in-vernon instead of limelight-owner-in-vernon)"
 msgstr "Begin het webadres van elk verhaal met de voornaam van de klant (megan-limelight-eigenaar-in-vernon in plaats van limelight-eigenaar-in-vernon)"
 
-#: inc/admin/options-page.php:131
+#: inc/admin/options-page.php:167
 msgid "Intro text on the Portfolio page"
 msgstr "Introtekst op de Portfolio-pagina"
 
-#: inc/admin/options-page.php:132 inc/options.php:259 inc/video-library.php:54
+#: inc/admin/options-page.php:168 inc/options.php:259 inc/video-library.php:54
 msgid "Video Library"
 msgstr "Videobibliotheek"
 
-#: inc/admin/options-page.php:132
+#: inc/admin/options-page.php:168
 msgid "Your own videos, each on its own watch page that Google can index as a video. Videos play from your Media Library (upload the MP4) — never from YouTube or Vimeo embeds."
 msgstr "Je eigen video’s, elk op een eigen kijkpagina die Google als video kan indexeren. Video’s spelen af vanuit je mediabibliotheek (upload de MP4) — nooit via YouTube- of Vimeo-embeds."
 
-#: inc/admin/options-page.php:133
+#: inc/admin/options-page.php:169
 msgid "Turn on the Video Library (when off, its pages, video sitemap and admin menu are hidden; your videos are kept)"
 msgstr "Videobibliotheek aanzetten (uit: de pagina’s, de video-sitemap en het menu zijn verborgen; je video’s blijven bewaard)"
 
-#: inc/admin/options-page.php:134
+#: inc/admin/options-page.php:170
 msgid "Name shown on the site (e.g. Video Library, Videos, How-To Videos)"
 msgstr "Naam op de site (bijv. Videobibliotheek, Video’s, Uitlegvideo’s)"
 
-#: inc/admin/options-page.php:135
+#: inc/admin/options-page.php:171
 msgid "Name for one item (e.g. Video)"
 msgstr "Naam voor één item (bijv. Video)"
 
-#: inc/admin/options-page.php:136
+#: inc/admin/options-page.php:172
 msgid "Web address (e.g. videos, video-library, watch) — must not match the address of an existing page"
 msgstr "Webadres (bijv. videos, videobibliotheek, bekijken) — mag niet gelijk zijn aan het adres van een bestaande pagina"
 
-#: inc/admin/options-page.php:137
+#: inc/admin/options-page.php:173
 msgid "Intro text on the Video Library page"
 msgstr "Introtekst op de pagina Videobibliotheek"
 
-#: inc/admin/options-page.php:138 inc/locations.php:51 inc/options.php:264
+#: inc/admin/options-page.php:174 inc/locations.php:51 inc/options.php:264
 msgid "Locations"
 msgstr "Locaties"
 
-#: inc/admin/options-page.php:138
+#: inc/admin/options-page.php:174
 msgid "Your showrooms and the towns each one serves, edited under the Locations admin menu. Showrooms appear in the footer, the homepage “Visit us” section and on the Locations page; each town gets its own “near {town}” page."
 msgstr "Je showrooms en de plaatsen die elk ervan bedient, te bewerken in het beheermenu Locaties. Showrooms verschijnen in de footer, in de sectie “Bezoek ons” op de homepage en op de pagina Locaties; elke plaats krijgt een eigen pagina “bij {plaats}”."
 
-#: inc/admin/options-page.php:139
+#: inc/admin/options-page.php:175
 msgid "Turn on Locations (when off, the Locations pages and admin menu are hidden and the footer, homepage “Visit us” section and contact page use the main address under General; your locations are kept)"
 msgstr "Locaties aanzetten (uit = de locatiepagina’s en het beheermenu zijn verborgen en de footer, de sectie “Bezoek ons” op de homepage en de contactpagina gebruiken het hoofdadres onder Algemeen; je locaties blijven bewaard)"
 
-#: inc/admin/options-page.php:140
+#: inc/admin/options-page.php:176
 msgid "Name shown on the site (e.g. Locations, Showrooms, Visit Us)"
 msgstr "Naam op de site (bijv. Locaties, Showrooms, Bezoek ons)"
 
-#: inc/admin/options-page.php:141
+#: inc/admin/options-page.php:177
 msgid "Name for one item (e.g. Location, Showroom)"
 msgstr "Naam voor één item (bijv. Locatie, Showroom)"
 
-#: inc/admin/options-page.php:142
+#: inc/admin/options-page.php:178
 msgid "Web address (e.g. locations, showrooms, visit) — must not match the address of an existing page"
 msgstr "Webadres (bijv. locaties, showrooms, bezoek) — mag niet gelijk zijn aan het adres van een bestaande pagina"
 
-#: inc/admin/options-page.php:143
+#: inc/admin/options-page.php:179
 msgid "Intro text on the Locations page"
 msgstr "Introtekst op de pagina Locaties"
 
-#: inc/admin/options-page.php:144 inc/options.php:269 inc/promotions.php:55
+#: inc/admin/options-page.php:180 inc/options.php:269 inc/promotions.php:55
 #: template-parts/header/topbar.php:26
 msgid "Promotions"
 msgstr "Promoties"
 
-#: inc/admin/options-page.php:144
+#: inc/admin/options-page.php:180
 msgid "Sales, financing offers and in-store events, edited under the Promotions admin menu. Each one shows between its start and end time, then moves to Draft by itself; it can also announce itself in the notification bar."
 msgstr "Uitverkoop, financieringsaanbiedingen en evenementen in de winkel, te bewerken in het beheermenu Acties. Elke actie is zichtbaar tussen de start- en eindtijd en gaat daarna vanzelf naar Concept; hij kan zichzelf ook aankondigen in de meldingsbalk."
 
-#: inc/admin/options-page.php:145
+#: inc/admin/options-page.php:181
 msgid "Turn on Promotions (when off, the Promotions pages, their notification bars and the admin menu are hidden; your promotions are kept)"
 msgstr "Acties aanzetten (uit = de actiepagina’s, hun meldingsbalken en het beheermenu zijn verborgen; je acties blijven bewaard)"
 
-#: inc/admin/options-page.php:146
+#: inc/admin/options-page.php:182
 msgid "Name shown on the site (e.g. Promotions, Specials, Offers, Events)"
 msgstr "Naam op de site (bijv. Acties, Aanbiedingen, Evenementen)"
 
-#: inc/admin/options-page.php:147
+#: inc/admin/options-page.php:183
 msgid "Name for one item (e.g. Promotion, Special, Offer)"
 msgstr "Naam voor één item (bijv. Actie, Aanbieding)"
 
-#: inc/admin/options-page.php:148
+#: inc/admin/options-page.php:184
 msgid "Web address (e.g. promotions, specials, offers) — must not match the address of an existing page"
 msgstr "Webadres (bijv. acties, aanbiedingen) — mag niet gelijk zijn aan het adres van een bestaande pagina"
 
-#: inc/admin/options-page.php:149
+#: inc/admin/options-page.php:185
 msgid "Intro text on the Promotions page"
 msgstr "Introtekst op de actiepagina"
 
-#: inc/admin/options-page.php:153
+#: inc/admin/options-page.php:189
 msgid "Forms & Pop-ups"
 msgstr "Formulieren & pop-ups"
 
-#: inc/admin/options-page.php:155
+#: inc/admin/options-page.php:191
 msgid "Pick the form for each place: Gravity Forms or any form plugin’s shortcode. The theme draws no forms of its own. Without one, visitors see your phone and email."
 msgstr ""
 
-#: inc/admin/options-page.php:157
+#: inc/admin/options-page.php:193
 msgid "Opens from every “Explore My Options” button. To fill in the product, page or interest a visitor came from, give a form field one of these CSS classes (Gravity Forms: field → Appearance → Custom CSS Class): dns-v4-product, dns-v4-source, dns-v4-interest, dns-v4-notes, dns-v4-utm, dns-v4-referrer."
 msgstr ""
 
-#: inc/admin/options-page.php:157
+#: inc/admin/options-page.php:193 inc/admin/options-page.php:194
 msgid "Slide-out form"
 msgstr "Uitschuifformulier"
 
-#: inc/admin/options-page.php:158
-msgid "Slide-out form: a form shortcode, e.g. [gravityform id=\"3\" title=\"false\"] (blank = your phone and email instead)"
+#: inc/admin/options-page.php:194
+msgid "A form shortcode, e.g. [gravityform id=\"3\" title=\"false\"]. Blank = your phone number and a short note instead."
 msgstr ""
 
-#: inc/admin/options-page.php:159
+#: inc/admin/options-page.php:195
 msgid "Quote button label"
 msgstr "Label offerteknop"
 
-#: inc/admin/options-page.php:160
+#: inc/admin/options-page.php:196
 msgid "Sticky mobile action bar (Call · Quote · Visit)"
 msgstr "Vaste actiebalk op mobiel (Bellen · Offerte · Bezoeken)"
 
-#: inc/admin/options-page.php:161
+#: inc/admin/options-page.php:197
 msgid "Floating quote button (“Explore My Options”) on desktop"
 msgstr "Zwevende offerteknop (“Ontdek mijn opties”) op desktop"
 
-#: inc/admin/options-page.php:162
+#: inc/admin/options-page.php:198 inc/admin/options-page.php:200
 msgid "Pop-up form"
 msgstr "Pop-upformulier"
 
-#: inc/admin/options-page.php:162
+#: inc/admin/options-page.php:198
 msgid "The exit-intent offer: shown once a week when a visitor is about to leave. It needs its own form; use a different form from the slide-out, since the same form can’t be on a page twice."
 msgstr ""
 
-#: inc/admin/options-page.php:163
+#: inc/admin/options-page.php:199
 msgid "Exit-intent offer popup"
 msgstr "Exit-intent-popup met aanbieding"
 
-#: inc/admin/options-page.php:164
-msgid "Pop-up form: a form shortcode (no form = no pop-up)"
+#: inc/admin/options-page.php:200
+msgid "A form shortcode. No form = no pop-up."
 msgstr ""
 
-#: inc/admin/options-page.php:165
+#: inc/admin/options-page.php:201
 msgid "Exit offer: headline"
 msgstr "Exit-aanbieding: kop"
 
-#: inc/admin/options-page.php:166
+#: inc/admin/options-page.php:202
 msgid "Exit offer: text"
 msgstr "Exit-aanbieding: tekst"
 
-#: inc/admin/options-page.php:167
+#: inc/admin/options-page.php:203
 msgid "Exit offer: image"
 msgstr "Exit-aanbieding: afbeelding"
 
-#: inc/admin/options-page.php:168
+#: inc/admin/options-page.php:204
 msgid "Forms in page sections"
 msgstr "Formulieren in pagina-onderdelen"
 
-#: inc/admin/options-page.php:168
+#: inc/admin/options-page.php:204
 msgid "The banners on the homepage, FAQ and footer, location pages, promotions and lead pages. A promotion or a page can use its own form instead. A form can only be on a page once; further places show an “Explore My Options” button."
 msgstr ""
 
-#: inc/admin/options-page.php:169
-msgid "Page form: a form shortcode (blank = your phone and email, with an “Explore My Options” button)"
+#: inc/admin/options-page.php:205
+msgid "A form shortcode. Blank = your phone number, with an “Explore My Options” button."
 msgstr ""
 
-#: inc/admin/options-page.php:170
-msgid "“Talk to our team” block: a form shortcode shown inside the block that appears wherever a place has no form of its own (blank = just your phone number and the quote button). A form shows only once per page, so use a different form from the ones above"
+#: inc/admin/options-page.php:205
+msgid "Page form"
 msgstr ""
 
-#: inc/admin/options-page.php:171
+#: inc/admin/options-page.php:206
+msgid "A form shortcode shown inside that block, wherever a place has no form of its own. A form shows only once per page, so use a different form from the ones above. Blank = just your phone number and the quote button."
+msgstr ""
+
+#: inc/admin/options-page.php:206
+msgid "“Talk to our team” block form"
+msgstr ""
+
+#: inc/admin/options-page.php:207
 msgid "Render Gravity Forms without jQuery — DesignStudio v4 draws the form, Gravity Forms still validates, saves entries, sends notifications and runs feeds. Forms using unsupported features (file upload, CAPTCHA, pricing, save & continue) automatically use Gravity Forms’ own output."
 msgstr ""
 
-#: inc/admin/options-page.php:175 inc/admin/options-page.php:185
-#: inc/admin/options-page.php:195 inc/admin/options-page.php:205
-#: inc/admin/options-page.php:215
+#: inc/admin/options-page.php:212 inc/admin/options-page.php:223
+#: inc/admin/options-page.php:234 inc/admin/options-page.php:245
+#: inc/admin/options-page.php:256
 msgid "Settings"
 msgstr "Instellingen"
 
-#: inc/admin/options-page.php:178 inc/admin/options-page.php:188
-#: inc/admin/options-page.php:198 inc/admin/options-page.php:208
-#: inc/admin/options-page.php:218
+#: inc/admin/options-page.php:215 inc/admin/options-page.php:226
+#: inc/admin/options-page.php:237 inc/admin/options-page.php:248
+#: inc/admin/options-page.php:259
 #, php-format
 msgid "%s settings"
 msgstr "%s-instellingen"
 
-#: inc/admin/options-page.php:178 inc/faq.php:70
+#: inc/admin/options-page.php:215 inc/faq.php:70
 msgid "FAQ"
 msgstr ""
 
-#: inc/admin/options-page.php:179
+#: inc/admin/options-page.php:216
 msgid "How the FAQ landing page (/faqs/) looks. Preview either layout with ?faq_layout=concierge or ?faq_layout=explorer in the address."
 msgstr ""
 
-#: inc/admin/options-page.php:181
+#: inc/admin/options-page.php:218
 msgid "FAQ landing page (/faqs/) layout"
 msgstr ""
 
-#: inc/admin/options-page.php:189
+#: inc/admin/options-page.php:227
 msgid "How the Portfolio page looks. Its name, web address and intro text are under Content Types."
 msgstr ""
 
-#: inc/admin/options-page.php:191
+#: inc/admin/options-page.php:229
 msgid "Stories on the page: cards per row"
 msgstr ""
 
-#: inc/admin/options-page.php:199
+#: inc/admin/options-page.php:238
 msgid "How the Video Library page looks. Its name, web address and intro text are under Content Types."
 msgstr ""
 
-#: inc/admin/options-page.php:201
+#: inc/admin/options-page.php:240
 msgid "Videos on the page: cards per row"
 msgstr ""
 
-#: inc/admin/options-page.php:209
+#: inc/admin/options-page.php:249
 msgid "How the Locations page looks. Its name, web address and intro text are under Content Types."
 msgstr ""
 
-#: inc/admin/options-page.php:211
+#: inc/admin/options-page.php:251
 msgid "Showrooms on the page: cards per row"
 msgstr ""
 
-#: inc/admin/options-page.php:219
+#: inc/admin/options-page.php:260
 msgid "How the Promotions page looks, its “on sale now” shop block, and the defaults every promotion starts from. Its name, web address and intro text are under Content Types."
 msgstr ""
 
-#: inc/admin/options-page.php:221
+#: inc/admin/options-page.php:262
 msgid "Offers on the page: cards per row"
 msgstr ""
 
-#: inc/admin/options-page.php:222
+#: inc/admin/options-page.php:263
 msgid "Sale products"
 msgstr "Producten in de aanbieding"
 
-#: inc/admin/options-page.php:223
+#: inc/admin/options-page.php:264
 msgid "Sale products on the Promotions page (an “On sale now” shop block; WooCommerce)"
 msgstr "Afgeprijsde producten op de actiepagina (een winkelblok “Nu in de aanbieding”; WooCommerce)"
 
-#: inc/admin/options-page.php:224
+#: inc/admin/options-page.php:265
 msgid "Sale products: heading"
 msgstr "Afgeprijsde producten: kop"
 
-#: inc/admin/options-page.php:225
+#: inc/admin/options-page.php:266
 msgid "Sale products: intro text"
 msgstr "Afgeprijsde producten: introtekst"
 
-#: inc/admin/options-page.php:226
+#: inc/admin/options-page.php:267
 msgid "Defaults for each promotion"
 msgstr "Standaardwaarden voor elke actie"
 
-#: inc/admin/options-page.php:227
+#: inc/admin/options-page.php:268
 msgid "Default fine print on promotion pages, one point per line (used when a promotion’s own Fine print is blank; empty both = no Fine print section)"
 msgstr "Standaard kleine lettertjes op actiepagina’s, één punt per regel (gebruikt als de eigen kleine lettertjes van een actie leeg zijn; beide leeg = geen sectie Kleine lettertjes)"
 
-#: inc/admin/options-page.php:228
-msgid "Default form on promotion pages: a form shortcode, e.g. [gravityform id=\"3\" title=\"false\"] (blank = the page form under Forms & Pop-ups). Each promotion can use its own form instead."
+#: inc/admin/options-page.php:269
+msgid "A form shortcode, e.g. [gravityform id=\"3\" title=\"false\"]. Blank = the page form under Forms & Pop-ups. Each promotion can use its own form instead."
 msgstr ""
 
-#: inc/admin/options-page.php:232 inc/admin/options-page.php:235
+#: inc/admin/options-page.php:269
+msgid "Default form on promotion pages"
+msgstr ""
+
+#: inc/admin/options-page.php:273 inc/admin/options-page.php:276
 msgid "Blog settings"
 msgstr "Blog-instellingen"
 
-#: inc/admin/options-page.php:236
+#: inc/admin/options-page.php:277
 msgid "How your blog looks and whether posts show their author."
 msgstr ""
 
-#: inc/admin/options-page.php:238 inc/navigation.php:270
+#: inc/admin/options-page.php:279 inc/navigation.php:270
 #: template-parts/footer/columns.php:53 template-parts/header/topbar.php:64
 msgid "Blog"
 msgstr "Blog"
 
-#: inc/admin/options-page.php:239
+#: inc/admin/options-page.php:280
 msgid "Show the author on blog posts and FAQs (each blog post can override this in its “Author” box; when off, no FAQ shows its author)"
 msgstr "Toon de auteur bij blogberichten en FAQ’s (elk blogbericht kan dit aanpassen in het vak “Auteur”; als dit uit staat, toont geen enkele FAQ de auteur)"
 
-#: inc/admin/options-page.php:254
+#: inc/admin/options-page.php:295
 msgid "Sections — drag order & visibility"
 msgstr "Secties — volgorde slepen & zichtbaarheid"
 
-#: inc/admin/options-page.php:255
+#: inc/admin/options-page.php:296
 msgid "Homepage hero"
 msgstr "Homepage-hero"
 
-#: inc/admin/options-page.php:256
+#: inc/admin/options-page.php:297
 msgid "Hero eyebrow"
 msgstr "Hero-bovenregel"
 
-#: inc/admin/options-page.php:257
+#: inc/admin/options-page.php:298
 msgid "Hero headline"
 msgstr "Hero-kop"
 
-#: inc/admin/options-page.php:258
+#: inc/admin/options-page.php:299
 msgid "Hero subtitle"
 msgstr "Hero-ondertitel"
 
-#: inc/admin/options-page.php:259
+#: inc/admin/options-page.php:300
 msgid "Hero button (the hot tub finder by default)"
 msgstr "Hero-knop (standaard de hottubzoeker)"
 
-#: inc/admin/options-page.php:260
+#: inc/admin/options-page.php:301
 msgid "Hero button link"
 msgstr "Link van de hero-knop"
 
-#: inc/admin/options-page.php:261
+#: inc/admin/options-page.php:302
 msgid "Extra quote button (optional — leave empty so the finder is the hero’s one action)"
 msgstr "Extra offerteknop (optioneel — laat leeg zodat de zoeker de enige actie in de hero is)"
 
-#: inc/admin/options-page.php:262
+#: inc/admin/options-page.php:303
 msgid "Hero media"
 msgstr "Hero-media"
 
-#: inc/admin/options-page.php:263
+#: inc/admin/options-page.php:304
 msgid "Hero image (also video poster)"
 msgstr "Hero-afbeelding (ook videoposter)"
 
-#: inc/admin/options-page.php:264
+#: inc/admin/options-page.php:305
 msgid "Hero video"
 msgstr "Hero-video"
 
-#: inc/admin/options-page.php:265
-msgid "Hero form: a form shortcode, e.g. [gravityform id=\"5\" title=\"false\"] (Cinematic hero: opens in the panel when a visitor clicks the hero button, in place of the quiz. Split hero: slides in beside the hero. Blank = the page form from Options → Forms & Pop-ups; the Cinematic hero then keeps the quiz)"
+#: inc/admin/options-page.php:306
+msgid "A form shortcode, e.g. [gravityform id=\"5\" title=\"false\"]. Cinematic hero: opens in the panel when a visitor clicks the hero button, in place of the quiz. Split hero: slides in beside the hero. Blank = the page form from Forms & Pop-ups (the Cinematic hero then keeps the quiz)."
 msgstr ""
 
-#: inc/admin/options-page.php:266
+#: inc/admin/options-page.php:306
+msgid "Hero form"
+msgstr ""
+
+#: inc/admin/options-page.php:307
 msgid "Hero form: title"
 msgstr "Herovormulier: titel"
 
-#: inc/admin/options-page.php:267
+#: inc/admin/options-page.php:308
 msgid "Hero form: intro"
 msgstr "Herovormulier: intro"
 
-#: inc/admin/options-page.php:268
+#: inc/admin/options-page.php:309
 msgid "Editorial / showcase tiles"
 msgstr "Redactionele / showcase-tegels"
 
-#: inc/admin/options-page.php:269
+#: inc/admin/options-page.php:310
 msgid "Hot tub finder: headline"
 msgstr "Spa-zoeker: kop"
 
-#: inc/admin/options-page.php:270
+#: inc/admin/options-page.php:311
 msgid "Hot tub finder: intro"
 msgstr "Spa-zoeker: intro"
 
-#: inc/admin/options-page.php:272
+#: inc/admin/options-page.php:313
 msgid "Why us: headline"
 msgstr "Waarom wij: kop"
 
-#: inc/admin/options-page.php:273
+#: inc/admin/options-page.php:314
 msgid "Why us: intro"
 msgstr "Waarom wij: intro"
 
-#: inc/admin/options-page.php:274
+#: inc/admin/options-page.php:315
 msgid "Why us: reasons"
 msgstr "Waarom wij: redenen"
 
-#: inc/admin/options-page.php:275
+#: inc/admin/options-page.php:316
 msgid "Offer: eyebrow"
 msgstr "Aanbieding: bovenregel"
 
-#: inc/admin/options-page.php:276
+#: inc/admin/options-page.php:317
 msgid "Offer: headline"
 msgstr "Aanbieding: kop"
 
-#: inc/admin/options-page.php:277
+#: inc/admin/options-page.php:318
 msgid "Offer: text"
 msgstr "Aanbieding: tekst"
 
-#: inc/admin/options-page.php:278
+#: inc/admin/options-page.php:319
 msgid "Offer: countdown end date (optional)"
 msgstr "Aanbieding: einddatum aftelklok (optioneel)"
 
-#: inc/admin/options-page.php:279
+#: inc/admin/options-page.php:320
 msgid "Offer: image"
 msgstr "Aanbieding: afbeelding"
 
-#: inc/admin/options-page.php:280
+#: inc/admin/options-page.php:321
 msgid "Offer: main button text"
 msgstr "Aanbieding: tekst hoofdknop"
 
-#: inc/admin/options-page.php:281
+#: inc/admin/options-page.php:322
 msgid "Offer: main button link (leave blank to open the quote form)"
 msgstr "Aanbieding: link hoofdknop (leeg laten om het offerteformulier te openen)"
 
-#: inc/admin/options-page.php:282
+#: inc/admin/options-page.php:323
 msgid "Offer: second button text (leave blank to hide the button)"
 msgstr "Aanbieding: tekst tweede knop (leeg laten om de knop te verbergen)"
 
-#: inc/admin/options-page.php:283
+#: inc/admin/options-page.php:324
 msgid "Offer: second button link (leave blank for your Floor Models category)"
 msgstr "Aanbieding: link tweede knop (leeg laten voor uw categorie Showroommodellen)"
 
-#: inc/admin/options-page.php:284
+#: inc/admin/options-page.php:325
 msgid "Testimonials — replace the samples with your real customer reviews"
 msgstr "Reviews — vervang de voorbeelden door echte klantreviews"
 
-#: inc/admin/options-page.php:285
+#: inc/admin/options-page.php:326
 msgid "Testimonials / Portfolio block: headline"
 msgstr ""
 
-#: inc/admin/options-page.php:286
+#: inc/admin/options-page.php:327
 msgid "Testimonials / Portfolio block: intro text"
 msgstr ""
 
-#: inc/admin/options-page.php:287
+#: inc/admin/options-page.php:328
 msgid "Final CTA: headline"
 msgstr "Afsluitende CTA: kop"
 
-#: inc/admin/options-page.php:288
+#: inc/admin/options-page.php:329
 msgid "Final CTA: text"
 msgstr "Afsluitende CTA: tekst"
 
-#: inc/admin/options-page.php:299 inc/admin/options-page.php:609
-msgid "DesignStudio v4 Options"
-msgstr "DesignStudio v4-opties"
+#: inc/admin/options-page.php:340 inc/admin/options-page.php:656
+msgid "Theme Settings"
+msgstr "Thema-instellingen"
 
 #. translators: %s: name of a group of settings, e.g. Header & Footer
-#: inc/admin/options-page.php:306
+#: inc/admin/options-page.php:350
 #, php-format
-msgid "DesignStudio v4 Options: %s"
-msgstr "DesignStudio v4 Opties: %s"
+msgid "Theme Settings: %s"
+msgstr "Thema-instellingen: %s"
 
-#: inc/admin/options-page.php:609
+#: inc/admin/options-page.php:656
 msgid "Content settings"
 msgstr ""
 
-#: inc/admin/options-page.php:614
+#: inc/admin/options-page.php:661
 msgid "View site"
 msgstr "Site bekijken"
 
-#: inc/admin/options-page.php:619 inc/notifications/notifications.php:128
+#: inc/admin/options-page.php:666 inc/notifications/notifications.php:128
 msgid "Settings saved."
 msgstr "Instellingen opgeslagen."
 
 #. translators: %s: name of the site's default language
-#: inc/admin/options-page.php:635
+#: inc/admin/options-page.php:682
 #, php-format
 msgid "Enter text here in %s, the site’s default language. Translate it in WPML → String Translation (domain “admin_texts_dns_v4_options”). Sample text you haven’t changed is translated automatically."
 msgstr "Voer hier tekst in in de standaardtaal van de site (%s). Vertaal deze in WPML → String Translation (domein “admin_texts_dns_v4_options”). Voorbeeldtekst die je niet hebt gewijzigd, wordt automatisch vertaald."
 
-#: inc/admin/options-page.php:639
+#: inc/admin/options-page.php:686
 msgid "Translate options text"
 msgstr "Optieteksten vertalen"
 
-#: inc/admin/options-page.php:654
+#: inc/admin/options-page.php:701
 msgid "Save changes"
 msgstr "Wijzigingen opslaan"
 
-#: inc/admin/options-page.php:726
+#: inc/admin/options-page.php:779
 msgid "Off"
 msgstr ""
 
-#: inc/admin/options-page.php:726
+#: inc/admin/options-page.php:779
 msgid "On"
 msgstr ""
 
-#: inc/admin/options-page.php:759
+#: inc/admin/options-page.php:816
 msgid "Move down"
 msgstr "Omlaag"
 
-#: inc/admin/options-page.php:759
+#: inc/admin/options-page.php:816
 msgid "Move up"
 msgstr "Omhoog"
 
-#: inc/admin/options-page.php:777
+#: inc/admin/options-page.php:834
 msgid "Add row"
 msgstr "Rij toevoegen"
 
 #. translators: %d: maximum number of rows
-#: inc/admin/options-page.php:778
+#: inc/admin/options-page.php:835
 #, php-format
 msgid "Maximum of %d reached."
 msgstr "Maximum van %d bereikt."
 
-#: inc/admin/options-page.php:871 inc/admin/options-page.php:887
+#: inc/admin/options-page.php:929 inc/admin/options-page.php:945
 #: inc/assets.php:132 inc/authors.php:72 inc/menu-items.php:372
-#: inc/meta-boxes.php:284 inc/notifications/notifications.php:72
+#: inc/meta-boxes.php:301 inc/notifications/notifications.php:72
 #: inc/portfolio.php:417 inc/video-library.php:360
 msgid "Remove"
 msgstr "Verwijderen"
 
-#: inc/admin/options-page.php:887 inc/meta-boxes.php:284
+#: inc/admin/options-page.php:945 inc/meta-boxes.php:301
 msgid "Choose"
 msgstr "Kiezen"
+
+#: inc/admin/options-page.php:968
+msgid "Logo size in pixels"
+msgstr ""
+
+#: inc/admin/options-page.php:973
+msgid "Computer · header"
+msgstr ""
+
+#: inc/admin/options-page.php:977
+msgid "Dark background"
+msgstr ""
+
+#: inc/admin/options-page.php:981
+msgid "Phone · header"
+msgstr ""
 
 #: inc/assets.php:129
 msgid "Added to your cart"
@@ -1203,8 +1240,7 @@ msgstr "Prijs van %s aanvragen"
 
 #: inc/assets.php:147 template-parts/hero/form-panel.php:20
 #: template-parts/lead/exit-popup.php:15
-#: template-parts/lead/quote-drawer.php:30 woocommerce/archive-product.php:178
-#: woocommerce/single-product.php:271
+#: template-parts/lead/quote-drawer.php:30 woocommerce/single-product.php:271
 msgid "Close"
 msgstr "Sluiten"
 
@@ -1518,25 +1554,21 @@ msgstr ""
 msgid "%1$s financing: %2$s over %3$s months (est. %4$s/mo)"
 msgstr ""
 
-#: inc/forms.php:126
+#: inc/forms.php:128
 msgid "Talk to our team"
 msgstr "Praat met ons team"
 
-#: inc/forms.php:127
+#: inc/forms.php:129
 msgid "We’ll help you find the right fit, and with financing."
 msgstr "We helpen je de juiste keuze te maken, ook met financiering."
 
-#: inc/gravity-forms.php:146 template-parts/blog/hub.php:178
-#: template-parts/blog/hub.php:193 template-parts/content/posts-loop.php:59
-#: template-parts/hero/hero-showcase.php:50 template-parts/home/featured.php:49
-#: woocommerce/single-product.php:257
+#: inc/gravity-forms.php:146 template-parts/hero/hero-showcase.php:50
+#: template-parts/home/featured.php:49 woocommerce/single-product.php:257
 msgid "Next"
 msgstr "Volgende"
 
-#: inc/gravity-forms.php:149 template-parts/blog/hub.php:178
-#: template-parts/blog/hub.php:192 template-parts/content/posts-loop.php:58
-#: template-parts/hero/hero-showcase.php:44 template-parts/home/featured.php:48
-#: woocommerce/single-product.php:256
+#: inc/gravity-forms.php:149 template-parts/hero/hero-showcase.php:44
+#: template-parts/home/featured.php:48 woocommerce/single-product.php:256
 msgid "Previous"
 msgstr "Vorige"
 
@@ -1601,6 +1633,20 @@ msgstr "Achtergrondvideo pauzeren"
 #: inc/helpers.php:213
 msgid "Play background video"
 msgstr "Achtergrondvideo afspelen"
+
+#: inc/helpers.php:490
+msgid "Pagination"
+msgstr "Paginering"
+
+#: inc/helpers.php:503 template-parts/blog/hub.php:178
+#: template-parts/blog/hub.php:192
+msgid "Previous page"
+msgstr "Vorige pagina"
+
+#: inc/helpers.php:504 template-parts/blog/hub.php:178
+#: template-parts/blog/hub.php:193
+msgid "Next page"
+msgstr "Volgende pagina"
 
 #: inc/locations.php:51 inc/menu-items.php:37 inc/options.php:265
 msgid "Location"
@@ -1830,7 +1876,7 @@ msgstr "Financiering / Aanbiedingen"
 msgid "Reviews"
 msgstr "Beoordelingen"
 
-#: inc/menu-items.php:47 woocommerce/archive-product.php:97
+#: inc/menu-items.php:47 template-parts/product/catalog-toolbar.php:35
 msgid "Featured"
 msgstr "Uitgelicht"
 
@@ -2097,136 +2143,234 @@ msgid "Store landing"
 msgstr "Winkel-landingspagina"
 
 #: inc/meta-boxes.php:75
-msgid "Show category tiles"
-msgstr "Categorietegels tonen"
+msgid "Category pictures"
+msgstr "Categoriefoto’s"
 
 #: inc/meta-boxes.php:76
-msgid "Category tiles"
-msgstr "Categorietegels"
+msgid "Big picture tiles that take shoppers to a category."
+msgstr "Grote fototegels die klanten naar een categorie brengen."
+
+#: inc/meta-boxes.php:76
+msgid "Show category pictures at the top"
+msgstr "Categoriefoto’s bovenaan tonen"
 
 #: inc/meta-boxes.php:77
-msgid "Show featured products"
-msgstr "Uitgelichte producten tonen"
+msgid "Tick the ones to show. None ticked = your first four main categories."
+msgstr "Vink aan wat getoond moet worden. Niets aangevinkt = je eerste vier hoofdcategorieën."
 
-#: inc/meta-boxes.php:78
-msgid "Featured product IDs (comma separated)"
-msgstr "Uitgelichte product-ID’s (gescheiden door komma’s)"
+#: inc/meta-boxes.php:77
+msgid "Which categories?"
+msgstr "Welke categorieën?"
+
+#: inc/meta-boxes.php:78 page-templates/shop.php:83
+msgid "Staff picks"
+msgstr "Favorieten van ons team"
 
 #: inc/meta-boxes.php:79
-msgid "Categories listed in the product grid"
-msgstr "Categorieën in het productraster"
+msgid "A row of products you want to show first."
+msgstr "Een rij producten die je als eerste wilt tonen."
+
+#: inc/meta-boxes.php:79
+msgid "Show staff picks"
+msgstr "Onze keuzes tonen"
+
+#: inc/meta-boxes.php:80
+msgid "Start typing a product name and click it to add it. Up to 8."
+msgstr "Begin een productnaam te typen en klik erop om het toe te voegen. Maximaal 8."
+
+#: inc/meta-boxes.php:80
+msgid "Which products?"
+msgstr "Welke producten?"
+
+#: inc/meta-boxes.php:81
+msgid "Product catalog"
+msgstr "Productcatalogus"
+
+#: inc/meta-boxes.php:82
+msgid "Tick the ones to list. None ticked = every category."
+msgstr "Vink aan wat getoond moet worden. Niets aangevinkt = alle categorieën."
+
+#: inc/meta-boxes.php:82
+msgid "Which categories can shoppers browse here?"
+msgstr "Welke categorieën kunnen klanten hier bekijken?"
+
+#: inc/meta-boxes.php:83
+msgid "A search box that updates the products as they type."
+msgstr "Een zoekvak dat de producten bijwerkt tijdens het typen."
+
+#: inc/meta-boxes.php:83
+msgid "Let shoppers search"
+msgstr "Klanten laten zoeken"
 
 #: inc/meta-boxes.php:84
+msgid "Let shoppers pick categories"
+msgstr "Klanten categorieën laten kiezen"
+
+#: inc/meta-boxes.php:84
+msgid "Tick boxes to show products from one or more categories."
+msgstr "Vinkjes om producten uit een of meer categorieën te tonen."
+
+#: inc/meta-boxes.php:85
+msgid "A price slider. It only appears when some of your products have a price."
+msgstr "Een prijsschuif. Verschijnt alleen als sommige producten een prijs hebben."
+
+#: inc/meta-boxes.php:85
+msgid "Let shoppers filter by price"
+msgstr "Klanten op prijs laten filteren"
+
+#: inc/meta-boxes.php:86
+msgid "Lets shoppers choose how many products sit side by side."
+msgstr "Laat klanten kiezen hoeveel producten naast elkaar staan."
+
+#: inc/meta-boxes.php:86
+msgid "Show the 2 / 3 / 4 columns buttons"
+msgstr "De knoppen voor 2 / 3 / 4 kolommen tonen"
+
+#: inc/meta-boxes.php:87
+msgid "2 (bigger pictures)"
+msgstr "2 (grotere foto’s)"
+
+#: inc/meta-boxes.php:87
+msgid "3"
+msgstr ""
+
+#: inc/meta-boxes.php:87
+msgid "4 (more at once)"
+msgstr "4 (meer tegelijk)"
+
+#: inc/meta-boxes.php:87
+msgid "Products side by side to start with"
+msgstr "Producten naast elkaar om mee te beginnen"
+
+#: inc/meta-boxes.php:88
+msgid "Products on each page"
+msgstr "Producten per pagina"
+
+#: inc/meta-boxes.php:92
 msgid "Blog landing"
 msgstr "Blog-landingspagina"
 
-#: inc/meta-boxes.php:87
+#: inc/meta-boxes.php:95
 msgid "Posts per page"
 msgstr "Berichten per pagina"
 
-#: inc/meta-boxes.php:91
+#: inc/meta-boxes.php:99
 msgid "FAQ page texts — blank fields keep the layout’s own text"
 msgstr "Teksten van de FAQ-pagina — lege velden houden de tekst van de lay-out"
 
-#: inc/meta-boxes.php:93
+#: inc/meta-boxes.php:101
 msgid "Eyebrow (small text above the heading)"
 msgstr "Bovenregel (kleine tekst boven de kop)"
 
-#: inc/meta-boxes.php:94
+#: inc/meta-boxes.php:102
 msgid "Heading (the main editor above is the intro text under it)"
 msgstr "Kop (de hoofdeditor hierboven is de introtekst eronder)"
 
-#: inc/meta-boxes.php:95
+#: inc/meta-boxes.php:103
 msgid "Products section: eyebrow"
 msgstr "Productensectie: bovenregel"
 
-#: inc/meta-boxes.php:96
+#: inc/meta-boxes.php:104
 msgid "Products section: heading"
 msgstr "Productensectie: kop"
 
-#: inc/meta-boxes.php:97
+#: inc/meta-boxes.php:105
 msgid "Products section: text"
 msgstr "Productensectie: tekst"
 
-#: inc/meta-boxes.php:98
+#: inc/meta-boxes.php:106
 msgid "Company questions: eyebrow"
 msgstr "Bedrijfsvragen: bovenregel"
 
-#: inc/meta-boxes.php:99
+#: inc/meta-boxes.php:107
 msgid "Company questions: heading"
 msgstr "Bedrijfsvragen: kop"
 
-#: inc/meta-boxes.php:100
+#: inc/meta-boxes.php:108
 msgid "Company questions: text"
 msgstr "Bedrijfsvragen: tekst"
 
-#: inc/meta-boxes.php:101
+#: inc/meta-boxes.php:109
 msgid "Contact band at the bottom: eyebrow (shown on every FAQ page)"
 msgstr "Contactband onderaan: bovenregel (op elke FAQ-pagina)"
 
-#: inc/meta-boxes.php:102
+#: inc/meta-boxes.php:110
 msgid "Contact band: heading"
 msgstr "Contactband: kop"
 
-#: inc/meta-boxes.php:103
+#: inc/meta-boxes.php:111
 msgid "Contact band: text"
 msgstr "Contactband: tekst"
 
-#: inc/meta-boxes.php:250
+#: inc/meta-boxes.php:267
 msgid "Your account can’t save scripts, so <script> tags and some code are removed when you save. Ask an administrator to paste code that needs them."
 msgstr "Je account kan geen scripts opslaan, dus <script>-tags en sommige code worden bij het opslaan verwijderd. Vraag een beheerder om code te plakken die ze nodig heeft."
 
-#: inc/meta-boxes.php:278
+#: inc/meta-boxes.php:295
 msgid "Enabled"
 msgstr "Ingeschakeld"
 
-#: inc/meta-boxes.php:292
-msgid "Ctrl/Cmd-click to select several."
-msgstr "Ctrl/Cmd-klik om er meerdere te selecteren."
-
-#: inc/meta-boxes.php:381
+#: inc/meta-boxes.php:402
 msgid "Specifications — one per line as “Label | Value” (e.g. Seats | 7 adults)"
 msgstr "Specificaties — één per regel als “Label | Waarde” (bijv. Zitplaatsen | 7 volwassenen)"
 
-#: inc/meta-boxes.php:382
+#: inc/meta-boxes.php:403
 msgid "Card badge (e.g. Best Seller, Floor Model)"
 msgstr "Kaartbadge (bijv. Bestseller, Showroommodel)"
 
-#: inc/meta-boxes.php:383
+#: inc/meta-boxes.php:404
 msgid "Product video URL (YouTube / mp4)"
 msgstr "URL productvideo (YouTube / mp4)"
 
-#: inc/meta-boxes.php:384
+#: inc/meta-boxes.php:405
 msgid "Custom quote form shortcode for this product (optional)"
 msgstr "Eigen offerteformulier-shortcode voor dit product (optioneel)"
 
-#: inc/meta-boxes.php:393
+#: inc/meta-boxes.php:414
 msgid "DesignStudio v4 — specs & selling"
 msgstr "DesignStudio v4 — specificaties & verkoop"
 
-#: inc/meta-boxes.php:453
+#: inc/meta-boxes.php:474
 msgid "Author"
 msgstr ""
 
-#: inc/meta-boxes.php:458
+#: inc/meta-boxes.php:479
 msgid "Site setting (hidden)"
 msgstr ""
 
-#: inc/meta-boxes.php:458
+#: inc/meta-boxes.php:479
 msgid "Site setting (shown)"
 msgstr ""
 
-#: inc/meta-boxes.php:459
+#: inc/meta-boxes.php:480
 msgid "Show the author"
 msgstr ""
 
-#: inc/meta-boxes.php:460
+#: inc/meta-boxes.php:481
 msgid "Hide the author"
 msgstr ""
 
-#: inc/meta-boxes.php:462
+#: inc/meta-boxes.php:483
 msgid "Author section"
 msgstr ""
+
+#: inc/meta-boxes.php:519
+msgid "No product categories yet."
+msgstr "Nog geen productcategorieën."
+
+#. translators: %s: product name
+#: inc/meta-boxes.php:545
+#, php-format
+msgid "Remove %s"
+msgstr ""
+
+#: inc/meta-boxes.php:548 template-parts/product/catalog-toolbar.php:24
+msgid "Search products"
+msgstr "Producten zoeken"
+
+#: inc/meta-boxes.php:548
+msgid "Type a product name…"
+msgstr "Typ een productnaam…"
 
 #. translators: %s: brand / category name
 #: inc/navigation.php:189
@@ -3817,7 +3961,7 @@ msgid "Any form plugin’s shortcode, e.g. [gravityform id=\"3\" title=\"false\"
 msgstr "De shortcode van elke formulierplugin, bijv. [gravityform id=\"3\" title=\"false\"]. Schrijf {promotion} waar de naam van de actie moet komen, bijv. field_values=\"offer={promotion}\". Leeg = het standaardformulier voor acties: %s"
 
 #: inc/promotions.php:1302
-msgid "Any form plugin’s shortcode, e.g. [gravityform id=\"3\" title=\"false\"]. Write {promotion} where the promotion’s name should go, e.g. field_values=\"offer={promotion}\". Blank = the page form (Options → Forms & Pop-ups)."
+msgid "Any form plugin’s shortcode, e.g. [gravityform id=\"3\" title=\"false\"]. Write {promotion} where the promotion’s name should go, e.g. field_values=\"offer={promotion}\". Blank = the page form (Theme Settings → Forms & Pop-ups)."
 msgstr ""
 
 #: inc/promotions.php:1308
@@ -4070,6 +4214,24 @@ msgstr "Footer — Juridische links"
 msgid "Blog sidebar"
 msgstr "Blogzijbalk"
 
+#. translators: %d: number of products
+#. translators: %d count
+#: inc/shop-landing.php:209 page-templates/shop.php:62
+#: woocommerce/archive-product.php:112
+#, php-format
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] "%d product"
+msgstr[1] "%d producten"
+
+#: inc/shop-landing.php:244
+msgid "This shop page is not available."
+msgstr "Deze winkelpagina is niet beschikbaar."
+
+#: inc/shop-landing.php:250
+msgid "Too many searches. Please wait a moment."
+msgstr "Te veel zoekopdrachten. Even geduld."
+
 #: inc/video-library.php:94
 msgid "Thumbnail"
 msgstr "Miniatuur"
@@ -4209,7 +4371,8 @@ msgstr "De blog"
 msgid "Buying guides, water care how-tos and backyard inspiration from our team."
 msgstr "Koopgidsen, tips voor wateronderhoud en inspiratie voor je tuin van ons team."
 
-#: index.php:28 woocommerce/archive-product.php:58
+#: index.php:28 template-parts/product/catalog-filters.php:36
+#: woocommerce/archive-product.php:58
 msgid "Categories"
 msgstr "Categorieën"
 
@@ -4261,25 +4424,29 @@ msgstr "Online shoppen"
 msgid "Water care, covers, steps and accessories — the same products our service team trusts. Fast local delivery or free in-store pickup."
 msgstr "Wateronderhoud, covers, trapjes en accessoires — dezelfde producten waar ons serviceteam op vertrouwt. Snelle lokale levering of gratis afhalen in de winkel."
 
-#. translators: %d count
-#: page-templates/shop.php:43 woocommerce/archive-product.php:84
-#, php-format
-msgid "%d product"
-msgid_plural "%d products"
-msgstr[0] "%d product"
-msgstr[1] "%d producten"
+#: page-templates/shop.php:41
+msgid "Shop by category"
+msgstr "Winkelen per categorie"
 
-#: page-templates/shop.php:61
-msgid "Staff picks"
-msgstr "Favorieten van ons team"
+#: page-templates/shop.php:42
+msgid "Find what you need"
+msgstr "Vind wat je nodig hebt"
 
-#: page-templates/shop.php:90
+#: page-templates/shop.php:125
 msgid "All products"
 msgstr "Alle producten"
 
-#: page-templates/shop.php:91
-msgid "Filter & sort"
-msgstr "Filteren & sorteren"
+#: page-templates/shop.php:126 woocommerce/archive-product.php:99
+msgid "Search and filter products"
+msgstr "Producten zoeken en filteren"
+
+#: page-templates/shop.php:152
+msgid "No products match your search."
+msgstr "Geen producten gevonden voor je zoekopdracht."
+
+#: page-templates/shop.php:153
+msgid "Try fewer words or clear a filter."
+msgstr "Probeer minder woorden of wis een filter."
 
 #: page-templates/wishlist.php:13
 msgid "Models and products you’ve saved. Share the list with us for a bundled quote."
@@ -4338,14 +4505,14 @@ msgid "Results for “%s”"
 msgstr "Resultaten voor “%s”"
 
 #: search.php:20 search.php:28 template-parts/blog/hub.php:55
-#: template-parts/faq/landing-explorer.php:80
+#: template-parts/faq/landing-explorer.php:83
 #: template-parts/header/actions.php:14
 #: template-parts/header/mobile-drawer.php:19
 #: template-parts/header/search.php:17 template-parts/header/search.php:21
 msgid "Search"
 msgstr "Zoeken"
 
-#: search.php:34 template-parts/faq/landing-explorer.php:131
+#: search.php:34 template-parts/faq/landing-explorer.php:134
 msgid "Products"
 msgstr "Producten"
 
@@ -4523,7 +4690,7 @@ msgstr ""
 #: single-dsn_faq.php:184 single-dsn_faq.php:215 template-parts/faq/hub.php:114
 #: template-parts/faq/hub.php:153 template-parts/faq/item.php:38
 #: template-parts/faq/item.php:41 template-parts/faq/landing-concierge.php:110
-#: template-parts/faq/landing-explorer.php:236
+#: template-parts/faq/landing-explorer.php:239
 #: template-parts/faq/search-results.php:51
 msgid "Ask our team"
 msgstr ""
@@ -4569,7 +4736,7 @@ msgstr "Foto openen"
 msgid "Photo %1$d from %2$s’s project"
 msgstr "Foto %1$d van het project van %2$s"
 
-#: single-owner_story.php:97 template-parts/portfolio/archive.php:103
+#: single-owner_story.php:97 template-parts/portfolio/archive.php:96
 msgid "One of our customers?"
 msgstr "Ben je klant bij ons?"
 
@@ -4578,8 +4745,8 @@ msgid "Share your story and photos. We read every one."
 msgstr "Deel je verhaal en foto’s. We lezen ze allemaal."
 
 #: single-owner_story.php:99 template-parts/portfolio/archive.php:49
-#: template-parts/portfolio/archive.php:91
-#: template-parts/portfolio/archive.php:106
+#: template-parts/portfolio/archive.php:84
+#: template-parts/portfolio/archive.php:99
 msgid "Share your story"
 msgstr "Deel je verhaal"
 
@@ -4869,8 +5036,8 @@ msgstr ""
 
 #. translators: %d: number of FAQs
 #: template-parts/faq/hub.php:81 template-parts/faq/landing-concierge.php:211
-#: template-parts/faq/landing-explorer.php:154
-#: template-parts/faq/landing-explorer.php:170
+#: template-parts/faq/landing-explorer.php:157
+#: template-parts/faq/landing-explorer.php:173
 #, php-format
 msgid "%d question"
 msgid_plural "%d questions"
@@ -4897,7 +5064,7 @@ msgstr ""
 msgid "Expand all"
 msgstr ""
 
-#: template-parts/faq/hub.php:147 template-parts/faq/landing-explorer.php:246
+#: template-parts/faq/hub.php:147 template-parts/faq/landing-explorer.php:249
 msgid "No FAQs have been published yet."
 msgstr ""
 
@@ -4925,7 +5092,7 @@ msgid "Good choice. What would you like to know about %s?"
 msgstr ""
 
 #: template-parts/faq/landing-concierge.php:101
-#: template-parts/faq/landing-explorer.php:189
+#: template-parts/faq/landing-explorer.php:192
 msgid "Most asked"
 msgstr ""
 
@@ -5067,100 +5234,100 @@ msgid "See %s FAQs"
 msgstr "Bekijk de FAQ over %s"
 
 #: template-parts/faq/landing-concierge.php:247
-#: template-parts/faq/landing-explorer.php:204
+#: template-parts/faq/landing-explorer.php:207
 msgid "Our company"
 msgstr ""
 
 #. translators: %s: site name
 #: template-parts/faq/landing-concierge.php:249
-#: template-parts/faq/landing-explorer.php:206
+#: template-parts/faq/landing-explorer.php:209
 #, php-format
 msgid "Questions about %s"
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:70
+#: template-parts/faq/landing-explorer.php:73
 msgid "Help center"
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:71
+#: template-parts/faq/landing-explorer.php:74
 msgid "How can we help?"
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:72
+#: template-parts/faq/landing-explorer.php:75
 msgid "Type a question and get the answer instantly — or explore everything by product below."
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:76
+#: template-parts/faq/landing-explorer.php:79
 msgid "Search all FAQs"
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:79
+#: template-parts/faq/landing-explorer.php:82
 msgid "Ask anything — cost, delivery, winter, store hours…"
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:83
+#: template-parts/faq/landing-explorer.php:86
 msgid "Matching questions"
 msgstr ""
 
 #. translators: %s: search text
-#: template-parts/faq/landing-explorer.php:85
+#: template-parts/faq/landing-explorer.php:88
 #, php-format
 msgid "Search every answer for “%s” →"
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:87
+#: template-parts/faq/landing-explorer.php:90
 msgid "No matching questions yet — press Enter to search every answer, or ask our team."
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:94
+#: template-parts/faq/landing-explorer.php:97
 msgid "Popular:"
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:105
+#: template-parts/faq/landing-explorer.php:108
 msgid "answers"
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:106
+#: template-parts/faq/landing-explorer.php:109
 msgid "products"
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:107
+#: template-parts/faq/landing-explorer.php:110
 msgid "topics"
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:129
+#: template-parts/faq/landing-explorer.php:132
 msgid "Explore by product"
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:129
+#: template-parts/faq/landing-explorer.php:132
 msgid "Jump into a topic or open one of the most-asked questions."
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:129
+#: template-parts/faq/landing-explorer.php:132
 msgid "Pick a product, find your answer"
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:162
+#: template-parts/faq/landing-explorer.php:165
 msgid "Topics"
 msgstr ""
 
 #. translators: 1: number of FAQs, 2: product line, e.g. Hot Tubs
-#: template-parts/faq/landing-explorer.php:182
+#: template-parts/faq/landing-explorer.php:185
 #, php-format
 msgid "See all %1$d %2$s FAQs"
 msgstr ""
 
-#: template-parts/faq/landing-explorer.php:220
+#: template-parts/faq/landing-explorer.php:223
 #: template-parts/header/actions.php:26
 msgid "Call us"
 msgstr "Bel ons"
 
-#: template-parts/faq/landing-explorer.php:228
+#: template-parts/faq/landing-explorer.php:231
 #: template-parts/footer/columns.php:63
 msgid "Visit the showroom"
 msgstr "Bezoek de showroom"
 
-#: template-parts/faq/landing-explorer.php:235
+#: template-parts/faq/landing-explorer.php:238
 msgid "Still wondering?"
 msgstr ""
 
@@ -5872,23 +6039,15 @@ msgstr "Vraag prijzen op voor je tuin in %s."
 msgid "Filter by town"
 msgstr "Filter op plaats"
 
-#: template-parts/portfolio/archive.php:81 template-parts/video/archive.php:68
-msgid "← Newer"
-msgstr "← Nieuwer"
-
-#: template-parts/portfolio/archive.php:82 template-parts/video/archive.php:69
-msgid "Older →"
-msgstr "Ouder →"
-
-#: template-parts/portfolio/archive.php:88
+#: template-parts/portfolio/archive.php:81
 msgid "Stories are on the way"
 msgstr "Verhalen komen eraan"
 
-#: template-parts/portfolio/archive.php:89
+#: template-parts/portfolio/archive.php:82
 msgid "We’re collecting our customers’ stories right now. Be one of the first to share yours."
 msgstr "We verzamelen nu de verhalen van onze klanten. Deel jij het jouwe als een van de eersten?"
 
-#: template-parts/portfolio/archive.php:104
+#: template-parts/portfolio/archive.php:97
 msgid "Tell us your story and send a few photos. We’d love to feature you and your backyard."
 msgstr "Vertel ons je verhaal en stuur een paar foto’s. We laten jou en je tuin graag zien."
 
@@ -6026,49 +6185,91 @@ msgstr "Veilig afrekenen"
 msgid "View cart"
 msgstr "Winkelwagen bekijken"
 
-#: template-parts/product/filters.php:14
-msgid "Hot tubs"
-msgstr "Spa’s"
+#: template-parts/product/catalog-filters.php:32
+msgid "Filters"
+msgstr "Filters"
 
-#: template-parts/product/filters.php:15
-msgid "Water care"
-msgstr "Wateronderhoud"
-
-#: template-parts/product/filters.php:16
-msgid "Accessories"
-msgstr "Accessoires"
-
-#: template-parts/product/filters.php:48
+#: template-parts/product/catalog-filters.php:54
 msgid "Price"
 msgstr "Prijs"
 
-#: template-parts/product/filters.php:52
-msgid "Any price"
-msgstr "Elke prijs"
+#: template-parts/product/catalog-filters.php:60
+msgid "Apply filters"
+msgstr "Filters toepassen"
 
-#: template-parts/product/filters.php:53
-msgid "Under $25"
-msgstr "Onder $25"
+#: template-parts/product/catalog-filters.php:61
+msgid "Clear all filters"
+msgstr "Alle filters wissen"
 
-#: template-parts/product/filters.php:54
-msgid "$25 – $50"
-msgstr "$25 – $50"
-
-#: template-parts/product/filters.php:55
-msgid "$50 – $100"
-msgstr "$50 – $100"
-
-#: template-parts/product/filters.php:56
-msgid "$100 & up"
-msgstr "$100 en meer"
-
-#: template-parts/product/filters.php:70
+#: template-parts/product/catalog-filters.php:67
+#: template-parts/product/filters.php:49
 msgid "Need a hand?"
 msgstr "Hulp nodig?"
 
-#: template-parts/product/filters.php:71
+#: template-parts/product/catalog-filters.php:68
+#: template-parts/product/filters.php:50
 msgid "Our team will point you to exactly the right product."
 msgstr "Ons team helpt je precies het juiste product te vinden."
+
+#: template-parts/product/catalog-toolbar.php:26
+msgid "Search products…"
+msgstr "Producten zoeken…"
+
+#: template-parts/product/catalog-toolbar.php:31
+msgid "Sort by"
+msgstr "Sorteren op"
+
+#: template-parts/product/catalog-toolbar.php:36
+msgid "Most popular"
+msgstr "Populairst"
+
+#: template-parts/product/catalog-toolbar.php:37
+msgid "Newest"
+msgstr "Nieuwste"
+
+#: template-parts/product/catalog-toolbar.php:38
+msgid "Price: low to high"
+msgstr "Prijs: laag naar hoog"
+
+#: template-parts/product/catalog-toolbar.php:39
+msgid "Price: high to low"
+msgstr "Prijs: hoog naar laag"
+
+#: template-parts/product/catalog-toolbar.php:48
+msgid "Products per row"
+msgstr "Producten per rij"
+
+#. translators: %d: number of columns
+#: template-parts/product/catalog-toolbar.php:50
+#, php-format
+msgid "%d column"
+msgid_plural "%d columns"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/product/filters.php:15
+msgid "Hot tubs"
+msgstr "Spa’s"
+
+#: template-parts/product/filters.php:16
+msgid "Water care"
+msgstr "Wateronderhoud"
+
+#: template-parts/product/filters.php:17
+msgid "Accessories"
+msgstr "Accessoires"
+
+#: template-parts/product/price-range.php:39
+msgid "Lowest price"
+msgstr "Laagste prijs"
+
+#: template-parts/product/price-range.php:40
+msgid "Highest price"
+msgstr "Hoogste prijs"
+
+#: template-parts/product/price-range.php:42
+msgid "Drag the two round handles to set the lowest and highest price."
+msgstr "Sleep de twee ronde handvatten om de laagste en hoogste prijs in te stellen."
 
 #: template-parts/product/wishlist-confirm.php:14
 msgid "Remove from saved items?"
@@ -6134,11 +6335,11 @@ msgstr "Filter op onderwerp"
 msgid "All videos"
 msgstr "Alle video’s"
 
-#: template-parts/video/archive.php:75
+#: template-parts/video/archive.php:68
 msgid "Videos are on the way"
 msgstr "Video’s komen eraan"
 
-#: template-parts/video/archive.php:76
+#: template-parts/video/archive.php:69
 msgid "We’re putting our first videos together. Check back soon."
 msgstr "We maken onze eerste video’s. Kom snel terug."
 
@@ -6158,54 +6359,21 @@ msgstr "Vraag prijzen aan voor deze collectie"
 msgid "Help me choose"
 msgstr "Help me kiezen"
 
-#: woocommerce/archive-product.php:75 woocommerce/archive-product.php:86
-#: woocommerce/archive-product.php:175 woocommerce/archive-product.php:177
-msgid "Filters"
-msgstr "Filters"
-
-#: woocommerce/archive-product.php:93
-msgid "Sort by"
-msgstr "Sorteren op"
-
-#: woocommerce/archive-product.php:98
-msgid "Most popular"
-msgstr "Populairst"
-
-#: woocommerce/archive-product.php:99
-msgid "Newest"
-msgstr "Nieuwste"
-
-#: woocommerce/archive-product.php:100
-msgid "Price: low to high"
-msgstr "Prijs: laag naar hoog"
-
-#: woocommerce/archive-product.php:101
-msgid "Price: high to low"
-msgstr "Prijs: hoog naar laag"
-
-#: woocommerce/archive-product.php:108
-msgid "Sort"
-msgstr "Sorteren"
-
-#: woocommerce/archive-product.php:129
+#: woocommerce/archive-product.php:131
 msgid "Not sure yet?"
 msgstr "Nog niet zeker?"
 
-#: woocommerce/archive-product.php:130
+#: woocommerce/archive-product.php:132
 msgid "Find your perfect match in 60 seconds."
 msgstr "Vind je perfecte match in 60 seconden."
 
-#: woocommerce/archive-product.php:131
+#: woocommerce/archive-product.php:133
 msgid "Four quick questions. Personalized picks and pricing."
 msgstr "Vier korte vragen. Persoonlijke selectie en prijzen."
 
-#: woocommerce/archive-product.php:133
+#: woocommerce/archive-product.php:135
 msgid "Take the quiz"
 msgstr "Doe de quiz"
-
-#: woocommerce/archive-product.php:146
-msgid "Pagination"
-msgstr "Paginering"
 
 #. translators: 1: product, 2: collection
 #: woocommerce/single-product.php:40
@@ -6339,6 +6507,73 @@ msgstr "Vergelijkbare modellen vergelijken"
 #: woocommerce/single-product.php:248
 msgid "Frequently bought together"
 msgstr "Vaak samen gekocht"
+
+#~ msgid "Browse"
+#~ msgstr "Bladeren"
+
+#~ msgid "Show category tiles"
+#~ msgstr "Categorietegels tonen"
+
+#~ msgid "Category tiles"
+#~ msgstr "Categorietegels"
+
+#~ msgid "Show featured products"
+#~ msgstr "Uitgelichte producten tonen"
+
+#~ msgid "Featured product IDs (comma separated)"
+#~ msgstr "Uitgelichte product-ID’s (gescheiden door komma’s)"
+
+#~ msgid "Categories listed in the product grid"
+#~ msgstr "Categorieën in het productraster"
+
+#~ msgid "Ctrl/Cmd-click to select several."
+#~ msgstr "Ctrl/Cmd-klik om er meerdere te selecteren."
+
+#~ msgid "From"
+#~ msgstr "Van"
+
+#~ msgid "To"
+#~ msgstr "Tot"
+
+#~ msgid "Any price"
+#~ msgstr "Elke prijs"
+
+#~ msgid "Under $25"
+#~ msgstr "Onder $25"
+
+#~ msgid "$25 – $50"
+#~ msgstr "$25 – $50"
+
+#~ msgid "$50 – $100"
+#~ msgstr "$50 – $100"
+
+#~ msgid "$100 & up"
+#~ msgstr "$100 en meer"
+
+#~ msgid "Sort"
+#~ msgstr "Sorteren"
+
+#~ msgid "Everything on the homepage is edited here. Colors and fonts are under DesignStudio v4 Options → Design."
+#~ msgstr "Alles op de homepage bewerk je hier. Kleuren en lettertypen staan onder DesignStudio v4 Opties → Ontwerp."
+
+#~ msgid "Logo height (px)"
+#~ msgstr "Logohoogte (px)"
+
+#~ msgid "DesignStudio v4 Options"
+#~ msgstr "DesignStudio v4-opties"
+
+#, php-format
+#~ msgid "DesignStudio v4 Options: %s"
+#~ msgstr "DesignStudio v4 Opties: %s"
+
+#~ msgid "Filter & sort"
+#~ msgstr "Filteren & sorteren"
+
+#~ msgid "← Newer"
+#~ msgstr "← Nieuwer"
+
+#~ msgid "Older →"
+#~ msgstr "Ouder →"
 
 #~ msgid "Your business details: phone, email, address, hours and social links. They appear in the header, footer, contact blocks and search results."
 #~ msgstr "Je bedrijfsgegevens: telefoon, e-mail, adres, openingstijden en sociale links. Ze staan in de header, de footer, contactblokken en zoekresultaten."

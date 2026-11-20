@@ -2,7 +2,7 @@
 /**
  * Forms: the theme draws no forms of its own. Every form on the site is a
  * form shortcode (Gravity Forms or any other form plugin) chosen under
- * DesignStudio v4 Options → Forms & Pop-ups:
+ * Theme Settings → Forms & Pop-ups:
  *
  * - Slide-out form: opens from every "Explore My Options" button.
  * - Pop-up form: the exit-intent offer.
@@ -119,7 +119,7 @@ function dns_v4_form_once( $code ) {
 function dns_v4_form_fallback( $place = 'page' ) {
 	$phone = (string) dns_v4_opt( 'phone' );
 	$quote = 'slideout' !== $place && '' !== dns_v4_form_for( 'slideout' );
-	// The block's own form (Options → Forms & Pop-ups), once per page; never inside the slide-out.
+	// The block's own form (Theme Settings → Forms & Pop-ups), once per page; never inside the slide-out.
 	$talk  = 'slideout' !== $place ? dns_v4_form_once( dns_v4_form_for( 'talk' ) ) : '';
 	if ( '' === $phone && ! $quote && '' === $talk ) {
 		return;

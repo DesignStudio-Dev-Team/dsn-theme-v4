@@ -14,11 +14,11 @@
  * and a once-a-minute check on page loads, so it never depends on one of them).
  *
  * Notification bar: each published promotion can keep its own bar under
- * DesignStudio v4 Options → Notification Bars. Its text, link and dates follow
+ * Theme Settings → Notification Bars. Its text, link and dates follow
  * the promotion; its colours and animation can be changed there. The bar
  * shows only while the promotion runs and is removed when it ends.
  *
- * Name, web address and intro live under Options → Content Types.
+ * Name, web address and intro live under Theme Settings → Content Types.
  * Markup: archive-dns_v4_promotion.php, single-dns_v4_promotion.php,
  * template-parts/promotion/*. Front-end behaviour: "Promotions" in app.js.
  *
@@ -33,7 +33,7 @@ define( 'DNS_V4_PROMO_KIND_TAX', 'dns_v4_promo_kind' );
 // ── Settings ──────────────────────────────────────────────────────────────────
 
 /**
- * Are Promotions turned on (DesignStudio v4 Options → Content Types)?
+ * Are Promotions turned on (Theme Settings → Content Types)?
  *
  * @return bool
  */
@@ -554,7 +554,7 @@ function dns_v4_promotion( $post ) {
 		$promo['value'] = $promo['title'];
 	}
 	// The form on its page: its own shortcode, else the default promotion form
-	// (Promotions → Settings), else the page form (Options → Forms & Pop-ups),
+	// (Promotions → Settings), else the page form (Theme Settings → Forms & Pop-ups),
 	// else '' (the slide-out form).
 	$place = $meta( 'form_place' );
 	$own   = dns_v4_promotion_clean_shortcode( (string) get_post_meta( $post->ID, '_dns_v4_promo_form', true ) );
@@ -1299,7 +1299,7 @@ function dns_v4_promotion_meta_box( $post ) {
 				'' !== $default_form
 					/* translators: %s: the default form shortcode */
 					? sprintf( __( 'Any form plugin’s shortcode, e.g. [gravityform id="3" title="false"]. Write {promotion} where the promotion’s name should go, e.g. field_values="offer={promotion}". Blank = the default promotion form: %s', 'dns-theme-v4' ), $default_form )
-					: __( 'Any form plugin’s shortcode, e.g. [gravityform id="3" title="false"]. Write {promotion} where the promotion’s name should go, e.g. field_values="offer={promotion}". Blank = the page form (Options → Forms & Pop-ups).', 'dns-theme-v4' ),
+					: __( 'Any form plugin’s shortcode, e.g. [gravityform id="3" title="false"]. Write {promotion} where the promotion’s name should go, e.g. field_values="offer={promotion}". Blank = the page form (Theme Settings → Forms & Pop-ups).', 'dns-theme-v4' ),
 				' style="font-family:monospace" data-promo-form'
 			);
 			?>

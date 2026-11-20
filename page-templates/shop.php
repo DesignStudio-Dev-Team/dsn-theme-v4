@@ -2,8 +2,10 @@
 /**
  * Template Name: Store Landing (E-Store)
  *
- * Category tiles, featured products and a product grid — reads the same
- * fields as the previous theme's E-Store template.
+ * Category tiles, staff picks and a product catalog — reads the same fields as the previous
+ * theme's E-Store template. The catalog (search, category tick boxes, price range, column
+ * buttons) is the same one the shop and category pages use: template-parts/product/catalog-*.php,
+ * inc/shop-landing.php, assets/js/shop.js.
  *
  * @package DNS_V4
  */
@@ -16,8 +18,6 @@ while ( have_posts() ) :
 	$dns_v4_id       = get_the_ID();
 	$dns_v4_tiles    = dns_v4_tr_ids( array_map( 'absint', (array) get_post_meta( $dns_v4_id, '_dsn_shop_grid_categories', true ) ), 'product_cat' );
 	$dns_v4_featured = dns_v4_tr_ids( array_map( 'absint', (array) get_post_meta( $dns_v4_id, '_dsn_shop_featured_products', true ) ), 'product' );
-	$dns_v4_grid     = dns_v4_tr_ids( array_map( 'absint', (array) get_post_meta( $dns_v4_id, '_dsn_shop_filter_categories', true ) ), 'product_cat' );
-	$dns_v4_per      = max( 4, (int) get_post_meta( $dns_v4_id, '_dsn_shop_per_page', true ) );
 	$dns_v4_intro    = wp_strip_all_tags( get_the_content() );
 
 	get_template_part(
@@ -29,29 +29,51 @@ while ( have_posts() ) :
 		)
 	);
 
-	// Category tiles.
+	// Category pictures.
 	if ( '0' !== get_post_meta( $dns_v4_id, '_dsn_shop_show_categories', true ) ) :
 		$dns_v4_terms = $dns_v4_tiles ? get_terms( array( 'taxonomy' => 'product_cat', 'include' => $dns_v4_tiles, 'hide_empty' => false, 'orderby' => 'include' ) ) : get_terms( array( 'taxonomy' => 'product_cat', 'parent' => 0, 'hide_empty' => true, 'number' => 4 ) );
 		if ( $dns_v4_terms && ! is_wp_error( $dns_v4_terms ) ) :
 			?>
-			<section class="pt-12 sm:pt-16">
-				<div class="container-x grid grid-cols-2 gap-4 lg:grid-cols-4">
-					<?php foreach ( $dns_v4_terms as $dns_v4_i => $dns_v4_t ) : ?>
-						<a href="<?php echo esc_url( get_term_link( $dns_v4_t ) ); ?>" class="reveal group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-card bg-surface p-5 ring-1 ring-ink/5 sm:aspect-[4/3]" style="--d:<?php echo (int) $dns_v4_i * 70; ?>ms">
-							<?php echo dns_v4_img( dns_v4_term_image( $dns_v4_t ), 'dns-v4-card', array( 'class' => 'absolute inset-0 h-full w-full object-contain p-6 pb-16 transition duration-500 group-hover:scale-105', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-							<span class="relative flex items-end justify-between gap-2">
-								<span><span class="block font-display text-xl text-ink"><?php echo esc_html( html_entity_decode( $dns_v4_t->name ) ); ?></span><span class="text-sm text-ink/55"><?php echo esc_html( sprintf( /* translators: %d count */ _n( '%d product', '%d products', $dns_v4_t->count, 'dns-theme-v4' ), $dns_v4_t->count ) ); ?></span></span>
-								<span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-ink shadow transition group-hover:bg-accent group-hover:text-on-accent"><?php dns_v4_the_icon( 'arrow', 'h-4 w-4' ); ?></span>
-							</span>
-						</a>
-					<?php endforeach; ?>
+			<section class="pt-12 sm:pt-16" aria-labelledby="shop-by-category">
+				<div class="container-x">
+					<div class="reveal flex flex-wrap items-end justify-between gap-3">
+						<div>
+							<p class="eyebrow text-primary"><?php esc_html_e( 'Shop by category', 'dns-theme-v4' ); ?></p>
+							<h2 id="shop-by-category" class="mt-2 font-display text-3xl text-ink sm:text-4xl"><?php esc_html_e( 'Find what you need', 'dns-theme-v4' ); ?></h2>
+						</div>
+					</div>
+					<ul class="m-0 mt-8 grid list-none grid-cols-2 gap-4 p-0 sm:gap-5 lg:grid-cols-4">
+						<?php foreach ( $dns_v4_terms as $dns_v4_i => $dns_v4_t ) : ?>
+							<?php $dns_v4_pic = dns_v4_term_image( $dns_v4_t ); ?>
+							<li class="reveal" style="--d:<?php echo (int) $dns_v4_i * 70; ?>ms">
+								<a href="<?php echo esc_url( get_term_link( $dns_v4_t ) ); ?>" class="cat-tile group">
+									<span class="cat-tile__media">
+										<span class="cat-tile__disc">
+											<?php if ( $dns_v4_pic ) : ?>
+												<?php echo dns_v4_img( $dns_v4_pic, 'dns-v4-card', array( 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+											<?php else : ?>
+												<span class="cat-tile__letter" aria-hidden="true"><?php echo esc_html( mb_strtoupper( mb_substr( html_entity_decode( $dns_v4_t->name ), 0, 1 ) ) ); ?></span>
+											<?php endif; ?>
+										</span>
+									</span>
+									<span class="cat-tile__body">
+										<span class="min-w-0">
+											<span class="cat-tile__name"><?php echo esc_html( html_entity_decode( $dns_v4_t->name ) ); ?></span>
+											<span class="cat-tile__count"><?php echo esc_html( sprintf( /* translators: %d count */ _n( '%d product', '%d products', $dns_v4_t->count, 'dns-theme-v4' ), $dns_v4_t->count ) ); ?></span>
+										</span>
+										<span class="cat-tile__go"><?php dns_v4_the_icon( 'arrow', 'h-4 w-4' ); ?></span>
+									</span>
+								</a>
+							</li>
+						<?php endforeach; ?>
+					</ul>
 				</div>
 			</section>
 			<?php
 		endif;
 	endif;
 
-	// Featured products.
+	// Staff picks.
 	if ( '0' !== get_post_meta( $dns_v4_id, '_dsn_shop_show_featured', true ) && $dns_v4_featured ) :
 		$dns_v4_fp = wc_get_products( array( 'include' => $dns_v4_featured, 'status' => 'publish', 'limit' => 8, 'orderby' => 'include' ) );
 		if ( $dns_v4_fp ) :
@@ -70,51 +92,72 @@ while ( have_posts() ) :
 		endif;
 	endif;
 
-	// Product grid.
-	$dns_v4_paged = max( 1, get_query_var( 'paged' ), get_query_var( 'page' ) );
-	$dns_v4_query = new WP_Query(
+	// The catalog: a plain GET form that works without JavaScript; assets/js/shop.js updates it in place.
+	$dns_v4_paged   = max( 1, get_query_var( 'paged' ), get_query_var( 'page' ) );
+	$dns_v4_scope   = dns_v4_shop_scope( $dns_v4_id );
+	$dns_v4_choices = dns_v4_shop_category_choices( $dns_v4_scope );
+	$dns_v4_ceil    = dns_v4_shop_price_ceiling( $dns_v4_scope );
+	$dns_v4_feat    = dns_v4_shop_features( $dns_v4_id );
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- a read-only filter form.
+	$dns_v4_req = dns_v4_shop_clean_request(
 		array(
-			'post_type'      => 'product',
-			'post_status'    => 'publish',
-			'posts_per_page' => $dns_v4_per,
-			'paged'          => $dns_v4_paged,
-			'tax_query'      => $dns_v4_grid ? array( array( 'taxonomy' => 'product_cat', 'terms' => $dns_v4_grid, 'include_children' => true ) ) : array(), // phpcs:ignore WordPress.DB.SlowDBQuery
-			'meta_query'     => array( array( 'key' => '_price', 'value' => '', 'compare' => '!=' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery
+			'q'     => isset( $_GET['shop_q'] ) ? wp_unslash( $_GET['shop_q'] ) : '',
+			'cats'  => isset( $_GET['shop_cat'] ) ? wp_unslash( $_GET['shop_cat'] ) : array(),
+			'min'   => isset( $_GET['shop_min'] ) ? wp_unslash( $_GET['shop_min'] ) : '',
+			'max'   => isset( $_GET['shop_max'] ) ? wp_unslash( $_GET['shop_max'] ) : '',
+			'paged' => isset( $_GET['shop_page'] ) ? absint( $_GET['shop_page'] ) : $dns_v4_paged,
 		)
 	);
-	if ( $dns_v4_query->have_posts() ) :
+	// phpcs:enable
+	$dns_v4_url   = get_permalink( $dns_v4_id );
+	$dns_v4_query = dns_v4_shop_query( $dns_v4_id, $dns_v4_req );
+	$dns_v4_out   = dns_v4_shop_render( $dns_v4_query, $dns_v4_req, $dns_v4_url );
+	$dns_v4_used  = '' !== $dns_v4_req['q'] || $dns_v4_req['cats'] || '' !== $dns_v4_req['min'] || '' !== $dns_v4_req['max'];
+	if ( $dns_v4_out['total'] || $dns_v4_used || $dns_v4_ceil ) :
+		$dns_v4_lo         = '' !== $dns_v4_req['min'] ? min( (int) $dns_v4_req['min'], $dns_v4_ceil ) : 0;
+		$dns_v4_hi         = '' !== $dns_v4_req['max'] ? min( (int) $dns_v4_req['max'], $dns_v4_ceil ) : $dns_v4_ceil;
+		$dns_v4_show_cats  = $dns_v4_feat['cats'] && $dns_v4_choices;
+		$dns_v4_show_price = $dns_v4_feat['price'] && $dns_v4_ceil > 0;
+		$dns_v4_side       = $dns_v4_show_cats || $dns_v4_show_price;
 		?>
-		<section class="section">
+		<section class="section" id="all-products" data-shop data-shop-page="<?php echo (int) $dns_v4_id; ?>">
 			<div class="container-x">
-				<div class="flex items-end justify-between gap-4">
-					<h2 class="font-display text-3xl text-ink sm:text-4xl"><?php esc_html_e( 'All products', 'dns-theme-v4' ); ?></h2>
-					<a href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>" class="text-sm font-semibold text-action hover:underline"><?php esc_html_e( 'Filter & sort', 'dns-theme-v4' ); ?> →</a>
-				</div>
-				<ul class="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
-					<?php
-					while ( $dns_v4_query->have_posts() ) :
-						$dns_v4_query->the_post();
-						?>
-						<li class="reveal"><?php get_template_part( 'template-parts/product/card', null, array( 'product' => wc_get_product( get_the_ID() ) ) ); ?></li>
-					<?php endwhile; ?>
-				</ul>
-				<nav class="pager mt-14">
-					<?php
-					echo paginate_links( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-						array(
-							'total'     => $dns_v4_query->max_num_pages,
-							'current'   => $dns_v4_paged,
-							'mid_size'  => 1,
-							'prev_text' => '←',
-							'next_text' => '→',
-						)
-					);
-					?>
-				</nav>
+				<h2 class="font-display text-3xl text-ink sm:text-4xl"><?php esc_html_e( 'All products', 'dns-theme-v4' ); ?></h2>
+				<form method="get" action="<?php echo esc_url( $dns_v4_url . '#all-products' ); ?>" class="mt-8 grid gap-8 <?php echo $dns_v4_side ? 'lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10' : ''; ?>" data-shop-form role="search" aria-label="<?php esc_attr_e( 'Search and filter products', 'dns-theme-v4' ); ?>">
+					<?php if ( $dns_v4_side ) : ?>
+						<div class="min-w-0">
+							<?php
+							get_template_part(
+								'template-parts/product/catalog-filters',
+								null,
+								array(
+									'choices'   => $dns_v4_show_cats ? $dns_v4_choices : array(),
+									'picked'    => $dns_v4_req['cats'],
+									'ceil'      => $dns_v4_show_price ? $dns_v4_ceil : 0,
+									'lo'        => $dns_v4_lo,
+									'hi'        => $dns_v4_hi,
+									'min_name'  => 'shop_min',
+									'max_name'  => 'shop_max',
+									'reset_url' => $dns_v4_url . '#all-products',
+								)
+							);
+							?>
+						</div>
+					<?php endif; ?>
+
+					<div class="min-w-0">
+						<?php get_template_part( 'template-parts/product/catalog-toolbar', null, array( 'search' => $dns_v4_feat['search'], 'q' => $dns_v4_req['q'], 'count' => $dns_v4_out['summary'], 'cols_btn' => $dns_v4_feat['cols_buttons'], 'cols' => $dns_v4_feat['cols'] ) ); ?>
+						<ul class="shop-grid m-0 mt-6 list-none p-0" data-shop-grid data-cols="<?php echo (int) $dns_v4_feat['cols']; ?>" aria-busy="false"><?php echo $dns_v4_out['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></ul>
+						<div class="mt-8 rounded-card bg-surface p-8 text-center" data-shop-empty <?php echo $dns_v4_out['total'] ? 'hidden' : ''; ?>>
+							<p class="m-0 font-display text-xl text-ink"><?php esc_html_e( 'No products match your search.', 'dns-theme-v4' ); ?></p>
+							<p class="mt-1 text-sm text-ink/70"><?php esc_html_e( 'Try fewer words or clear a filter.', 'dns-theme-v4' ); ?></p>
+						</div>
+						<div data-shop-pager-wrap><?php echo $dns_v4_out['pager']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+					</div>
+				</form>
 			</div>
 		</section>
 		<?php
-		wp_reset_postdata();
 	endif;
 endwhile;
 

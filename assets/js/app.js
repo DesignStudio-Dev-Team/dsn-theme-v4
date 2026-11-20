@@ -678,7 +678,7 @@
 	 * Copied unchanged from the DSN Showcase V4 theme (assets/js/main.js).
 	 * ---------------------------------------------------------------- */
 	/**
-	 * The shared dismiss button (Theme Options → Notifications → "Visitors
+	 * The shared dismiss button (Theme Theme Settings → Notifications → "Visitors
 	 * Can Dismiss") — one click hides the WHOLE group of bars together,
 	 * since with 2+ bars cycling in the slider there's no single bar left
 	 * on screen to dismiss individually once it's moved on. The "was this
@@ -716,7 +716,7 @@
 	}
 
 	/**
-	 * Notification bars, 2+ active at once (Theme Options → Notifications):
+	 * Notification bars, 2+ active at once (Theme Theme Settings → Notifications):
 	 * a simple auto-advancing carousel — one bar visible at a time instead
 	 * of stacking every active bar — with prev/next arrows, pausing while
 	 * hovered/focused. Switching slides shows/hides them outright (rather
@@ -870,7 +870,7 @@
 	}
 
 	/**
-	 * Top-bar promotion bar (DesignStudio v4 Options → Notification Bars): one
+	 * Top-bar promotion bar (Theme Settings → Notification Bars): one
 	 * message visible at a time, advancing on the configured timer. Pauses on
 	 * hover/focus; with prefers-reduced-motion it leaves the first one showing.
 	 */
@@ -958,7 +958,7 @@
 	prefill( document, { utm: session.get( 'dns_v4_utm' ) || '', referrer: session.get( 'dns_v4_ref' ) || '' } );
 
 	/* ------------------------------------------------------------------
-	 * Quote drawer (the slide-out form: Options → Forms & Pop-ups)
+	 * Quote drawer (the slide-out form: Theme Settings → Forms & Pop-ups)
 	 * ---------------------------------------------------------------- */
 	const quoteDrawer = $( '[data-drawer="quote"]' );
 	const quoteTitle = quoteDrawer ? $( '[data-quote-title]', quoteDrawer ).textContent : '';

@@ -52,7 +52,7 @@ get_template_part(
 				get_template_part( 'template-parts/content/card', null, array( 'excerpt' => true ) );
 			}
 			echo '</div>';
-			the_posts_pagination( array( 'class' => 'pager' ) );
+			echo dns_v4_pagination( array( 'class' => 'mt-14' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		} elseif ( ! $dns_v4_products ) {
 			get_template_part( 'template-parts/content/none' );
 		}

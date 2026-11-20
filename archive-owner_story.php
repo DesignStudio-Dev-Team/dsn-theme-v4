@@ -1,6 +1,6 @@
 <?php
 /**
- * Portfolio archive (/{slug}/ — see Options → Content Types).
+ * Portfolio archive (/{slug}/ — see Theme Settings → Content Types).
  * Markup: template-parts/portfolio/archive.php.
  *
  * @package DNS_V4

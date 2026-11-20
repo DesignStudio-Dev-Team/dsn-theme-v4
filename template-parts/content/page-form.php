@@ -68,7 +68,7 @@ $dns_v4_hide     = '1' === get_post_meta( $dns_v4_id, '_dsn_two_col_hide_title',
 				<div class="mt-2 space-y-3 text-ink/60 [&_a]:font-medium [&_a]:text-action [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5"><?php echo $dns_v4_text ? wp_kses_post( wpautop( $dns_v4_text ) ) : '<p>' . esc_html( dns_v4_opt( 'hero_form_text' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 				<div class="mt-6">
 					<?php
-					// A form shortcode chosen on the page always wins; else the page form (Options → Forms & Pop-ups).
+					// A form shortcode chosen on the page always wins; else the page form (Theme Settings → Forms & Pop-ups).
 					dns_v4_form( array( 'place' => 'page', 'form' => $dns_v4_sc ) );
 					?>
 				</div>

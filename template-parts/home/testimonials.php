@@ -2,7 +2,7 @@
 /**
  * Home: owner stories / testimonials (section key `testimonials`).
  *
- * With the Portfolio on (DesignStudio v4 Options → Content Types), 3 random
+ * With the Portfolio on (Theme Settings → Content Types), 3 random
  * published stories: a small photo the quote wraps around, the customer,
  * product and town, linking to the full story. Fewer than 3 stories are
  * topped up with the Testimonials list (Homepage content), so the block is
