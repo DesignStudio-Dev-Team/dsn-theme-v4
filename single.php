@@ -3,7 +3,7 @@
  * Single post, built on the knowledge-base article pattern:
  *
  * - left column: author block from the author's profile
- *   (template-parts/content/author-box.php; DesignStudio v4 Options →
+ *   (template-parts/content/author-box.php; Theme Settings →
  *   Layouts, or the post's own "Author" box), save and share buttons, the "About this
  *   article" details and a sticky "Sections" list built from the post's H2s;
  * - main column: large title, rule, bold lead (the excerpt), rule, featured

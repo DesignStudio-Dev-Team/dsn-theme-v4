@@ -53,6 +53,10 @@ add_action(
 		if ( is_admin() || is_feed() || is_embed() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || is_customize_preview() ) {
 			return;
 		}
+		// Custom HTML (code) pages are sent exactly as written (inc/page-layouts.php).
+		if ( function_exists( 'dns_v4_is_code_page' ) && dns_v4_is_code_page() ) {
+			return;
+		}
 		ob_start(
 			function ( $html ) {
 				// Leave code, scripts, styles and form text exactly as they are.

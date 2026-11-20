@@ -51,12 +51,17 @@ $dns_v4_dates    = $dns_v4_p['hide_dates'] ? '' : dns_v4_promotion_dates( $dns_v
 		<?php endif; ?>
 	</div>
 
-	<div class="promo-card__value px-6 py-5 <?php echo esc_attr( $dns_v4_p['tone'] ); ?>">
-		<p class="font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-tight text-balance"><?php echo esc_html( $dns_v4_p['value'] ); ?></p>
-		<?php if ( $dns_v4_p['subhead'] ) : ?>
-			<p class="mt-1 text-sm <?php echo $dns_v4_p['dark'] ? 'text-white/80' : 'text-ink/70'; ?>"><?php echo esc_html( $dns_v4_p['subhead'] ); ?></p>
-		<?php endif; ?>
-	</div>
+	<?php // The coloured strip: the headline offer (the title below covers a promotion without one) and the short line. ?>
+	<?php if ( $dns_v4_p['has_value'] || $dns_v4_p['subhead'] ) : ?>
+		<div class="promo-card__value px-6 py-5 <?php echo esc_attr( $dns_v4_p['tone'] ); ?>">
+			<?php if ( $dns_v4_p['has_value'] ) : ?>
+				<p class="font-display text-[clamp(1.5rem,2.4vw,2rem)] leading-tight text-balance"><?php echo esc_html( $dns_v4_p['value'] ); ?></p>
+			<?php endif; ?>
+			<?php if ( $dns_v4_p['subhead'] ) : ?>
+				<p class="<?php echo $dns_v4_p['has_value'] ? 'mt-1 text-sm' : 'text-base font-semibold'; ?> <?php echo $dns_v4_p['dark'] ? 'text-white/80' : 'text-ink/70'; ?>"><?php echo esc_html( $dns_v4_p['subhead'] ); ?></p>
+			<?php endif; ?>
+		</div>
+	<?php endif; ?>
 
 	<div class="flex flex-1 flex-col px-6 pb-5 pt-5">
 		<h3 class="font-display text-xl leading-snug text-ink">

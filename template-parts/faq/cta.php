@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 			<?php endif; ?>
 		</div>
 		<div class="rounded-card bg-white p-6 text-ink shadow-2xl sm:p-8">
-			<?php dns_v4_lead_form( array( 'source' => 'faq-cta' ) ); ?>
+			<?php dns_v4_form( array( 'place' => 'page' ) ); ?>
 		</div>
 	</div>
 </section>

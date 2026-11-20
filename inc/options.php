@@ -120,6 +120,11 @@ function dns_v4_choices() {
 			'grid'     => __( 'Grid', 'dns-theme-v4' ),
 			'list'     => __( 'List', 'dns-theme-v4' ),
 		),
+		'grid_layout'     => array(
+			'cols3' => __( 'Standard — three across', 'dns-theme-v4' ),
+			'cols2' => __( 'Large — two across, bigger cards', 'dns-theme-v4' ),
+			'cols4' => __( 'Compact — four across', 'dns-theme-v4' ),
+		),
 		'faq_landing'     => array(
 			'concierge' => __( 'Concierge — a guided, chat-style answer finder + product cards', 'dns-theme-v4' ),
 			'explorer'  => __( 'Explorer — instant answers, product tabs, popular questions', 'dns-theme-v4' ),
@@ -150,10 +155,6 @@ function dns_v4_choices() {
 		'nav_source'      => array(
 			'auto' => __( 'Smart — built from your product categories & pages', 'dns-theme-v4' ),
 			'menu' => __( 'WordPress menu (Appearance → Menus → Primary)', 'dns-theme-v4' ),
-		),
-		'lead_form_mode'  => array(
-			'native'  => __( 'DesignStudio v4 quick form (short, fast, saves to Leads)', 'dns-theme-v4' ),
-			'gravity' => __( 'Gravity Forms shortcode', 'dns-theme-v4' ),
 		),
 	);
 }
@@ -229,7 +230,6 @@ function dns_v4_defaults() {
 		'header_sticky'       => 1,
 		'topbar'              => 1,
 		'topbar_social'       => 1,
-		'announcements'       => 1,
 		'promo_bar_enabled'   => (int) dns_v4_legacy( 'promo_bar_enabled', 0 ),
 		'promo_bar_interval'  => max( 2, (int) dns_v4_legacy( 'promo_bar_interval', 5 ) ),
 		'promo_messages'      => dns_v4_legacy_promo_messages(),
@@ -242,9 +242,13 @@ function dns_v4_defaults() {
 		'blog_layout'         => 'magazine',
 		'blog_author'         => 1,
 		'faq_landing'         => 'concierge',
+		'portfolio_layout'    => 'cols3',
+		'video_layout'        => 'cols3',
+		'locations_layout'    => 'cols3',
+		'promotions_layout'   => 'cols3',
 
 		// Content types.
-		'faq_enabled'         => 1,
+		'faq_enabled'         => 0,
 		'portfolio_enabled'   => 0,
 		'portfolio_name'      => __( 'Portfolio', 'dns-theme-v4' ),
 		'portfolio_singular'  => __( 'Story', 'dns-theme-v4' ),
@@ -256,12 +260,12 @@ function dns_v4_defaults() {
 		'video_singular'      => __( 'Video', 'dns-theme-v4' ),
 		'video_slug'          => 'videos',
 		'video_intro'         => __( 'Short videos from our team: buying tips, how-tos, water care and backyard ideas.', 'dns-theme-v4' ),
-		'locations_enabled'     => 1,
+		'locations_enabled'     => 0,
 		'locations_name'        => __( 'Locations', 'dns-theme-v4' ),
 		'locations_singular'    => __( 'Location', 'dns-theme-v4' ),
 		'locations_slug'        => 'locations',
 		'locations_intro'       => __( 'Come sit in the spas, compare models and talk to a local team that will help with financing, delivery and service for years to come.', 'dns-theme-v4' ),
-		'promotions_enabled'    => 1,
+		'promotions_enabled'    => 0,
 		'promotions_name'       => __( 'Promotions', 'dns-theme-v4' ),
 		'promotions_singular'   => __( 'Promotion', 'dns-theme-v4' ),
 		'promotions_slug'       => 'promotions',
@@ -348,22 +352,19 @@ function dns_v4_defaults() {
 		'financing_rules'     => array(),
 		'financing_disclaimer' => __( 'Estimate for illustration only. Actual rate, term and payment depend on credit approval and lender terms. Taxes, delivery and installation not included.', 'dns-theme-v4' ),
 
-		// Lead generation.
-		'lead_form_mode'      => 'native',
+		// Forms (a form shortcode each; blank = a phone / email note instead) and pop-ups.
+		'form_slideout'       => '',
+		'form_popup'          => '',
+		'form_hero'           => '',
+		'form_default'        => '',
+		'form_talk'           => '',
 		'gf_native'           => 1,
-		'gravity_shortcode'   => dns_v4_legacy( 'hero_overlay_shortcode', '' ),
-		'lead_email_to'       => get_option( 'admin_email' ),
-		'lead_webhook'        => '',
-		'lead_interests'      => implode( "\n", array( __( 'Hot Tubs', 'dns-theme-v4' ), __( 'Swim Spas', 'dns-theme-v4' ), __( 'Saunas', 'dns-theme-v4' ), __( 'Cold Plunge', 'dns-theme-v4' ), __( 'Water Care', 'dns-theme-v4' ), __( 'Service & Repair', 'dns-theme-v4' ) ) ),
 		'quote_label'         => __( 'Explore My Options', 'dns-theme-v4' ),
-		'lead_thanks'         => __( 'Thanks! A member of our local team will be in touch soon.', 'dns-theme-v4' ),
-		'lead_consent'        => __( 'By submitting, you agree to be contacted about your inquiry. No spam, ever.', 'dns-theme-v4' ),
 		'sticky_mobile_bar'   => 1,
 		'floating_quote'      => 1,
 		'exit_popup'          => 1,
 		'exit_title'          => __( 'Before you go — get the 2026 Hot Tub Buyer’s Guide', 'dns-theme-v4' ),
 		'exit_text'           => __( 'Plus current showroom pricing and this month’s promotions, sent straight to your inbox.', 'dns-theme-v4' ),
-		'exit_button'         => __( 'Send Me the Guide', 'dns-theme-v4' ),
 		'exit_image'          => (int) dns_v4_legacy( 'hero_right_image', 0 ),
 		'quiz_title'          => __( 'Find your perfect hot tub in 60 seconds', 'dns-theme-v4' ),
 		'quiz_text'           => __( 'Answer four quick questions and we’ll match you with the models that fit your space, your crew and your budget.', 'dns-theme-v4' ),
@@ -381,7 +382,7 @@ function dns_v4_defaults() {
 
 /**
  * Default option values in the site's default (source) language — what the
- * DesignStudio v4 Options screen shows and saves, whatever the admin's own language,
+ * Theme Settings screen shows and saves, whatever the admin's own language,
  * so WPML String Translation always receives source-language originals.
  *
  * @return array
@@ -477,7 +478,6 @@ function dns_v4_retired_defaults() {
 		),
 		'hero_form_text' => array( 'Tell us what you’re looking for — a local expert replies within one business hour.' ),
 		'why_text'       => array( 'Buying a hot tub is a 15-year decision. We make it easy — honest advice, no-pressure wet tests, and a local team that keeps your water perfect for years.' ),
-		'lead_thanks'    => array( 'Thanks! A local expert will reach out shortly — usually within one business hour.' ),
 	);
 }
 
@@ -639,9 +639,9 @@ function dns_v4_home_page_id() {
  */
 function dns_v4_home_keys() {
 	return array(
-		'home_order', 'home_disabled',
+		'home_order', 'home_disabled', 'hero_layout', 'quiz_title', 'quiz_text',
 		'hero_eyebrow', 'hero_title', 'hero_subtitle', 'hero_cta_text', 'hero_cta2_text', 'hero_cta2_link',
-		'hero_media_type', 'hero_image', 'hero_video', 'hero_form_title', 'hero_form_text', 'hero_slides',
+		'hero_media_type', 'hero_image', 'hero_video', 'hero_form_title', 'hero_form_text', 'form_hero', 'hero_slides',
 		'trust_items', 'why_title', 'why_text', 'why_items',
 		'offer_eyebrow', 'offer_title', 'offer_text', 'offer_end', 'offer_image',
 		'offer_cta_text', 'offer_cta_link', 'offer_cta2_text', 'offer_cta2_link',
@@ -651,7 +651,7 @@ function dns_v4_home_keys() {
 
 /**
  * Saved homepage content (`_dns_v4_home` meta on the homepage). Keys that
- * haven't been saved there yet fall through to DesignStudio v4 Options / defaults.
+ * haven't been saved there yet fall through to Theme Settings / defaults.
  *
  * @return array
  */
@@ -991,3 +991,28 @@ function dns_v4_readable( $hex, $bg, $toward ) {
 	$white = array( 255, 255, 255 );
 	return $worst( $black ) >= $worst( $white ) ? $black : $white;
 }
+
+// Every optional content type starts switched off on a new install. Sites that were already running
+// keep what they had: FAQs, Locations and Promotions used to be on unless switched off, so those
+// values are saved once (an existing site is one that already has theme or previous-theme settings).
+add_action(
+	'after_setup_theme',
+	function () {
+		if ( get_option( 'dns_v4_ct_off_by_default' ) ) {
+			return;
+		}
+		update_option( 'dns_v4_ct_off_by_default', 1, false );
+		$existing = get_option( 'dns_v4_options', null );
+		if ( ! is_array( $existing ) && ! is_array( get_option( 'dsn_options', null ) ) ) {
+			return; // New install: they stay off until the dealer turns them on.
+		}
+		$saved = is_array( $existing ) ? $existing : array();
+		foreach ( array( 'faq_enabled', 'locations_enabled', 'promotions_enabled' ) as $key ) {
+			if ( ! array_key_exists( $key, $saved ) ) {
+				$saved[ $key ] = 1;
+			}
+		}
+		update_option( 'dns_v4_options', $saved );
+	},
+	0
+);

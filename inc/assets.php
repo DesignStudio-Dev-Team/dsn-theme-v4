@@ -128,14 +128,12 @@ function dns_v4_js_config() {
 		'i18n'       => array(
 			'added'      => __( 'Added to your cart', 'dns-theme-v4' ),
 			'error'      => __( 'Something went wrong. Please try again or call us.', 'dns-theme-v4' ),
-			'sending'    => __( 'Sending…', 'dns-theme-v4' ),
 			'empty'      => __( 'Your cart is empty.', 'dns-theme-v4' ),
 			'remove'     => __( 'Remove', 'dns-theme-v4' ),
 			'freeShip'   => __( 'You’ve unlocked free shipping!', 'dns-theme-v4' ),
 			'awayFrom'   => __( 'You’re %s away from free shipping', 'dns-theme-v4' ),
 			'noResults'  => __( 'No matches — try another word.', 'dns-theme-v4' ),
 			'viewAll'    => __( 'View all results', 'dns-theme-v4' ),
-			'required'   => __( 'Please fill in the highlighted fields.', 'dns-theme-v4' ),
 			'saved'      => __( 'Saved', 'dns-theme-v4' ),
 			'unsaved'    => __( 'Removed from saved items', 'dns-theme-v4' ),
 			'toDark'     => __( 'Switch to dark mode', 'dns-theme-v4' ),
@@ -171,6 +169,7 @@ function dns_v4_js_config() {
 			'copied'           => __( 'Copied — paste it when you check out or mention it to our team.', 'dns-theme-v4' ),
 			'copiedShort'      => __( 'Copied', 'dns-theme-v4' ),
 			'copyFailed'       => __( 'Couldn’t copy. Select the text and copy it instead.', 'dns-theme-v4' ),
+			'yourMatches'      => __( 'Your best matches', 'dns-theme-v4' ),
 		),
 	);
 }

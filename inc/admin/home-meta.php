@@ -1,9 +1,12 @@
 <?php
 /**
  * Homepage content box — shown only on the edit screen of the page set as
- * the site's homepage (Settings → Reading). Holds everything that used to
- * be on the DesignStudio v4 Options → Homepage tab; saved as `_dns_v4_home` meta on
- * that page and read through dns_v4_opt() (see dns_v4_home_meta()).
+ * the site's homepage (Settings → Reading). Holds everything about the
+ * homepage: the hero layout, section order, hero, Hot Tub Finder text, trust
+ * bar, why-us, offer, testimonials and final call to action; saved as
+ * `_dns_v4_home` meta on that page and read through dns_v4_opt() (see
+ * dns_v4_home_meta()). Values not saved here yet fall back to the old
+ * Theme Settings values, so existing sites keep their choices.
  *
  * @package DNS_V4
  */
@@ -18,7 +21,8 @@ defined( 'ABSPATH' ) || exit;
 function dns_v4_home_field_groups() {
 	return array(
 		'home_order'    => __( 'Sections — order & visibility', 'dns-theme-v4' ),
-		'hero_eyebrow'  => __( 'Hero', 'dns-theme-v4' ),
+		'hero_layout'   => __( 'Hero', 'dns-theme-v4' ),
+		'quiz_title'    => __( 'Hot Tub Finder', 'dns-theme-v4' ),
 		'trust_items'   => __( 'Trust bar', 'dns-theme-v4' ),
 		'why_title'     => __( 'Why buy from us', 'dns-theme-v4' ),
 		'offer_eyebrow' => __( 'Limited-time offer', 'dns-theme-v4' ),
@@ -46,7 +50,7 @@ function dns_v4_render_home_meta_box() {
 	$open   = false;
 	$first  = true;
 	echo '<div class="dns-v4-home-meta">';
-	echo '<p class="description">' . esc_html__( 'Layout and design (hero layout, colors, fonts) are under DesignStudio v4 Options → Settings.', 'dns-theme-v4' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Everything on the homepage is edited here. Colors and fonts are under Theme Settings → Design.', 'dns-theme-v4' ) . '</p>';
 	foreach ( dns_v4_home_fields() as $key => $f ) {
 		if ( isset( $groups[ $key ] ) ) {
 			if ( $open ) {

@@ -42,16 +42,16 @@ $dns_v4_all    = get_post_type_archive_link( DNS_V4_VIDEO_CPT );
 	<div class="container-x">
 		<?php if ( count( $dns_v4_topics ) > 1 ) : ?>
 			<nav class="mb-10 flex flex-wrap gap-2" aria-label="<?php esc_attr_e( 'Filter by topic', 'dns-theme-v4' ); ?>">
-				<a class="chip bg-white<?php echo $dns_v4_topic ? '' : ' chip--active'; ?>" href="<?php echo esc_url( $dns_v4_all ); ?>"<?php echo $dns_v4_topic ? '' : ' aria-current="page"'; ?>><?php esc_html_e( 'All videos', 'dns-theme-v4' ); ?></a>
+				<a class="chip <?php echo $dns_v4_topic ? 'bg-white' : 'chip--active'; ?>" href="<?php echo esc_url( $dns_v4_all ); ?>"<?php echo $dns_v4_topic ? '' : ' aria-current="page"'; ?>><?php esc_html_e( 'All videos', 'dns-theme-v4' ); ?></a>
 				<?php foreach ( $dns_v4_topics as $dns_v4_t ) : ?>
 					<?php $dns_v4_on = $dns_v4_topic && (int) $dns_v4_topic->term_id === (int) $dns_v4_t->term_id; ?>
-					<a class="chip bg-white<?php echo $dns_v4_on ? ' chip--active' : ''; ?>" href="<?php echo esc_url( get_term_link( $dns_v4_t ) ); ?>"<?php echo $dns_v4_on ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $dns_v4_t->name ); ?> <span class="text-xs opacity-60"><?php echo (int) $dns_v4_t->count; ?></span></a>
+					<a class="chip <?php echo $dns_v4_on ? 'chip--active' : 'bg-white'; ?>" href="<?php echo esc_url( get_term_link( $dns_v4_t ) ); ?>"<?php echo $dns_v4_on ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $dns_v4_t->name ); ?> <span class="text-xs <?php echo $dns_v4_on ? 'text-white/70' : 'text-ink/60'; ?>"><?php echo (int) $dns_v4_t->count; ?></span></a>
 				<?php endforeach; ?>
 			</nav>
 		<?php endif; ?>
 
 		<?php if ( have_posts() ) : ?>
-			<ul class="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+			<ul class="m-0 grid list-none gap-6 p-0 <?php echo esc_attr( dns_v4_grid_class( 'video' ) ); ?>">
 				<?php
 				$dns_v4_i = 0;
 				while ( have_posts() ) :
@@ -61,14 +61,7 @@ $dns_v4_all    = get_post_type_archive_link( DNS_V4_VIDEO_CPT );
 				<?php endwhile; ?>
 			</ul>
 			<?php
-			the_posts_pagination(
-				array(
-					'mid_size'  => 1,
-					'class'     => 'pager',
-					'prev_text' => __( '← Newer', 'dns-theme-v4' ),
-					'next_text' => __( 'Older →', 'dns-theme-v4' ),
-				)
-			);
+			echo dns_v4_pagination( array( 'class' => 'mt-14' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			?>
 		<?php else : ?>
 			<div class="mx-auto max-w-xl rounded-card border border-dashed border-ink/20 bg-white p-10 text-center">

@@ -282,7 +282,7 @@
 		let last = 0;
 		const link = ( n, label, cls ) => `<a class="page-numbers${ cls ? ' ' + cls : '' }" href="#page-${ n }" data-p="${ n }">${ label }</a>`;
 		if ( cur > 1 ) {
-			out.push( link( cur - 1, `<span aria-hidden="true">&larr;</span> ${ pager.dataset.prev }`, 'prev' ) );
+			out.push( link( cur - 1, `<span aria-hidden="true">←</span><span class="sr-only">${ pager.dataset.prev }</span>`, 'prev' ) );
 		}
 		for ( let i = 1; i <= total; i++ ) {
 			if ( i === 1 || i === total || Math.abs( i - cur ) <= 1 ) {
@@ -294,7 +294,7 @@
 			}
 		}
 		if ( cur < total ) {
-			out.push( link( cur + 1, `${ pager.dataset.next } <span aria-hidden="true">&rarr;</span>`, 'next' ) );
+			out.push( link( cur + 1, `<span class="sr-only">${ pager.dataset.next }</span><span aria-hidden="true">→</span>`, 'next' ) );
 		}
 		return out.join( '' );
 	};
@@ -466,7 +466,8 @@
 		save( KEY_VIEW, v );
 	};
 	viewBtns.forEach( ( b ) => on( b, 'click', () => setView( b.dataset.hubView ) ) );
-	setView( load( KEY_VIEW, 'grid' ) === 'list' ? 'list' : 'grid' );
+	// Start with the visitor's own choice, else the site's (Posts → Blog settings, rendered as data-view).
+	setView( load( KEY_VIEW, grid.dataset.view || 'grid' ) === 'list' ? 'list' : 'grid' );
 
 	const savedBtn = $( '[data-hub-saved]' );
 	on( savedBtn, 'click', () => {

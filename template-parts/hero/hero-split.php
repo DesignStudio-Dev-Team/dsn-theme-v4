@@ -27,19 +27,6 @@ defined( 'ABSPATH' ) || exit;
 			<?php get_template_part( 'template-parts/hero/parts', null, array( 'dark' => true ) ); ?>
 		</div>
 
-		<div class="hero-form relative" data-hero-form="10">
-			<div class="absolute -inset-4 -z-10 rounded-[calc(var(--radius)+12px)] bg-white/5 blur-2xl"></div>
-			<div class="relative rounded-card bg-white p-6 shadow-[0_30px_80px_-20px_rgba(0,0,0,.55)] sm:p-8">
-				<button type="button" class="icon-btn absolute right-3 top-3 hidden text-ink/50 hover:text-ink [.js_&]:grid" aria-label="<?php esc_attr_e( 'Close', 'dns-theme-v4' ); ?>" data-hero-form-close><?php dns_v4_the_icon( 'close', 'h-5 w-5' ); ?></button>
-				<div class="mb-5 flex items-start justify-between gap-4 pr-8">
-					<div>
-						<p class="font-display text-2xl leading-tight text-ink sm:text-[1.7rem]"><?php echo esc_html( dns_v4_opt( 'hero_form_title' ) ); ?></p>
-						<p class="mt-1.5 text-sm text-ink/60"><?php echo esc_html( dns_v4_opt( 'hero_form_text' ) ); ?></p>
-					</div>
-					<span class="hidden shrink-0 rounded-full bg-accent/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent sm:inline"><?php esc_html_e( 'Free', 'dns-theme-v4' ); ?></span>
-				</div>
-				<?php dns_v4_lead_form( array( 'source' => 'hero', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); ?>
-			</div>
-		</div>
+		<?php get_template_part( 'template-parts/hero/form-panel' ); ?>
 	</div>
 </section>

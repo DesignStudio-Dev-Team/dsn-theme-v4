@@ -147,7 +147,7 @@ function dsn_get_notification_color_presets() {
 
 /**
  * Curated entrance-animation directions for a notification bar — set per
- * row (Theme Options → Notifications) rather than sitewide, since
+ * row (Theme Theme Settings → Notifications) rather than sitewide, since
  * different bars can reasonably want different entrances. Shared by the
  * admin dropdown and the sanitizer.
  */
@@ -560,7 +560,7 @@ function dsn_get_active_notification_bars() {
  * see that file — since a single dismiss closes every bar together, not
  * bar-by-bar; this function only renders the bar's own content.
  *
- * @param array  $dsn_bar             One row from Theme Options → Notifications.
+ * @param array  $dsn_bar             One row from Theme Theme Settings → Notifications.
  * @param string $dsn_padding_classes Left/right padding utility classes,
  *                                    precomputed by the caller to leave room
  *                                    for whichever chrome (prev/next arrows,

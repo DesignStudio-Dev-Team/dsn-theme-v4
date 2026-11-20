@@ -9,7 +9,8 @@
  *                     around, room for 7–8 lines) or 'photo' (Portfolio
  *                     page: photo on top with the town).
  *
- * The whole card links to the story.
+ * The footer shows the customer's avatar (their photo, or the first letter of
+ * their name like Google reviews), name and product. The whole card links to the story.
  *
  * @package DNS_V4
  */
@@ -53,12 +54,15 @@ $dns_v4_meta = array_filter( array( $dns_v4_model ? sprintf( __( '%s owner', 'dn
 			<blockquote class="font-display text-[1.15rem] leading-relaxed text-ink text-pretty">“<?php echo esc_html( $dns_v4_s['excerpt'] ); ?>”</blockquote>
 		</div>
 	<?php endif; ?>
-		<footer class="mt-6 flex items-end justify-between gap-4 border-t border-ink/10 pt-5">
-			<span class="min-w-0">
-				<strong class="block text-ink"><?php echo esc_html( $dns_v4_s['name'] ); ?></strong>
-				<?php if ( $dns_v4_meta ) : ?>
-					<span class="block text-sm text-ink/60"><?php echo esc_html( implode( ' · ', $dns_v4_meta ) ); ?></span>
-				<?php endif; ?>
+		<footer class="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-ink/10 pt-5">
+			<span class="flex min-w-[11rem] flex-1 items-center gap-3">
+				<?php echo dns_v4_story_avatar( $dns_v4_s['name'], isset( $dns_v4_s['avatar'] ) ? (int) $dns_v4_s['avatar'] : 0 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<span class="min-w-0">
+					<strong class="block text-ink"><?php echo esc_html( $dns_v4_s['name'] ); ?></strong>
+					<?php if ( $dns_v4_meta ) : ?>
+						<span class="block text-sm text-ink/60"><?php echo esc_html( implode( ' · ', $dns_v4_meta ) ); ?></span>
+					<?php endif; ?>
+				</span>
 			</span>
 			<?php if ( $dns_v4_url ) : ?>
 				<a class="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-action after:absolute after:inset-0 after:rounded-card hover:underline focus-visible:outline-none focus-visible:after:ring-4 focus-visible:after:ring-primary/30" href="<?php echo esc_url( $dns_v4_url ); ?>">

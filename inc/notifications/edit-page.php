@@ -3,7 +3,7 @@
  * Notification bars — list view + a dedicated "one bar per page" edit
  * screen, instead of the old everything-inline repeater.
  *
- * The list itself renders on the Theme Options → Notifications tab (see
+ * The list itself renders on the Theme Theme Settings → Notifications tab (see
  * dsn_render_notification_list_table(), called from
  * dsn_render_options_page() in inc/theme-options.php) — a plain table of
  * every saved bar with its status, a message preview, and Edit/Delete
@@ -40,7 +40,7 @@ define( 'DSN_NOTIFICATION_EDIT_SLUG', 'dsn-notification-edit' );
 // skips enqueuing admin-options.js/css on it (dsn_admin_enqueue() in
 // inc/theme-options.php never recognizes the hook), so the color pickers,
 // media picker, and notification live-preview JS just don't run there.
-// DesignStudio v4: the editor lives under DesignStudio v4 Options → Notification Bars.
+// DesignStudio v4: the editor lives under Theme Settings → Notification Bars.
 define( 'DSN_NOTIFICATION_EDIT_HOOK', 'dns-v4-options_page_' . DSN_NOTIFICATION_EDIT_SLUG );
 
 /**
@@ -128,7 +128,7 @@ function dsn_hide_notification_edit_menu_item() {
 add_action( 'admin_head', 'dsn_hide_notification_edit_menu_item' );
 
 /**
- * Render the Theme Options → Notifications tab's list of every saved bar.
+ * Render the Theme Theme Settings → Notifications tab's list of every saved bar.
  * Called from dsn_render_options_page() (inc/theme-options.php) — this is
  * what replaced the old inline repeater there.
  */

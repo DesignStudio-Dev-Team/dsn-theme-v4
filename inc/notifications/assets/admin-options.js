@@ -936,7 +936,7 @@
 	}
 
 	/**
-	 * Social Links repeater (Theme Options → General). Same event-delegated
+	 * Social Links repeater (Theme Theme Settings → General). Same event-delegated
 	 * add/remove pattern as initSlideRepeaters — each row is a network
 	 * select + a URL field, both parallel arrays, no checkboxes to worry
 	 * about misaligning.
@@ -1039,7 +1039,7 @@
 	}
 
 	/**
-	 * Promotional messages repeater (Theme Options → General →
+	 * Promotional messages repeater (Theme Theme Settings → General →
 	 * Promotional Message Bar). Same event-delegated add/remove pattern as
 	 * initSlideRepeaters — each row is just a single text field.
 	 */
@@ -1086,7 +1086,7 @@
 	}
 
 	/**
-	 * Locations repeater (Theme Options → Locations). Same event-delegated
+	 * Locations repeater (Theme Theme Settings → Locations). Same event-delegated
 	 * add/remove pattern as initSlideRepeaters, with one extra
 	 * wrinkle: each location row nests its own hours repeater (a
 	 * <template data-hours-row-template> living inside the location's own

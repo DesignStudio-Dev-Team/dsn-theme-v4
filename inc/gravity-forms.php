@@ -252,7 +252,9 @@ function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos
 
 	if ( 'hidden' === $type || 'hidden' === $field->visibility ) {
 		$fill = in_array( strtolower( (string) $field->inputName ), array( 'current_page_url', 'page_url', 'embed_url', 'source_url' ), true ) && '' === $value;
-		return '<input type="hidden" name="input_' . $fid . '" value="' . esc_attr( is_array( $value ) ? '' : $value ) . '"' . ( $fill ? ' data-gfn-url' : '' ) . ' data-gfn-field="' . $fid . '">';
+		$input = '<input type="hidden" name="input_' . $fid . '" value="' . esc_attr( is_array( $value ) ? '' : $value ) . '"' . ( $fill ? ' data-gfn-url' : '' ) . ' data-gfn-field="' . $fid . '">';
+		// A CSS class on a hidden field (dns-v4-source …) stays findable for the pre-fill in app.js.
+		return $field->cssClass ? '<span class="' . esc_attr( $field->cssClass ) . '" hidden>' . $input . '</span>' : $input;
 	}
 
 	$attrs = ' data-gfn-field="' . $fid . '" data-type="' . esc_attr( $type ) . '"';
@@ -468,7 +470,6 @@ function dns_v4_gf_rest_submit( WP_REST_Request $req ) {
 	if ( ! empty( $result['entry_id'] ) && $page ) {
 		GFAPI::update_entry_property( $result['entry_id'], 'source_url', $page );
 	}
-	dns_v4_gf_mirror_lead( $form, $values, $page );
 
 	$confirmation = array( 'type' => 'message', 'message' => '' );
 	if ( ! empty( $result['confirmation_redirect'] ) ) {
@@ -478,73 +479,9 @@ function dns_v4_gf_rest_submit( WP_REST_Request $req ) {
 	}
 	if ( 'message' === $confirmation['type'] && '' === trim( wp_strip_all_tags( $confirmation['message'] ) ) ) {
 		// e.g. a "page" confirmation pointing at a page that no longer exists.
-		$confirmation['message'] = '<p>' . esc_html( dns_v4_opt( 'lead_thanks' ) ) . '</p>';
+		$confirmation['message'] = '<p>' . esc_html__( 'Thank you! We’ll be in touch soon.', 'dns-theme-v4' ) . '</p>';
 	}
 	return rest_ensure_response( array( 'is_valid' => true, 'confirmation' => $confirmation ) );
-}
-
-/**
- * Also drop the submission into the DesignStudio v4 Leads inbox (without sending a
- * second email — Gravity Forms' own notifications already went out).
- *
- * @param array  $form   Form.
- * @param array  $values Submitted inputs.
- * @param string $page   Page URL.
- */
-function dns_v4_gf_mirror_lead( $form, $values, $page ) {
-	$get   = function ( $name ) use ( $values ) {
-		return isset( $values[ $name ] ) && ! is_array( $values[ $name ] ) ? trim( $values[ $name ] ) : '';
-	};
-	$lead  = array( 'name' => '', 'email' => '', 'phone' => '', 'zip' => '', 'interest' => '', 'product' => '', 'timeline' => '', 'message' => '', 'quiz' => '', 'source' => 'gravity-form-' . $form['id'], 'page' => $page, 'utm' => '', 'referrer' => '' );
-	$first = '';
-	$last  = '';
-	$extra = array();
-	foreach ( $form['fields'] as $f ) {
-		$label = strtolower( trim( $f->label ) );
-		$fid   = (int) $f->id;
-		switch ( $f->type ) {
-			case 'email':
-				$lead['email'] = $lead['email'] ? $lead['email'] : sanitize_email( $get( 'input_' . $fid ) );
-				break;
-			case 'phone':
-				$lead['phone'] = $lead['phone'] ? $lead['phone'] : $get( 'input_' . $fid );
-				break;
-			case 'name':
-				$first = $get( 'input_' . $fid . '_3' );
-				$last  = $get( 'input_' . $fid . '_6' );
-				break;
-			case 'textarea':
-				$lead['message'] = $get( 'input_' . $fid );
-				break;
-			default:
-				if ( 'first name' === $label ) {
-					$first = $get( 'input_' . $fid );
-				} elseif ( 'last name' === $label ) {
-					$last = $get( 'input_' . $fid );
-				} elseif ( false !== strpos( $label, 'zip' ) ) {
-					$lead['zip'] = $get( 'input_' . $fid );
-				} elseif ( in_array( $f->type, array( 'checkbox', 'multi_choice', 'radio' ), true ) && 'visible' === $f->visibility ) {
-					$picked = array();
-					foreach ( $values as $k => $v ) {
-						if ( ( 'input_' . $fid === $k || 0 === strpos( $k, 'input_' . $fid . '_' ) ) && '' !== $v ) {
-							$picked[] = $v;
-						}
-					}
-					if ( $picked ) {
-						$extra[] = $f->label . ': ' . implode( ', ', $picked );
-					}
-				}
-		}
-	}
-	$lead['name']     = trim( $first . ' ' . $last );
-	$lead['interest'] = $form['title'];
-	$lead['quiz']     = mb_substr( implode( "\n", $extra ), 0, 1000 );
-	if ( '' === $lead['name'] && '' === $lead['email'] && '' === $lead['phone'] ) {
-		return;
-	}
-	add_filter( 'dns_v4_skip_lead_email', '__return_true' );
-	dns_v4_save_lead( $lead );
-	remove_filter( 'dns_v4_skip_lead_email', '__return_true' );
 }
 
 /* ---------------------------------------------------------------------------

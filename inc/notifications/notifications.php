@@ -3,7 +3,7 @@
  * Notification bars, carried over from the DSN Showcase V4 theme
  * ("showcase-theme-v4-testing").
  *
- * Admin: DesignStudio v4 Options → Notification Bars shows the original Notifications
+ * Admin: Theme Settings → Notification Bars shows the original Notifications
  * settings (enable, visitors can dismiss, remember dismissal) and the list
  * of bars; "+ Add" / "Edit" open the original one-bar editor. Everything is
  * stored exactly where the original theme stored it —
@@ -80,7 +80,7 @@ require __DIR__ . '/functions.php';
 require __DIR__ . '/edit-page.php';
 
 /* ---------------------------------------------------------------------------
- * DesignStudio v4 Options → Notification Bars (settings + list).
+ * Theme Settings → Notification Bars (settings + list).
  * ------------------------------------------------------------------------ */
 
 add_action(
@@ -95,7 +95,7 @@ add_action(
 			'dns_v4_render_notifications_page'
 		);
 	},
-	20 // After DesignStudio v4 Options registers the parent menu.
+	20 // After Theme Settings registers the parent menu.
 );
 
 /**

@@ -32,10 +32,7 @@ $dns_v4_img       = ! empty( $dns_v4_slides[0]['image'] ) ? (int) $dns_v4_slides
 						<p class="flex items-center gap-2 font-semibold text-ink"><?php dns_v4_the_icon( 'phone', 'h-5 w-5 text-primary' ); ?><?php esc_html_e( 'Talk to us', 'dns-theme-v4' ); ?></p>
 						<p class="mt-3 text-ink/65">
 							<?php if ( dns_v4_opt( 'phone' ) ) : ?>
-								<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="text-lg font-semibold text-action hover:underline" data-track="call"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a><br>
-							<?php endif; ?>
-							<?php if ( dns_v4_opt( 'email' ) ) : ?>
-								<a href="mailto:<?php echo esc_attr( dns_v4_opt( 'email' ) ); ?>" class="text-action hover:underline"><?php echo esc_html( dns_v4_opt( 'email' ) ); ?></a>
+								<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="text-lg font-semibold text-action hover:underline" data-track="call"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a>
 							<?php endif; ?>
 						</p>
 					</div>
@@ -69,7 +66,7 @@ $dns_v4_img       = ! empty( $dns_v4_slides[0]['image'] ) ? (int) $dns_v4_slides
 					<p class="eyebrow text-accent"><?php esc_html_e( 'Shop local', 'dns-theme-v4' ); ?></p>
 					<p class="mt-2 font-display text-3xl leading-tight sm:text-4xl"><?php esc_html_e( 'Support a local business. Get a team for life.', 'dns-theme-v4' ); ?></p>
 					<p class="mt-3 max-w-md text-white/75"><?php esc_html_e( 'Big-box stores sell you a box. We help you choose, sort out financing, then deliver, set up and service your spa for years — an investment in your family’s happiness.', 'dns-theme-v4' ); ?></p>
-					<?php echo dns_v4_quote_button( '', 'btn btn-accent btn-lg mt-6', array( 'source' => 'showrooms', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php echo dns_v4_quote_button( '', 'btn btn-accent btn-lg mt-6', array( 'source' => 'showrooms', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				</div>
 			</div>
 		</div>

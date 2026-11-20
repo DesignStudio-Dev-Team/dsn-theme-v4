@@ -483,7 +483,7 @@ function dns_v4_mega_panel( $item, $id ) {
 		if ( ! empty( $feature['url'] ) ) {
 			echo '<a href="' . esc_url( $feature['url'] ) . '" class="btn btn-accent btn-sm mt-5 self-start">' . esc_html( $feature['cta'] ) . '</a>';
 		} else {
-			echo dns_v4_quote_button( $feature['cta'], 'btn btn-accent btn-sm mt-5 self-start', array( 'source' => 'mega-menu', 'interest' => dns_v4_interest( 'Hot Tubs' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo dns_v4_quote_button( $feature['cta'], 'btn btn-accent btn-sm mt-5 self-start', array( 'source' => 'mega-menu', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 		echo '</div>';
 	}

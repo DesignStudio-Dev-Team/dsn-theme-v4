@@ -68,9 +68,6 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 				<?php if ( dns_v4_opt( 'phone' ) ) : ?>
 					<li><a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="text-lg font-semibold text-action hover:underline" data-track="call"><?php echo esc_html( dns_v4_opt( 'phone' ) ); ?></a></li>
 				<?php endif; ?>
-				<?php if ( dns_v4_opt( 'email' ) ) : ?>
-					<li><a href="mailto:<?php echo esc_attr( dns_v4_opt( 'email' ) ); ?>" class="footer-link"><?php echo esc_html( dns_v4_opt( 'email' ) ); ?></a></li>
-				<?php endif; ?>
 				<?php foreach ( $dns_v4_hours as $dns_v4_h ) : ?>
 					<li class="text-sm"><?php echo esc_html( $dns_v4_h ); ?></li>
 				<?php endforeach; ?>

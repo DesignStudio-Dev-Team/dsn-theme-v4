@@ -57,7 +57,7 @@ $dns_v4_name = dns_v4_locations_label();
 	<div class="container-x">
 		<?php if ( $dns_v4_showrooms ) : ?>
 			<?php dns_v4_section_heading( __( 'Showrooms', 'dns-theme-v4' ), __( 'Come sit in the spas and talk to our team.', 'dns-theme-v4' ) ); ?>
-			<ul class="m-0 mt-12 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+			<ul class="m-0 mt-12 grid list-none gap-6 p-0 <?php echo esc_attr( dns_v4_grid_class( 'locations' ) ); ?>">
 				<?php foreach ( $dns_v4_showrooms as $dns_v4_i => $dns_v4_s ) : ?>
 					<li><?php get_template_part( 'template-parts/location/card', null, array( 'location' => $dns_v4_s, 'i' => $dns_v4_i ) ); ?></li>
 				<?php endforeach; ?>

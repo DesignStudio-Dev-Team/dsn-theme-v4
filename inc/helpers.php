@@ -154,115 +154,6 @@ function dns_v4_socials() {
 }
 
 /**
- * Lead interest options.
- *
- * @return string[]
- */
-function dns_v4_interests() {
-	return array_values( array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_opt( 'lead_interests' ) ) ) ) );
-}
-
-/**
- * Lead interest options as entered in the default (source) language.
- *
- * @return string[]
- */
-function dns_v4_source_interests() {
-	return array_values( array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_opt_source( 'lead_interests' ) ) ) ) );
-}
-
-/**
- * Interest option in the current language for one of the theme's built-in
- * interests (templates preselect them by their English name). Matched by
- * position in the interest list, so it follows translations made in WPML
- * String Translation.
- *
- * @param string $name English name, e.g. 'Hot Tubs'.
- * @return string
- */
-function dns_v4_interest( $name ) {
-	$i = array_search( $name, dns_v4_source_interests(), true );
-	if ( false === $i ) {
-		$i = array_search( $name, array( 'Hot Tubs', 'Swim Spas', 'Saunas', 'Cold Plunge', 'Water Care', 'Service & Repair' ), true );
-	}
-	$current = dns_v4_interests();
-	return ( false !== $i && isset( $current[ $i ] ) ) ? $current[ $i ] : $name;
-}
-
-/**
- * Lead timeline choices.
- *
- * @return string[]
- */
-function dns_v4_timelines() {
-	return array( __( 'ASAP', 'dns-theme-v4' ), __( '1–3 months', 'dns-theme-v4' ), __( '3–6 months', 'dns-theme-v4' ), __( 'Just researching', 'dns-theme-v4' ) );
-}
-
-/**
- * Lead timeline choices in the default (source) language.
- *
- * @return string[]
- */
-function dns_v4_source_timelines() {
-	$switched = switch_to_locale( dns_v4_default_locale() );
-	$list     = dns_v4_timelines();
-	if ( $switched ) {
-		restore_previous_locale();
-	}
-	return $list;
-}
-
-/**
- * A visitor's answer from one of the lists above, converted to the same entry
- * in the site's default language — so the Leads inbox, emails and CRM get
- * consistent values whatever language the form was filled in.
- *
- * @param string   $value   Submitted value.
- * @param string[] $current Choices in the visitor's language.
- * @param string[] $source  The same choices in the default language.
- * @return string
- */
-function dns_v4_to_source_choice( $value, $current, $source ) {
-	$i = array_search( $value, $current, true );
-	return ( false !== $i && isset( $source[ $i ] ) ) ? $source[ $i ] : $value;
-}
-
-/**
- * Render the lead form (native or Gravity Forms).
- *
- * @param array $args {
- *   @type string $source   Where the form lives (hero, drawer, footer, exit, product, landing…).
- *   @type string $product  Product name to attach.
- *   @type string $button   Submit label.
- *   @type string $theme    'light' | 'dark'.
- *   @type bool   $compact  Fewer fields.
- *   @type string $gravity  Override Gravity Forms shortcode.
- * }
- */
-function dns_v4_lead_form( $args = array() ) {
-	$args = wp_parse_args(
-		$args,
-		array(
-			'source'  => 'site',
-			'product' => '',
-			'button'  => dns_v4_opt( 'quote_label' ),
-			'theme'   => 'light',
-			'compact' => false,
-			'gravity' => '',
-			'interest' => '',
-		)
-	);
-
-	$shortcode = $args['gravity'] ? $args['gravity'] : dns_v4_opt( 'gravity_shortcode' );
-	if ( $args['gravity'] || ( 'gravity' === dns_v4_opt( 'lead_form_mode' ) && $shortcode && shortcode_exists( 'gravityform' ) ) ) {
-		echo '<div class="dns-v4-gf">' . do_shortcode( $shortcode ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		return;
-	}
-
-	get_template_part( 'template-parts/lead/form', null, $args );
-}
-
-/**
  * Button markup for opening the quote drawer.
  *
  * @param string $label   Label.
@@ -518,4 +409,105 @@ function dns_v4_slide_link( $slide ) {
 		return get_term_link( $cat );
 	}
 	return function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' );
+}
+
+/**
+ * Grid classes for a content type's landing page cards, from its Layout
+ * setting (Standard three across, Large two across, Compact four across).
+ *
+ * @param string $type 'portfolio', 'video', 'locations' or 'promotions'.
+ * @return string Tailwind classes for the <ul> (after `grid gap-6`).
+ */
+function dns_v4_grid_class( $type ) {
+	$layouts = array(
+		'cols3' => 'sm:grid-cols-2 lg:grid-cols-3',
+		'cols2' => 'sm:grid-cols-2',
+		'cols4' => 'sm:grid-cols-2 lg:grid-cols-4',
+	);
+	$key = (string) dns_v4_opt( $type . '_layout' );
+	return isset( $layouts[ $key ] ) ? $layouts[ $key ] : $layouts['cols3'];
+}
+
+/**
+ * Split a field label into a short title and the explanation that belongs under the
+ * field. An explicit description wins; otherwise a trailing "(…)" note, text after an
+ * em dash, or the rest of a long first sentence becomes the explanation, so settings
+ * screens read as a clean title with a small hint underneath.
+ *
+ * @param string $label Full label as written in the schema.
+ * @param string $desc  Explicit description, if the field has one.
+ * @return string[] array( title, description ).
+ */
+function dns_v4_field_label_parts( $label, $desc = '' ) {
+	$label = trim( (string) $label );
+	if ( '' !== trim( (string) $desc ) ) {
+		return array( $label, trim( (string) $desc ) );
+	}
+	$title = $label;
+	$hint  = '';
+	if ( preg_match( '/^(.{6,}?)\s[—–]\s(.{8,})$/us', $label, $m ) ) {
+		$title = $m[1];
+		$hint  = trim( $m[2] );
+	} elseif ( mb_strlen( $label ) > 90 && preg_match( '/^(.{20,}?[.!?])\s+(.{12,})$/us', $label, $m ) ) {
+		$title = rtrim( $m[1], '.' );
+		$hint  = trim( $m[2] );
+	}
+	// A note in brackets at the end of the title moves under the field, in front of the rest.
+	if ( preg_match( '/^(.{3,}?)\s*\((.{12,})\)\s*$/us', $title, $m ) ) {
+		$title = rtrim( $m[1], " \t:—–-" );
+		$hint  = trim( $m[2] ) . ( '' !== $hint ? '. ' . mb_strtoupper( mb_substr( $hint, 0, 1 ) ) . mb_substr( $hint, 1 ) : '' );
+	}
+	// Examples such as "megan-limelight…" keep their lower case; sentences start with a capital.
+	if ( '' !== $hint && ! preg_match( '/^[^\s]*-[^\s]*\s/u', $hint ) ) {
+		$hint = mb_strtoupper( mb_substr( $hint, 0, 1 ) ) . mb_substr( $hint, 1 );
+	}
+	return array( $title, $hint );
+}
+
+/**
+ * The one pagination design used everywhere (archives, search, the shop, the blog hub):
+ * a centred row of round page numbers, the current one filled, with arrow buttons for
+ * Previous / Next (their words are read by screen readers). Styles: .pager in app.css;
+ * assets/js/blog-hub.js draws the same markup for its AJAX pages.
+ *
+ * @param array $args {
+ *   Optional. paginate_links() arguments, plus:
+ *   @type int    $total      Number of pages (default: the main query's).
+ *   @type int    $current    Current page (default: the main query's).
+ *   @type string $aria_label Name of the navigation landmark.
+ *   @type string $class      Extra classes for the nav.
+ *   @type string $attrs      Extra attributes for the nav (already escaped).
+ * }
+ * @return string The nav, or '' when there is only one page.
+ */
+function dns_v4_pagination( $args = array() ) {
+	global $wp_query;
+	$args  = wp_parse_args(
+		$args,
+		array(
+			'total'      => isset( $wp_query->max_num_pages ) ? (int) $wp_query->max_num_pages : 1,
+			'current'    => max( 1, (int) get_query_var( 'paged' ), (int) get_query_var( 'page' ) ),
+			'aria_label' => __( 'Pagination', 'dns-theme-v4' ),
+			'class'      => '',
+			'attrs'      => '',
+		)
+	);
+	$total = (int) $args['total'];
+	if ( $total < 2 ) {
+		return '';
+	}
+	$nav_args = array_merge(
+		array(
+			'mid_size'  => 1,
+			'end_size'  => 1,
+			'prev_text' => '<span aria-hidden="true">←</span><span class="sr-only">' . esc_html__( 'Previous page', 'dns-theme-v4' ) . '</span>',
+			'next_text' => '<span class="sr-only">' . esc_html__( 'Next page', 'dns-theme-v4' ) . '</span><span aria-hidden="true">→</span>',
+		),
+		array_diff_key( $args, array_flip( array( 'aria_label', 'class', 'attrs' ) ) )
+	);
+	$links = paginate_links( $nav_args );
+	if ( ! $links ) {
+		return '';
+	}
+	return '<nav class="' . esc_attr( trim( 'pager ' . $args['class'] ) ) . '" aria-label="' . esc_attr( $args['aria_label'] ) . '"' . $args['attrs'] . '>' . $links . '</nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core pagination markup.
 }

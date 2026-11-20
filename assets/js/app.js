@@ -3,7 +3,7 @@
  *
  * Modules: header, navigation (mega menus + keyboard, menu media, top bar
  * dropdowns, mobile drill-down), drawers, search, announcements, quote
- * drawer, lead forms, exit offer, hero form slide-in, quiz, financing,
+ * drawer, forms, exit offer, hero form slide-in, quiz, financing,
  * countdown, promotions, sliders & carousels, gallery, Store API cart, saved items,
  * admin toolbar toggle,
  * small UI helpers.
@@ -678,7 +678,7 @@
 	 * Copied unchanged from the DSN Showcase V4 theme (assets/js/main.js).
 	 * ---------------------------------------------------------------- */
 	/**
-	 * The shared dismiss button (Theme Options → Notifications → "Visitors
+	 * The shared dismiss button (Theme Theme Settings → Notifications → "Visitors
 	 * Can Dismiss") — one click hides the WHOLE group of bars together,
 	 * since with 2+ bars cycling in the slider there's no single bar left
 	 * on screen to dismiss individually once it's moved on. The "was this
@@ -716,7 +716,7 @@
 	}
 
 	/**
-	 * Notification bars, 2+ active at once (Theme Options → Notifications):
+	 * Notification bars, 2+ active at once (Theme Theme Settings → Notifications):
 	 * a simple auto-advancing carousel — one bar visible at a time instead
 	 * of stacking every active bar — with prev/next arrows, pausing while
 	 * hovered/focused. Switching slides shows/hides them outright (rather
@@ -870,7 +870,7 @@
 	}
 
 	/**
-	 * Top-bar promotion bar (DesignStudio v4 Options → Layouts → Promotion bar): one
+	 * Top-bar promotion bar (Theme Settings → Notification Bars): one
 	 * message visible at a time, advancing on the configured timer. Pauses on
 	 * hover/focus; with prefers-reduced-motion it leaves the first one showing.
 	 */
@@ -941,8 +941,24 @@
 		}
 	} )();
 
+	// The product, page or interest a visitor came from goes into form fields
+	// that carry one of these CSS classes (Gravity Forms: field → Appearance →
+	// Custom CSS Class): dns-v4-product, -source, -interest, -notes, -utm,
+	// -referrer. Every submission then says where it came from.
+	const prefill = ( root, values ) => {
+		Object.keys( values ).forEach( ( k ) => {
+			$$( `.dns-v4-${ k } input, .dns-v4-${ k } textarea, .dns-v4-${ k } select`, root ).forEach( ( el ) => {
+				if ( [ 'checkbox', 'radio', 'file', 'submit', 'button' ].indexOf( el.type ) === -1 && el.value !== values[ k ] ) {
+					el.value = values[ k ];
+					el.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+				}
+			} );
+		} );
+	};
+	prefill( document, { utm: session.get( 'dns_v4_utm' ) || '', referrer: session.get( 'dns_v4_ref' ) || '' } );
+
 	/* ------------------------------------------------------------------
-	 * Quote drawer
+	 * Quote drawer (the slide-out form: Theme Settings → Forms & Pop-ups)
 	 * ---------------------------------------------------------------- */
 	const quoteDrawer = $( '[data-drawer="quote"]' );
 	const quoteTitle = quoteDrawer ? $( '[data-quote-title]', quoteDrawer ).textContent : '';
@@ -952,16 +968,6 @@
 			return;
 		}
 		e.preventDefault();
-		const form = $( '[data-lead-form]', quoteDrawer );
-		const success = form && form.nextElementSibling;
-		// Fresh form each time it's opened after a successful submission.
-		if ( form && form.hidden ) {
-			form.hidden = false;
-			form.reset();
-			if ( success ) {
-				success.classList.add( 'hidden' );
-			}
-		}
 		const d = b.dataset;
 		const product = d.product || '';
 		$( '[data-quote-title]', quoteDrawer ).textContent = d.title || quoteTitle;
@@ -972,101 +978,9 @@
 			$( '[data-quote-product-name]', quoteDrawer ).textContent = product;
 			$( '[data-quote-product-img]', quoteDrawer ).innerHTML = d.image ? `<img src="${ esc( d.image ) }" alt="" class="h-full w-full object-contain p-1">` : '';
 		}
-		if ( form ) {
-			$( '[data-lead-product]', form ).value = product;
-			$( '[name="source"]', form ).value = d.source || 'drawer';
-			const interest = $( '[data-lead-interest]', form );
-			if ( interest && d.interest ) {
-				const opt = Array.from( interest.options || [] ).find( ( o ) => o.value === d.interest );
-				if ( opt || interest.tagName !== 'SELECT' ) {
-					interest.value = d.interest;
-				}
-			}
-		}
+		prefill( quoteDrawer, { product, source: d.source || 'drawer', interest: d.interest || '', notes: d.notes || '' } );
 		openDrawer( 'quote' );
 		track( 'dns_v4_quote_open', { source: d.source || '', product } );
-	} );
-
-	/* ------------------------------------------------------------------
-	 * Lead forms → dns-v4/v1/lead
-	 * ---------------------------------------------------------------- */
-	on( document, 'submit', async ( e ) => {
-		const form = e.target.closest( '[data-lead-form]' );
-		if ( ! form ) {
-			return;
-		}
-		e.preventDefault();
-		const data = Object.fromEntries( new FormData( form ).entries() );
-		const err = $( '[data-lead-error]', form );
-		$$( '.field.is-invalid', form ).forEach( ( f ) => f.classList.remove( 'is-invalid' ) );
-
-		// Client-side validation: name + email required, phone optional.
-		const bad = [];
-		if ( ! ( data.name || '' ).trim() ) {
-			bad.push( 'name' );
-		}
-		if ( ! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( ( data.email || '' ).trim() ) ) {
-			bad.push( 'email' );
-		}
-		if ( bad.length ) {
-			bad.forEach( ( n ) => {
-				const f = $( `[name="${ n }"]`, form );
-				if ( f && f.closest( '.field' ) ) {
-					f.closest( '.field' ).classList.add( 'is-invalid' );
-				}
-			} );
-			err.textContent = i18n.required;
-			err.classList.remove( 'hidden' );
-			const first = $( '.is-invalid .input', form );
-			if ( first ) {
-				first.focus();
-			}
-			return;
-		}
-
-		const quiz = form.closest( '[data-quiz]' );
-		if ( quiz && quiz._answers ) {
-			data.quiz = Object.entries( quiz._answers )
-				.map( ( [ k, v ] ) => `${ k }: ${ v.value }` )
-				.join( '\n' );
-		}
-		data.page = window.location.href;
-		data.utm = session.get( 'dns_v4_utm' ) || '';
-		data.referrer = session.get( 'dns_v4_ref' ) || '';
-
-		const btn = $( 'button[type=submit]', form );
-		const label = $( '[data-lead-label]', form );
-		const orig = label ? label.textContent : '';
-		btn.disabled = true;
-		if ( label ) {
-			label.textContent = i18n.sending;
-		}
-		err.classList.add( 'hidden' );
-
-		try {
-			const res = await fetch( withLang( L.rest + 'lead' ), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( data ) } );
-			const json = await res.json().catch( () => ( {} ) );
-			if ( ! res.ok ) {
-				throw new Error( json.message || i18n.error );
-			}
-			store.set( 'dns_v4_lead', Date.now() );
-			track( 'generate_lead', { source: data.source, interest: data.interest || '', product: data.product || '' } );
-			form.dispatchEvent( new CustomEvent( 'dns-v4:lead', { bubbles: true, detail: data } ) );
-			const success = form.nextElementSibling;
-			if ( success && success.hasAttribute( 'data-lead-success' ) && ! quiz ) {
-				form.hidden = true;
-				success.classList.remove( 'hidden' );
-				success.scrollIntoView( { block: 'nearest', behavior: 'smooth' } );
-			}
-		} catch ( ex ) {
-			err.textContent = ex.message || i18n.error;
-			err.classList.remove( 'hidden' );
-		} finally {
-			btn.disabled = false;
-			if ( label ) {
-				label.textContent = orig;
-			}
-		}
 	} );
 
 	/* ------------------------------------------------------------------
@@ -1092,6 +1006,49 @@
 		let current = 0;
 
 		$$( '[data-gfn-url]', form ).forEach( ( i ) => ( i.value = window.location.href ) );
+
+		// Product matches from the form's own answers (the Hot Tub Finder as a Gravity Form).
+		// Give a Radio / Drop Down field the CSS class dns-v4-pick-collection or dns-v4-pick-tier and
+		// make each choice's value a product category slug (e.g. highlife-collection, luxury). When the
+		// form is sent, the matching models are looked up, their names go into a field with the class
+		// dns-v4-recs (so the lead says what the visitor was shown), and they appear under the
+		// confirmation message.
+		const picks = {
+			collection: $( '.dns-v4-pick-collection', form ),
+			tier: $( '.dns-v4-pick-tier', form ),
+		};
+		const answerOf = ( wrap ) => {
+			const el = wrap ? $( 'input:checked, select', wrap ) : null;
+			return el ? el.value : '';
+		};
+		const findMatches = async () => {
+			if ( ! picks.collection && ! picks.tier ) {
+				return [];
+			}
+			const want = { collection: answerOf( picks.collection ), tier: answerOf( picks.tier ) };
+			try {
+				const res = await fetch( withLang( L.rest + 'recommend?' + new URLSearchParams( want ).toString() ) );
+				const items = await res.json();
+				track( 'dns_v4_form_matches', want );
+				return Array.isArray( items ) ? items : [];
+			} catch ( e ) {
+				return [];
+			}
+		};
+		const matchesHtml = ( items ) =>
+			items.length
+				? '<div class="dns-v4-matches mt-6 text-left"><p class="gfn-label">' + esc( ( L.i18n && L.i18n.yourMatches ) || '' ) + '</p><div class="grid grid-cols-3 gap-3 sm:max-w-xl">'
+					+ items
+						.map(
+							( p ) =>
+								'<a href="' + esc( p.url ) + '" class="group block rounded-card bg-surface p-2 text-center transition hover:-translate-y-0.5 hover:shadow-soft">'
+								+ '<span class="block aspect-[4/3]">' + ( p.image ? '<img src="' + esc( p.image ) + '" alt="" class="h-full w-full object-contain transition group-hover:scale-105">' : '' ) + '</span>'
+								+ '<span class="mt-1 block text-[11px] uppercase tracking-[.16em] text-ink/60">' + esc( p.collection ) + '</span>'
+								+ '<span class="block font-display text-base leading-tight text-ink">' + esc( p.name ) + '</span></a>'
+						)
+						.join( '' )
+					+ '</div></div>'
+				: '';
 
 		const pageSkipped = ( el ) => {
 			const p = el.closest( '[data-gfn-page]' );
@@ -1271,6 +1228,14 @@
 				showPage( vis[ Math.max( 0, vis.indexOf( current ) - 1 ) ] );
 			}
 		} );
+		// A single-choice question with the class gfn-auto moves on by itself once it is answered.
+		on( form, 'change', ( e ) => {
+			const q = e.target.type === 'radio' ? e.target.closest( '.gfn-auto' ) : null;
+			const next = q ? $( '[data-gfn-next]', q.closest( '[data-gfn-page]' ) ) : null;
+			if ( next && ! next.hidden ) {
+				setTimeout( () => next.click(), 220 );
+			}
+		} );
 		on( form, 'submit', async ( e ) => {
 			e.preventDefault();
 			if ( ! validatePage( pages[ current ] ) ) {
@@ -1284,6 +1249,9 @@
 			btn.disabled = true;
 			label.textContent = t.sending;
 
+			// The matches are looked up now: saved with the entry, shown under the confirmation.
+			const matches = await findMatches();
+			$$( '.dns-v4-recs input', form ).forEach( ( i ) => ( i.value = matches.map( ( p ) => p.name ).join( ', ' ) ) );
 			const values = {};
 			$$( 'input[name^="input_"], select[name^="input_"], textarea[name^="input_"]', form ).forEach( ( i ) => {
 				if ( ( i.type === 'checkbox' || i.type === 'radio' ) && ! i.checked ) {
@@ -1326,7 +1294,7 @@
 					return;
 				}
 				const box = $( '[data-gfn-confirmation]', root );
-				box.innerHTML = c.message || '';
+				box.innerHTML = ( c.message || '' ) + matchesHtml( matches );
 				form.hidden = true;
 				box.hidden = false;
 				box.focus( { preventScroll: true } );
@@ -1508,6 +1476,11 @@
 			const list = $( '[data-quiz-list]', quiz );
 			list.innerHTML = '<p class="col-span-3 py-6 text-center text-ink/50">…</p>';
 			const a = quiz._answers;
+			// The slide-out form can carry the answers (field class dns-v4-notes).
+			const ask = $( '[data-quote]', results );
+			if ( ask ) {
+				ask.dataset.notes = Object.entries( a ).map( ( [ k, v ] ) => `${ k }: ${ v.value }` ).join( '; ' );
+			}
 			const qs = new URLSearchParams( { tier: ( a.level && a.level.tier ) || '', collection: ( a.use && a.use.collection ) || '' } );
 			try {
 				const res = await fetch( withLang( L.rest + 'recommend?' + qs.toString() ) );
@@ -1531,7 +1504,7 @@
 			if ( opt ) {
 				$$( '[data-quiz-answer]', opt.closest( '[data-quiz-step]' ) ).forEach( ( o ) => o.classList.toggle( 'is-active', o === opt ) );
 				quiz._answers[ opt.dataset.key ] = { value: opt.dataset.value, tier: opt.dataset.tier, collection: opt.dataset.collection };
-				setTimeout( () => go( Math.min( current + 1, steps.length - 1 ) ), 180 );
+				setTimeout( () => ( current >= steps.length - 1 ? showResults() : go( current + 1 ) ), 180 );
 				if ( current === 0 ) {
 					track( 'dns_v4_quiz_start' );
 				}
@@ -1539,16 +1512,12 @@
 			if ( e.target.closest( '[data-quiz-back]' ) && current > 0 ) {
 				go( current - 1 );
 			}
-			if ( e.target.closest( '[data-quiz-skip]' ) ) {
-				showResults();
-			}
 			if ( e.target.closest( '[data-quiz-restart]' ) ) {
 				quiz._answers = {};
 				$$( '.is-active', quiz ).forEach( ( o ) => o.classList.remove( 'is-active' ) );
 				go( 0 );
 			}
 		} );
-		on( quiz, 'dns-v4:lead', showResults );
 	} );
 
 	/* ------------------------------------------------------------------
@@ -1607,7 +1576,7 @@
 			}
 			heroIntro.hidden = true;
 			heroQuiz.hidden = false;
-			const first = $( '.quiz-option', heroQuiz );
+			const first = $( '.quiz-option, input:not([type="hidden"]):not(.gfn-hp input), select, textarea', heroQuiz );
 			if ( first ) {
 				first.focus( { preventScroll: true } );
 			}

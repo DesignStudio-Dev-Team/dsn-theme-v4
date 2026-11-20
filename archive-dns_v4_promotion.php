@@ -110,7 +110,7 @@ if ( ! $dns_v4_kind ) {
 				<?php endif; ?>
 			</div>
 			<p class="sr-only" aria-live="polite" data-promo-count></p>
-			<ul class="m-0 mt-10 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3" data-promo-grid>
+			<ul class="m-0 mt-10 grid list-none gap-6 p-0 <?php echo esc_attr( dns_v4_grid_class( 'promotions' ) ); ?>" data-promo-grid>
 				<?php foreach ( $dns_v4_running as $dns_v4_i => $dns_v4_r ) : ?>
 					<li data-promo-kind="<?php echo esc_attr( $dns_v4_r['kind'] ); ?>"><?php get_template_part( 'template-parts/promotion/card', null, array( 'promo' => $dns_v4_r, 'i' => $dns_v4_i ) ); ?></li>
 				<?php endforeach; ?>
@@ -170,7 +170,7 @@ if ( ! $dns_v4_kind ) {
 		<div class="container-x">
 			<p class="eyebrow text-primary"><?php esc_html_e( 'Mark your calendar', 'dns-theme-v4' ); ?></p>
 			<h2 class="mt-2 font-display text-3xl leading-tight text-ink sm:text-4xl"><?php esc_html_e( 'Coming soon', 'dns-theme-v4' ); ?></h2>
-			<ul class="m-0 mt-10 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+			<ul class="m-0 mt-10 grid list-none gap-6 p-0 <?php echo esc_attr( dns_v4_grid_class( 'promotions' ) ); ?>">
 				<?php foreach ( $dns_v4_soon as $dns_v4_i => $dns_v4_r ) : ?>
 					<li><?php get_template_part( 'template-parts/promotion/card', null, array( 'promo' => $dns_v4_r, 'i' => $dns_v4_i ) ); ?></li>
 				<?php endforeach; ?>

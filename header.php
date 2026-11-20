@@ -6,7 +6,8 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-$dns_v4_landing = is_page_template( 'page-templates/landing.php' ) && ! is_front_page();
+// Campaign mode (Page layout & extras): logo + phone header, no menu.
+$dns_v4_landing = dns_v4_is_campaign_page();
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -23,10 +24,9 @@ $dns_v4_landing = is_page_template( 'page-templates/landing.php' ) && ! is_front
 if ( $dns_v4_landing ) {
 	get_template_part( 'template-parts/header/header', 'landing' );
 } else {
-	if ( dns_v4_opt( 'announcements' ) ) {
-		// DesignStudio v4 Options → Notification Bars (inc/notifications/).
-		get_template_part( 'template-parts/header/notification-bars' );
-	}
+	// Notification bars: on, off and which ones show are all managed under
+	// Theme Settings → Notification Bars (inc/notifications/).
+	get_template_part( 'template-parts/header/notification-bars' );
 	$dns_v4_layout = dns_v4_opt( 'header_layout' );
 	get_template_part( 'template-parts/header/header', in_array( $dns_v4_layout, array( 'classic', 'centered', 'overlay' ), true ) ? $dns_v4_layout : 'classic' );
 	get_template_part( 'template-parts/header/mobile-drawer' );

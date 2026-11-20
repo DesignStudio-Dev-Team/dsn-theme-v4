@@ -1,29 +1,13 @@
 /**
- * Theme admin — tabs, media pickers (single, multiple, image or video),
+ * Theme admin — media pickers (single, multiple, image or video),
  * menu item media type, homepage section ordering, location showroom/town fields,
- * promotion dates and fields.
+ * promotion dates and fields, page template boxes that follow the Template
+ * dropdown and fields shown only when their option is on, code editor on
+ * Custom HTML pages.
  * Vanilla JS; the media picker uses WordPress core's wp.media API.
  */
 ( function () {
 	'use strict';
-
-	// Tabs.
-	const tabs = document.querySelectorAll( '.dns-v4-tab' );
-	tabs.forEach( ( tab ) => {
-		tab.addEventListener( 'click', () => {
-			tabs.forEach( ( t ) => t.setAttribute( 'aria-selected', t === tab ? 'true' : 'false' ) );
-			document.querySelectorAll( '.dns-v4-panel' ).forEach( ( p ) => {
-				p.hidden = p.dataset.panel !== tab.dataset.tab;
-			} );
-			const url = new URL( window.location.href );
-			url.searchParams.set( 'tab', tab.dataset.tab );
-			window.history.replaceState( null, '', url );
-			const ref = document.querySelector( 'input[name="_wp_http_referer"]' );
-			if ( ref ) {
-				ref.value = url.pathname + url.search;
-			}
-		} );
-	} );
 
 	// Repeaters you can add to and remove from (promotion messages, showrooms,
 	// financing product tabs and rate events).
@@ -190,6 +174,114 @@
 		parent.addEventListener( 'change', swap );
 	}
 
+	// Showing or hiding fields changes the page height, and editors resize
+	// after that; keep the control the user just changed where it was on
+	// screen (now and once the editors have settled) instead of letting the
+	// page jump.
+	const keepInPlace = ( anchor, change ) => {
+		const before = anchor.getBoundingClientRect().top;
+		change();
+		const settle = () => {
+			const drift = anchor.getBoundingClientRect().top - before;
+			if ( Math.abs( drift ) > 1 ) {
+				window.scrollBy( 0, drift );
+			}
+		};
+		settle();
+		[ 50, 200, 500 ].forEach( ( ms ) => setTimeout( settle, ms ) );
+	};
+
+	// Page fields follow the Template dropdown: each template has its own box
+	// ([data-template-box]); only the chosen one shows, without saving first.
+	const tplBoxes = document.querySelectorAll( '[data-template-box]' );
+	const tplSelect = document.getElementById( 'page_template' );
+	if ( tplBoxes.length && tplSelect ) {
+		const showBox = () => {
+			const chosen = 'default' === tplSelect.value ? '' : tplSelect.value;
+			tplBoxes.forEach( ( b ) => {
+				const box = b.closest( '.postbox' );
+				if ( box ) {
+					box.classList.toggle( 'dns-v4-tpl-off', b.dataset.templateBox !== chosen );
+				}
+			} );
+			window.dispatchEvent( new Event( 'resize' ) ); // Lets editors in a newly shown box size themselves.
+			document.querySelectorAll( '[data-code-editor]' ).forEach( ( el ) => el.dnsCodeEditor && el.dnsCodeEditor.codemirror.refresh() );
+		};
+		tplSelect.addEventListener( 'change', () => keepInPlace( tplSelect, showBox ) );
+	}
+
+	// Fields that apply only with another option on ([data-show-if] = {"key":"value"
+	// or ["values"]}): e.g. the column fields only when "Show two columns" is ticked.
+	const condFields = document.querySelectorAll( '[data-show-if]' );
+	if ( condFields.length ) {
+		const valueOf = ( key ) => {
+			const els = document.querySelectorAll( `[name="dns_v4_meta[${ key }]"], [name="dns_v4_options[${ key }]"]` );
+			let val = '';
+			els.forEach( ( el ) => {
+				if ( 'checkbox' === el.type ) {
+					val = el.checked ? el.value : '0';
+				} else if ( 'radio' === el.type ) {
+					if ( el.checked ) {
+						val = el.value;
+					}
+				} else if ( 'hidden' !== el.type || '' === val ) {
+					val = el.value;
+				}
+			} );
+			return val;
+		};
+		const applyConditions = () => {
+			condFields.forEach( ( el ) => {
+				let rules = {};
+				try {
+					rules = JSON.parse( el.dataset.showIf );
+				} catch ( e ) {}
+				const show = Object.keys( rules ).every( ( key ) => [].concat( rules[ key ] ).indexOf( valueOf( key ) ) !== -1 );
+				if ( el.hidden === show ) {
+					el.hidden = ! show;
+					shown = shown || show;
+				}
+			} );
+			if ( shown ) {
+				window.dispatchEvent( new Event( 'resize' ) ); // Lets editors that just appeared size themselves.
+			}
+		};
+		let shown = false;
+		document.addEventListener( 'change', ( e ) => {
+			const field = e.target;
+			if ( ! field.name || ! /^dns_v4_(meta|options)\[/.test( field.name ) ) {
+				return;
+			}
+			shown = false;
+			keepInPlace( field, applyConditions );
+			// A new layout: bring its fields into view if they're below the screen.
+			if ( 'radio' === field.type ) {
+				const key = field.name.replace( /^dns_v4_(meta|options)\[|\]$/g, '' );
+				const section = Array.prototype.find.call( condFields, ( el ) => ! el.hidden && 'DETAILS' === el.tagName && -1 !== el.dataset.showIf.indexOf( `"${ key }"` ) );
+				if ( section ) {
+					setTimeout( () => {
+						const r = section.getBoundingClientRect();
+						if ( r.top > window.innerHeight - 80 ) {
+							section.scrollIntoView( { behavior: 'smooth', block: 'start' } );
+						}
+					}, 550 );
+				}
+			}
+		} );
+		applyConditions();
+	}
+
+	// Custom HTML (code) pages: WordPress's code editor on the code box
+	// (settings come from wp_enqueue_code_editor(); plain textarea without it).
+	document.querySelectorAll( '[data-code-editor]' ).forEach( ( el ) => {
+		if ( ! window.wp || ! window.wp.codeEditor ) {
+			return;
+		}
+		try {
+			el.dnsCodeEditor = window.wp.codeEditor.initialize( el, JSON.parse( el.dataset.codeEditor ) );
+		} catch ( e ) {}
+	} );
+
 	// Promotions: quick end-date buttons, a plain-language status line under
 	// the dates, and fields that only show when they apply (event, bar).
 	const promo = document.querySelector( '[data-promo-admin]' );
@@ -290,4 +382,154 @@
 			sync();
 		}
 	}
+}() );
+
+// The On / Off word beside a switch follows it.
+document.addEventListener( 'change', function ( e ) {
+	var sw = e.target.closest ? e.target.closest( '.dns-v4-switch' ) : null;
+	var label = sw && sw.nextElementSibling;
+	if ( label && label.classList.contains( 'dns-v4-switch__state' ) ) {
+		label.textContent = e.target.checked ? label.dataset.on : label.dataset.off;
+	}
+} );
+
+// Logo size: the slider drives the preview at the real size, and the preview follows the logo pickers.
+( function () {
+	document.querySelectorAll( '[data-logo-size]' ).forEach( function ( box ) {
+		var range = box.querySelector( '[data-logo-range]' );
+		var out = box.querySelector( '[data-logo-value]' );
+		var apply = function () {
+			box.style.setProperty( '--logo-h', range.value + 'px' );
+			out.textContent = range.value + ' px';
+		};
+		range.addEventListener( 'input', apply );
+		var follow = function ( field, selector ) {
+			var holder = document.querySelector( 'input[name="dns_v4_options[' + field + ']"]' );
+			var prev = holder && holder.closest( '[data-media]' ) && holder.closest( '[data-media]' ).querySelector( '[data-media-preview]' );
+			if ( ! prev ) {
+				return;
+			}
+			var update = function () {
+				var img = prev.querySelector( 'img' );
+				box.querySelectorAll( selector ).forEach( function ( el ) {
+					if ( el.tagName === 'IMG' ) {
+						if ( img ) {
+							el.src = img.src;
+						}
+						el.hidden = ! img;
+					}
+				} );
+				// A dark-background logo that is cleared falls back to the main logo shown in white.
+				if ( field === 'logo_light_id' ) {
+					var darkImg = box.querySelector( '.dns-v4-logo-prev--dark [data-logo-img]' );
+					var mainPrev = document.querySelector( 'input[name="dns_v4_options[logo_id]"]' );
+					var mainImg = mainPrev && mainPrev.closest( '[data-media]' ).querySelector( '[data-media-preview] img' );
+					if ( darkImg ) {
+						darkImg.classList.toggle( 'is-inverted', ! img );
+						if ( ! img && mainImg ) {
+							darkImg.src = mainImg.src;
+						}
+					}
+				}
+			};
+			new MutationObserver( update ).observe( prev, { childList: true, subtree: true } );
+		};
+		follow( 'logo_id', '.dns-v4-logo-prev--light [data-logo-img], .dns-v4-logo-prev--phone [data-logo-img]' );
+		follow( 'logo_light_id', '.dns-v4-logo-prev--dark [data-logo-img]' );
+	} );
+}() );
+
+// Product picker (page edit screens): search as you type, click to add a chip, x to remove.
+( function () {
+	document.querySelectorAll( '[data-product-picker]' ).forEach( function ( box ) {
+		var chips = box.querySelector( '[data-picker-chips]' );
+		var search = box.querySelector( '[data-picker-search]' );
+		var results = box.querySelector( '[data-picker-results]' );
+		var max = parseInt( box.getAttribute( 'data-max' ), 10 ) || 8;
+		var name = box.getAttribute( 'data-name' );
+		var timer = 0;
+		var seq = 0;
+		function chosen() {
+			return Array.prototype.map.call( chips.querySelectorAll( '[data-id]' ), function ( c ) {
+				return c.getAttribute( 'data-id' );
+			} );
+		}
+		function add( id, title ) {
+			if ( chosen().indexOf( String( id ) ) !== -1 || chosen().length >= max ) {
+				return;
+			}
+			var chip = document.createElement( 'span' );
+			chip.className = 'dns-v4-picker__chip';
+			chip.setAttribute( 'data-id', id );
+			chip.appendChild( document.createTextNode( title ) );
+			var input = document.createElement( 'input' );
+			input.type = 'hidden';
+			input.name = name;
+			input.value = id;
+			var x = document.createElement( 'button' );
+			x.type = 'button';
+			x.setAttribute( 'data-picker-remove', '' );
+			x.setAttribute( 'aria-label', 'Remove ' + title );
+			x.textContent = '\u00d7';
+			chip.appendChild( input );
+			chip.appendChild( x );
+			chips.appendChild( chip );
+		}
+		chips.addEventListener( 'click', function ( e ) {
+			var b = e.target.closest( '[data-picker-remove]' );
+			if ( b ) {
+				b.parentNode.parentNode.removeChild( b.parentNode );
+			}
+		} );
+		function show( items ) {
+			results.innerHTML = '';
+			if ( ! items.length ) {
+				var none = document.createElement( 'em' );
+				none.textContent = 'No products found.';
+				results.appendChild( none );
+			}
+			items.forEach( function ( it ) {
+				var b = document.createElement( 'button' );
+				b.type = 'button';
+				b.textContent = it.title;
+				b.addEventListener( 'click', function () {
+					add( it.id, it.title );
+					results.hidden = true;
+					search.value = '';
+					search.focus();
+				} );
+				results.appendChild( b );
+			} );
+			results.hidden = false;
+		}
+		search.addEventListener( 'input', function () {
+			clearTimeout( timer );
+			var q = search.value.trim();
+			if ( q.length < 2 ) {
+				results.hidden = true;
+				return;
+			}
+			timer = setTimeout( function () {
+				var mine = ++seq;
+				var url = ( window.ajaxurl || '/wp-admin/admin-ajax.php' ) + '?action=dns_v4_product_search&nonce=' + encodeURIComponent( box.getAttribute( 'data-nonce' ) ) + '&q=' + encodeURIComponent( q );
+				fetch( url, { credentials: 'same-origin' } )
+					.then( function ( r ) { return r.json(); } )
+					.then( function ( d ) {
+						if ( mine === seq && d && d.success ) {
+							show( d.data );
+						}
+					} );
+			}, 250 );
+		} );
+		document.addEventListener( 'click', function ( e ) {
+			if ( ! box.contains( e.target ) ) {
+				results.hidden = true;
+			}
+		} );
+		search.addEventListener( 'keydown', function ( e ) {
+			if ( e.key === 'Escape' ) {
+				results.hidden = true;
+			}
+		} );
+	} );
 }() );

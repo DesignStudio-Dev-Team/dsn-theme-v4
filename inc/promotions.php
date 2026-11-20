@@ -14,11 +14,11 @@
  * and a once-a-minute check on page loads, so it never depends on one of them).
  *
  * Notification bar: each published promotion can keep its own bar under
- * DesignStudio v4 Options → Notification Bars. Its text, link and dates follow
+ * Theme Settings → Notification Bars. Its text, link and dates follow
  * the promotion; its colours and animation can be changed there. The bar
  * shows only while the promotion runs and is removed when it ends.
  *
- * Name, web address and intro live under DesignStudio v4 Options → Content.
+ * Name, web address and intro live under Theme Settings → Content Types.
  * Markup: archive-dns_v4_promotion.php, single-dns_v4_promotion.php,
  * template-parts/promotion/*. Front-end behaviour: "Promotions" in app.js.
  *
@@ -33,7 +33,7 @@ define( 'DNS_V4_PROMO_KIND_TAX', 'dns_v4_promo_kind' );
 // ── Settings ──────────────────────────────────────────────────────────────────
 
 /**
- * Are Promotions turned on (DesignStudio v4 Options → Content)?
+ * Are Promotions turned on (Theme Settings → Content Types)?
  *
  * @return bool
  */
@@ -547,14 +547,19 @@ function dns_v4_promotion( $post ) {
 	if ( '' === $promo['cta_text'] ) {
 		$promo['cta_text'] = $promo['is_event'] ? __( 'Save my spot', 'dns-theme-v4' ) : __( 'Claim this offer', 'dns-theme-v4' );
 	}
-	if ( '' === $promo['value'] ) {
+	// Without a headline offer the title stands in for it (notification bar,
+	// structured data), but pages and cards show the title only once.
+	$promo['has_value'] = '' !== $promo['value'];
+	if ( ! $promo['has_value'] ) {
 		$promo['value'] = $promo['title'];
 	}
 	// The form on its page: its own shortcode, else the default promotion form
-	// (Options → Content → Promotions), else the theme's quote form ('').
+	// (Promotions → Settings), else the page form (Theme Settings → Forms & Pop-ups),
+	// else '' (the slide-out form).
 	$place = $meta( 'form_place' );
 	$own   = dns_v4_promotion_clean_shortcode( (string) get_post_meta( $post->ID, '_dns_v4_promo_form', true ) );
 	$form  = '' !== $own ? $own : dns_v4_promotion_clean_shortcode( (string) dns_v4_opt( 'promotions_form' ) );
+	$form  = '' !== $form ? $form : dns_v4_form_for( 'page' );
 	$promo['form_place'] = in_array( $place, array( 'bottom', 'side', 'none' ), true ) ? $place : 'bottom';
 	$promo['form']       = '' === $form ? '' : str_replace( '{promotion}', str_replace( array( '"', '[', ']' ), '', wp_strip_all_tags( $promo['title'] ) ), $form );
 	$promo['form_title'] = $meta( 'form_title' );
@@ -572,8 +577,7 @@ function dns_v4_promotion( $post ) {
  * @return string '' when it isn't a shortcode.
  */
 function dns_v4_promotion_clean_shortcode( $value ) {
-	$value = trim( mb_substr( sanitize_textarea_field( $value ), 0, 1000 ) );
-	return preg_match( '/^\[[A-Za-z0-9_-]+[\s\]]/', $value ) ? $value : '';
+	return dns_v4_clean_shortcode( $value );
 }
 
 /**
@@ -806,7 +810,7 @@ function dns_v4_promotion_products( $promo, $limit = 8 ) {
  * Products on sale for the Promotions page's "On sale now" shop block:
  * every product with a sale price running in WooCommerce, plus the products
  * in the "On Sale Now" category (slug on-sale-now), or only that category
- * (Options → Content → Promotions → Sale products).
+ * (Promotions → Settings → Sale products).
  *
  * @param int $limit Most to show.
  * @return array { products: WC_Product[], more: bool, link: string (the category page, or '') }
@@ -1249,7 +1253,7 @@ function dns_v4_promotion_meta_box( $post ) {
 				'terms',
 				__( 'Fine print', 'dns-theme-v4' ),
 				'textarea',
-				__( 'Terms and conditions, shown in a “Fine print” section that opens on click. One point per line. Blank = the default fine print (Options → Content → Promotions).', 'dns-theme-v4' ),
+				__( 'Terms and conditions, shown in a “Fine print” section that opens on click. One point per line. Blank = the default fine print (Promotions → Settings).', 'dns-theme-v4' ),
 				'' !== $default_terms ? ' placeholder="' . esc_attr( $default_terms ) . '"' : ''
 			);
 			?>
@@ -1266,7 +1270,7 @@ function dns_v4_promotion_meta_box( $post ) {
 			<div class="dns-v4-promo__cols">
 				<?php
 				$field( 'cta_text', __( 'Main button text', 'dns-theme-v4' ), 'text', __( 'Blank = “Claim this offer” (“Save my spot” for events).', 'dns-theme-v4' ) );
-				$field( 'cta_link', __( 'Main button link', 'dns-theme-v4' ), 'url', __( 'Blank = scrolls to this promotion’s form, or opens the quote form with this promotion filled in when it uses the theme’s form.', 'dns-theme-v4' ) );
+				$field( 'cta_link', __( 'Main button link', 'dns-theme-v4' ), 'url', __( 'Blank = scrolls to this promotion’s form, or opens the slide-out form with this promotion filled in when it has none.', 'dns-theme-v4' ) );
 				$field( 'cta2_text', __( 'Second button text', 'dns-theme-v4' ), 'text', __( 'Optional, e.g. Shop floor models', 'dns-theme-v4' ) );
 				$field( 'cta2_link', __( 'Second button link', 'dns-theme-v4' ), 'url' );
 				?>
@@ -1295,7 +1299,7 @@ function dns_v4_promotion_meta_box( $post ) {
 				'' !== $default_form
 					/* translators: %s: the default form shortcode */
 					? sprintf( __( 'Any form plugin’s shortcode, e.g. [gravityform id="3" title="false"]. Write {promotion} where the promotion’s name should go, e.g. field_values="offer={promotion}". Blank = the default promotion form: %s', 'dns-theme-v4' ), $default_form )
-					: __( 'Any form plugin’s shortcode, e.g. [gravityform id="3" title="false"]. Write {promotion} where the promotion’s name should go, e.g. field_values="offer={promotion}". Blank = the theme’s quote form, with this promotion filled in.', 'dns-theme-v4' ),
+					: __( 'Any form plugin’s shortcode, e.g. [gravityform id="3" title="false"]. Write {promotion} where the promotion’s name should go, e.g. field_values="offer={promotion}". Blank = the page form (Theme Settings → Forms & Pop-ups).', 'dns-theme-v4' ),
 				' style="font-family:monospace" data-promo-form'
 			);
 			?>
@@ -1310,7 +1314,7 @@ function dns_v4_promotion_meta_box( $post ) {
 			<p class="dns-v4-promo__checks">
 				<label><input type="radio" name="dns_v4_promo[form_place]" value="bottom" <?php checked( $place, 'bottom' ); ?>> <?php esc_html_e( 'Full width near the bottom of the page', 'dns-theme-v4' ); ?></label>
 				<label><input type="radio" name="dns_v4_promo[form_place]" value="side" <?php checked( $place, 'side' ); ?>> <?php esc_html_e( 'Beside the offer details, under “At a glance”', 'dns-theme-v4' ); ?></label>
-				<label><input type="radio" name="dns_v4_promo[form_place]" value="none" <?php checked( $place, 'none' ); ?>> <?php esc_html_e( 'No form (the main button still opens the quote form)', 'dns-theme-v4' ); ?></label>
+				<label><input type="radio" name="dns_v4_promo[form_place]" value="none" <?php checked( $place, 'none' ); ?>> <?php esc_html_e( 'No form (the main button opens the slide-out form)', 'dns-theme-v4' ); ?></label>
 			</p>
 		</fieldset>
 

@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 				</ul>
 			</div>
 			<div class="rounded-card bg-white p-6 text-ink shadow-2xl sm:p-8">
-				<?php dns_v4_lead_form( array( 'source' => 'footer' ) ); ?>
+				<?php dns_v4_form( array( 'place' => 'page' ) ); ?>
 			</div>
 		</div>
 	</section>

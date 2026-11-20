@@ -1,7 +1,7 @@
 <?php
 /**
  * FAQ landing page (/faqs/), in the layout chosen under DesignStudio v4
- * Options → Layouts: Concierge (template-parts/faq/landing-concierge.php) or
+ * FAQs → Settings: Concierge (template-parts/faq/landing-concierge.php) or
  * Explorer (landing-explorer.php). When a page uses the FAQs template, /faqs/
  * redirects to it (see inc/faq.php).
  *

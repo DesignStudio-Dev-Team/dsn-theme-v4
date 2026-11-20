@@ -32,10 +32,17 @@ $dns_v4_dates = $dns_v4_p['hide_dates'] ? '' : dns_v4_promotion_dates( $dns_v4_p
 			<span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 <?php echo $dns_v4_dark ? 'bg-white/15' : 'bg-white ring-1 ring-ink/10'; ?>"><?php dns_v4_the_icon( 'sparkle', 'h-3.5 w-3.5' ); ?><?php echo esc_html( $dns_v4_label ); ?></span>
 			<span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 <?php echo $dns_v4_dark ? 'bg-white/15' : 'bg-white ring-1 ring-ink/10'; ?>"><?php dns_v4_the_icon( $dns_v4_p['icon'], 'h-3.5 w-3.5' ); ?><?php echo esc_html( $dns_v4_p['kind_label'] ); ?></span>
 		</p>
-		<h2 class="mt-5 font-display text-2xl leading-tight sm:text-3xl">
-			<a class="hover:underline" href="<?php echo esc_url( $dns_v4_p['url'] ); ?>"><?php echo esc_html( $dns_v4_p['title'] ); ?></a>
-		</h2>
-		<p class="promo-value mt-3 font-display text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1] tracking-tight text-balance"><?php echo esc_html( $dns_v4_p['value'] ); ?></p>
+		<?php if ( $dns_v4_p['has_value'] ) : ?>
+			<h2 class="mt-5 font-display text-2xl leading-tight sm:text-3xl">
+				<a class="hover:underline" href="<?php echo esc_url( $dns_v4_p['url'] ); ?>"><?php echo esc_html( $dns_v4_p['title'] ); ?></a>
+			</h2>
+			<p class="promo-value mt-3 font-display text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1] tracking-tight text-balance"><?php echo esc_html( $dns_v4_p['value'] ); ?></p>
+		<?php else : ?>
+			<?php // No headline offer: the title is the big line, shown once. ?>
+			<h2 class="promo-value mt-5 font-display text-[clamp(2.25rem,5.5vw,4.25rem)] leading-[1] tracking-tight text-balance">
+				<a class="hover:underline" href="<?php echo esc_url( $dns_v4_p['url'] ); ?>"><?php echo esc_html( $dns_v4_p['title'] ); ?></a>
+			</h2>
+		<?php endif; ?>
 		<?php if ( $dns_v4_p['subhead'] ) : ?>
 			<p class="mt-3 max-w-lg text-lg <?php echo $dns_v4_dark ? 'text-white/80' : 'text-ink/70'; ?>"><?php echo esc_html( $dns_v4_p['subhead'] ); ?></p>
 		<?php endif; ?>

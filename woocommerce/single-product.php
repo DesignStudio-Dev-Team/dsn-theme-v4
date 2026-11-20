@@ -126,8 +126,8 @@ while ( have_posts() ) :
 					<?php if ( $dns_v4_quote ) : ?>
 						<div class="rounded-card border border-ink/10 p-5 sm:p-6">
 							<div class="grid gap-3 sm:grid-cols-2">
-								<?php echo dns_v4_quote_button( __( 'Get today’s price', 'dns-theme-v4' ), 'btn btn-accent btn-lg w-full sm:col-span-2', array( 'product' => $product->get_name(), 'image' => $dns_v4_images ? wp_get_attachment_image_url( $dns_v4_images[0], 'thumbnail' ) : '', 'interest' => dns_v4_interest( 'Hot Tubs' ), 'source' => 'product' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-								<?php echo dns_v4_quote_button( __( 'Ask about financing', 'dns-theme-v4' ), 'btn btn-outline w-full', array( 'product' => $product->get_name(), 'interest' => dns_v4_interest( 'Hot Tubs' ), 'source' => 'product-financing', 'title' => __( 'Let’s talk financing', 'dns-theme-v4' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php echo dns_v4_quote_button( __( 'Get today’s price', 'dns-theme-v4' ), 'btn btn-accent btn-lg w-full sm:col-span-2', array( 'product' => $product->get_name(), 'image' => $dns_v4_images ? wp_get_attachment_image_url( $dns_v4_images[0], 'thumbnail' ) : '', 'interest' => 'Hot Tubs', 'source' => 'product' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+								<?php echo dns_v4_quote_button( __( 'Ask about financing', 'dns-theme-v4' ), 'btn btn-outline w-full', array( 'product' => $product->get_name(), 'interest' => 'Hot Tubs', 'source' => 'product-financing', 'title' => __( 'Let’s talk financing', 'dns-theme-v4' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								<?php if ( dns_v4_opt( 'phone' ) ) : ?>
 									<a href="<?php echo esc_url( dns_v4_tel() ); ?>" class="btn btn-outline w-full" data-track="call"><?php dns_v4_the_icon( 'phone', 'h-4 w-4' ); ?><?php esc_html_e( 'Call now', 'dns-theme-v4' ); ?></a>
 								<?php endif; ?>
@@ -166,7 +166,7 @@ while ( have_posts() ) :
 					<?php else : ?>
 						<div class="rounded-card border border-ink/10 p-5">
 							<p class="font-semibold text-ink"><?php esc_html_e( 'Currently out of stock', 'dns-theme-v4' ); ?></p>
-							<?php echo dns_v4_quote_button( __( 'Notify me / order in', 'dns-theme-v4' ), 'btn btn-primary mt-3 w-full', array( 'product' => $product->get_name(), 'interest' => dns_v4_interest( 'Water Care' ), 'source' => 'out-of-stock' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php echo dns_v4_quote_button( __( 'Notify me / order in', 'dns-theme-v4' ), 'btn btn-primary mt-3 w-full', array( 'product' => $product->get_name(), 'interest' => 'Water Care', 'source' => 'out-of-stock' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 						</div>
 					<?php endif; ?>
 

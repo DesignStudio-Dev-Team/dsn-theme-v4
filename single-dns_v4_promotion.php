@@ -23,7 +23,7 @@ while ( have_posts() ) :
 	$dns_v4_rooms    = dns_v4_promotion_showrooms( $dns_v4_p );
 	$dns_v4_products = dns_v4_promotion_products( $dns_v4_p );
 	$dns_v4_more     = dns_v4_promotions( 'running', 3, $dns_v4_p['id'] );
-	// Its own fine print, else the default (Options → Content → Promotions).
+	// Its own fine print, else the default (Promotions → Settings).
 	$dns_v4_terms    = '' !== trim( $dns_v4_p['terms'] ) ? $dns_v4_p['terms'] : (string) dns_v4_opt( 'promotions_terms' );
 	$dns_v4_terms    = array_values( array_filter( array_map( 'trim', explode( "\n", $dns_v4_terms ) ) ) );
 	// The text, filtered once. When it opens with its own heading, the
@@ -65,8 +65,13 @@ while ( have_posts() ) :
 						<span class="rounded-full bg-accent px-3 py-1 text-on-accent"><?php echo esc_html( $dns_v4_p['badge'] ); ?></span>
 					<?php endif; ?>
 				</p>
-				<h1 class="mt-4 font-display text-3xl leading-tight text-balance sm:text-4xl"><?php the_title(); ?></h1>
-				<p class="promo-value mt-3 font-display text-[clamp(2.4rem,6vw,4.75rem)] leading-[1] tracking-tight text-balance"><?php echo esc_html( $dns_v4_p['value'] ); ?></p>
+				<?php if ( $dns_v4_p['has_value'] ) : ?>
+					<h1 class="mt-4 font-display text-3xl leading-tight text-balance sm:text-4xl"><?php the_title(); ?></h1>
+					<p class="promo-value mt-3 font-display text-[clamp(2.4rem,6vw,4.75rem)] leading-[1] tracking-tight text-balance"><?php echo esc_html( $dns_v4_p['value'] ); ?></p>
+				<?php else : ?>
+					<?php // No headline offer: the title is the big line, shown once. ?>
+					<h1 class="promo-value mt-4 font-display text-[clamp(2.4rem,6vw,4.75rem)] leading-[1] tracking-tight text-balance"><?php the_title(); ?></h1>
+				<?php endif; ?>
 				<?php if ( $dns_v4_p['subhead'] ) : ?>
 					<p class="mt-4 max-w-xl text-lg <?php echo esc_attr( $dns_v4_muted ); ?>"><?php echo esc_html( $dns_v4_p['subhead'] ); ?></p>
 				<?php endif; ?>
@@ -173,12 +178,10 @@ while ( have_posts() ) :
 						<p class="mt-2 text-[15px] text-ink/70"><?php echo esc_html( $dns_v4_form['text'] ); ?></p>
 						<div class="mt-5">
 							<?php
-							dns_v4_lead_form(
+							dns_v4_form(
 								array(
-									'source'  => $dns_v4_form['source'],
-									'product' => $dns_v4_form['product'],
-									'gravity' => $dns_v4_form['form'],
-									'compact' => true,
+									'place' => 'page',
+									'form'  => $dns_v4_form['form'],
 								)
 							);
 							?>

@@ -7,7 +7,7 @@
  * builder near [town]".
  *
  * - Turned on, named and given its web address under DesignStudio v4
- *   Options → Content (off by default). Stories are kept when it's off.
+ *   Theme Settings → Content Types (off by default). Stories are kept when it's off.
  * - Post type `owner_story` at /{slug}/{product}-owner-in-{town}/ (the
  *   customer's first name can lead the address), archive at /{slug}/, and
  *   a page per town at /{slug}/town/{town}/ (town only, never an address).
@@ -217,8 +217,34 @@ function dns_v4_story( $post ) {
 		'excerpt'  => wp_trim_words( has_excerpt( $id ) ? wp_strip_all_tags( get_the_excerpt( $id ) ) : $text, 45, '…' ),
 		'short'    => wp_trim_words( has_excerpt( $id ) ? wp_strip_all_tags( get_the_excerpt( $id ) ) : $text, 26, '…' ),
 		'town_url' => is_wp_error( $town_url ) ? '' : $town_url,
+		// The customer's own photo, shown round beside their name (0 = their initial instead).
+		'avatar'   => (int) get_post_meta( $id, '_dns_v4_story_avatar', true ),
 	);
 	return $cache[ $id ];
+}
+
+/**
+ * A customer's avatar beside their name: their photo, or — like Google
+ * reviews — the first letter of their name on a coloured circle. The name is
+ * printed right next to it, so it's hidden from screen readers.
+ *
+ * @param string $name   Customer name as shown.
+ * @param int    $avatar Attachment ID (0 = none).
+ * @param string $size   Tailwind size classes for the circle.
+ * @return string HTML.
+ */
+function dns_v4_story_avatar( $name, $avatar = 0, $size = 'h-11 w-11 text-lg' ) {
+	$classes = 'grid shrink-0 place-items-center overflow-hidden rounded-full ' . $size;
+	if ( $avatar && wp_attachment_is_image( $avatar ) ) {
+		return '<span class="' . esc_attr( $classes . ' bg-surface ring-2 ring-white shadow-soft' ) . '" aria-hidden="true">' . wp_get_attachment_image( $avatar, 'thumbnail', false, array( 'class' => 'h-full w-full object-cover', 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async' ) ) . '</span>';
+	}
+	// The first letter (skipping "The ", so "The Andersons" is A), upper case.
+	$clean  = trim( preg_replace( '/^the\s+/i', '', wp_strip_all_tags( (string) $name ) ) );
+	$letter = '' !== $clean ? mb_strtoupper( mb_substr( $clean, 0, 1 ) ) : '?';
+	// Same name, same colour; each pair is readable by construction (theme tokens).
+	$tones  = array( 'bg-primary text-white', 'bg-accent text-on-accent', 'bg-ink text-white' );
+	$tone   = $tones[ abs( crc32( mb_strtolower( $clean ) ) ) % count( $tones ) ];
+	return '<span class="' . esc_attr( $classes . ' font-display font-semibold leading-none ' . $tone ) . '" aria-hidden="true">' . esc_html( $letter ) . '</span>';
 }
 
 /**
@@ -381,6 +407,15 @@ function dns_v4_portfolio_meta_box( $post ) {
 		echo '<p' . ( '_os_video' === $key ? ' class="dns-v4-story-full"' : '' ) . '><label for="' . esc_attr( $id ) . '"><strong>' . esc_html( $f[0] ) . '</strong>' . ( $f[1] ? ' <span class="description">(' . esc_html( $f[1] ) . ')</span>' : '' ) . '</label><br>';
 		echo '<input class="widefat" type="' . esc_attr( $f[2] ) . '" id="' . esc_attr( $id ) . '" name="dns_v4_story[' . esc_attr( $key ) . ']" value="' . esc_attr( $get( $key ) ) . '"></p>';
 	}
+	// The customer's own photo, shown round beside their name on cards.
+	$avatar = absint( $get( '_dns_v4_story_avatar' ) );
+	echo '<div class="dns-v4-story-full"><p><strong>' . esc_html__( 'Customer photo', 'dns-theme-v4' ) . '</strong> <span class="description">(' . esc_html__( 'a small round picture of the customer beside their name on the cards; without one, the first letter of their name is shown', 'dns-theme-v4' ) . ')</span></p>';
+	echo '<span class="dns-v4-media" data-media data-media-type="image"><input type="hidden" name="dns_v4_story[_dns_v4_story_avatar]" value="' . ( $avatar ? (int) $avatar : '' ) . '" data-media-input><span class="dns-v4-media__preview" data-media-preview>';
+	if ( $avatar ) {
+		echo wp_get_attachment_image( $avatar, 'thumbnail', false, array( 'style' => 'border-radius:50%' ) );
+	}
+	echo '</span><button type="button" class="button" data-media-pick>' . esc_html__( 'Choose photo', 'dns-theme-v4' ) . '</button> <button type="button" class="button-link" data-media-clear>' . esc_html__( 'Remove', 'dns-theme-v4' ) . '</button></span></div>';
+
 	echo '<div class="dns-v4-story-full"><p><strong>' . esc_html__( 'More photos', 'dns-theme-v4' ) . '</strong> <span class="description">(' . esc_html__( 'the Main photo box sets the first one; add the other photos of the job here', 'dns-theme-v4' ) . ')</span></p>';
 	echo '<span class="dns-v4-media" data-media data-media-type="image" data-media-multiple><input type="hidden" name="dns_v4_story[_os_gallery]" value="' . esc_attr( implode( ',', $ids ) ) . '" data-media-input><span class="dns-v4-media__preview" data-media-preview>';
 	foreach ( $ids as $aid ) {
@@ -422,6 +457,12 @@ function dns_v4_portfolio_save( $post_id ) {
 	}
 	update_post_meta( $post_id, '_os_video', esc_url_raw( isset( $in['_os_video'] ) ? trim( $in['_os_video'] ) : '' ) );
 	update_post_meta( $post_id, '_os_gallery', implode( ',', array_filter( array_map( 'absint', explode( ',', isset( $in['_os_gallery'] ) ? (string) $in['_os_gallery'] : '' ) ) ) ) );
+	$avatar = isset( $in['_dns_v4_story_avatar'] ) ? absint( $in['_dns_v4_story_avatar'] ) : 0;
+	if ( $avatar ) {
+		update_post_meta( $post_id, '_dns_v4_story_avatar', $avatar );
+	} else {
+		delete_post_meta( $post_id, '_dns_v4_story_avatar' );
+	}
 	dns_v4_story_sync_town( $post_id );
 	dns_v4_story_apply_slug( $post_id );
 }
@@ -660,10 +701,11 @@ add_action(
  * form post (no JavaScript).
  *
  * @param array $in    Submitted fields.
- * @param array $files The photos entry of $_FILES (name[], tmp_name[]…).
+ * @param array $files  The photos entry of $_FILES (name[], tmp_name[]…).
+ * @param array $avatar The avatar entry of $_FILES (one photo of the customer), optional.
  * @return true|WP_Error
  */
-function dns_v4_portfolio_submit( $in, $files ) {
+function dns_v4_portfolio_submit( $in, $files, $avatar = array() ) {
 	if ( ! dns_v4_portfolio_enabled() ) {
 		return new WP_Error( 'dns_v4_off', __( 'Stories can’t be sent right now.', 'dns-theme-v4' ), array( 'status' => 404 ) );
 	}
@@ -728,6 +770,23 @@ function dns_v4_portfolio_submit( $in, $files ) {
 			);
 		}
 	}
+	// Their own photo (the round avatar beside their name): one image of up to 5 MB.
+	$face = null;
+	if ( ! empty( $avatar['name'] ) && is_string( $avatar['name'] ) && UPLOAD_ERR_NO_FILE !== (int) $avatar['error'] ) {
+		$check = UPLOAD_ERR_OK === (int) $avatar['error'] && (int) $avatar['size'] <= 5 * MB_IN_BYTES
+			? wp_check_filetype_and_ext( $avatar['tmp_name'], $avatar['name'], array( 'jpg|jpeg|jpe' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp' ) )
+			: array( 'type' => false );
+		if ( ! $check['type'] ) {
+			return new WP_Error( 'dns_v4_avatar', __( 'Your photo must be a JPG, PNG or WebP file of up to 5 MB.', 'dns-theme-v4' ), array( 'status' => 422, 'fields' => array( 'avatar' ) ) );
+		}
+		$face = array(
+			'name'     => $avatar['name'],
+			'type'     => $check['type'],
+			'tmp_name' => $avatar['tmp_name'],
+			'error'    => UPLOAD_ERR_OK,
+			'size'     => (int) $avatar['size'],
+		);
+	}
 	set_transient( $key, $count + 1, 30 * MINUTE_IN_SECONDS );
 
 	$post_id = wp_insert_post(
@@ -774,6 +833,20 @@ function dns_v4_portfolio_submit( $in, $files ) {
 			update_post_meta( $post_id, '_os_gallery', implode( ',', array_slice( $ids, 1 ) ) );
 		}
 	}
+	if ( $face ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		$_FILES['dns_v4_avatar'] = $face;
+		/* translators: %s: customer name */
+		$alt = sprintf( __( 'Photo of %s', 'dns-theme-v4' ), $name );
+		$aid = media_handle_upload( 'dns_v4_avatar', $post_id, array( 'post_title' => $alt ), array( 'test_form' => false, 'test_type' => true, 'mimes' => array( 'jpg|jpeg|jpe' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp' ) ) );
+		unset( $_FILES['dns_v4_avatar'] );
+		if ( ! is_wp_error( $aid ) ) {
+			update_post_meta( $aid, '_wp_attachment_image_alt', $alt );
+			update_post_meta( $post_id, '_dns_v4_story_avatar', (int) $aid );
+		}
+	}
 
 	$to = is_email( dns_v4_opt( 'email' ) ) ? dns_v4_opt( 'email' ) : get_option( 'admin_email' );
 	wp_mail(
@@ -807,7 +880,7 @@ add_action(
 				'methods'             => 'POST',
 				'callback'            => function ( WP_REST_Request $req ) {
 					$files  = $req->get_file_params();
-					$result = dns_v4_portfolio_submit( $req->get_body_params(), isset( $files['photos'] ) ? $files['photos'] : array() );
+					$result = dns_v4_portfolio_submit( $req->get_body_params(), isset( $files['photos'] ) ? $files['photos'] : array(), isset( $files['avatar'] ) ? $files['avatar'] : array() );
 					if ( is_wp_error( $result ) ) {
 						return $result;
 					}
@@ -830,7 +903,7 @@ foreach ( array( 'admin_post_dns_v4_portfolio', 'admin_post_nopriv_dns_v4_portfo
 		$dns_v4_hook,
 		function () {
 			// phpcs:disable WordPress.Security.NonceVerification.Missing -- public, cache-safe form: honeypot + rate limit instead.
-			$result = dns_v4_portfolio_submit( wp_unslash( $_POST ), isset( $_FILES['photos'] ) ? $_FILES['photos'] : array() ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized in the handler.
+			$result = dns_v4_portfolio_submit( wp_unslash( $_POST ), isset( $_FILES['photos'] ) ? $_FILES['photos'] : array(), isset( $_FILES['avatar'] ) ? $_FILES['avatar'] : array() ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized in the handler.
 			$back   = isset( $_POST['back'] ) ? esc_url_raw( wp_unslash( $_POST['back'] ) ) : '';
 			// phpcs:enable
 			$back = wp_validate_redirect( $back, home_url( '/' ) );

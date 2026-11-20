@@ -112,7 +112,6 @@
 	.choice--block span { @apply w-full justify-center rounded-btn; }
 	.choice input:checked + span { @apply border-primary bg-primary text-white; }
 	.choice input:focus-visible + span { @apply ring-2 ring-primary ring-offset-2; }
-	.lead-form--dark .field > label { @apply text-white/75; }
 	.range { @apply h-2 cursor-pointer appearance-none rounded-full bg-ink/10; accent-color: rgb(var(--c-primary)); --range-track: rgb(var(--c-ink) / .12); }
 	html.dark .range { --range-track: rgb(255 255 255 / .16); }
 	.range::-webkit-slider-thumb { @apply h-6 w-6 appearance-none rounded-full border-4 border-white bg-primary shadow-md; }
@@ -272,6 +271,62 @@
 	.pager .page-numbers.current { @apply border-ink bg-ink text-white; }
 	.pager .page-numbers.dots { @apply border-0; }
 
+	/* Store landing: category tiles. A picture on a soft glow, the name and count underneath, an arrow that fills on hover. */
+	.cat-tile { @apply flex h-full flex-col overflow-hidden rounded-card bg-white ring-1 ring-ink/10 transition duration-300 hover:-translate-y-1 hover:shadow-lift hover:ring-ink/20; }
+	.cat-tile__media { @apply relative grid aspect-[4/3] place-items-center overflow-hidden bg-surface; background-image: radial-gradient(110% 85% at 50% 0%, rgb(var(--c-primary) / .14), transparent 62%); }
+	.cat-tile__disc { @apply relative grid aspect-square w-[58%] place-items-center overflow-hidden rounded-full bg-white transition duration-500; background-color: rgb(var(--c-card)); box-shadow: 0 18px 40px -18px rgb(var(--c-ink) / .35); }
+	.cat-tile:hover .cat-tile__disc { @apply scale-105; }
+	/* Product photos usually have a white background: multiply lets it melt into the disc (dark mode keeps a white disc). */
+	.cat-tile__disc img { @apply h-full w-full object-contain p-[12%] transition duration-500; mix-blend-mode: multiply; }
+	.cat-tile:hover .cat-tile__disc img { @apply scale-105; }
+	html.dark .cat-tile__disc { background: #fff; }
+	html.dark .cat-tile__disc img { mix-blend-mode: normal; }
+	.cat-tile__letter { @apply relative z-[1] font-display text-6xl text-primary/50; }
+	.cat-tile__body { @apply flex items-center justify-between gap-3 px-4 py-4 sm:px-5; }
+	.cat-tile__name { @apply block font-display text-lg leading-snug text-ink; }
+	.cat-tile__count { @apply mt-0.5 block text-sm text-ink/60; }
+	.cat-tile__go { @apply grid h-10 w-10 shrink-0 place-items-center rounded-full bg-surface text-ink transition duration-300; }
+	.cat-tile:hover .cat-tile__go { @apply bg-accent text-on-accent; }
+	.cat-tile:focus-visible { @apply outline-none ring-2 ring-primary ring-offset-2; }
+
+	/* Store Landing catalog (inc/shop-landing.php, assets/js/shop.js) */
+	.shop-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); transition: opacity .2s; }
+	.shop-grid.is-loading { opacity: .5; }
+	@media (min-width: 640px) {
+		.shop-grid { gap: 1.25rem; }
+		.shop-grid[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.shop-grid[data-cols="3"], .shop-grid[data-cols="4"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	}
+	@media (min-width: 1024px) { .shop-grid[data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+	.shop-cols { @apply grid h-10 w-10 place-items-center rounded-btn border border-ink/15 bg-white text-ink/70 transition hover:border-ink hover:text-ink; }
+	.shop-cols[aria-pressed="true"] { @apply border-ink bg-ink text-white; }
+	.shop-cols__icon { display: flex; gap: 2px; height: 16px; }
+	.shop-cols__icon i { display: block; width: 5px; border-radius: 1.5px; background: currentColor; }
+	.shop-check { @apply flex cursor-pointer items-center gap-3 rounded-btn px-2 py-2 text-[15px] text-ink/85 transition hover:bg-surface; }
+	.shop-check input { @apply h-[18px] w-[18px] shrink-0; accent-color: rgb(var(--c-primary)); }
+	.shop-check__count { @apply ml-auto text-xs text-ink/60; }
+	/* Price range: one track, two round handles (template-parts/product/price-range.php) */
+	.shop-price { --lo: 0%; --hi: 100%; }
+	.shop-price__values { @apply m-0 mb-2 flex items-center justify-center gap-2 text-base font-semibold text-ink; }
+	.shop-price__values output { @apply rounded-full bg-surface px-3 py-1 ring-1 ring-ink/10; }
+	.shop-price__track { @apply relative h-8; }
+	.shop-price__track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 99px; background: rgb(var(--c-line) / .18); }
+	.shop-price__fill { position: absolute; top: 50%; height: 6px; margin-top: -3px; border-radius: 99px; background: rgb(var(--c-primary)); left: var(--lo); right: calc(100% - var(--hi)); }
+	.shop-price__track input[type="range"] { position: absolute; left: 0; top: 0; width: 100%; height: 32px; margin: 0; padding: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+	.shop-price__track input[type="range"]::-webkit-slider-runnable-track { height: 32px; background: transparent; }
+	.shop-price__track input[type="range"]::-moz-range-track { height: 32px; background: transparent; }
+	.shop-price__track input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; pointer-events: auto; width: 26px; height: 26px; margin-top: 3px; border-radius: 50%; background: #fff; border: 4px solid rgb(var(--c-primary)); box-shadow: 0 2px 6px rgb(0 0 0 / .25); cursor: grab; }
+	.shop-price__track input[type="range"]::-moz-range-thumb { pointer-events: auto; box-sizing: border-box; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 4px solid rgb(var(--c-primary)); box-shadow: 0 2px 6px rgb(0 0 0 / .25); cursor: grab; }
+	.shop-price__track input[type="range"]:active::-webkit-slider-thumb { cursor: grabbing; }
+	.shop-price__track input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 3px solid rgb(var(--c-primary) / .45); outline-offset: 2px; }
+	.shop-price__track input[type="range"]:focus-visible::-moz-range-thumb { outline: 3px solid rgb(var(--c-primary) / .45); outline-offset: 2px; }
+	.shop-price__track input.is-top { z-index: 2; }
+	.shop-price__hint { @apply m-0 mt-2 text-center text-xs text-ink/60; }
+
+	.shop-filters > summary::-webkit-details-marker { display: none; }
+	.pager .page-numbers.prev, .pager .page-numbers.next { @apply text-lg; }
+	.pager a.page-numbers:focus-visible { @apply outline-none ring-2 ring-primary ring-offset-2; }
+
 	/* Footer */
 	.footer-heading { @apply text-xs font-bold uppercase tracking-[.2em] text-white/45; }
 	.footer-link { @apply text-action transition hover:underline; }
@@ -304,6 +359,25 @@
 	.hero-cine__title { @apply m-0 font-display text-[28px] leading-[1.1] tracking-tight text-white text-balance sm:text-[32px] lg:text-[44px]; }
 	.hero-cine__sub { @apply mt-2 max-w-[46rem] text-base leading-snug text-white text-pretty sm:text-lg; }
 	.hero-cine__cta { @apply w-full shrink-0 sm:w-auto sm:px-10; } /* the one hero action: a wide, easy target */
+	/* The hero's Gravity Form inside the frosted panel (replaces the quiz). */
+	.hero-cine__form { @apply pr-10; }
+	.hero-cine__form-title { @apply m-0 font-display text-2xl leading-tight text-white sm:text-[1.7rem]; }
+	.hero-cine__form-text { @apply mb-4 mt-1 max-w-2xl text-sm text-white/80; }
+	.hero-cine__form .gfn { @apply text-white; }
+	.hero-cine__form .gfn-fields { @apply gap-y-3; }
+	.hero-cine__form .gfn-label { @apply text-white/90; }
+	.hero-cine__form .gfn-req { color: rgb(var(--c-action-text)); }
+	.hero-cine__form .gfn-field--html, .hero-cine__form .gfn-desc { @apply text-white/75; }
+	.hero-cine__form .gfn-error { color: #fecaca; }
+	.hero-cine__form .gfn-choices-inline .gfn-choice { @apply py-1.5; }
+	.hero-cine__form .gfn-confirmation { @apply text-white; }
+	.hero-cine__form [data-gfn-submit] { @apply w-full sm:w-auto; }
+	.hero-cine__form .gfn-progress { @apply mb-4; }
+	.hero-cine__form .gfn-progress__label { @apply text-white/80; }
+	.hero-cine__form .gfn-progress__track { @apply bg-white/20; }
+	.hero-cine__form .gfn-nav { @apply mt-4; }
+	.hero-cine__form .gfn-nav .btn-outline { @apply border-white/60 text-white hover:bg-white/10; }
+	.hero-cine__form .dns-v4-matches .gfn-label { @apply text-white/90; }
 	.hero-cine__close { @apply absolute right-3.5 top-3.5 grid h-10 w-10 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20; }
 	@media (min-width: 640px) { .hero-cine__panel { padding: 22px 24px; } }
 	@media (min-width: 1024px) {
@@ -312,6 +386,9 @@
 		.hero-cine__intro { @apply flex-row items-center justify-between gap-8; }
 	}
 	@media (max-width: 639.98px) { .hero-cine { min-height: 620px; } }
+	@media (max-width: 1023.98px) { .hero-cine__panel { max-height: calc(100% - 104px); overflow-y: auto; overscroll-behavior: contain; } }
+	@media (min-width: 1024px) { .hero-cine__panel { max-height: calc(100% + 36px); overflow-y: auto; overscroll-behavior: contain; } }
+	@media (min-width: 1024px) { .hero-cine--overlay .hero-cine__panel { max-height: calc(100% + 24px - var(--header-h, 116px)); } } /* not under the see-through header */ /* a long form (the finder with matches) scrolls inside the panel */ /* a tall form scrolls inside the panel instead of covering the header */
 
 	/* Finder quiz inside the hero panel: light-on-glass, compact so the panel stays near the bottom.
 	   Selectors are structural (no utility class names), so Tailwind's @apply never sees a cycle. */
@@ -329,18 +406,6 @@
 	.quiz--glass .quiz-option.is-active { @apply border-white bg-white/20; }
 	.quiz--glass .quiz-option > span:first-child { width: 2.25rem; height: 2.25rem; background: rgb(255 255 255 / .15); color: #fff; }
 	@media (max-width: 639.98px) { .quiz--glass .quiz-option > span:first-child { display: none; } } /* phones: text-only options */
-	.quiz--glass [data-quiz-form] { @apply mt-3; }
-	.quiz--glass [data-quiz-skip] { @apply mt-1.5 text-white/75; }
-	/* Lead step: fields in one row with the button beside them (stacked on phones). */
-	.quiz--glass .lead-form { @apply grid items-end gap-x-3 lg:grid-cols-[minmax(0,1fr)_auto]; }
-	.quiz--glass .lead-form > :not(.lead-form__fields):not(button) { grid-column: 1 / -1; }
-	.quiz--glass .lead-form > p:first-of-type { display: none; } /* the asterisks are enough here */
-	@media (min-width: 640px) { .quiz--glass .lead-form__fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-	.quiz--glass .lead-form__fields > .field { grid-column: auto; }
-	.quiz--glass .lead-form > button[type="submit"] { @apply mt-3 w-full lg:col-start-2 lg:row-start-1 lg:mt-0 lg:w-auto; }
-	@media (min-width: 1024px) { .quiz--glass .lead-form__fields { grid-row: 1; } }
-	.quiz--glass .lead-form > p { @apply mt-2; }
-	.quiz--glass [data-lead-success] p { @apply text-white; }
 	/* Results: compact tiles (photo left, collection and name right) instead of tall cards. */
 	.quiz--glass [data-quiz-results] { @apply mt-3; }
 	.quiz--glass [data-quiz-results] > p:first-child { display: none; }
@@ -570,6 +635,10 @@
 	.gfn-section__title { @apply font-display text-xl text-ink; }
 	.gfn-choices { @apply grid gap-2; }
 	@media (min-width: 640px) { .gfn-choices--cols { @apply grid-cols-2; } }
+	/* Choices in one wrapping row (give the field the CSS class gfn-choices-inline), and a full-width submit in the hero form. */
+	.gfn-choices-inline .gfn-choices { @apply flex flex-wrap gap-2; }
+	.gfn-choices-inline .gfn-choice { @apply px-3 py-2; }
+	.hero-form [data-gfn-submit] { @apply btn-lg w-full; }
 	.gfn-choice { @apply flex cursor-pointer items-start gap-3 rounded-btn border border-ink/15 bg-white px-3.5 py-3 text-[15px] leading-snug text-ink/85 transition hover:border-primary; }
 	.gfn-choice input { @apply mt-0.5 h-4 w-4 shrink-0; accent-color: rgb(var(--c-primary)); }
 	.gfn-choice:has(input:checked) { @apply border-primary bg-primary/5 text-ink; }

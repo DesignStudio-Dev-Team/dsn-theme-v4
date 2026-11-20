@@ -48,6 +48,32 @@ add_filter(
 	3
 );
 
+// The dealer's own products use the theme's template. The Watkins LDP plugin swaps in its
+// own single-product.php for every product (priority 99); products synced by Syndified /
+// Watkins LDP (they carry a dsWavesID) keep that plugin template, and this filter, running
+// after it, puts the theme's file back for every other product.
+add_filter(
+	'template_include',
+	function ( $template ) {
+		if ( ! is_product() || get_post_meta( get_queried_object_id(), 'dsWavesID', true ) ) {
+			return $template;
+		}
+		$own = locate_template( 'woocommerce/single-product.php' );
+		if ( ! $own ) {
+			return $template;
+		}
+		$path   = wp_normalize_path( $template );
+		$themes = array( wp_normalize_path( get_stylesheet_directory() ), wp_normalize_path( get_template_directory() ) );
+		foreach ( $themes as $dir ) {
+			if ( 0 === strpos( $path, $dir . '/' ) ) {
+				return $template; // Already a theme template.
+			}
+		}
+		return $own;
+	},
+	100
+);
+
 // Breadcrumb look.
 add_filter(
 	'woocommerce_breadcrumb_defaults',
