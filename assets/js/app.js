@@ -1186,6 +1186,12 @@
 						msg = t.required;
 					}
 				}
+				if ( ! msg && el.classList.contains( 'is-required' ) ) {
+					const full = $( '[data-gfn-fullname]', el );
+					if ( full && ! /\S\s+\S/.test( full.value.trim() ) ) {
+						msg = t.fullName || t.required;
+					}
+				}
 				if ( ! msg && el.dataset.type === 'email' ) {
 					const mails = inputs.filter( ( i ) => i.type === 'email' );
 					if ( mails.some( ( i ) => i.value && ! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( i.value.trim() ) ) ) {
@@ -1259,6 +1265,15 @@
 				}
 				values[ i.name ] = i.value;
 			} );
+			// "Full name" goes back to the first and last name Gravity Forms stores.
+			$$( '[data-gfn-fullname]', form ).forEach( ( i ) => {
+				const fid = i.dataset.gfnFullname;
+				const name = i.value.trim().replace( /\s+/g, ' ' );
+				const cut = name.indexOf( ' ' );
+				values[ i.name ] = undefined;
+				values[ `input_${ fid }_3` ] = cut < 0 ? name : name.slice( 0, cut );
+				values[ `input_${ fid }_6` ] = cut < 0 ? '' : name.slice( cut + 1 );
+			} );
 			try {
 				const res = await fetch( `${ L.rest }gf/${ cfg.formId }`, {
 					method: 'POST',
@@ -1299,6 +1314,7 @@
 				box.hidden = false;
 				box.focus( { preventScroll: true } );
 				box.scrollIntoView( { behavior: 'smooth', block: 'nearest' } );
+				root.dispatchEvent( new Event( 'dns-v4:lead', { bubbles: true } ) );
 			} catch ( ex ) {
 				alertBox.textContent = ex.message || t.network;
 				alertBox.hidden = false;
@@ -1324,7 +1340,7 @@
 	if ( exitModal && L.exitPopup ) {
 		const WEEK = 7 * 864e5;
 		const seen = store.get( 'dns_v4_exit_seen', 0 );
-		const eligible = () => ! store.get( 'dns_v4_lead' ) && Date.now() - seen > WEEK && ! $( '.drawer:not([hidden])' ) && exitModal.hidden;
+		const eligible = () => ! store.get( 'dns_v4_lead' ) && Date.now() - seen > WEEK && ! $( '.drawer:not([hidden])' ) && ! $( '[data-popups]:not([hidden])' ) && exitModal.hidden;
 		const show = () => {
 			if ( ! eligible() ) {
 				return;
@@ -1453,6 +1469,9 @@
 			current = n;
 			steps.forEach( ( s, i ) => ( s.hidden = i !== n ) );
 			results.hidden = true;
+			if ( gate ) {
+				gate.hidden = true;
+			}
 			bar.style.width = ( ( n + 1 ) / steps.length ) * 100 + '%';
 			if ( counter ) {
 				counter.textContent = counterTpl.replace( '{n}', n + 1 ).replace( '{t}', steps.length );
@@ -1465,6 +1484,33 @@
 				}
 			}
 		};
+		// With a lead form set for the finder, the matches wait until the visitor has sent it.
+		const gate = $( '[data-quiz-gate]', quiz );
+		const showGate = () => {
+			steps.forEach( ( s ) => ( s.hidden = true ) );
+			results.hidden = true;
+			gate.hidden = false;
+			bar.style.width = '100%';
+			back.disabled = false;
+			// Fields with the class dns-v4-notes carry the answers into the lead.
+			$$( '.dns-v4-notes input, .dns-v4-notes textarea', gate ).forEach( ( i ) => {
+				i.value = Object.entries( quiz._answers ).map( ( [ k, v ] ) => `${ k }: ${ v.value }` ).join( '; ' );
+			} );
+			const first = $( 'input:not([type=hidden]):not([tabindex="-1"]), select, textarea', gate );
+			if ( first ) {
+				first.focus( { preventScroll: true } );
+			}
+			track( 'dns_v4_quiz_gate' );
+		};
+		const finish = () => ( gate && ! quiz._unlocked ? showGate() : showResults() );
+		// The theme's own form announces a sent lead (a redirect confirmation leaves the page instead).
+		on( quiz, 'dns-v4:lead', () => {
+			if ( gate && ! gate.hidden ) {
+				quiz._unlocked = true;
+				gate.hidden = true;
+				showResults();
+			}
+		} );
 		const showResults = async () => {
 			steps.forEach( ( s ) => ( s.hidden = true ) );
 			results.hidden = false;
@@ -1504,13 +1550,13 @@
 			if ( opt ) {
 				$$( '[data-quiz-answer]', opt.closest( '[data-quiz-step]' ) ).forEach( ( o ) => o.classList.toggle( 'is-active', o === opt ) );
 				quiz._answers[ opt.dataset.key ] = { value: opt.dataset.value, tier: opt.dataset.tier, collection: opt.dataset.collection };
-				setTimeout( () => ( current >= steps.length - 1 ? showResults() : go( current + 1 ) ), 180 );
+				setTimeout( () => ( current >= steps.length - 1 ? finish() : go( current + 1 ) ), 180 );
 				if ( current === 0 ) {
 					track( 'dns_v4_quiz_start' );
 				}
 			}
-			if ( e.target.closest( '[data-quiz-back]' ) && current > 0 ) {
-				go( current - 1 );
+			if ( e.target.closest( '[data-quiz-back]' ) && ! back.disabled ) {
+				go( gate && ! gate.hidden ? current : current - 1 );
 			}
 			if ( e.target.closest( '[data-quiz-restart]' ) ) {
 				quiz._answers = {};
@@ -1576,6 +1622,10 @@
 			}
 			heroIntro.hidden = true;
 			heroQuiz.hidden = false;
+			// The panel floats up to the middle of the hero while the visitor is filling it in.
+			if ( heroCine ) {
+				heroCine.classList.add( 'is-engaged' );
+			}
 			const first = $( '.quiz-option, input:not([type="hidden"]):not(.gfn-hp input), select, textarea', heroQuiz );
 			if ( first ) {
 				first.focus( { preventScroll: true } );
@@ -1585,6 +1635,9 @@
 		on( $( '[data-hero-close]', heroQuiz ), 'click', () => {
 			heroQuiz.hidden = true;
 			heroIntro.hidden = false;
+			if ( heroCine ) {
+				heroCine.classList.remove( 'is-engaged' );
+			}
 			heroFind.focus();
 		} );
 	}

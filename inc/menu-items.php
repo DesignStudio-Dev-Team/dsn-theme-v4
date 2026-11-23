@@ -197,6 +197,7 @@ function dns_v4_menu_image_html( $m, $class, $alt = '' ) {
 			'loading'  => 'lazy',
 			'decoding' => 'async',
 			'alt'      => $alt,
+			'data-menu-logo' => '1', // Sits on white in dark mode (app.css).
 		)
 	);
 	return dns_v4_menu_media_frame( $m, (string) $html );

@@ -125,6 +125,23 @@ function dns_v4_choices() {
 			'cols2' => __( 'Large — two across, bigger cards', 'dns-theme-v4' ),
 			'cols4' => __( 'Compact — four across', 'dns-theme-v4' ),
 		),
+		'popups_position' => array(
+			'center' => __( 'In the middle of the screen, with the page dimmed behind it', 'dns-theme-v4' ),
+			'right'  => __( 'Bottom right corner, a small card that leaves the page usable', 'dns-theme-v4' ),
+			'left'   => __( 'Bottom left corner, a small card that leaves the page usable', 'dns-theme-v4' ),
+		),
+		'popups_autoplay' => array(
+			'0'  => __( 'Off — visitors use the arrows', 'dns-theme-v4' ),
+			'6'  => __( 'Every 6 seconds', 'dns-theme-v4' ),
+			'8'  => __( 'Every 8 seconds', 'dns-theme-v4' ),
+			'12' => __( 'Every 12 seconds', 'dns-theme-v4' ),
+		),
+		'popups_max'      => array(
+			'1' => __( '1 (never a slider)', 'dns-theme-v4' ),
+			'3' => __( '3', 'dns-theme-v4' ),
+			'5' => __( '5', 'dns-theme-v4' ),
+			'8' => __( '8', 'dns-theme-v4' ),
+		),
 		'faq_landing'     => array(
 			'concierge' => __( 'Concierge — a guided, chat-style answer finder + product cards', 'dns-theme-v4' ),
 			'explorer'  => __( 'Explorer — instant answers, product tabs, popular questions', 'dns-theme-v4' ),
@@ -210,6 +227,7 @@ function dns_v4_defaults() {
 		'logo_id'             => (int) dns_v4_legacy( 'header_logo', get_theme_mod( 'custom_logo', 0 ) ),
 		'logo_light_id'       => 0,
 		'logo_height'         => 44,
+		'logo_height_mobile'  => 0,
 		'phone'               => dns_v4_legacy( 'phone', '' ),
 		'email'               => dns_v4_legacy( 'email', get_option( 'admin_email' ) ),
 		'address_line1'       => dns_v4_legacy( 'address_line1', '' ),
@@ -266,6 +284,12 @@ function dns_v4_defaults() {
 		'locations_slug'        => 'locations',
 		'locations_intro'       => __( 'Come sit in the spas, compare models and talk to a local team that will help with financing, delivery and service for years to come.', 'dns-theme-v4' ),
 		'promotions_enabled'    => 0,
+		'popups_enabled'        => 0,
+		'popups_name'           => '',
+		'popups_singular'       => '',
+		'popups_position'       => 'center',
+		'popups_autoplay'       => 0,
+		'popups_max'            => 5,
 		'promotions_name'       => __( 'Promotions', 'dns-theme-v4' ),
 		'promotions_singular'   => __( 'Promotion', 'dns-theme-v4' ),
 		'promotions_slug'       => 'promotions',
@@ -299,8 +323,8 @@ function dns_v4_defaults() {
 		'hero_image'          => (int) dns_v4_legacy( 'hero_bg_image', 0 ),
 		'hero_video'          => (int) dns_v4_legacy( 'hero_bg_video', 0 ),
 		'hero_slides'         => $slides,
-		'hero_form_title'     => __( 'Get today’s best price', 'dns-theme-v4' ),
-		'hero_form_text'      => __( 'Tell us what you’re looking for and a local expert will be in touch.', 'dns-theme-v4' ),
+		'hero_form_title'     => __( 'Let’s build your dream backyard', 'dns-theme-v4' ),
+		'hero_form_text'      => __( 'Tell us what you’re dreaming of for your backyard and a local expert will help you plan it.', 'dns-theme-v4' ),
 
 		// Home sections.
 		'home_order'          => implode( ',', array_keys( dns_v4_home_sections() ) ),
@@ -356,6 +380,7 @@ function dns_v4_defaults() {
 		'form_slideout'       => '',
 		'form_popup'          => '',
 		'form_hero'           => '',
+		'quiz_form'           => '',
 		'form_default'        => '',
 		'form_talk'           => '',
 		'gf_native'           => 1,
@@ -461,6 +486,8 @@ function dns_v4_opt_source( $key ) {
  *   arrive at night, and a broken promise upsets the dealer's customer.
  * - The quote button became "Explore My Options", and the hero's one action is
  *   the finder (its second "Get My Price" button was removed).
+ * - "Get today’s best price" (hero form headline) was dropped: it pushes visitors to buy today, the
+ *   opposite of no pressure. The hero form is about planning a dream backyard.
  * - Wet-test / test-soak copy was replaced with buy-local, financing and
  *   wellness messages (dealers don't want to drive more test soaks).
  *
@@ -476,7 +503,11 @@ function dns_v4_retired_defaults() {
 			'Wet-test real spas in our showroom and get delivery, setup, and water care built into every purchase.',
 			'Try real spas in our showroom and get delivery, setup, and water care built into every purchase.',
 		),
-		'hero_form_text' => array( 'Tell us what you’re looking for — a local expert replies within one business hour.' ),
+		'hero_form_title' => array( 'Get today’s best price' ),
+		'hero_form_text' => array(
+			'Tell us what you’re looking for — a local expert replies within one business hour.',
+			'Tell us what you’re looking for and a local expert will be in touch.',
+		),
 		'why_text'       => array( 'Buying a hot tub is a 15-year decision. We make it easy — honest advice, no-pressure wet tests, and a local team that keeps your water perfect for years.' ),
 	);
 }
@@ -639,7 +670,7 @@ function dns_v4_home_page_id() {
  */
 function dns_v4_home_keys() {
 	return array(
-		'home_order', 'home_disabled', 'hero_layout', 'quiz_title', 'quiz_text',
+		'home_order', 'home_disabled', 'hero_layout', 'quiz_title', 'quiz_text', 'quiz_form',
 		'hero_eyebrow', 'hero_title', 'hero_subtitle', 'hero_cta_text', 'hero_cta2_text', 'hero_cta2_link',
 		'hero_media_type', 'hero_image', 'hero_video', 'hero_form_title', 'hero_form_text', 'form_hero', 'hero_slides',
 		'trust_items', 'why_title', 'why_text', 'why_items',

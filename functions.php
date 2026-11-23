@@ -38,6 +38,7 @@ require DNS_V4_DIR . '/inc/portfolio.php';
 require DNS_V4_DIR . '/inc/video-library.php';
 require DNS_V4_DIR . '/inc/locations.php';
 require DNS_V4_DIR . '/inc/promotions.php';
+require DNS_V4_DIR . '/inc/popups.php';
 require DNS_V4_DIR . '/inc/blog-hub.php';
 require DNS_V4_DIR . '/inc/post-toc.php';
 

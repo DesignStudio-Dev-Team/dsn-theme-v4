@@ -51,7 +51,7 @@ function dns_v4_clean_shortcode( $value ) {
 /**
  * The form shortcode chosen for a place.
  *
- * @param string $place 'slideout', 'popup', 'hero', 'page' or 'talk' (the “Talk to our team” block).
+ * @param string $place 'slideout', 'popup', 'hero', 'page', 'quiz' (hot tub finder, before the matches) or 'talk' (the “Talk to our team” block).
  * @return string '' when none is set.
  */
 function dns_v4_form_for( $place ) {
@@ -61,6 +61,7 @@ function dns_v4_form_for( $place ) {
 		'hero'     => 'form_hero',
 		'page'     => 'form_default',
 		'talk'     => 'form_talk',
+		'quiz'     => 'quiz_form',
 	);
 	$code = isset( $keys[ $place ] ) ? dns_v4_clean_shortcode( dns_v4_opt( $keys[ $place ] ) ) : '';
 	// The hero form falls back to the page form.

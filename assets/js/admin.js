@@ -439,6 +439,23 @@ document.addEventListener( 'change', function ( e ) {
 	} );
 }() );
 
+// Popup details: rows with data-dep="field" data-dep-values="a,b" show only while that field has one of those values.
+( function () {
+	var rows = document.querySelectorAll( '[data-dep]' );
+	if ( ! rows.length ) {
+		return;
+	}
+	var update = function () {
+		rows.forEach( function ( row ) {
+			var name = 'dns_v4_popup[' + row.getAttribute( 'data-dep' ) + ']';
+			var el = document.querySelector( '[name="' + name + '"]:checked' ) || document.querySelector( 'select[name="' + name + '"]' );
+			row.hidden = row.getAttribute( 'data-dep-values' ).split( ',' ).indexOf( el ? el.value : '' ) === -1;
+		} );
+	};
+	document.addEventListener( 'change', update );
+	update();
+}() );
+
 // Product picker (page edit screens): search as you type, click to add a chip, x to remove.
 ( function () {
 	document.querySelectorAll( '[data-product-picker]' ).forEach( function ( box ) {
