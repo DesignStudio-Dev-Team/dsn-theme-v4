@@ -54,6 +54,8 @@ $dns_v4_steps = array(
 	),
 );
 $dns_v4_total = count( $dns_v4_steps );
+// Optional lead form shown after the last question, before the matches (the section only: a form can be drawn once per page).
+$dns_v4_gate = $dns_v4_inline ? '' : dns_v4_form_once( dns_v4_form_for( 'quiz' ) );
 ?>
 <?php if ( ! $dns_v4_inline ) : ?>
 <section class="section relative isolate overflow-hidden bg-ink text-white" id="finder">
@@ -89,6 +91,15 @@ $dns_v4_total = count( $dns_v4_steps );
 					</div>
 				</fieldset>
 			<?php endforeach; ?>
+
+			<?php if ( '' !== $dns_v4_gate ) : ?>
+				<div class="mt-8" data-quiz-gate hidden>
+					<p class="eyebrow text-primary"><?php esc_html_e( 'Your matches are ready', 'dns-theme-v4' ); ?></p>
+					<p class="mt-2 font-display text-2xl leading-tight sm:text-3xl"><?php esc_html_e( 'Where should we send them?', 'dns-theme-v4' ); ?></p>
+					<p class="mt-2 text-ink/70"><?php esc_html_e( 'Tell us how to reach you and we’ll show the models that fit, along with today’s pricing.', 'dns-theme-v4' ); ?></p>
+					<div class="dns-v4-gf dns-v4-form mt-5" data-form-place="quiz"><?php echo $dns_v4_gate; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the shortcode's own output. ?></div>
+				</div>
+			<?php endif; ?>
 
 			<div class="mt-8" data-quiz-results hidden>
 				<p class="eyebrow text-primary"><?php esc_html_e( 'Recommended for you', 'dns-theme-v4' ); ?></p>

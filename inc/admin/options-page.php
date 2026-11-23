@@ -100,7 +100,8 @@ function dns_v4_options_schema() {
 				'sec_logo'             => array( 'type' => 'heading', 'label' => __( 'Logo', 'dns-theme-v4' ) ),
 				'logo_id'              => array( 'type' => 'media', 'label' => __( 'Logo', 'dns-theme-v4' ) ),
 				'logo_light_id'        => array( 'type' => 'media', 'label' => __( 'Logo for dark backgrounds (optional — otherwise the logo is shown in white)', 'dns-theme-v4' ) ),
-				'logo_height'          => array( 'type' => 'logosize', 'label' => __( 'Logo size', 'dns-theme-v4' ), 'desc' => __( 'Drag to make the logo bigger or smaller. The preview shows it at the real size, in the header and on a dark background, on a computer and on a phone.', 'dns-theme-v4' ) ),
+				'logo_height'          => array( 'type' => 'logosize', 'label' => __( 'Logo size on computers & tablets', 'dns-theme-v4' ), 'desc' => __( 'Drag to make the logo bigger or smaller. The preview shows it at the real size, in the header and on a dark background.', 'dns-theme-v4' ) ),
+				'logo_height_mobile'   => array( 'type' => 'logosize', 'device' => 'phone', 'min' => 16, 'max' => 100, 'label' => __( 'Logo size on phones', 'dns-theme-v4' ), 'desc' => __( 'Set separately from the computer size, so a wide logo can be smaller on a small screen. The preview shows the phone header at the real size.', 'dns-theme-v4' ) ),
 				'sec_topbar'           => array( 'type' => 'heading', 'label' => __( 'Top bar', 'dns-theme-v4' ) ),
 				'topbar'               => array( 'type' => 'checkbox', 'label' => __( 'Top bar with phone & address', 'dns-theme-v4' ) ),
 				'topbar_social'        => array( 'type' => 'checkbox', 'label' => __( 'Show social icons in the top bar', 'dns-theme-v4' ), 'show_if' => array( 'topbar' => '1' ) ),
@@ -183,6 +184,10 @@ function dns_v4_options_schema() {
 				'promotions_singular'     => array( 'type' => 'text', 'label' => __( 'Name for one item (e.g. Promotion, Special, Offer)', 'dns-theme-v4' ), 'show_if' => array( 'promotions_enabled' => '1' ) ),
 				'promotions_slug'         => array( 'type' => 'text', 'label' => __( 'Web address (e.g. promotions, specials, offers) — must not match the address of an existing page', 'dns-theme-v4' ), 'show_if' => array( 'promotions_enabled' => '1' ) ),
 				'promotions_intro'        => array( 'type' => 'textarea', 'label' => __( 'Intro text on the Promotions page', 'dns-theme-v4' ), 'show_if' => array( 'promotions_enabled' => '1' ) ),
+				'content_popups'       => array( 'type' => 'heading', 'label' => __( 'Popups', 'dns-theme-v4' ), 'desc' => __( 'Pop-up messages you can schedule: each has its own start and end date and time, pages, devices and how often a visitor sees it. Popups that are live together play as a slider. Edited under the Popups admin menu.', 'dns-theme-v4' ) ),
+				'popups_enabled'       => array( 'type' => 'checkbox', 'label' => __( 'Turn on Popups (when off, popups are not shown and the admin menu is hidden; your popups are kept)', 'dns-theme-v4' ) ),
+				'popups_name'          => array( 'type' => 'text', 'label' => __( 'Name in the admin menu (e.g. Popups, Offers)', 'dns-theme-v4' ), 'show_if' => array( 'popups_enabled' => '1' ) ),
+				'popups_singular'      => array( 'type' => 'text', 'label' => __( 'Name for one item (e.g. Popup, Offer)', 'dns-theme-v4' ), 'show_if' => array( 'popups_enabled' => '1' ) ),
 			),
 		),
 		'forms' => array(
@@ -269,6 +274,19 @@ function dns_v4_options_schema() {
 				'promotions_form'         => array( 'type' => 'text', 'label' => __( 'Default form on promotion pages', 'dns-theme-v4' ), 'desc' => __( 'A form shortcode, e.g. [gravityform id="3" title="false"]. Blank = the page form under Forms & Pop-ups. Each promotion can use its own form instead.', 'dns-theme-v4' )  ),
 			),
 		),
+		'popups_settings' => array(
+			'requires' => 'popups_enabled',
+			'label'  => __( 'Settings', 'dns-theme-v4' ),
+			'slug'   => 'dns-v4-popups-settings',
+			'parent' => 'edit.php?post_type=' . DNS_V4_POPUP_CPT,
+			'title'  => sprintf( __( '%s settings', 'dns-theme-v4' ), dns_v4_popups_label() ),
+			'desc'   => __( 'How popups look and move. When several popups are live on a page they share one box and play as a slider. Each popup’s own dates, pages and trigger are set on the popup itself.', 'dns-theme-v4' ),
+			'fields' => array(
+				'popups_position' => array( 'type' => 'select', 'label' => __( 'Where popups appear', 'dns-theme-v4' ), 'options' => $c['popups_position'] ),
+				'popups_max'      => array( 'type' => 'select', 'label' => __( 'Most popups in one slider', 'dns-theme-v4' ), 'options' => $c['popups_max'], 'desc' => __( 'If more are live on a page, the first ones in the Popups list are used (set the order with the Order box on each popup).', 'dns-theme-v4' ) ),
+				'popups_autoplay' => array( 'type' => 'select', 'label' => __( 'Slider moves by itself', 'dns-theme-v4' ), 'options' => $c['popups_autoplay'], 'desc' => __( 'It pauses when the visitor points at it or uses its keyboard, has a pause button, and stops for good once the visitor uses the arrows or dots. Off is the most accessible.', 'dns-theme-v4' ) ),
+			),
+		),
 		'blog_settings' => array(
 			'label'  => __( 'Blog settings', 'dns-theme-v4' ),
 			'slug'   => 'dns-v4-blog-settings',
@@ -309,6 +327,7 @@ function dns_v4_home_fields() {
 		'hero_slides'     => array( 'type' => 'repeater', 'label' => __( 'Editorial / showcase tiles', 'dns-theme-v4' ), 'rows' => 4, 'sub' => array( 'image' => 'media', 'title' => 'text', 'link' => 'text' ) ),
 		'quiz_title'      => array( 'type' => 'text', 'label' => __( 'Hot tub finder: headline', 'dns-theme-v4' ) ),
 		'quiz_text'       => array( 'type' => 'textarea', 'label' => __( 'Hot tub finder: intro', 'dns-theme-v4' ) ),
+		'quiz_form'       => array( 'type' => 'text', 'label' => __( 'Hot tub finder: ask for contact details first', 'dns-theme-v4' ), 'desc' => __( 'A form shortcode, e.g. [gravityform id="7" title="false"]. After the last question the visitor fills in this form, then sees their matches. Use a short form (name, email, phone optional) different from the other forms on the page. Blank = matches show straight away.', 'dns-theme-v4' ) ),
 		'trust_items'     => array( 'type' => 'repeater', 'label' => __( 'Trust bar', 'dns-theme-v4' ), 'rows' => 4, 'sub' => array( 'icon' => 'icon', 'text' => 'text' ) ),
 		'why_title'       => array( 'type' => 'text', 'label' => __( 'Why us: headline', 'dns-theme-v4' ) ),
 		'why_text'        => array( 'type' => 'textarea', 'label' => __( 'Why us: intro', 'dns-theme-v4' ) ),
@@ -550,7 +569,7 @@ function dns_v4_sanitize_fields( $in, $fields ) {
 				$out[ $key ] = absint( $raw );
 				break;
 			case 'logosize':
-				$out[ $key ] = max( 20, min( 140, absint( $raw ) ) );
+				$out[ $key ] = max( isset( $f['min'] ) ? (int) $f['min'] : 20, min( isset( $f['max'] ) ? (int) $f['max'] : 140, absint( $raw ) ) );
 				break;
 			case 'color':
 				$out[ $key ] = sanitize_hex_color( (string) $raw ) ? sanitize_hex_color( (string) $raw ) : dns_v4_defaults()[ $key ];
@@ -788,7 +807,7 @@ function dns_v4_render_option_field( $key, $f, $prefix = 'dns_v4_options' ) {
 			break;
 
 		case 'logosize':
-			dns_v4_admin_logo_size_control( $name, (int) $v );
+			dns_v4_admin_logo_size_control( $name, (int) $v, isset( $f['device'] ) ? $f['device'] : 'desktop', isset( $f['min'] ) ? (int) $f['min'] : 20, isset( $f['max'] ) ? (int) $f['max'] : 140 );
 			break;
 
 		case 'color':
@@ -950,36 +969,41 @@ function dns_v4_admin_media_input( $name, $id ) {
  * logo at its real size (assets/js/admin.js keeps it in step with the slider and with
  * the logo pickers above it).
  *
- * @param string $name  Input name.
- * @param int    $value Height in px.
+ * @param string $name   Input name.
+ * @param int    $value  Height in px (0 on phones = not set: 78% of the computer size).
+ * @param string $device 'desktop' (header on a light and a dark background) or 'phone'.
+ * @param int    $min    Smallest height.
+ * @param int    $max    Largest height.
  */
-function dns_v4_admin_logo_size_control( $name, $value ) {
-	$value = max( 20, min( 140, $value ? $value : 44 ) );
+function dns_v4_admin_logo_size_control( $name, $value, $device = 'desktop', $min = 20, $max = 140 ) {
+	$phone = 'phone' === $device;
+	if ( $phone && ! $value ) {
+		$value = (int) round( (int) dns_v4_opt( 'logo_height' ) * .78 );
+	}
+	$value = max( $min, min( $max, $value ? $value : 44 ) );
 	$main  = (int) dns_v4_opt_source( 'logo_id' );
 	$dark  = (int) dns_v4_opt_source( 'logo_light_id' );
 	$url   = $main ? wp_get_attachment_image_url( $main, 'medium' ) : '';
 	$durl  = $dark ? wp_get_attachment_image_url( $dark, 'medium' ) : '';
+	$size  = $phone ? 'phone' : 'desktop';
 	$img   = function ( $src, $class ) {
 		return $src ? '<img src="' . esc_url( $src ) . '" alt="" class="' . esc_attr( $class ) . '" data-logo-img>' : '<span class="dns-v4-logo-prev__name" data-logo-name>' . esc_html( get_bloginfo( 'name' ) ) . '</span>';
 	};
+	$icons = $phone ? '<i></i><b></b>' : '<i></i><i></i><i></i><b></b>';
 	?>
-	<div class="dns-v4-logosize" data-logo-size style="--logo-h:<?php echo (int) $value; ?>px">
+	<div class="dns-v4-logosize dns-v4-logosize--<?php echo esc_attr( $size ); ?>" data-logo-size style="--logo-h:<?php echo (int) $value; ?>px">
 		<div class="dns-v4-logosize__slider">
-			<input type="range" min="20" max="140" step="1" value="<?php echo (int) $value; ?>" name="<?php echo esc_attr( $name ); ?>" data-logo-range aria-label="<?php esc_attr_e( 'Logo size in pixels', 'dns-theme-v4' ); ?>">
+			<input type="range" min="<?php echo (int) $min; ?>" max="<?php echo (int) $max; ?>" step="1" value="<?php echo (int) $value; ?>" name="<?php echo esc_attr( $name ); ?>" data-logo-range aria-label="<?php echo $phone ? esc_attr__( 'Logo size on phones in pixels', 'dns-theme-v4' ) : esc_attr__( 'Logo size in pixels', 'dns-theme-v4' ); ?>">
 			<output data-logo-value><?php echo (int) $value; ?> px</output>
 		</div>
 		<div class="dns-v4-logosize__previews">
 			<div class="dns-v4-logo-prev dns-v4-logo-prev--light">
-				<span class="dns-v4-logo-prev__label"><?php esc_html_e( 'Computer · header', 'dns-theme-v4' ); ?></span>
-				<div class="dns-v4-logo-prev__bar"><?php echo $img( $url, 'dns-v4-logo-prev__img dns-v4-logo-prev__img--desktop' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><i></i><i></i><i></i><b></b></div>
+				<span class="dns-v4-logo-prev__label"><?php echo $phone ? esc_html__( 'Phone · header', 'dns-theme-v4' ) : esc_html__( 'Computer · header', 'dns-theme-v4' ); ?></span>
+				<div class="dns-v4-logo-prev__bar"><?php echo $img( $url, 'dns-v4-logo-prev__img dns-v4-logo-prev__img--' . $size ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo $icons; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 			</div>
 			<div class="dns-v4-logo-prev dns-v4-logo-prev--dark">
-				<span class="dns-v4-logo-prev__label"><?php esc_html_e( 'Dark background', 'dns-theme-v4' ); ?></span>
-				<div class="dns-v4-logo-prev__bar"><?php echo $img( $durl ? $durl : $url, 'dns-v4-logo-prev__img dns-v4-logo-prev__img--desktop' . ( $durl ? '' : ' is-inverted' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><i></i><i></i><i></i><b></b></div>
-			</div>
-			<div class="dns-v4-logo-prev dns-v4-logo-prev--phone">
-				<span class="dns-v4-logo-prev__label"><?php esc_html_e( 'Phone · header', 'dns-theme-v4' ); ?></span>
-				<div class="dns-v4-logo-prev__bar"><?php echo $img( $url, 'dns-v4-logo-prev__img dns-v4-logo-prev__img--phone' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><i></i><b></b></div>
+				<span class="dns-v4-logo-prev__label"><?php echo $phone ? esc_html__( 'Phone · dark background', 'dns-theme-v4' ) : esc_html__( 'Dark background', 'dns-theme-v4' ); ?></span>
+				<div class="dns-v4-logo-prev__bar"><?php echo $img( $durl ? $durl : $url, 'dns-v4-logo-prev__img dns-v4-logo-prev__img--' . $size . ( $durl ? '' : ' is-inverted' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo $icons; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 			</div>
 		</div>
 	</div>

@@ -9,7 +9,7 @@ const floor = ( channels, minVar ) => ( { opacityValue } ) =>
 
 module.exports = {
 	content: [ './*.php', './inc/**/*.php', './template-parts/**/*.php', './page-templates/**/*.php', './woocommerce/**/*.php', './assets/js/*.js' ],
-	safelist: [ 'admin-bar', 'is-scrolled', 'is-open', 'is-active', 'is-saved', 'lg:grid-cols-2', 'lg:grid-cols-3', 'lg:grid-cols-4' ],
+	safelist: [ 'admin-bar', 'is-scrolled', 'is-open', 'is-active', 'is-saved', 'lg:grid-cols-2', 'lg:grid-cols-3', 'lg:grid-cols-4', 'popups--center', 'popups--right', 'popups--left', 'popup--light', 'popup--dark', 'popup--brand' ],
 	theme: {
 		extend: {
 			colors: {

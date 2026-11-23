@@ -164,6 +164,7 @@ function dns_v4_gf_render( $atts ) {
 		'pages'  => array_map( function ( $p ) { return array( 'cl' => $p['cl'] ); }, $pages ),
 		'i18n'   => array(
 			'required' => __( 'This field is required.', 'dns-theme-v4' ),
+			'fullName' => __( 'Please enter your first and last name.', 'dns-theme-v4' ),
 			'email'    => __( 'Please enter a valid email address.', 'dns-theme-v4' ),
 			'match'    => __( 'Your emails do not match.', 'dns-theme-v4' ),
 			'error'    => __( 'There was a problem with your submission. Please review the highlighted fields.', 'dns-theme-v4' ),
@@ -281,6 +282,31 @@ function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos
 	$label_hidden = 'hidden_label' === $field->labelPlacement ? ' screen-reader-text' : '';
 	$ph    = $field->placeholder ? ' placeholder="' . esc_attr( $field->placeholder ) . '"' : '';
 	$is_group = in_array( $type, array( 'radio', 'checkbox', 'multi_choice', 'name' ), true ) || ( 'email' === $type && is_array( $field->inputs ) );
+	$label_text = (string) $field->label;
+
+	// A name field with only a first and a last name is one "Full name" box (shorter form); the
+	// script splits it back into the two parts when the form is sent (assets/js/app.js).
+	$full_name = false;
+	if ( 'name' === $type ) {
+		$parts = array();
+		foreach ( (array) $field->inputs as $in ) {
+			if ( empty( $in['isHidden'] ) ) {
+				$parts[] = substr( (string) $in['id'], -1 );
+			}
+		}
+		sort( $parts );
+		$full_name = array( '3', '6' ) === $parts;
+		if ( $full_name ) {
+			$is_group = false;
+			if ( in_array( strtolower( trim( $label_text ) ), array( 'name', 'your name' ), true ) ) {
+				$label_text = __( 'Full name', 'dns-theme-v4' );
+			}
+		}
+	}
+	// Phone is optional on most forms: say so next to the word Phone, so nobody has to guess.
+	if ( 'phone' === $type && ! $field->isRequired && false === stripos( $label_text, 'optional' ) ) {
+		$req = ' <span class="gfn-optional">' . esc_html__( '(optional)', 'dns-theme-v4' ) . '</span>';
+	}
 
 	$control = '';
 	switch ( $type ) {
@@ -321,6 +347,10 @@ function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos
 			$control .= '</div>';
 			break;
 		case 'name':
+			if ( $full_name ) {
+				$control = '<input class="input" type="text" autocomplete="name" id="' . $id . '" name="input_' . $fid . '_fullname" data-gfn-fullname="' . $fid . '"' . $ph . $aria . '>';
+				break;
+			}
 			$control = '<div class="gfn-sub">';
 			foreach ( (array) $field->inputs as $in ) {
 				if ( ! empty( $in['isHidden'] ) ) {
@@ -360,8 +390,8 @@ function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos
 	}
 
 	$label = $is_group
-		? '<legend class="gfn-label' . $label_hidden . '">' . esc_html( $field->label ) . $req . '</legend>'
-		: '<label class="gfn-label' . $label_hidden . '" for="' . $id . '">' . esc_html( $field->label ) . $req . '</label>';
+		? '<legend class="gfn-label' . $label_hidden . '">' . esc_html( $label_text ) . $req . '</legend>'
+		: '<label class="gfn-label' . $label_hidden . '" for="' . $id . '">' . esc_html( $label_text ) . $req . '</label>';
 	$inner = $label . ( 'above' === $desc_pos ? $desc . $control : $control . $desc ) . '<p class="gfn-error" data-gfn-error hidden></p>';
 	$tag   = $is_group ? 'fieldset' : 'div';
 	return '<' . $tag . ' class="' . $class . '"' . $attrs . $style . '>' . $inner . '</' . $tag . '>';

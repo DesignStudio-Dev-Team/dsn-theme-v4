@@ -214,7 +214,8 @@
 .dns-v4-logo-prev__bar i:first-of-type { margin-left: 18px; }
 .dns-v4-logo-prev__img { width: auto; object-fit: contain; flex: none; display: block; }
 .dns-v4-logo-prev__img--desktop { height: var(--logo-h, 44px); max-width: 260px; }
-.dns-v4-logo-prev__img--phone { height: calc(var(--logo-h, 44px) * .78); max-width: 44vw; }
+.dns-v4-logo-prev__img--phone { height: var(--logo-h, 34px); max-width: 160px; }
+.dns-v4-logosize--phone .dns-v4-logo-prev { max-width: 360px; }
 .dns-v4-logo-prev__img.is-inverted { filter: brightness(0) invert(1); }
 .dns-v4-logo-prev__name { font-size: calc(var(--logo-h, 44px) * .55); font-weight: 600; line-height: 1; }
 

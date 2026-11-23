@@ -262,10 +262,46 @@ function dns_v4_ip_lock_check( $user_id ) {
 	$login_ip = isset( $session['dns_v4_ip'] ) ? $session['dns_v4_ip'] : ( isset( $session['ip'] ) ? $session['ip'] : '' );
 	$now_ip   = dns_v4_client_ip();
 
-	if ( '' !== $login_ip && dns_v4_ip_lock_key( $login_ip ) === dns_v4_ip_lock_key( $now_ip ) ) {
+	$now_key = dns_v4_ip_lock_key( $now_ip );
+	if ( '' !== $login_ip && dns_v4_ip_lock_key( $login_ip ) === $now_key ) {
 		$checked[ $token ] = true;
 		return true;
 	}
+
+	// A device on both IPv4 and IPv6 sends some requests over one and some over the other
+	// (page loads, admin-ajax, the heartbeat), so the address "changes" every few minutes
+	// without the visitor moving. The session may therefore also hold one address of the
+	// other family, remembered the first time it is seen. A different address in the
+	// same family still ends the session.
+	$family = function ( $ip ) {
+		return false !== strpos( (string) $ip, ':' ) ? 6 : 4;
+	};
+	if ( '' !== $login_ip && $family( $login_ip ) !== $family( $now_ip ) ) {
+		$alt = isset( $session['dns_v4_ip_alt'] ) ? $session['dns_v4_ip_alt'] : '';
+		if ( '' === $alt ) {
+			$session['dns_v4_ip_alt'] = $now_ip;
+			$manager->update( $token, $session );
+			$checked[ $token ] = true;
+			return true;
+		}
+		if ( dns_v4_ip_lock_key( $alt ) === $now_key ) {
+			$checked[ $token ] = true;
+			return true;
+		}
+	}
+
+	// Keep the last few mismatches so a server whose IP detection is wrong can be diagnosed.
+	$log   = get_option( 'dns_v4_ip_lock_log', array() );
+	$log   = is_array( $log ) ? $log : array();
+	$log[] = array(
+		'time'   => time(),
+		'user'   => $user_id,
+		'login'  => $login_ip,
+		'now'    => $now_ip,
+		'remote' => isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '',
+		'url'    => isset( $_SERVER['REQUEST_URI'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), 0, 120 ) : '',
+	);
+	update_option( 'dns_v4_ip_lock_log', array_slice( $log, -20 ), false );
 
 	$manager->destroy( $token );
 	$checked[ $token ] = false;

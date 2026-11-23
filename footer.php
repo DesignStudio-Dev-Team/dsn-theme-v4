@@ -27,6 +27,7 @@ if ( class_exists( 'WooCommerce' ) && dns_v4_opt( 'mini_cart' ) ) {
 if ( dns_v4_opt( 'exit_popup' ) && '' !== dns_v4_form_for( 'popup' ) && ! $dns_v4_landing ) {
 	get_template_part( 'template-parts/lead/exit-popup' );
 }
+get_template_part( 'template-parts/popup/popups' );
 if ( dns_v4_opt( 'sticky_mobile_bar' ) ) {
 	get_template_part( 'template-parts/lead/mobile-bar' );
 }

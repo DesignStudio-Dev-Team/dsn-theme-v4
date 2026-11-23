@@ -89,7 +89,7 @@ function dns_v4_css_variables() {
 	}
 
 	return $modes . sprintf(
-		':root{--c-primary:%1$s;--c-accent:%2$s;--c-ink:%3$s;--c-surface:%4$s;--c-on-accent:%5$s;--font-display:%6$s;--font-body:%7$s;--radius:%8$s;--radius-btn:%9$s;--logo-h:%10$dpx}',
+		':root{--c-primary:%1$s;--c-accent:%2$s;--c-ink:%3$s;--c-surface:%4$s;--c-on-accent:%5$s;--font-display:%6$s;--font-body:%7$s;--radius:%8$s;--radius-btn:%9$s;--logo-h:%10$dpx%11$s}',
 		$rgb( $p['primary'] ),
 		$rgb( $p['accent_ui'] ),
 		$rgb( $p['ink'] ),
@@ -99,7 +99,9 @@ function dns_v4_css_variables() {
 		$f['body'],
 		$r[0],
 		$r[1],
-		(int) dns_v4_opt( 'logo_height' )
+		(int) dns_v4_opt( 'logo_height' ),
+		// 0 = not set: phones show the logo at 78% of the computer size.
+		(int) dns_v4_opt( 'logo_height_mobile' ) > 0 ? ';--logo-h-m:' . (int) dns_v4_opt( 'logo_height_mobile' ) . 'px' : ''
 	);
 }
 
@@ -170,6 +172,12 @@ function dns_v4_js_config() {
 			'copiedShort'      => __( 'Copied', 'dns-theme-v4' ),
 			'copyFailed'       => __( 'Couldn’t copy. Select the text and copy it instead.', 'dns-theme-v4' ),
 			'yourMatches'      => __( 'Your best matches', 'dns-theme-v4' ),
+			/* translators: 1: slide number, 2: how many slides */
+			'popupSlide'       => __( 'Slide %1$d of %2$d', 'dns-theme-v4' ),
+			/* translators: %d: slide number */
+			'popupGo'          => __( 'Go to slide %d', 'dns-theme-v4' ),
+			'popupPause'       => __( 'Pause the slides', 'dns-theme-v4' ),
+			'popupPlay'        => __( 'Play the slides', 'dns-theme-v4' ),
 		),
 	);
 }

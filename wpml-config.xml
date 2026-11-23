@@ -9,6 +9,7 @@
 		<custom-type translate="1">dns_v4_location</custom-type>
 		<!-- Promotions: each language gets its own copy (and its own notification bar). -->
 		<custom-type translate="1">dns_v4_promotion</custom-type>
+		<custom-type translate="1">dns_v4_popup</custom-type>
 	</custom-types>
 
 	<taxonomies>
@@ -189,6 +190,24 @@
 		<custom-field action="copy">_dns_v4_promo_form_place</custom-field>
 		<custom-field action="ignore">_dns_v4_promo_bar</custom-field>
 		<custom-field action="ignore">_dns_v4_promo_ended</custom-field>
+
+		<!-- Popups (inc/popups.php). -->
+		<custom-field action="copy">_dns_v4_popup_start</custom-field>
+		<custom-field action="copy">_dns_v4_popup_end</custom-field>
+		<custom-field action="copy">_dns_v4_popup_trigger</custom-field>
+		<custom-field action="copy">_dns_v4_popup_value</custom-field>
+		<custom-field action="copy">_dns_v4_popup_freq</custom-field>
+		<custom-field action="copy">_dns_v4_popup_days</custom-field>
+		<custom-field action="copy">_dns_v4_popup_where</custom-field>
+		<custom-field action="copy">_dns_v4_popup_pages</custom-field>
+		<custom-field action="copy">_dns_v4_popup_device</custom-field>
+		<custom-field action="copy">_dns_v4_popup_style</custom-field>
+		<custom-field action="translate">_dns_v4_popup_eyebrow</custom-field>
+		<custom-field action="translate">_dns_v4_popup_cta_text</custom-field>
+		<custom-field action="translate">_dns_v4_popup_cta_link</custom-field>
+		<custom-field action="translate">_dns_v4_popup_cta2_text</custom-field>
+		<custom-field action="translate">_dns_v4_popup_cta2_link</custom-field>
+		<custom-field action="translate">_dns_v4_popup_form</custom-field>
 	</custom-fields>
 
 	<custom-fields-texts>
@@ -255,6 +274,8 @@
 			<key name="locations_name" />
 			<key name="locations_singular" />
 			<key name="locations_intro" />
+			<key name="popups_name" />
+			<key name="popups_singular" />
 			<key name="promotions_name" />
 			<key name="promotions_singular" />
 			<key name="promotions_intro" />
