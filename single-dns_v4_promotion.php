@@ -83,8 +83,9 @@ while ( have_posts() ) :
 			</div>
 			<div class="relative">
 				<?php if ( $dns_v4_p['thumb'] ) : ?>
-					<div class="promo-photo relative aspect-[16/9] lg:aspect-[4/3] overflow-hidden rounded-card shadow-lift">
-						<?php echo dns_v4_img( $dns_v4_p['thumb'], 'large', array( 'class' => 'h-full w-full object-cover', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php // The whole graphic at its own shape: nothing of the offer is cropped away, a tall flyer just stands tall. ?>
+					<div class="promo-photo relative flex items-center justify-center overflow-hidden rounded-card bg-black/10 p-3 shadow-lift sm:p-4">
+						<?php echo dns_v4_img( $dns_v4_p['thumb'], 'large', array( 'class' => 'block h-auto max-h-[640px] w-auto max-w-full rounded-btn', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</div>
 				<?php else : ?>
 					<div class="relative grid aspect-[16/9] place-items-center lg:aspect-[4/3] overflow-hidden rounded-card <?php echo $dns_v4_dark ? 'bg-white/5 ring-1 ring-white/10' : 'bg-white ring-1 ring-ink/10'; ?>" aria-hidden="true">
@@ -213,9 +214,9 @@ while ( have_posts() ) :
 					<?php /* translators: %s: promotions name, e.g. Promotions */ ?>
 					<a class="inline-flex items-center gap-1.5 font-semibold text-action hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_PROMO_CPT ) ); ?>"><?php echo esc_html( sprintf( __( 'All %s', 'dns-theme-v4' ), $dns_v4_name ) ); ?><?php dns_v4_the_icon( 'arrow', 'h-4 w-4' ); ?></a>
 				</div>
-				<ul class="m-0 mt-10 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+				<ul class="promo-masonry m-0 mt-10 list-none p-0" data-cols="3">
 					<?php foreach ( $dns_v4_more as $dns_v4_i => $dns_v4_r ) : ?>
-						<li><?php get_template_part( 'template-parts/promotion/card', null, array( 'promo' => $dns_v4_r, 'i' => $dns_v4_i ) ); ?></li>
+						<li class="mb-6 break-inside-avoid"><?php get_template_part( 'template-parts/promotion/card', null, array( 'promo' => $dns_v4_r, 'i' => $dns_v4_i ) ); ?></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>

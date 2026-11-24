@@ -140,6 +140,42 @@
 		document.documentElement.style.setProperty( '--mega-top', Math.max( 0, r.bottom ) + 'px' );
 		document.documentElement.style.setProperty( '--header-h', header.offsetHeight + 'px' );
 	};
+	// A see-through header needs something dark under it. We find the first block of an inner page that really
+	// paints something (its own colour or picture, or a wrapper's first child that does) and, when it is dark, push
+	// its content below the header. When the top of the page is light, the header is solid from the start.
+	if ( header && document.body.classList.contains( 'has-overlay-inner' ) ) {
+		const paint = ( el ) => {
+			const cs = window.getComputedStyle( el );
+			if ( cs.backgroundImage !== 'none' || $( ':scope > video, :scope > picture, :scope > img.absolute, :scope > .elementor-background-video-container', el ) ) {
+				return 'dark';
+			}
+			const m = cs.backgroundColor.match( /[\d.]+/g );
+			if ( m && ( m[ 3 ] === undefined || +m[ 3 ] > 0.5 ) ) {
+				return ( 0.2126 * m[ 0 ] + 0.7152 * m[ 1 ] + 0.0722 * m[ 2 ] ) / 255 < 0.5 ? 'dark' : 'light';
+			}
+			return 'none';
+		};
+		let topBlock = $( '#main > :first-child' );
+		let kind = 'none';
+		while ( topBlock ) {
+			kind = paint( topBlock );
+			if ( kind !== 'none' || ! topBlock.firstElementChild ) {
+				break;
+			}
+			topBlock = topBlock.firstElementChild;
+		}
+		if ( topBlock && kind === 'dark' ) {
+			topBlock.setAttribute( 'data-overlay-pad', '' );
+		} else {
+			document.body.classList.remove( 'has-overlay-inner', 'has-overlay-header' );
+			header.classList.remove( 'site-header--overlay' );
+			header.removeAttribute( 'data-overlay' );
+			const bar = $( '.header-bar', header );
+			if ( bar ) {
+				bar.classList.add( 'bg-white/95', 'backdrop-blur-md' );
+			}
+		}
+	}
 	const onScroll = () => {
 		if ( header ) {
 			header.classList.toggle( 'is-scrolled', window.scrollY > 12 );
@@ -1821,6 +1857,48 @@
 		}
 		return fmtStr( start ? i18n.promoStartsMins : i18n.promoEndsMins, m, String( s ).padStart( 2, '0' ) );
 	};
+	// Offers per row: the 2 / 3 / 4 buttons set the masonry columns; the choice is remembered on this device.
+	const promoColBtns = $$( '[data-promo-cols]' );
+	if ( promoColBtns.length ) {
+		const setPromoCols = ( n, remember ) => {
+			$$( '.promo-masonry[data-promo-grid], .promo-masonry[data-promo-masonry]' ).forEach( ( g ) => g.setAttribute( 'data-cols', n ) );
+			promoColBtns.forEach( ( b ) => b.setAttribute( 'aria-pressed', b.dataset.promoCols === String( n ) ? 'true' : 'false' ) );
+			if ( remember ) {
+				store.set( 'dns_v4_promo_cols', String( n ) );
+			}
+			window.requestAnimationFrame( () => promoMasonry() );
+		};
+		const savedCols = store.get( 'dns_v4_promo_cols', '' );
+		if ( [ '2', '3', '4' ].includes( String( savedCols ) ) ) {
+			setPromoCols( savedCols, false );
+		}
+		promoColBtns.forEach( ( b ) => on( b, 'click', () => setPromoCols( b.dataset.promoCols, true ) ) );
+	}
+	// Masonry: each card spans as many 8px rows as it is tall, and the grid fills the free space in order,
+	// so every column gets cards (CSS columns would leave the last one empty when there are few offers).
+	const masonries = $$( '.promo-masonry' );
+	const promoMasonry = () => {
+		masonries.forEach( ( ul ) => {
+			ul.classList.add( 'is-grid' );
+			$$( ':scope > li', ul ).forEach( ( li ) => {
+				const card = li.firstElementChild;
+				if ( li.hidden || ! card ) {
+					return;
+				}
+				li.style.gridRowEnd = 'span ' + Math.ceil( ( card.getBoundingClientRect().height + 24 ) / 8 );
+			} );
+		} );
+	};
+	if ( masonries.length ) {
+		promoMasonry();
+		on( window, 'load', promoMasonry );
+		on( window, 'resize', promoMasonry, { passive: true } );
+		if ( window.ResizeObserver ) {
+			// Images arriving, text wrapping, a countdown changing a line: any card growing re-flows the grid.
+			const ro = new ResizeObserver( () => window.requestAnimationFrame( promoMasonry ) );
+			masonries.forEach( ( ul ) => $$( ':scope > li > *', ul ).forEach( ( card ) => ro.observe( card ) ) );
+		}
+	}
 	const promoGrid = $( '[data-promo-grid]' );
 	const promoCount = $( '[data-promo-count]' );
 	const promoRefilter = () => {
@@ -1835,6 +1913,7 @@
 			li.hidden = ! show;
 			shown += show ? 1 : 0;
 		} );
+		promoMasonry();
 		// Chip counts follow offers that ended while the page was open.
 		$$( '[data-promo-filter]' ).forEach( ( chip ) => {
 			const k = chip.dataset.promoFilter;

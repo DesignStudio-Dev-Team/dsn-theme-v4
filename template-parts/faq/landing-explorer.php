@@ -74,7 +74,7 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 			<h1 class="hero-in mx-auto mt-3 max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl" style="--d:80ms"><?php echo esc_html( dns_v4_faq_copy( 'title', __( 'How can we help?', 'dns-theme-v4' ) ) ); ?></h1>
 			<div class="hero-in mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-white/70 [&>*+*]:mt-4 [&_a]:text-white [&_a]:underline" style="--d:160ms"><?php echo dns_v4_faq_intro( __( 'Type a question and get the answer instantly — or explore everything by product below.', 'dns-theme-v4' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 
-			<form class="hero-in relative mx-auto mt-10 max-w-2xl text-left" style="--d:240ms" role="search" action="<?php echo esc_url( $dns_v4_url ); ?>" method="get" data-faq-instant-form>
+			<form class="hero-in relative z-30 mx-auto mt-10 max-w-2xl text-left" style="--d:240ms" role="search" action="<?php echo esc_url( $dns_v4_url ); ?>" method="get" data-faq-instant-form>
 				<?php dns_v4_faq_layout_field(); ?>
 				<label for="dns-v4-faq-instant" class="sr-only"><?php esc_html_e( 'Search all FAQs', 'dns-theme-v4' ); ?></label>
 				<div class="relative">

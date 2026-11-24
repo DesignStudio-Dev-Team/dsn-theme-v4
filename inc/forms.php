@@ -74,25 +74,48 @@ function dns_v4_form_for( $place ) {
  * @param array $args {
  *   @type string $place 'slideout', 'popup', 'hero' or 'page' (default).
  *   @type string $form  A form shortcode to use instead of the place's own.
+ *   @type bool   $inline Lead bands (Promotions, Locations): with no page form set, show the
+ *                        slide-out's own form right there, so the visitor never meets a band
+ *                        with no form. Only a natively drawn Gravity Form can be on a page twice.
  * }
  */
 function dns_v4_form( $args = array() ) {
 	$args  = wp_parse_args(
 		$args,
 		array(
-			'place' => 'page',
-			'form'  => '',
+			'place'  => 'page',
+			'form'   => '',
+			'inline' => false,
 		)
 	);
 	$place = in_array( $args['place'], array( 'slideout', 'popup', 'hero', 'page' ), true ) ? $args['place'] : 'page';
 	$code  = dns_v4_clean_shortcode( $args['form'] );
 	$code  = '' !== $code ? $code : dns_v4_form_for( $place );
 	$html  = dns_v4_form_once( $code );
+	if ( '' === $html && '' === $code && 'page' === $place && $args['inline'] ) {
+		$slide = dns_v4_form_for( 'slideout' );
+		$html  = ( '' !== $slide && dns_v4_form_is_native( $slide ) ) ? (string) do_shortcode( $slide ) : '';
+	}
 	if ( '' !== $html ) {
 		echo '<div class="dns-v4-gf dns-v4-form" data-form-place="' . esc_attr( $place ) . '">' . $html . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the shortcode's own output.
 		return;
 	}
 	dns_v4_form_fallback( $place );
+}
+
+/**
+ * Is this shortcode a Gravity Form the theme draws itself (no jQuery)? Such a form can be on a
+ * page more than once: every copy gets its own element IDs.
+ *
+ * @param string $code Cleaned form shortcode.
+ * @return bool
+ */
+function dns_v4_form_is_native( $code ) {
+	if ( ! class_exists( 'GFAPI' ) || ! dns_v4_opt( 'gf_native' ) || ! preg_match( '/^\[gravityform\s[^\]]*\bid=["\']?(\d+)/', $code, $m ) ) {
+		return false;
+	}
+	$form = GFAPI::get_form( (int) $m[1] );
+	return $form && ! empty( $form['is_active'] ) && '' === dns_v4_gf_unsupported_reason( $form );
 }
 
 /**

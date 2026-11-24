@@ -83,7 +83,7 @@ while ( have_posts() ) :
 					<h2 class="font-display text-3xl text-ink sm:text-4xl"><?php esc_html_e( 'Staff picks', 'dns-theme-v4' ); ?></h2>
 					<ul class="mt-8 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
 						<?php foreach ( $dns_v4_fp as $dns_v4_p ) : ?>
-							<li class="reveal"><?php get_template_part( 'template-parts/product/card', null, array( 'product' => $dns_v4_p ) ); ?></li>
+							<li class="reveal"><?php get_template_part( 'template-parts/product/card', null, array( 'product' => $dns_v4_p, 'context' => 'store' ) ); ?></li>
 						<?php endforeach; ?>
 					</ul>
 				</div>

@@ -199,6 +199,8 @@
 .dns-v4-meta__row .dns-v4-field__desc { display: block; margin-top: 4px !important; font-weight: 400; }
 
 /* Logo size: slider + live preview at the real size */
+.dns-v4-checks { display: grid; gap: 6px 22px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); margin: 0; padding: 0; border: 0; }
+.dns-v4-checks label { display: block; }
 .dns-v4-logosize { max-width: 760px; }
 .dns-v4-logosize__slider { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
 .dns-v4-logosize__slider input[type=range] { flex: 1; max-width: 420px; accent-color: var(--dns-teal, #006a7a); height: 28px; cursor: pointer; }
