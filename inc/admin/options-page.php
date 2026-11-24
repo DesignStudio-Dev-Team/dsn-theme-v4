@@ -96,6 +96,7 @@ function dns_v4_options_schema() {
 				'sec_header'           => array( 'type' => 'heading', 'label' => __( 'Header', 'dns-theme-v4' ) ),
 				'header_layout'        => array( 'type' => 'cards', 'label' => __( 'Header', 'dns-theme-v4' ), 'options' => $c['header_layout'] ),
 				'nav_source'           => array( 'type' => 'select', 'label' => __( 'Main navigation', 'dns-theme-v4' ), 'options' => $c['nav_source'] ),
+				'header_overlay_on'    => array( 'type' => 'checks', 'label' => __( 'Transparent header on', 'dns-theme-v4' ), 'desc' => __( 'The Cinematic header sits see-through over a dark picture or banner at the top of the page, and turns solid when the visitor scrolls. Tick the kinds of page that start with such a banner. On a page whose top is light it turns solid by itself. A single page can choose its own header in the Header box beside the editor.', 'dns-theme-v4' ), 'options' => dns_v4_header_contexts() ),
 				'header_sticky'        => array( 'type' => 'checkbox', 'label' => __( 'Sticky header', 'dns-theme-v4' ) ),
 				'sec_logo'             => array( 'type' => 'heading', 'label' => __( 'Logo', 'dns-theme-v4' ) ),
 				'logo_id'              => array( 'type' => 'media', 'label' => __( 'Logo', 'dns-theme-v4' ) ),
@@ -124,6 +125,7 @@ function dns_v4_options_schema() {
 				'shop_layout'           => array( 'type' => 'cards', 'label' => __( 'Shop & category pages', 'dns-theme-v4' ), 'options' => $c['shop_layout'] ),
 				'product_layout'        => array( 'type' => 'cards', 'label' => __( 'Product page', 'dns-theme-v4' ), 'options' => $c['product_layout'] ),
 				'sec_cart'              => array( 'type' => 'heading', 'label' => __( 'Cart & ordering', 'dns-theme-v4' ) ),
+				'shop_buy_mode'         => array( 'type' => 'select', 'label' => __( 'Main button on products', 'dns-theme-v4' ), 'options' => $c['shop_buy_mode'], 'desc' => __( 'What the button on every priced product does. A product can use the other one: open the product and pick its Main button under “specs & selling”.', 'dns-theme-v4' ), 'requires' => 'woocommerce' ),
 				'quote_unpriced'        => array( 'type' => 'checkbox', 'label' => __( 'Products without a price are sold by quote (show the quote button instead of Add to cart)', 'dns-theme-v4' ), 'requires' => 'woocommerce' ),
 				'mini_cart'             => array( 'type' => 'checkbox', 'label' => __( 'Slide-out cart drawer', 'dns-theme-v4' ), 'requires' => 'woocommerce' ),
 				'free_ship_threshold'   => array( 'type' => 'number', 'label' => __( 'Free-shipping progress bar threshold ($, 0 = off)', 'dns-theme-v4' ), 'show_if' => array( 'mini_cart' => '1' ), 'requires' => 'woocommerce' ),
@@ -559,6 +561,10 @@ function dns_v4_sanitize_fields( $in, $fields ) {
 			case 'checkbox':
 				$out[ $key ] = empty( $raw ) ? 0 : 1;
 				break;
+			case 'checks':
+				// A tick list: only the offered keys are kept.
+				$out[ $key ] = array_values( array_intersect( array_keys( (array) $f['options'] ), array_map( 'sanitize_text_field', (array) $raw ) ) );
+				break;
 			case 'cards':
 			case 'select':
 			case 'palette':
@@ -792,6 +798,14 @@ function dns_v4_render_option_field( $key, $f, $prefix = 'dns_v4_options' ) {
 				echo '<option value="' . esc_attr( $ok ) . '"' . selected( $v, $ok, false ) . '>' . esc_html( $ol ) . '</option>';
 			}
 			echo '</select>';
+			break;
+
+		case 'checks':
+			echo '<fieldset class="dns-v4-checks">';
+			foreach ( $f['options'] as $ok => $ol ) {
+				echo '<label><input type="checkbox" name="' . esc_attr( $name ) . '[]" value="' . esc_attr( $ok ) . '"' . checked( in_array( (string) $ok, array_map( 'strval', (array) $v ), true ), true, false ) . '> ' . esc_html( $ol ) . '</label>';
+			}
+			echo '</fieldset>';
 			break;
 
 		case 'checkbox':

@@ -174,7 +174,7 @@ function dns_v4_shop_render( $query, $req, $base ) {
 	while ( $query->have_posts() ) {
 		$query->the_post();
 		?>
-		<li class="reveal is-in" style="--d:<?php echo (int) ( $i++ % 4 ) * 50; ?>ms"><?php get_template_part( 'template-parts/product/card', null, array( 'product' => wc_get_product( get_the_ID() ) ) ); ?></li>
+		<li class="reveal is-in" style="--d:<?php echo (int) ( $i++ % 4 ) * 50; ?>ms"><?php get_template_part( 'template-parts/product/card', null, array( 'product' => wc_get_product( get_the_ID() ), 'context' => 'store' ) ); ?></li>
 		<?php
 	}
 	wp_reset_postdata();

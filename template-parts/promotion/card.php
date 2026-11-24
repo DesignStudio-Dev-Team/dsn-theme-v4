@@ -1,8 +1,10 @@
 <?php
 /**
- * Promotion card, shaped like a ticket: photo with kind, ribbon and time
- * left; the headline offer on the promotion's colour; title, summary and how
- * far through its run it is; a tear-off stub with the code or the button.
+ * Promotion card, shaped like a ticket: the photo or flyer at its own shape (never
+ * cropped, so no offer is lost; cards sit in a masonry grid) with the kind, the tag
+ * and the time left over its corners; the headline offer on the promotion's
+ * colour; title, summary and how far through its run it is; a tear-off stub
+ * with the code or the button.
  *
  * Args: promo (dns_v4_promotion() data), i (position, for the reveal delay).
  *
@@ -23,16 +25,17 @@ $dns_v4_progress = $dns_v4_up || $dns_v4_p['hide_dates'] ? -1 : dns_v4_promotion
 // The date range, unless this promotion hides it (Promotion details → Look).
 $dns_v4_dates    = $dns_v4_p['hide_dates'] ? '' : dns_v4_promotion_dates( $dns_v4_p );
 ?>
-<article class="promo-card reveal group relative flex h-full flex-col overflow-hidden rounded-card bg-white shadow-soft ring-1 ring-ink/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift<?php echo $dns_v4_up ? ' promo-card--upcoming' : ''; ?>" style="--d:<?php echo (int) $dns_v4_i * 80; ?>ms" data-promo-item>
-	<div class="relative aspect-[16/9] overflow-hidden bg-ink">
+<article class="promo-card reveal group relative flex flex-col overflow-hidden rounded-card bg-white shadow-soft ring-1 ring-ink/5 transition duration-300 hover:-translate-y-1 hover:shadow-lift<?php echo $dns_v4_up ? ' promo-card--upcoming' : ''; ?>" style="--d:<?php echo (int) $dns_v4_i * 80; ?>ms" data-promo-item>
+	<?php // The picture at its own shape (a tall flyer stays tall, a wide banner stays wide); the kind, the tag and the time left sit over its corners. ?>
+	<div class="relative overflow-hidden bg-surface">
 		<?php if ( $dns_v4_p['thumb'] ) : ?>
-			<?php echo dns_v4_img( $dns_v4_p['thumb'], 'dns-v4-card', array( 'class' => 'h-full w-full object-cover transition duration-700 group-hover:scale-105', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo dns_v4_img( $dns_v4_p['thumb'], 'large', array( 'class' => 'block h-auto w-full', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php else : ?>
-			<div class="promo-card__art grid h-full w-full place-items-center bg-gradient-to-br from-primary to-ink text-white/80" aria-hidden="true"><?php dns_v4_the_icon( $dns_v4_p['icon'], 'h-14 w-14' ); ?></div>
+			<div class="promo-card__art grid aspect-[16/9] w-full place-items-center bg-gradient-to-br from-primary to-ink text-white/80" aria-hidden="true"><?php dns_v4_the_icon( $dns_v4_p['icon'], 'h-14 w-14' ); ?></div>
 		<?php endif; ?>
-		<span class="badge absolute left-4 top-4 inline-flex items-center gap-1.5 bg-white/95 text-ink"><?php dns_v4_the_icon( $dns_v4_p['icon'], 'h-3.5 w-3.5' ); ?><?php echo esc_html( $dns_v4_up ? __( 'Coming soon', 'dns-theme-v4' ) : $dns_v4_p['kind_label'] ); ?></span>
+		<span class="badge absolute left-3 top-3 inline-flex items-center gap-1.5 bg-white/95 text-ink shadow-soft"><?php dns_v4_the_icon( $dns_v4_p['icon'], 'h-3.5 w-3.5' ); ?><?php echo esc_html( $dns_v4_up ? __( 'Coming soon', 'dns-theme-v4' ) : $dns_v4_p['kind_label'] ); ?></span>
 		<?php if ( $dns_v4_p['badge'] ) : ?>
-			<span class="promo-ribbon absolute right-0 top-4"><?php echo esc_html( $dns_v4_p['badge'] ); ?></span>
+			<span class="promo-ribbon absolute right-0 top-3"><?php echo esc_html( $dns_v4_p['badge'] ); ?></span>
 		<?php endif; ?>
 		<?php if ( $dns_v4_p['hide_dates'] ) : ?>
 			<?php // Dates hidden: no time-left badge, but a silent timer still folds the card away when the offer ends. ?>

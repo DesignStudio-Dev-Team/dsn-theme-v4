@@ -27,6 +27,10 @@ $dns_v4_spot  = $dns_v4_running ? array_shift( $dns_v4_running ) : null;
 $dns_v4_name  = dns_v4_promotions_label();
 $dns_v4_title = $dns_v4_kind ? $dns_v4_kind['label'] : $dns_v4_name;
 $dns_v4_intro = $dns_v4_kind && '' !== trim( $dns_v4_kind['text'] ) ? $dns_v4_kind['text'] : dns_v4_opt( 'promotions_intro' );
+// A blank intro (saved empty) still reads well: the theme's own sentence.
+if ( '' === trim( wp_strip_all_tags( (string) $dns_v4_intro ) ) ) {
+	$dns_v4_intro = dns_v4_defaults()['promotions_intro'];
+}
 $dns_v4_total = count( $dns_v4_running ) + ( $dns_v4_spot ? 1 : 0 );
 // "On sale now" shop block: products with a sale price / in the On Sale Now category (main page only).
 $dns_v4_shop  = $dns_v4_kind ? array( 'products' => array() ) : dns_v4_promotion_sale_products( 8 );
@@ -56,36 +60,39 @@ if ( ! $dns_v4_kind ) {
 <section class="relative isolate overflow-hidden bg-ink text-white">
 	<div class="pointer-events-none absolute -right-32 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-accent)/.35),transparent_65%)]" aria-hidden="true"></div>
 	<div class="pointer-events-none absolute -bottom-48 -left-24 -z-10 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.5),transparent_65%)]" aria-hidden="true"></div>
-	<div class="container-x py-10 sm:py-16">
-		<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
-			<a class="text-action hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a>
-			<?php if ( $dns_v4_kind ) : ?>
-				<span class="mx-1.5" aria-hidden="true">/</span><a class="text-action hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_PROMO_CPT ) ); ?>"><?php echo esc_html( $dns_v4_name ); ?></a>
-			<?php endif; ?>
-			<span class="mx-1.5" aria-hidden="true">/</span><span aria-current="page"><?php echo esc_html( $dns_v4_title ); ?></span>
-		</nav>
-		<div class="mt-6 grid items-end gap-8 lg:grid-cols-[1fr_auto]">
-			<div>
-				<p class="eyebrow inline-flex items-center gap-2 text-accent"><?php echo $dns_v4_kind ? dns_v4_icon( $dns_v4_kind['icon'], 'h-4 w-4' ) . esc_html( $dns_v4_name ) : esc_html__( 'Current offers', 'dns-theme-v4' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
-				<h1 class="mt-3 max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl"><?php echo esc_html( $dns_v4_title ); ?></h1>
-				<?php if ( $dns_v4_intro ) : ?>
-					<p class="mt-5 max-w-2xl text-lg leading-relaxed text-white/80 text-pretty"><?php echo esc_html( wp_strip_all_tags( $dns_v4_intro ) ); ?></p>
+	<div class="container-x py-6 sm:py-9">
+		<?php // One compact band: the path and the offer count in the top row (count top right), the title and the intro side by side below. ?>
+		<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+			<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
+				<a class="text-action hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a>
+				<?php if ( $dns_v4_kind ) : ?>
+					<span class="mx-1.5" aria-hidden="true">/</span><a class="text-action hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_PROMO_CPT ) ); ?>"><?php echo esc_html( $dns_v4_name ); ?></a>
 				<?php endif; ?>
-			</div>
+				<span class="mx-1.5" aria-hidden="true">/</span><span aria-current="page"><?php echo esc_html( $dns_v4_title ); ?></span>
+			</nav>
 			<?php if ( $dns_v4_total ) : ?>
-				<ul class="m-0 flex list-none flex-wrap gap-3 p-0 lg:flex-col lg:items-end">
-					<li class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-semibold ring-1 ring-white/15 sm:px-4 sm:py-2 sm:text-sm"><?php dns_v4_the_icon( 'tag', 'h-4 w-4 text-accent' ); ?><?php /* translators: %d: number of offers */ echo esc_html( sprintf( _n( '%d offer running now', '%d offers running now', $dns_v4_total, 'dns-theme-v4' ), $dns_v4_total ) ); ?></li>
+				<ul class="m-0 flex list-none flex-wrap gap-2 p-0 sm:gap-3">
+					<li class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-semibold ring-1 ring-white/15 sm:text-sm"><?php dns_v4_the_icon( 'tag', 'h-4 w-4 text-accent' ); ?><?php /* translators: %d: number of offers */ echo esc_html( sprintf( _n( '%d offer running now', '%d offers running now', $dns_v4_total, 'dns-theme-v4' ), $dns_v4_total ) ); ?></li>
 					<?php if ( $dns_v4_soon ) : ?>
-						<li class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-semibold ring-1 ring-white/15 sm:px-4 sm:py-2 sm:text-sm"><?php dns_v4_the_icon( 'calendar', 'h-4 w-4 text-accent' ); ?><a class="text-action hover:underline" href="#coming-soon"><?php /* translators: %d: number of offers */ echo esc_html( sprintf( _n( '%d more coming soon', '%d more coming soon', count( $dns_v4_soon ), 'dns-theme-v4' ), count( $dns_v4_soon ) ) ); ?></a></li>
+						<li class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[13px] font-semibold ring-1 ring-white/15 sm:text-sm"><?php dns_v4_the_icon( 'calendar', 'h-4 w-4 text-accent' ); ?><a class="text-action hover:underline" href="#coming-soon"><?php /* translators: %d: number of offers */ echo esc_html( sprintf( _n( '%d more coming soon', '%d more coming soon', count( $dns_v4_soon ), 'dns-theme-v4' ), count( $dns_v4_soon ) ) ); ?></a></li>
 					<?php endif; ?>
 				</ul>
+			<?php endif; ?>
+		</div>
+		<div class="mt-5 grid items-end gap-x-12 gap-y-3 sm:mt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+			<div>
+				<p class="eyebrow inline-flex items-center gap-2 text-accent"><?php echo $dns_v4_kind ? dns_v4_icon( $dns_v4_kind['icon'], 'h-4 w-4' ) . esc_html( $dns_v4_name ) : esc_html__( 'Current offers', 'dns-theme-v4' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+				<h1 class="mt-2 max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl"><?php echo esc_html( $dns_v4_title ); ?></h1>
+			</div>
+			<?php if ( $dns_v4_intro ) : ?>
+				<p class="max-w-2xl text-base leading-relaxed text-white/80 text-pretty sm:text-lg lg:pb-1"><?php echo esc_html( wp_strip_all_tags( $dns_v4_intro ) ); ?></p>
 			<?php endif; ?>
 		</div>
 	</div>
 </section>
 
 <?php if ( $dns_v4_spot ) : ?>
-	<section class="bg-white py-10 sm:py-14" aria-label="<?php esc_attr_e( 'Featured offer', 'dns-theme-v4' ); ?>">
+	<section class="bg-white pb-6 pt-6 sm:pb-8 sm:pt-8" aria-label="<?php esc_attr_e( 'Featured offer', 'dns-theme-v4' ); ?>">
 		<div class="container-x">
 			<?php get_template_part( 'template-parts/promotion/spotlight', null, array( 'promo' => $dns_v4_spot ) ); ?>
 		</div>
@@ -93,26 +100,35 @@ if ( ! $dns_v4_kind ) {
 <?php endif; ?>
 
 <?php if ( $dns_v4_running ) : ?>
-	<section class="section promo-list bg-surface<?php echo $dns_v4_soon || $dns_v4_shop['products'] ? '' : ' pb-0'; ?>" id="offers">
+	<section class="promo-list bg-surface py-8 sm:py-10 lg:py-12<?php echo $dns_v4_soon || $dns_v4_shop['products'] ? '' : ' pb-0'; ?>" id="offers">
 		<div class="container-x">
-			<div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-				<div>
-					<p class="eyebrow text-primary"><?php esc_html_e( 'Don’t miss out', 'dns-theme-v4' ); ?></p>
-					<h2 class="mt-2 font-display text-3xl leading-tight text-ink sm:text-4xl"><?php esc_html_e( 'More offers running now', 'dns-theme-v4' ); ?></h2>
-				</div>
+			<div>
+				<p class="eyebrow text-primary"><?php esc_html_e( 'Don’t miss out', 'dns-theme-v4' ); ?></p>
+				<h2 class="mt-2 font-display text-3xl leading-tight text-ink sm:text-4xl"><?php esc_html_e( 'More offers running now', 'dns-theme-v4' ); ?></h2>
+			</div>
+			<?php // One row: the kind filters on the left, the 2 / 3 / 4 column buttons beside them on the right. ?>
+			<div class="mt-5 flex items-center gap-x-4 gap-y-3">
 				<?php if ( count( $dns_v4_chips ) > 1 ) : ?>
-					<div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden" role="group" aria-label="<?php esc_attr_e( 'Show offers by kind', 'dns-theme-v4' ); ?>" data-promo-filters>
+					<div class="-mx-4 flex min-w-0 flex-1 gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0 [&::-webkit-scrollbar]:hidden" role="group" aria-label="<?php esc_attr_e( 'Show offers by kind', 'dns-theme-v4' ); ?>" data-promo-filters>
 						<button type="button" class="chip chip--active" aria-pressed="true" data-promo-filter="all"><?php esc_html_e( 'All', 'dns-theme-v4' ); ?> <span class="tabular-nums"><?php echo (int) count( $dns_v4_running ); ?></span></button>
 						<?php foreach ( $dns_v4_chips as $dns_v4_k => $dns_v4_c ) : ?>
 							<button type="button" class="chip bg-white" aria-pressed="false" data-promo-filter="<?php echo esc_attr( $dns_v4_k ); ?>"><?php dns_v4_the_icon( $dns_v4_c['icon'], 'h-4 w-4' ); ?><?php echo esc_html( $dns_v4_c['label'] ); ?> <span class="tabular-nums"><?php echo (int) $dns_v4_c['n']; ?></span></button>
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>
+				<?php // The 2 / 3 / 4 column buttons, the same as on the shop pages (a visitor's choice is remembered). ?>
+				<div class="ml-auto hidden shrink-0 items-center gap-1 sm:flex" role="group" aria-label="<?php esc_attr_e( 'Offers per row', 'dns-theme-v4' ); ?>">
+					<?php foreach ( array( 2, 3, 4 ) as $dns_v4_n ) : ?>
+						<button type="button" class="shop-cols" data-promo-cols="<?php echo (int) $dns_v4_n; ?>" aria-pressed="<?php echo dns_v4_masonry_cols( 'promotions' ) === $dns_v4_n ? 'true' : 'false'; ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %d: number of columns */ _n( '%d column', '%d columns', $dns_v4_n, 'dns-theme-v4' ), $dns_v4_n ) ); ?>">
+							<span class="shop-cols__icon" aria-hidden="true"><?php echo str_repeat( '<i></i>', (int) $dns_v4_n ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
+						</button>
+					<?php endforeach; ?>
+				</div>
 			</div>
 			<p class="sr-only" aria-live="polite" data-promo-count></p>
-			<ul class="m-0 mt-10 grid list-none gap-6 p-0 <?php echo esc_attr( dns_v4_grid_class( 'promotions' ) ); ?>" data-promo-grid>
+			<ul class="promo-masonry m-0 mt-6 list-none p-0" data-cols="<?php echo (int) dns_v4_masonry_cols( 'promotions' ); ?>" data-promo-grid>
 				<?php foreach ( $dns_v4_running as $dns_v4_i => $dns_v4_r ) : ?>
-					<li data-promo-kind="<?php echo esc_attr( $dns_v4_r['kind'] ); ?>"><?php get_template_part( 'template-parts/promotion/card', null, array( 'promo' => $dns_v4_r, 'i' => $dns_v4_i ) ); ?></li>
+					<li class="mb-6 break-inside-avoid" data-promo-kind="<?php echo esc_attr( $dns_v4_r['kind'] ); ?>"><?php get_template_part( 'template-parts/promotion/card', null, array( 'promo' => $dns_v4_r, 'i' => $dns_v4_i ) ); ?></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
@@ -170,9 +186,9 @@ if ( ! $dns_v4_kind ) {
 		<div class="container-x">
 			<p class="eyebrow text-primary"><?php esc_html_e( 'Mark your calendar', 'dns-theme-v4' ); ?></p>
 			<h2 class="mt-2 font-display text-3xl leading-tight text-ink sm:text-4xl"><?php esc_html_e( 'Coming soon', 'dns-theme-v4' ); ?></h2>
-			<ul class="m-0 mt-10 grid list-none gap-6 p-0 <?php echo esc_attr( dns_v4_grid_class( 'promotions' ) ); ?>">
+			<ul class="promo-masonry m-0 mt-10 list-none p-0" data-cols="<?php echo (int) dns_v4_masonry_cols( 'promotions' ); ?>" data-promo-masonry>
 				<?php foreach ( $dns_v4_soon as $dns_v4_i => $dns_v4_r ) : ?>
-					<li><?php get_template_part( 'template-parts/promotion/card', null, array( 'promo' => $dns_v4_r, 'i' => $dns_v4_i ) ); ?></li>
+					<li class="mb-6 break-inside-avoid"><?php get_template_part( 'template-parts/promotion/card', null, array( 'promo' => $dns_v4_r, 'i' => $dns_v4_i ) ); ?></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>

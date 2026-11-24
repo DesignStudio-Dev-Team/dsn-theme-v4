@@ -36,7 +36,7 @@ $dns_v4_cats = array_filter( array( dns_v4_cat( 'spaguard' ), dns_v4_cat( 'frog-
 		</div>
 		<ul class="mt-12 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
 			<?php foreach ( array_slice( $dns_v4_prods, 0, 8 ) as $dns_v4_i => $dns_v4_p ) : ?>
-				<li class="reveal" style="--d:<?php echo (int) ( $dns_v4_i % 4 ) * 60; ?>ms"><?php get_template_part( 'template-parts/product/card', null, array( 'product' => $dns_v4_p ) ); ?></li>
+				<li class="reveal" style="--d:<?php echo (int) ( $dns_v4_i % 4 ) * 60; ?>ms"><?php get_template_part( 'template-parts/product/card', null, array( 'product' => $dns_v4_p, 'context' => 'store' ) ); ?></li>
 			<?php endforeach; ?>
 		</ul>
 		<div class="reveal mt-10 flex flex-col items-center justify-between gap-4 rounded-card bg-ink p-6 text-white sm:flex-row sm:p-8">

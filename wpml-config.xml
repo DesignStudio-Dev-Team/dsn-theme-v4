@@ -191,6 +191,9 @@
 		<custom-field action="ignore">_dns_v4_promo_bar</custom-field>
 		<custom-field action="ignore">_dns_v4_promo_ended</custom-field>
 
+		<custom-field action="copy">_dns_v4_buy_mode</custom-field>
+		<custom-field action="copy">_dns_v4_header</custom-field>
+
 		<!-- Popups (inc/popups.php). -->
 		<custom-field action="copy">_dns_v4_popup_start</custom-field>
 		<custom-field action="copy">_dns_v4_popup_end</custom-field>

@@ -125,6 +125,10 @@ function dns_v4_choices() {
 			'cols2' => __( 'Large — two across, bigger cards', 'dns-theme-v4' ),
 			'cols4' => __( 'Compact — four across', 'dns-theme-v4' ),
 		),
+		'shop_buy_mode'  => array(
+			'cart'    => __( 'Add to cart — customers buy and pay online', 'dns-theme-v4' ),
+			'reserve' => __( 'Reserve for pickup — customers reserve online and pay in store (no online payments or shipping)', 'dns-theme-v4' ),
+		),
 		'popups_position' => array(
 			'center' => __( 'In the middle of the screen, with the page dimmed behind it', 'dns-theme-v4' ),
 			'right'  => __( 'Bottom right corner, a small card that leaves the page usable', 'dns-theme-v4' ),
@@ -245,6 +249,7 @@ function dns_v4_defaults() {
 
 		// Layouts.
 		'header_layout'       => 'classic',
+		'header_overlay_on'   => array(),
 		'header_sticky'       => 1,
 		'topbar'              => 1,
 		'topbar_social'       => 1,
@@ -263,7 +268,7 @@ function dns_v4_defaults() {
 		'portfolio_layout'    => 'cols3',
 		'video_layout'        => 'cols3',
 		'locations_layout'    => 'cols3',
-		'promotions_layout'   => 'cols3',
+		'promotions_layout'   => 'cols4',
 
 		// Content types.
 		'faq_enabled'         => 0,
@@ -396,6 +401,7 @@ function dns_v4_defaults() {
 
 		// Store.
 		'quote_unpriced'      => 1,
+		'shop_buy_mode'       => 'cart',
 		'mini_cart'           => 1,
 		'free_ship_threshold' => 75,
 		'shop_per_page'       => 12,

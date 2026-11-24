@@ -431,7 +431,15 @@
 					t.focus();
 				}
 				if ( on ) {
-					t.scrollIntoView( { block: 'nearest', inline: 'nearest' } );
+					// Bring the tab into view inside the tab row only. (scrollIntoView would also scroll the
+					// whole page down to the tabs when the page opens, past the search box.)
+					var tr = t.getBoundingClientRect();
+					var lr = tablist.getBoundingClientRect();
+					if ( tr.left < lr.left ) {
+						tablist.scrollLeft -= lr.left - tr.left;
+					} else if ( tr.right > lr.right ) {
+						tablist.scrollLeft += tr.right - lr.right;
+					}
 				}
 			} );
 			panels.forEach( function ( p ) {

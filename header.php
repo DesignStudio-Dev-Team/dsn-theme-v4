@@ -27,7 +27,7 @@ if ( $dns_v4_landing ) {
 	// Notification bars: on, off and which ones show are all managed under
 	// Theme Settings → Notification Bars (inc/notifications/).
 	get_template_part( 'template-parts/header/notification-bars' );
-	$dns_v4_layout = dns_v4_opt( 'header_layout' );
+	$dns_v4_layout = dns_v4_header_layout();
 	get_template_part( 'template-parts/header/header', in_array( $dns_v4_layout, array( 'classic', 'centered', 'overlay' ), true ) ? $dns_v4_layout : 'classic' );
 	get_template_part( 'template-parts/header/mobile-drawer' );
 	get_template_part( 'template-parts/header/search' );

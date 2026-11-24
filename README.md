@@ -89,6 +89,17 @@ Code: `inc/accessibility.php`, the colour tokens in `inc/options.php` and `tailw
 
 **No orphan words, anywhere.** No heading, paragraph, list item, label or button ends with one word alone on its last line, on any page or screen size and in every browser. This includes your own blog posts, pages and FAQs, with nothing to set. Headings balance their lines; the last two words of each text block stay together, unless the box is too narrow for them, in which case they wrap normally rather than spill out. Code: `inc/typography.php`, the base styles in `assets/src/app.css` and the "No orphan words" module in `assets/js/app.js`.
 
+## Header on every page
+
+The header (Classic, Boutique or the see-through **Cinematic**) is no longer only a site-wide choice.
+
+- **Per page:** every page, post and content type has a **Header** box beside the editor (*Site setting*, Classic, Boutique or Cinematic). Pick Cinematic on any page to make its header transparent.
+- **Per kind of page:** Theme Settings → Header & Footer → **Transparent header on** lists Pages, the blog page, blog posts, the shop and product pages, and each content type's list page and single pages. Tick the ones that start with a banner and they all get the transparent header. A page's own Header box still wins.
+- **It looks after itself:** the header is see-through over a dark picture, video or coloured banner at the top of the page, and the page's content starts below it. If the top of the page is light, the header is solid from the start, so the logo and menu never vanish. It turns solid when the visitor scrolls, as on the homepage.
+- On the homepage nothing changes: Cinematic still needs the Cinematic or Split hero.
+
+Code: `dns_v4_header_layout()` / `dns_v4_header_is_overlay()` in `inc/helpers.php`, the Header box in `inc/meta-boxes.php`, the *Transparent header on* tick list in `inc/admin/options-page.php`, the "see-through header" check in `assets/js/app.js`, `template-parts/header/header-overlay.php`.
+
 ## Homepage content
 
 The homepage's text, images, section order, trust bar, why-us items, offer banner, testimonials and final call to action are edited on the homepage itself: open the page set under **Settings → Reading → Homepage** (e.g. *Pages → Home*) and use the **Homepage content** box below the editor. Values are stored as `_dns_v4_home` meta on that page (`inc/admin/home-meta.php`). Fields not saved there yet fall back to the defaults. Layout and design choices (hero layout, header, colors, fonts) stay in **Theme Settings → Settings**.
@@ -288,6 +299,10 @@ Sales, financing offers, rebates, free extras, clearance and in-store events, ea
 - **It runs itself:** a promotion appears on the site at its start time and disappears at its end time, to the minute (in the site's time zone, Settings → General). At the end time it is also **moved to Draft automatically**, with a note in the editor saying when it ended. To run it again, set a new end date and publish.
   - Old links to an ended promotion (emails, ads, social posts) open the Promotions page instead of "page not found".
   - Publishing with an end time already past saves it as a draft and says why.
+- **Pictures are never cropped.** Offer graphics are shown whole, at their own shape: the featured offer and the offer's own page show the full picture, and the offer cards sit in a **masonry grid** (tall flyers stay tall, wide banners stay wide, cards fill the free space row by row so every column is used, even with only a few offers). The kind, the tag and the time left sit over the picture's corners, small, so they stand out. Use a different **kind** on each promotion (Sale, Financing, Trade-in, Event …) so the tags vary.
+- **Four across, and the visitor chooses.** The offers start in four columns on a wide screen (Promotions → Settings → *Offers on the page: cards per row* changes the start). Above the offers, the same **2 / 3 / 4 column buttons** as on the shop pages let a visitor pick how many they see; the choice is remembered on their device. Phones always show one, tablets two.
+- **A compact top.** The Promotions page header is one short band: the path and the "offers running now" count in the top row (count on the right), the title and intro side by side below, so the featured offer starts higher.
+- **The lead form is always there.** The band at the bottom of the Promotions page and of each promotion shows the form you set; with none set, it shows the quote form (the same form as the slide-out) right in the band.
 - **Notification bar:** tick **Announce it in the notification bar** (on by default) and the promotion adds its own bar under Theme Settings → Notification Bars.
   - The bar shows only while the promotion runs, links to it, and is removed when it ends.
   - Its message is the title and headline offer, or your own **Bar message** and **Bar link text**. Tick **Show the link as a button** for a button.
@@ -310,7 +325,7 @@ Sales, financing offers, rebates, free extras, clearance and in-store events, ea
   - Each kind has its own page, e.g. `/promotions/kind/financing/`, with only that kind's offers. Its **description** is the intro at the top. The kind badge on a promotion page links to it.
   - A promotion whose kind is deleted shows as "Special offer" until you pick another.
 - **Promotions page** (`/promotions/`): the spotlight offer (or the one ending soonest) with a live countdown, code and buttons; every other offer as a ticket-style card with time left, a progress bar and the code to copy; filter buttons by kind; an **On sale now** shop block; "Coming soon" teasers; and a form. With nothing running it says so and invites visitors to ask about today's pricing.
-- **On sale now** (WooCommerce): a shop block on the Promotions page with up to 8 products (photo, sale badge, was/now price, Add to cart). Set it under Promotions → Settings → **Sale products**:
+- **On sale now** (WooCommerce): a shop block on the Promotions page with up to 8 products (photo, sale badge, was/now price, Add to cart). Set it under Promotions → Settings → **Sale products**: Product cards everywhere show a two-line title (a long name is cut at two lines) and a label row of the same height, so prices and buttons line up across each row.
   - **Every product with a sale price, plus the "On Sale Now" category** (default): any product whose WooCommerce sale price is running shows up by itself, and leaves when the sale ends.
   - **Only products in the "On Sale Now" category**: create a product category with the web address `on-sale-now` and put the products you want in it.
   - **Don't show sale products**.
@@ -422,6 +437,8 @@ The **Blog Landing** page template is an editorial hub: a hero with instant sear
 
 ## Store
 
+- **Product shortcodes in page builders.** A WooCommerce `[products ids="…" columns="4"]` shortcode (for example in an Elementor page) shows the theme's product cards in an even grid: two across on phones, three on tablets, and the number of columns you set on wide screens.
+- **Buy buttons: Add to cart or Reserve for pickup.** Theme Settings → Shop → **Main button on products** sets what every priced product's button does: **Add to cart** (customers buy and pay online) or **Reserve for pickup** (no online payments or shipping: the visitor reserves it, with the product filled in, and pays in store). Any product can use the other one: open the product and pick **Main button for this product** under “specs & selling” (it can also be *Request pricing* for big-ticket items). In the shop blocks (the homepage water-care block, the E-Store page) a product is never a pricing request: it is Add to cart, or Reserve for pickup when it has no price to buy online with.
 - Add-to-cart, the slide-out cart and live search all use the WooCommerce Store API with `fetch()`.
 - The cart shows a free-shipping progress bar.
 - Saved items (hearts) appear on the Wishlist page.
@@ -445,7 +462,7 @@ The module lives in `inc/financing.php` + `template-parts/home/financing.php`, p
 Gravity Forms' own front end runs on jQuery: page navigation, conditional logic, AJAX submission and its inline `onclick` handlers. When **Forms & Pop-ups → Render Gravity Forms without jQuery** is on (the default), DesignStudio v4 takes over:
 
 - **Shorter, clearer forms.** A *Name* field that has only a first and a last name shows as one **Full name** box (it is split into first and last name again when the form is sent, so your entries and notifications look the same). An optional phone field shows **Phone (optional)** right next to the word Phone.
-- **Choice buttons.** Radio and tick-box questions show as button-like tiles of the same size in even columns: a round marker (square for tick boxes) and the label; the picked tile fills with your brand colour with a white tick. It reads the same on white forms and on the dark hero panel, and works with the keyboard (arrow keys, Space).
+- **Choice buttons.** Radio and tick-box questions show as flat button tiles of the same size in even columns, with bold left-aligned text on a soft tint; the picked tile fills with your brand colour with white text. It reads the same on white forms and on the dark hero panel, and works with the keyboard (arrow keys, Space).
 - **Dark mode:** text boxes and choice boxes are filled white, so they are obviously form fields. Logos in menus (mega menu and dropdowns) sit on white in dark mode so they stay readable.
 - **Hero form:** the hero panel floats up to the middle of the hero while the finder or hero form is open, so the visitor is fully engaged, and drops back when it closes. Its default headline is *Let’s build your dream backyard* (the old *Get today’s best price* is replaced automatically unless you changed it).
 - **Rendering:** DesignStudio v4 draws `[gravityform]` shortcodes and Gravity Forms blocks itself. The markup and JS are vanilla, see `inc/gravity-forms.php` and the "Gravity Forms, rendered natively" section of `assets/js/app.js`.
@@ -518,6 +535,9 @@ Code: `inc/security.php` (session IP lock, long staff logins, protected security
 WordPress, plugin and theme auto-update emails are switched off, so dealers don't get an email every time something updates. So are the "new WordPress version available" email and WP Activity Log's weekly summary. Only WordPress's "critical" email still goes out: it means a core update failed and the site may be down. Code: the "Update emails" section of `inc/setup.php`.
 
 ## Development
+
+- **Files refresh themselves.** Every stylesheet and script of the theme carries the time its file was last saved, e.g. `app.css?v=1795527367`. Edit a file and its address changes, so visitors' browsers and caching plugins fetch the new one at once; a file you didn't touch keeps its address and stays cached. (It covers the front end, wp-admin and the login page; files from plugins and WordPress are left alone.)
+  - **Reading the number:** it is a Unix timestamp (seconds since 1 January 1970, UTC). In the browser console, `new Date( 1795527367 * 1000 )` shows the date and time; in PowerShell, `[DateTimeOffset]::FromUnixTimeSeconds(1795527367).LocalDateTime`; or paste it into any Unix timestamp converter. It should match the file's modified time on disk.
 
 ```bash
 npm install

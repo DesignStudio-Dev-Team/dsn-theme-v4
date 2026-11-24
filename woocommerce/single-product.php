@@ -21,7 +21,8 @@ while ( have_posts() ) :
 	do_action( 'dns_v4_single_product_schema', $product );
 
 	$dns_v4_id     = $product->get_id();
-	$dns_v4_quote  = dns_v4_is_quote_product( $product );
+	$dns_v4_mode   = dns_v4_product_buy_mode( $product );
+	$dns_v4_quote  = 'quote' === $dns_v4_mode;
 	$dns_v4_meta   = dns_v4_tub_meta( $dns_v4_id );
 	$dns_v4_specs  = dns_v4_product_specs( $dns_v4_id );
 	$dns_v4_images = array_values( array_filter( array_merge( array( $product->get_image_id() ), $product->get_gallery_image_ids() ) ) );
@@ -145,6 +146,21 @@ while ( have_posts() ) :
 								<div class="mt-4"><?php echo do_shortcode( $dns_v4_gf ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 							</details>
 						<?php endif; ?>
+					<?php elseif ( 'reserve' === $dns_v4_mode ) : ?>
+						<?php // Reserve for pickup: no online payment and no shipping; the visitor reserves it and pays in store. ?>
+						<div class="rounded-card border border-ink/10 p-5 sm:p-6">
+							<?php echo dns_v4_quote_button( __( 'Reserve for pickup', 'dns-theme-v4' ), 'btn btn-accent btn-lg w-full', array( 'product' => $product->get_name(), 'image' => $dns_v4_images ? wp_get_attachment_image_url( $dns_v4_images[0], 'thumbnail' ) : '', 'interest' => 'Reserve for pickup', 'source' => 'reserve-product', 'title' => __( 'Reserve for pickup', 'dns-theme-v4' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<ul class="mt-5 grid gap-2 text-sm text-ink/65">
+								<li class="flex items-center gap-2"><?php dns_v4_the_icon( 'pin', 'h-4 w-4 text-primary' ); ?><?php esc_html_e( 'Free in-store pickup', 'dns-theme-v4' ); ?></li>
+								<li class="flex items-center gap-2"><?php dns_v4_the_icon( 'check', 'h-4 w-4 text-primary', 2.5 ); ?><?php esc_html_e( 'Reserve online, pay in store — no online payment', 'dns-theme-v4' ); ?></li>
+							</ul>
+						</div>
+						<?php if ( $dns_v4_gf ) : ?>
+							<details class="mt-4 rounded-card border border-ink/10 p-5">
+								<summary class="cursor-pointer font-semibold text-ink"><?php esc_html_e( 'Reserve this product', 'dns-theme-v4' ); ?></summary>
+								<div class="mt-4"><?php echo do_shortcode( $dns_v4_gf ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+							</details>
+						<?php endif; ?>
 					<?php elseif ( $product->is_purchasable() && $product->is_in_stock() && $product->is_type( 'simple' ) ) : ?>
 						<form class="rounded-card border border-ink/10 p-5 sm:p-6" method="post" action="<?php echo esc_url( $product->get_permalink() ); ?>" data-add-to-cart-form="<?php echo esc_attr( $dns_v4_id ); ?>">
 							<div class="flex gap-3">
@@ -172,7 +188,7 @@ while ( have_posts() ) :
 
 					<ul class="mt-6 grid grid-cols-3 gap-2 text-center text-xs text-ink/60">
 						<?php
-						$dns_v4_trust = $dns_v4_quote ? array_slice( (array) dns_v4_opt( 'trust_items' ), 0, 3 ) : array(
+						$dns_v4_trust = ( $dns_v4_quote || 'reserve' === $dns_v4_mode ) ? array_slice( (array) dns_v4_opt( 'trust_items' ), 0, 3 ) : array(
 							array( 'icon' => 'shield', 'text' => __( 'Secure checkout', 'dns-theme-v4' ) ),
 							array( 'icon' => 'truck', 'text' => __( 'Fast local shipping', 'dns-theme-v4' ) ),
 							array( 'icon' => 'droplet', 'text' => __( 'Free water testing in store', 'dns-theme-v4' ) ),

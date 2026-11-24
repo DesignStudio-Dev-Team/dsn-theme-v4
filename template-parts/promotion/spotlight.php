@@ -56,12 +56,13 @@ $dns_v4_dates = $dns_v4_p['hide_dates'] ? '' : dns_v4_promotion_dates( $dns_v4_p
 			<p class="mt-5 inline-flex items-center gap-2 text-sm <?php echo $dns_v4_dark ? 'text-white/75' : 'text-ink/65'; ?>"><?php dns_v4_the_icon( 'calendar', 'h-4 w-4 shrink-0' ); ?><?php echo esc_html( $dns_v4_dates ); ?></p>
 		<?php endif; ?>
 	</div>
-	<div class="relative order-1 min-h-[220px] overflow-hidden sm:min-h-[300px] lg:order-2">
+	<?php // The picture side: the whole graphic at its own shape (nothing cropped, no fade over it), on a soft blurred copy of itself. ?>
+	<div class="relative order-1 flex min-h-[240px] items-center justify-center overflow-hidden p-5 sm:p-8 lg:order-2 lg:min-h-[380px]">
 		<?php if ( $dns_v4_p['thumb'] ) : ?>
-			<?php echo dns_v4_img( $dns_v4_p['thumb'], 'large', array( 'class' => 'promo-spotlight__img absolute inset-0 h-full w-full object-cover', 'alt' => '', 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<div class="absolute inset-0 bg-gradient-to-t to-transparent lg:bg-gradient-to-r <?php echo esc_attr( $dns_v4_fade[ $dns_v4_p['style'] ] ); ?>" aria-hidden="true"></div>
+			<?php echo dns_v4_img( $dns_v4_p['thumb'], 'thumbnail', array( 'class' => 'pointer-events-none absolute inset-0 -z-10 h-full w-full scale-125 object-cover opacity-50 blur-2xl', 'alt' => '', 'loading' => 'eager', 'aria-hidden' => 'true' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo dns_v4_img( $dns_v4_p['thumb'], 'large', array( 'class' => 'relative block h-auto max-h-[520px] w-auto max-w-full rounded-btn shadow-lift', 'alt' => '', 'loading' => 'eager' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<?php else : ?>
-			<div class="absolute inset-0 grid place-items-center" aria-hidden="true">
+			<div class="grid place-items-center" aria-hidden="true">
 				<span class="promo-orb grid h-40 w-40 place-items-center rounded-full bg-accent text-on-accent shadow-lift sm:h-52 sm:w-52"><?php dns_v4_the_icon( $dns_v4_p['icon'], 'h-16 w-16 sm:h-20 sm:w-20' ); ?></span>
 			</div>
 		<?php endif; ?>

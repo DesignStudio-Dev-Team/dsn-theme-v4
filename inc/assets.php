@@ -12,6 +12,38 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// ── Cache-busting: every theme stylesheet and script carries the time its file was last saved ──
+
+/**
+ * Put the file's last-saved time on a theme stylesheet or script address:
+ * `…/assets/css/app.css?v=1795441018`. A changed file always gets a new address (browsers and
+ * caches fetch it fresh) and an unchanged file keeps its address (they keep it). WordPress's
+ * own `?ver=` is replaced; files outside the theme (plugins, WordPress, fonts) are left alone.
+ *
+ * @param string $src Stylesheet or script address.
+ * @return string
+ */
+function dns_v4_stamp_asset_src( $src ) {
+	if ( ! is_string( $src ) || '' === $src ) {
+		return $src;
+	}
+	$bare = preg_replace( '#^https?:#', '', strtok( $src, '?' ) );
+	// The child theme first, then this theme.
+	foreach ( array( array( get_stylesheet_directory_uri(), get_stylesheet_directory() ), array( get_template_directory_uri(), get_template_directory() ) ) as $pair ) {
+		$uri = preg_replace( '#^https?:#', '', $pair[0] );
+		if ( 0 !== strpos( $bare, $uri . '/' ) ) {
+			continue;
+		}
+		$file = $pair[1] . substr( $bare, strlen( $uri ) );
+		if ( is_file( $file ) ) {
+			return add_query_arg( 'v', (string) filemtime( $file ), remove_query_arg( array( 'ver', 'v' ), $src ) );
+		}
+	}
+	return $src;
+}
+add_filter( 'style_loader_src', 'dns_v4_stamp_asset_src', 20 );
+add_filter( 'script_loader_src', 'dns_v4_stamp_asset_src', 20 );
+
 /**
  * Is this a page where WooCommerce's own (jQuery) scripts must run?
  *

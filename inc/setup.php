@@ -65,11 +65,14 @@ add_action(
 add_filter(
 	'body_class',
 	function ( $classes ) {
-		$classes[] = 'header-' . sanitize_html_class( dns_v4_opt( 'header_layout' ) );
+		$classes[] = 'header-' . sanitize_html_class( dns_v4_header_layout() );
 		$classes[] = 'radius-' . sanitize_html_class( dns_v4_opt( 'radius' ) );
 		$classes[] = 'cards-' . sanitize_html_class( dns_v4_opt( 'card_style' ) );
 		if ( dns_v4_header_is_overlay() ) {
 			$classes[] = 'has-overlay-header';
+			if ( ! is_front_page() ) {
+				$classes[] = 'has-overlay-inner'; // The page starts under the see-through header.
+			}
 		}
 		if ( dns_v4_opt( 'sticky_mobile_bar' ) ) {
 			$classes[] = 'has-mobile-bar';

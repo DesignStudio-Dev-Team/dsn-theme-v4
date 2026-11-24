@@ -20,7 +20,8 @@ if ( ! $dns_v4_p instanceof WC_Product ) {
 	return;
 }
 $dns_v4_id    = $dns_v4_p->get_id();
-$dns_v4_quote = dns_v4_is_quote_product( $dns_v4_p );
+$dns_v4_mode  = dns_v4_product_buy_mode( $dns_v4_p, isset( $args['context'] ) ? (string) $args['context'] : '' );
+$dns_v4_quote = 'quote' === $dns_v4_mode;
 $dns_v4_meta  = dns_v4_tub_meta( $dns_v4_id );
 $dns_v4_badge = get_post_meta( $dns_v4_id, '_dns_v4_badge', true );
 if ( ! $dns_v4_badge && $dns_v4_p->is_on_sale() ) {
@@ -53,10 +54,9 @@ $dns_v4_sub    = $dns_v4_meta['collection'] ? $dns_v4_meta['collection'] : wp_st
 	</div>
 
 	<div class="product-card__body flex flex-1 flex-col">
-		<?php if ( $dns_v4_sub ) : ?>
-			<p class="truncate text-[11px] font-semibold uppercase tracking-[.16em] text-ink/45" title="<?php echo esc_attr( $dns_v4_sub ); ?>"><?php echo esc_html( $dns_v4_sub ); ?></p>
-		<?php endif; ?>
-		<h3 class="mt-1 font-display text-[15px] leading-snug text-ink sm:text-xl">
+		<?php // The label row and the title always take the same room (a label line, two title lines), so prices and buttons line up across a row of cards. ?>
+		<p class="min-h-[1rem] truncate text-[11px] font-semibold uppercase leading-4 tracking-[.16em] text-ink/45"<?php echo $dns_v4_sub ? ' title="' . esc_attr( $dns_v4_sub ) . '"' : ' aria-hidden="true"'; ?>><?php echo $dns_v4_sub ? esc_html( $dns_v4_sub ) : '&nbsp;'; ?></p>
+		<h3 class="mt-1 line-clamp-2 h-[2.75em] font-display text-[15px] leading-snug text-ink sm:text-xl">
 			<a href="<?php echo esc_url( $dns_v4_p->get_permalink() ); ?>" class="after:absolute after:inset-0 after:content-[''] focus:outline-none"><?php echo esc_html( $dns_v4_p->get_name() ); ?></a>
 		</h3>
 		<?php // Quote products show no price line: the "Request {product} pricing" button says it. The div stays as the spacer that lines buttons up. ?>
@@ -67,7 +67,9 @@ $dns_v4_sub    = $dns_v4_meta['collection'] ? $dns_v4_meta['collection'] : wp_st
 		</div>
 		<div class="relative z-10 mt-4 flex gap-2">
 			<?php if ( $dns_v4_quote ) : ?>
-				<?php /* translators: %s: product name, e.g. Grandee */ echo dns_v4_quote_button( sprintf( __( 'Request %s pricing', 'dns-theme-v4' ), $dns_v4_p->get_name() ), 'btn btn-accent btn-sm h-auto min-w-0 flex-1 whitespace-normal px-3 py-2 text-center leading-tight', array( 'product' => $dns_v4_p->get_name(), 'image' => $dns_v4_img_id ? wp_get_attachment_image_url( $dns_v4_img_id, 'thumbnail' ) : '', 'interest' => 'Hot Tubs', 'source' => 'product-card' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>			<?php elseif ( $dns_v4_p->is_purchasable() && $dns_v4_p->is_in_stock() && $dns_v4_p->is_type( 'simple' ) ) : ?>
+				<?php /* translators: %s: product name, e.g. Grandee */ echo dns_v4_quote_button( sprintf( __( 'Request %s pricing', 'dns-theme-v4' ), $dns_v4_p->get_name() ), 'btn btn-accent btn-sm h-auto min-w-0 flex-1 whitespace-normal px-3 py-2 text-center leading-tight', array( 'product' => $dns_v4_p->get_name(), 'image' => $dns_v4_img_id ? wp_get_attachment_image_url( $dns_v4_img_id, 'thumbnail' ) : '', 'interest' => 'Hot Tubs', 'source' => 'product-card' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>			<?php elseif ( 'reserve' === $dns_v4_mode ) : ?>
+				<?php echo dns_v4_quote_button( __( 'Reserve for pickup', 'dns-theme-v4' ), 'btn btn-primary btn-sm h-auto min-w-0 flex-1 whitespace-normal px-3 py-2 text-center leading-tight', array( 'product' => $dns_v4_p->get_name(), 'image' => $dns_v4_img_id ? wp_get_attachment_image_url( $dns_v4_img_id, 'thumbnail' ) : '', 'interest' => 'Reserve for pickup', 'source' => 'reserve-card', 'title' => __( 'Reserve for pickup', 'dns-theme-v4' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php elseif ( $dns_v4_p->is_purchasable() && $dns_v4_p->is_in_stock() && $dns_v4_p->is_type( 'simple' ) ) : ?>
 				<a href="<?php echo esc_url( $dns_v4_p->add_to_cart_url() ); ?>" class="btn btn-primary btn-sm min-w-0 flex-1 px-3" data-add-to-cart="<?php echo esc_attr( $dns_v4_id ); ?>" rel="nofollow"><?php dns_v4_the_icon( 'plus', 'h-4 w-4', 2.25 ); ?><span><?php esc_html_e( 'Add to cart', 'dns-theme-v4' ); ?></span></a>
 			<?php else : ?>
 				<a href="<?php echo esc_url( $dns_v4_p->get_permalink() ); ?>" class="btn btn-outline btn-sm flex-1"><?php echo esc_html( $dns_v4_p->is_in_stock() ? __( 'View options', 'dns-theme-v4' ) : __( 'Out of stock', 'dns-theme-v4' ) ); ?></a>

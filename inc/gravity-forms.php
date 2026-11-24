@@ -158,6 +158,10 @@ function dns_v4_gf_render( $atts ) {
 	$last                  = count( $pages ) - 1;
 	$pages[ $last ]['prev'] = $last ? ( ! empty( $form['lastPageButton']['text'] ) ? $form['lastPageButton']['text'] : $pages[ $last ]['prev'] ) : '';
 
+	// A form drawn twice on a page (the slide-out's form again in a lead band) gets its own element IDs.
+	static $copies = array();
+	$copies[ $form['id'] ] = isset( $copies[ $form['id'] ] ) ? $copies[ $form['id'] ] + 1 : 0;
+	$form['dns_copy'] = $copies[ $form['id'] ] ? '-' . $copies[ $form['id'] ] : '';
 	$uid     = 'gfn-' . $form['id'] . '-' . wp_unique_id();
 	$config  = array(
 		'formId' => (int) $form['id'],
@@ -247,7 +251,7 @@ function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos
 		return '';
 	}
 	$fid   = (int) $field->id;
-	$id    = 'gfn_' . $form['id'] . '_' . $fid;
+	$id    = 'gfn_' . $form['id'] . ( isset( $form['dns_copy'] ) ? $form['dns_copy'] : '' ) . '_' . $fid;
 	$type  = $field->type;
 	$value = dns_v4_gf_field_value( $field, $field_values );
 

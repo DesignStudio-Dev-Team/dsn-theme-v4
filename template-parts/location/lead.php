@@ -36,7 +36,7 @@ $dns_v4_points  = array(
 			</ul>
 		</div>
 		<div class="reveal rounded-card bg-white p-6 shadow-soft ring-1 ring-ink/5 sm:p-8" style="--d:120ms">
-			<?php dns_v4_form( array( 'place' => 'page', 'form' => $dns_v4_form ) ); ?>
+			<?php dns_v4_form( array( 'place' => 'page', 'form' => $dns_v4_form, 'inline' => true ) ); ?>
 		</div>
 	</div>
 </section>

@@ -326,6 +326,55 @@ function dns_v4_is_quote_product( $product ) {
 }
 
 /**
+ * The ways a product's main button can work.
+ *
+ * @return string[] key => label.
+ */
+function dns_v4_buy_mode_choices() {
+	return array(
+		'cart'    => __( 'Add to cart (buy online)', 'dns-theme-v4' ),
+		'reserve' => __( 'Reserve for pickup (no online payment)', 'dns-theme-v4' ),
+		'quote'   => __( 'Request pricing (quote form)', 'dns-theme-v4' ),
+	);
+}
+
+/**
+ * What a product's main button does: Add to cart, Reserve for pickup, or Request pricing.
+ *
+ * The product's own choice (Product → specs & selling → Main button) wins; otherwise a
+ * product without a price is sold by quote (when that is on in Theme Settings → Shop) and
+ * every other product follows the site's choice (Add to cart or Reserve for pickup). In the
+ * shop blocks (`$context` = 'store': the homepage store block, the E-Store page) a bottle of
+ * chlorine is never asked about by quote: it is Add to cart, or Reserve for pickup when it
+ * cannot be bought online.
+ *
+ * @param WC_Product $product Product.
+ * @param string     $context '' or 'store'.
+ * @return string 'cart' | 'reserve' | 'quote'.
+ */
+function dns_v4_product_buy_mode( $product, $context = '' ) {
+	if ( ! $product instanceof WC_Product ) {
+		return 'cart';
+	}
+	$choices = dns_v4_buy_mode_choices();
+	$own     = (string) get_post_meta( $product->get_id(), '_dns_v4_buy_mode', true );
+	$site    = 'reserve' === dns_v4_opt( 'shop_buy_mode' ) ? 'reserve' : 'cart';
+	$priced  = '' !== (string) $product->get_price();
+	if ( isset( $choices[ $own ] ) ) {
+		$mode = $own;
+	} elseif ( ! $priced && dns_v4_opt( 'quote_unpriced' ) && 'store' !== $context ) {
+		$mode = 'quote';
+	} else {
+		$mode = $site;
+	}
+	// Add to cart needs a price. Without one, reserving is the next best way to buy.
+	if ( 'cart' === $mode && ! $priced ) {
+		$mode = 'reserve';
+	}
+	return $mode;
+}
+
+/**
  * Whole-currency amount as plain text in the store's currency format (e.g.
  * "$12,000" or "12.000 €").
  *
@@ -380,7 +429,155 @@ function dns_v4_home_order() {
  * @return bool
  */
 function dns_v4_header_is_overlay() {
-	return 'overlay' === dns_v4_opt( 'header_layout' ) && is_front_page() && in_array( dns_v4_opt( 'hero_layout' ), array( 'cinematic', 'split' ), true );
+	$layout = dns_v4_header_layout();
+	if ( 'overlay' !== $layout ) {
+		return false;
+	}
+	if ( is_front_page() ) {
+		return in_array( dns_v4_opt( 'hero_layout' ), array( 'cinematic', 'split' ), true );
+	}
+	// Inner pages: transparent only where it was asked for (the page's own Header box, or Theme Settings → Header & Footer → Transparent header on).
+	return dns_v4_header_inner_overlay();
+}
+
+/**
+ * Where the transparent header can be switched on in Theme Settings → Header & Footer.
+ *
+ * @return string[] context key => label.
+ */
+function dns_v4_header_contexts() {
+	$out = array(
+		'page' => __( 'Pages', 'dns-theme-v4' ),
+		'blog' => __( 'The blog page, categories and tags', 'dns-theme-v4' ),
+		'post' => __( 'Blog posts', 'dns-theme-v4' ),
+	);
+	if ( class_exists( 'WooCommerce' ) ) {
+		$out['shop']    = __( 'Shop and product categories', 'dns-theme-v4' );
+		$out['product'] = __( 'Product pages', 'dns-theme-v4' );
+	}
+	foreach ( dns_v4_header_types() as $cpt => $label ) {
+		/* translators: %s: content type name, e.g. Promotions */
+		$out[ $cpt . '_archive' ] = sprintf( __( '%s page (the list)', 'dns-theme-v4' ), $label );
+		/* translators: %s: content type name, e.g. Promotions */
+		$out[ $cpt ]              = sprintf( __( '%s single pages', 'dns-theme-v4' ), $label );
+	}
+	return $out;
+}
+
+/**
+ * The theme's own content types that are switched on, with their names.
+ *
+ * @return string[] post type => name.
+ */
+function dns_v4_header_types() {
+	$types = array();
+	if ( defined( 'DNS_V4_PROMO_CPT' ) && function_exists( 'dns_v4_promotions_enabled' ) && dns_v4_promotions_enabled() ) {
+		$types[ DNS_V4_PROMO_CPT ] = dns_v4_promotions_label();
+	}
+	if ( defined( 'DNS_V4_FAQ_CPT' ) && function_exists( 'dns_v4_faq_enabled' ) && dns_v4_faq_enabled() ) {
+		$types[ DNS_V4_FAQ_CPT ] = __( 'FAQs', 'dns-theme-v4' );
+	}
+	if ( defined( 'DNS_V4_PORTFOLIO_CPT' ) && function_exists( 'dns_v4_portfolio_enabled' ) && dns_v4_portfolio_enabled() ) {
+		$types[ DNS_V4_PORTFOLIO_CPT ] = dns_v4_portfolio_label();
+	}
+	if ( defined( 'DNS_V4_VIDEO_CPT' ) && function_exists( 'dns_v4_video_enabled' ) && dns_v4_video_enabled() ) {
+		$types[ DNS_V4_VIDEO_CPT ] = dns_v4_video_label();
+	}
+	if ( defined( 'DNS_V4_LOCATION_CPT' ) && function_exists( 'dns_v4_locations_enabled' ) && dns_v4_locations_enabled() ) {
+		$types[ DNS_V4_LOCATION_CPT ] = dns_v4_locations_label();
+	}
+	return $types;
+}
+
+/**
+ * Which of the contexts above the page being built belongs to.
+ *
+ * @return string '' on the homepage or an unlisted page.
+ */
+function dns_v4_header_context() {
+	if ( is_front_page() ) {
+		return '';
+	}
+	if ( is_singular() ) {
+		$type = get_post_type();
+		if ( 'page' === $type ) {
+			return 'page';
+		}
+		if ( 'post' === $type ) {
+			return 'post';
+		}
+		return (string) $type; // product, promotion, faq …
+	}
+	if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) ) {
+		return 'shop';
+	}
+	if ( is_home() || is_category() || is_tag() || is_author() || is_date() ) {
+		return 'blog';
+	}
+	foreach ( array_keys( dns_v4_header_types() ) as $cpt ) {
+		if ( is_post_type_archive( $cpt ) || is_tax( get_object_taxonomies( $cpt ) ) ) {
+			return $cpt . '_archive';
+		}
+	}
+	return '';
+}
+
+/**
+ * The header layout for this page. The page's own choice (the Header box beside the editor) comes first,
+ * then Theme Settings → Header & Footer → Transparent header on, then the site-wide Header setting.
+ *
+ * @return string 'classic' | 'centered' | 'overlay'.
+ */
+function dns_v4_header_layout() {
+	$info = dns_v4_header_resolve();
+	return $info['layout'];
+}
+
+/**
+ * Is the transparent header asked for on this inner page (by the page itself or a Theme Settings tick)?
+ *
+ * @return bool
+ */
+function dns_v4_header_inner_overlay() {
+	$info = dns_v4_header_resolve();
+	return $info['explicit'];
+}
+
+/**
+ * The header choice for this request, worked out once.
+ *
+ * @return array { layout: string, explicit: bool }
+ */
+function dns_v4_header_resolve() {
+	static $cache = null;
+	if ( null !== $cache ) {
+		return $cache;
+	}
+	$valid  = array( 'classic', 'centered', 'overlay' );
+	$site   = dns_v4_opt( 'header_layout' );
+	$site   = in_array( $site, $valid, true ) ? $site : 'classic';
+	$own    = '';
+	$id     = 0;
+	if ( is_singular() ) {
+		$id = (int) get_queried_object_id();
+	} elseif ( is_home() && (int) get_option( 'page_for_posts' ) ) {
+		$id = (int) get_option( 'page_for_posts' );
+	}
+	if ( $id ) {
+		$own = (string) get_post_meta( $id, '_dns_v4_header', true );
+	}
+	if ( in_array( $own, $valid, true ) ) {
+		$cache = array( 'layout' => $own, 'explicit' => 'overlay' === $own );
+		return $cache;
+	}
+	$ctx   = dns_v4_header_context();
+	$ticks = array_filter( (array) dns_v4_opt( 'header_overlay_on' ) );
+	if ( '' !== $ctx && in_array( $ctx, $ticks, true ) ) {
+		$cache = array( 'layout' => 'overlay', 'explicit' => true );
+		return $cache;
+	}
+	$cache = array( 'layout' => $site, 'explicit' => false );
+	return $cache;
 }
 
 /**
@@ -426,6 +623,23 @@ function dns_v4_grid_class( $type ) {
 	);
 	$key = (string) dns_v4_opt( $type . '_layout' );
 	return isset( $layouts[ $key ] ) ? $layouts[ $key ] : $layouts['cols3'];
+}
+
+/**
+ * How many columns a masonry grid starts with (the cards-per-row setting; the visitor can
+ * change it with the 2 / 3 / 4 buttons).
+ *
+ * @param string $type Setting prefix, e.g. 'promotions'.
+ * @return int 2, 3 or 4.
+ */
+function dns_v4_masonry_cols( $type ) {
+	$map = array(
+		'cols2' => 2,
+		'cols3' => 3,
+		'cols4' => 4,
+	);
+	$key = (string) dns_v4_opt( $type . '_layout' );
+	return isset( $map[ $key ] ) ? $map[ $key ] : 4;
 }
 
 /**

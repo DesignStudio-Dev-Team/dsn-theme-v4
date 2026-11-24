@@ -346,6 +346,9 @@ add_action(
 				case 'radio':
 					$val = array_key_exists( (string) $raw, $f['options'] ) ? (string) $raw : (string) key( $f['options'] );
 					break;
+				case 'select':
+					$val = array_key_exists( (string) $raw, $f['options'] ) ? (string) $raw : '';
+					break;
 				case 'code':
 					// Code runs as written for users allowed to post HTML and scripts
 					// (administrators); for anyone else it is cleaned like post text.
@@ -401,6 +404,7 @@ function dns_v4_product_meta_fields() {
 	return array(
 		'_dsn_product_specs'         => array( 'type' => 'specs', 'label' => __( 'Specifications — one per line as “Label | Value” (e.g. Seats | 7 adults)', 'dns-theme-v4' ) ),
 		'_dns_v4_badge'              => array( 'type' => 'text', 'label' => __( 'Card badge (e.g. Best Seller, Floor Model)', 'dns-theme-v4' ) ),
+		'_dns_v4_buy_mode'           => array( 'type' => 'select', 'label' => __( 'Main button for this product', 'dns-theme-v4' ), 'options' => array( '' => __( 'Follow the site setting (Theme Settings → Shop)', 'dns-theme-v4' ) ) + dns_v4_buy_mode_choices() ),
 		'_dns_v4_video'              => array( 'type' => 'text', 'label' => __( 'Product video URL (YouTube / mp4)', 'dns-theme-v4' ) ),
 		'_dsn_reserve_gf_shortcode'  => array( 'type' => 'text', 'label' => __( 'Custom quote form shortcode for this product (optional)', 'dns-theme-v4' ) ),
 	);
@@ -442,6 +446,64 @@ add_action(
 		wp_enqueue_media();
 		wp_enqueue_script( 'dns-v4-admin', DNS_V4_URI . '/assets/js/admin.js', array(), (string) filemtime( DNS_V4_DIR . '/assets/js/admin.js' ), true );
 		wp_add_inline_style( 'common', '.dns-v4-meta__row--editor{margin:16px 0}.dns-v4-meta__row--editor p{margin-bottom:6px}.dns-v4-media{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dns-v4-media__preview img{max-height:60px;max-width:120px;border-radius:4px;display:block}' );
+	}
+);
+
+// ── Header: each page and post chooses its own ───────────────────────────────
+
+/**
+ * The header choices, for the Header box.
+ *
+ * @return string[] key => label ('' = the site's setting).
+ */
+function dns_v4_header_choices() {
+	return array(
+		''         => __( 'Site setting', 'dns-theme-v4' ),
+		'classic'  => __( 'Classic — logo left, menu, CTA right', 'dns-theme-v4' ),
+		'centered' => __( 'Boutique — centered logo, split navigation', 'dns-theme-v4' ),
+		'overlay'  => __( 'Cinematic — transparent over the top of the page', 'dns-theme-v4' ),
+	);
+}
+
+add_action(
+	'add_meta_boxes',
+	function ( $post_type ) {
+		$types = get_post_types( array( 'public' => true ) );
+		unset( $types['attachment'] );
+		if ( ! isset( $types[ $post_type ] ) ) {
+			return;
+		}
+		add_meta_box(
+			'dns_v4_header_box',
+			__( 'Header', 'dns-theme-v4' ),
+			function ( $post ) {
+				wp_nonce_field( 'dns_v4_header_box', 'dns_v4_header_nonce' );
+				$value = (string) get_post_meta( $post->ID, '_dns_v4_header', true );
+				echo '<p><label class="screen-reader-text" for="dns-v4-header">' . esc_html__( 'Header layout', 'dns-theme-v4' ) . '</label><select id="dns-v4-header" class="widefat" name="dns_v4_header">';
+				foreach ( dns_v4_header_choices() as $key => $label ) {
+					echo '<option value="' . esc_attr( $key ) . '"' . selected( $value, $key, false ) . '>' . esc_html( $label ) . '</option>';
+				}
+				echo '</select></p><p class="description">' . esc_html__( 'Cinematic is see-through over a dark picture or banner at the top of the page and turns solid when scrolling; on a page that starts light it turns solid by itself.', 'dns-theme-v4' ) . '</p>';
+			},
+			null,
+			'side',
+			'default'
+		);
+	}
+);
+
+add_action(
+	'save_post',
+	function ( $post_id ) {
+		if ( ! isset( $_POST['dns_v4_header_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['dns_v4_header_nonce'] ) ), 'dns_v4_header_box' ) || ! current_user_can( 'edit_post', $post_id ) || wp_is_post_revision( $post_id ) || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) ) {
+			return;
+		}
+		$value = isset( $_POST['dns_v4_header'] ) ? sanitize_key( wp_unslash( $_POST['dns_v4_header'] ) ) : '';
+		if ( in_array( $value, array( 'classic', 'centered', 'overlay' ), true ) ) {
+			update_post_meta( $post_id, '_dns_v4_header', $value );
+		} else {
+			delete_post_meta( $post_id, '_dns_v4_header' );
+		}
 	}
 );
 
