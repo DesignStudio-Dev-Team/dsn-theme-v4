@@ -7425,3 +7425,175 @@ msgstr ""
 #: woocommerce/single-product.php:264
 msgid "Frequently bought together"
 msgstr ""
+
+#: inc/faq.php
+msgid "About this FAQ"
+msgstr ""
+
+#: inc/faq.php
+msgid "Anonymous"
+msgstr ""
+
+#: inc/faq.php
+msgid "Anonymous feedback"
+msgstr ""
+
+#: inc/faq.php
+msgid "Automatic — the first question of each product and of your company"
+msgstr ""
+
+#: inc/faq.php
+msgid "Don’t show popular questions"
+msgstr ""
+
+#: inc/faq.php
+msgid "Edit Page"
+msgstr ""
+
+#: inc/faq.php
+msgid "Email (optional)"
+msgstr ""
+
+#: inc/faq.php
+msgid "Email new feedback to"
+msgstr ""
+
+#: inc/faq.php
+msgid "FAQ feedback"
+msgstr ""
+
+#: inc/faq.php
+msgid "FAQ page — what shows and what it says (blank text fields keep the layout’s own text)"
+msgstr ""
+
+#: inc/faq.php
+msgid "Feedback"
+msgstr ""
+
+#: inc/faq.php
+msgid "Feedback is turned off."
+msgstr ""
+
+#: inc/faq.php
+msgid "Feedback on the FAQ “%s”"
+msgstr ""
+
+#: inc/faq.php
+msgid "From"
+msgstr ""
+
+#: inc/faq.php
+msgid "Is something unclear, missing or wrong in this answer? Tell us. Your name and email are optional, so you can stay anonymous."
+msgstr ""
+
+#: inc/faq.php
+msgid "Name (optional)"
+msgstr ""
+
+#: inc/faq.php
+msgid "No feedback yet."
+msgstr ""
+
+#: inc/faq.php
+msgid "No matching questions yet — try other words, or ask our team."
+msgstr ""
+
+#: inc/faq.php
+msgid "Optional. Leave blank to only keep it under FAQs → Feedback."
+msgstr ""
+
+#: inc/faq.php
+msgid "Please take a moment to write your feedback, then send it."
+msgstr ""
+
+#: inc/faq.php
+msgid "Please write a few words of feedback."
+msgstr ""
+
+#: inc/faq.php
+msgid "Popular questions are the shortcuts under the search box."
+msgstr ""
+
+#: inc/faq.php
+msgid "Search feedback"
+msgstr ""
+
+#: inc/faq.php
+msgid "Send feedback"
+msgstr ""
+
+#: inc/faq.php
+msgid "Show an “Anonymous feedback” button on every FAQ (it opens a small form; name and email are optional, and the comments are kept under FAQs → Feedback)"
+msgstr ""
+
+#: inc/faq.php
+msgid "Show the numbers under the search box (answers, products, topics)"
+msgstr ""
+
+#: inc/faq.php
+msgid "Sort FAQs by product"
+msgstr ""
+
+#: inc/faq.php
+msgid "Thank you!"
+msgstr ""
+
+#: inc/faq.php
+msgid "The questions I choose"
+msgstr ""
+
+#: inc/faq.php
+msgid "The row of buttons that sorts the questions. Choose which products it lists."
+msgstr ""
+
+#: inc/faq.php
+msgid "The top: search, popular questions, numbers"
+msgstr ""
+
+#: inc/faq.php
+msgid "Tick the ones to show. None ticked = all of them. Add new products and topics under FAQs → Categories."
+msgstr ""
+
+#: inc/faq.php
+msgid "Type part of a question and click it. They show in this order."
+msgstr ""
+
+#: inc/faq.php
+msgid "Type part of a question…"
+msgstr ""
+
+#: inc/faq.php
+msgid "We could not save your feedback. Please try again."
+msgstr ""
+
+#: inc/faq.php
+msgid "We could not tell which FAQ this is about."
+msgstr ""
+
+#: inc/faq.php
+msgid "We couldn’t send your feedback. Please try again."
+msgstr ""
+
+#: inc/faq.php
+msgid "Word in front of them (blank = “Popular:”)"
+msgstr ""
+
+#: inc/faq.php
+msgid "Words above the buttons (blank = “Sort FAQs by product”)"
+msgstr ""
+
+#: inc/faq.php
+msgid "You have sent a lot of feedback. Please try again later."
+msgstr ""
+
+#: inc/faq.php
+msgid "Your feedback"
+msgstr ""
+
+#: inc/faq.php
+msgid "Your feedback helps us make these answers better."
+msgstr ""
+
+#: inc/faq.php
+msgid "Your popular questions (up to 8)"
+msgstr ""

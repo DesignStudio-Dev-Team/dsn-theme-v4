@@ -7024,9 +7024,6 @@ msgstr "Souvent achetés ensemble"
 #~ msgid "Ctrl/Cmd-click to select several."
 #~ msgstr "Ctrl/Cmd-clic pour en sélectionner plusieurs."
 
-#~ msgid "From"
-#~ msgstr "De"
-
 #~ msgid "To"
 #~ msgstr "À"
 
@@ -7452,3 +7449,175 @@ msgstr "Souvent achetés ensemble"
 
 #~ msgid "Hide navigation title (only when the item has an image or video — the title becomes its alt text, so it stays accessible)"
 #~ msgstr "Masquer le titre de navigation (seulement si l’élément a une image ou une vidéo — le titre devient son texte alternatif et reste accessible)"
+
+#: inc/faq.php
+msgid "About this FAQ"
+msgstr "À propos de cette FAQ"
+
+#: inc/faq.php
+msgid "Anonymous"
+msgstr "Anonyme"
+
+#: inc/faq.php
+msgid "Anonymous feedback"
+msgstr "Avis anonyme"
+
+#: inc/faq.php
+msgid "Automatic — the first question of each product and of your company"
+msgstr "Automatique — la première question de chaque produit et de votre entreprise"
+
+#: inc/faq.php
+msgid "Don’t show popular questions"
+msgstr "Ne pas afficher de questions populaires"
+
+#: inc/faq.php
+msgid "Edit Page"
+msgstr "Modifier la page"
+
+#: inc/faq.php
+msgid "Email (optional)"
+msgstr "E-mail (facultatif)"
+
+#: inc/faq.php
+msgid "Email new feedback to"
+msgstr "Envoyer les nouveaux avis à"
+
+#: inc/faq.php
+msgid "FAQ feedback"
+msgstr "Avis sur la FAQ"
+
+#: inc/faq.php
+msgid "FAQ page — what shows and what it says (blank text fields keep the layout’s own text)"
+msgstr "Page FAQ — ce qui s’affiche et ce qu’elle dit (un champ vide garde le texte de la mise en page)"
+
+#: inc/faq.php
+msgid "Feedback"
+msgstr "Avis"
+
+#: inc/faq.php
+msgid "Feedback is turned off."
+msgstr "Les avis sont désactivés."
+
+#: inc/faq.php
+msgid "Feedback on the FAQ “%s”"
+msgstr "Avis sur la FAQ « %s »"
+
+#: inc/faq.php
+msgid "From"
+msgstr "De"
+
+#: inc/faq.php
+msgid "Is something unclear, missing or wrong in this answer? Tell us. Your name and email are optional, so you can stay anonymous."
+msgstr "Quelque chose est-il flou, manquant ou inexact dans cette réponse ? Dites-le-nous. Votre nom et votre e-mail sont facultatifs : vous pouvez rester anonyme."
+
+#: inc/faq.php
+msgid "Name (optional)"
+msgstr "Nom (facultatif)"
+
+#: inc/faq.php
+msgid "No feedback yet."
+msgstr "Aucun avis pour le moment."
+
+#: inc/faq.php
+msgid "No matching questions yet — try other words, or ask our team."
+msgstr "Aucune question correspondante — essayez d’autres mots ou demandez à notre équipe."
+
+#: inc/faq.php
+msgid "Optional. Leave blank to only keep it under FAQs → Feedback."
+msgstr "Facultatif. Laissez vide pour ne le garder que sous FAQ → Avis."
+
+#: inc/faq.php
+msgid "Please take a moment to write your feedback, then send it."
+msgstr "Prenez un instant pour rédiger votre avis, puis envoyez-le."
+
+#: inc/faq.php
+msgid "Please write a few words of feedback."
+msgstr "Veuillez écrire quelques mots d’avis."
+
+#: inc/faq.php
+msgid "Popular questions are the shortcuts under the search box."
+msgstr "Les questions populaires sont les raccourcis sous la barre de recherche."
+
+#: inc/faq.php
+msgid "Search feedback"
+msgstr "Rechercher des avis"
+
+#: inc/faq.php
+msgid "Send feedback"
+msgstr "Envoyer l’avis"
+
+#: inc/faq.php
+msgid "Show an “Anonymous feedback” button on every FAQ (it opens a small form; name and email are optional, and the comments are kept under FAQs → Feedback)"
+msgstr "Afficher un bouton « Avis anonyme » sur chaque FAQ (il ouvre un petit formulaire ; nom et e-mail sont facultatifs et les remarques sont conservées sous FAQ → Avis)"
+
+#: inc/faq.php
+msgid "Show the numbers under the search box (answers, products, topics)"
+msgstr "Afficher les chiffres sous la recherche (réponses, produits, sujets)"
+
+#: inc/faq.php
+msgid "Sort FAQs by product"
+msgstr "Trier les FAQ par produit"
+
+#: inc/faq.php
+msgid "Thank you!"
+msgstr "Merci !"
+
+#: inc/faq.php
+msgid "The questions I choose"
+msgstr "Les questions que je choisis"
+
+#: inc/faq.php
+msgid "The row of buttons that sorts the questions. Choose which products it lists."
+msgstr "La rangée de boutons qui trie les questions. Choisissez les produits à afficher."
+
+#: inc/faq.php
+msgid "The top: search, popular questions, numbers"
+msgstr "Le haut : recherche, questions populaires, chiffres"
+
+#: inc/faq.php
+msgid "Tick the ones to show. None ticked = all of them. Add new products and topics under FAQs → Categories."
+msgstr "Cochez ceux à afficher. Rien de coché = tous. Ajoutez des produits et sujets sous FAQ → Catégories."
+
+#: inc/faq.php
+msgid "Type part of a question and click it. They show in this order."
+msgstr "Saisissez une partie d’une question et cliquez dessus. Elles s’affichent dans cet ordre."
+
+#: inc/faq.php
+msgid "Type part of a question…"
+msgstr "Saisissez une partie d’une question…"
+
+#: inc/faq.php
+msgid "We could not save your feedback. Please try again."
+msgstr "Nous n’avons pas pu enregistrer votre avis. Veuillez réessayer."
+
+#: inc/faq.php
+msgid "We could not tell which FAQ this is about."
+msgstr "Nous n’avons pas pu déterminer de quelle FAQ il s’agit."
+
+#: inc/faq.php
+msgid "We couldn’t send your feedback. Please try again."
+msgstr "Nous n’avons pas pu envoyer votre avis. Veuillez réessayer."
+
+#: inc/faq.php
+msgid "Word in front of them (blank = “Popular:”)"
+msgstr "Mot devant elles (vide = « Populaires : »)"
+
+#: inc/faq.php
+msgid "Words above the buttons (blank = “Sort FAQs by product”)"
+msgstr "Mots au-dessus des boutons (vide = « Trier les FAQ par produit »)"
+
+#: inc/faq.php
+msgid "You have sent a lot of feedback. Please try again later."
+msgstr "Vous avez envoyé beaucoup d’avis. Veuillez réessayer plus tard."
+
+#: inc/faq.php
+msgid "Your feedback"
+msgstr "Votre avis"
+
+#: inc/faq.php
+msgid "Your feedback helps us make these answers better."
+msgstr "Votre avis nous aide à améliorer ces réponses."
+
+#: inc/faq.php
+msgid "Your popular questions (up to 8)"
+msgstr "Vos questions populaires (jusqu’à 8)"

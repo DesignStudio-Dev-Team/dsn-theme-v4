@@ -97,6 +97,12 @@
 	.faq-topic svg { @apply text-primary transition; }
 	.faq-topic:hover svg { @apply text-action; }
 	.faq-topic--more { @apply border-dashed bg-transparent font-semibold text-action; }
+	/* The product buttons on the FAQs landing page: clearly buttons (grey, ringed), the chosen one dark with a little arrow pointing down to its answers. */
+	.faq-tab { @apply relative inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-ink/[.07] px-5 py-3 text-[15px] font-semibold text-ink ring-1 ring-ink/20 transition hover:bg-ink/[.12] hover:ring-ink/40; }
+	.faq-tab__n { @apply rounded-full bg-ink/10 px-2 py-0.5 text-xs font-bold; }
+	.faq-tab[aria-selected="true"] { @apply bg-ink text-white ring-ink; }
+	.faq-tab[aria-selected="true"] .faq-tab__n { @apply bg-white/20; }
+	.faq-tab[aria-selected="true"]::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: rgb(var(--c-ink)); transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
 	.tab { @apply shrink-0 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold text-ink/60 transition hover:text-ink aria-selected:bg-ink aria-selected:text-white; }
 	.badge { @apply inline-flex items-center rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-ink shadow-sm ring-1 ring-ink/5; }
 	.badge-accent { @apply bg-accent text-on-accent ring-0; }

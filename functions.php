@@ -34,6 +34,7 @@ require DNS_V4_DIR . '/inc/page-layouts.php';
 require DNS_V4_DIR . '/inc/authors.php';
 require DNS_V4_DIR . '/inc/permalinks.php';
 require DNS_V4_DIR . '/inc/faq.php';
+require DNS_V4_DIR . '/inc/faq-feedback.php';
 require DNS_V4_DIR . '/inc/portfolio.php';
 require DNS_V4_DIR . '/inc/video-library.php';
 require DNS_V4_DIR . '/inc/locations.php';

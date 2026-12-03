@@ -383,6 +383,103 @@ function dns_v4_faq_intro( $default ) {
 }
 
 /**
+ * A setting from the FAQs page's own box (inc/meta-boxes.php), or a default.
+ *
+ * @param string $key     Key without the `_dns_v4_faq_` prefix.
+ * @param mixed  $default Used when the page has nothing saved.
+ * @return mixed
+ */
+function dns_v4_faq_page_setting( $key, $default = '' ) {
+	$id = dns_v4_faq_page_id();
+	if ( ! $id ) {
+		return $default;
+	}
+	$value = get_post_meta( $id, '_dns_v4_faq_' . $key, true );
+	return ( '' === $value || array() === $value ) ? $default : $value;
+}
+
+/**
+ * The popular questions under the search box on the landing page: the dealer's own pick
+ * (FAQs page → Popular questions), the automatic list, or none.
+ *
+ * @param array     $by_line Product lines with their FAQs (dns_v4_faq_group()).
+ * @param WP_Post[] $company Company questions.
+ * @return WP_Post[]
+ */
+function dns_v4_faq_popular( $by_line, $company ) {
+	$mode = (string) dns_v4_faq_page_setting( 'popular_mode', 'auto' );
+	if ( 'off' === $mode ) {
+		return array();
+	}
+	if ( 'chosen' === $mode ) {
+		$ids = array_map( 'absint', (array) dns_v4_faq_page_setting( 'popular', array() ) );
+		return $ids ? get_posts(
+			array(
+				'post_type'        => DNS_V4_FAQ_CPT,
+				'post_status'      => 'publish',
+				'post__in'         => $ids,
+				'orderby'          => 'post__in',
+				'numberposts'      => count( $ids ),
+				'suppress_filters' => false,
+			)
+		) : array();
+	}
+	// Automatic: the first question of each product line, then the first company one.
+	$out = array();
+	foreach ( $by_line as $group ) {
+		if ( ! empty( $group['faqs'] ) ) {
+			$out[] = $group['faqs'][0];
+		}
+	}
+	if ( $company ) {
+		$out[] = $company[0];
+	}
+	return $out;
+}
+
+/**
+ * Keep only the product lines ticked on the FAQs page (none ticked = all).
+ *
+ * @param array $by_line Product lines with their FAQs (dns_v4_faq_group()).
+ * @return array
+ */
+function dns_v4_faq_filter_lines( $by_line ) {
+	$ticked = array_map( 'absint', (array) dns_v4_faq_page_setting( 'lines', array() ) );
+	if ( ! $ticked ) {
+		return $by_line;
+	}
+	return array_values(
+		array_filter(
+			$by_line,
+			function ( $group ) use ( $ticked ) {
+				return in_array( (int) $group['term']->term_id, dns_v4_tr_ids( $ticked, DNS_V4_FAQ_TAX ), true );
+			}
+		)
+	);
+}
+
+/**
+ * The search index for the instant suggestions (landing and category pages): the question,
+ * quick answer, address and product line of every FAQ.
+ *
+ * @param WP_Post[] $posts FAQs.
+ * @return array[] Each: q, a, u, c.
+ */
+function dns_v4_faq_index( $posts ) {
+	$index = array();
+	foreach ( $posts as $post ) {
+		$terms   = get_the_terms( $post, DNS_V4_FAQ_TAX );
+		$index[] = array(
+			'q' => dns_v4_faq_text( get_the_title( $post ) ),
+			'a' => dns_v4_faq_text( dns_v4_faq_short( $post ) ),
+			'u' => get_permalink( $post ),
+			'c' => $terms && ! is_wp_error( $terms ) ? dns_v4_faq_text( dns_v4_faq_line_of( $terms[0] )->name ) : '',
+		);
+	}
+	return $index;
+}
+
+/**
  * Every FAQ, for the landing page: the archive's own query, or a query of its
  * own on the FAQs page template.
  *
@@ -861,8 +958,8 @@ function dns_v4_faq_enqueue_script() {
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		// Single FAQs use assets/js/post-toc.js instead.
-		if ( dns_v4_is_faq_page() && ! is_singular( DNS_V4_FAQ_CPT ) ) {
+		// Single FAQs use assets/js/post-toc.js for the Sections list, and faq.js for the feedback form.
+		if ( dns_v4_is_faq_page() && ( ! is_singular( DNS_V4_FAQ_CPT ) || dns_v4_faq_feedback_enabled() ) ) {
 			dns_v4_faq_enqueue_script();
 		}
 	}

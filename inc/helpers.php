@@ -441,6 +441,39 @@ function dns_v4_header_is_overlay() {
 }
 
 /**
+ * The WordPress page behind a landing page, when there is one: the FAQs page, the blog page, the
+ * shop page, or a page created with the same address as a content type's list (Promotions,
+ * Portfolio, Video Library, Locations). WordPress shows no "Edit Page" for those lists because the
+ * list, not the page, is what it loads, so the toolbar gets a link of its own.
+ *
+ * @return int Page ID, 0 when there is none.
+ */
+function dns_v4_landing_page_id() {
+	if ( function_exists( 'dns_v4_faq_page_id' ) && is_post_type_archive( DNS_V4_FAQ_CPT ) ) {
+		return (int) dns_v4_faq_page_id();
+	}
+	if ( is_home() && (int) get_option( 'page_for_posts' ) ) {
+		return (int) get_option( 'page_for_posts' );
+	}
+	if ( function_exists( 'is_shop' ) && is_shop() && function_exists( 'wc_get_page_id' ) ) {
+		return max( 0, (int) wc_get_page_id( 'shop' ) );
+	}
+	foreach ( array_keys( dns_v4_header_types() ) as $cpt ) {
+		if ( ! is_post_type_archive( $cpt ) ) {
+			continue;
+		}
+		$path = trim( (string) wp_parse_url( get_post_type_archive_link( $cpt ), PHP_URL_PATH ), '/' );
+		$home = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+		if ( '' !== $home && 0 === strpos( $path, $home . '/' ) ) {
+			$path = substr( $path, strlen( $home ) + 1 );
+		}
+		$page = '' !== $path ? get_page_by_path( $path ) : null;
+		return $page ? (int) $page->ID : 0;
+	}
+	return 0;
+}
+
+/**
  * Where the transparent header can be switched on in Theme Settings → Header & Footer.
  *
  * @return string[] context key => label.

@@ -223,6 +223,9 @@ function dns_v4_options_schema() {
 			'desc'   => __( 'How the FAQ landing page (/faqs/) looks. Preview either layout with ?faq_layout=concierge or ?faq_layout=explorer in the address.', 'dns-theme-v4' ),
 			'fields' => array(
 				'faq_landing'   => array( 'type' => 'cards', 'label' => __( 'FAQ landing page (/faqs/) layout', 'dns-theme-v4' ), 'options' => $c['faq_landing'] ),
+				'sec_faq_fb'    => array( 'type' => 'heading', 'label' => __( 'Anonymous feedback', 'dns-theme-v4' ) ),
+				'faq_feedback'  => array( 'type' => 'checkbox', 'label' => __( 'Show an “Anonymous feedback” button on every FAQ (it opens a small form; name and email are optional, and the comments are kept under FAQs → Feedback)', 'dns-theme-v4' ) ),
+				'faq_feedback_email' => array( 'type' => 'text', 'label' => __( 'Email new feedback to', 'dns-theme-v4' ), 'desc' => __( 'Optional. Leave blank to only keep it under FAQs → Feedback.', 'dns-theme-v4' ), 'show_if' => array( 'faq_feedback' => '1' ) ),
 			),
 		),
 		'portfolio_settings' => array(

@@ -96,8 +96,17 @@ function dns_v4_meta_groups() {
 			),
 		),
 		'page-templates/faqs.php'             => array(
-			'title'  => __( 'FAQ page texts — blank fields keep the layout’s own text', 'dns-theme-v4' ),
+			'title'  => __( 'FAQ page — what shows and what it says (blank text fields keep the layout’s own text)', 'dns-theme-v4' ),
 			'fields' => array(
+				'_dns_v4_h_faq_hero'          => array( 'type' => 'heading', 'label' => __( 'The top: search, popular questions, numbers', 'dns-theme-v4' ), 'desc' => __( 'Popular questions are the shortcuts under the search box.', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_popular_mode'    => array( 'type' => 'radio', 'default' => 'auto', 'label' => __( 'Popular questions', 'dns-theme-v4' ), 'options' => array( 'auto' => __( 'Automatic — the first question of each product and of your company', 'dns-theme-v4' ), 'chosen' => __( 'The questions I choose', 'dns-theme-v4' ), 'off' => __( 'Don’t show popular questions', 'dns-theme-v4' ) ) ),
+				'_dns_v4_faq_popular'         => array( 'type' => 'faqs', 'max' => 8, 'label' => __( 'Your popular questions (up to 8)', 'dns-theme-v4' ), 'desc' => __( 'Type part of a question and click it. They show in this order.', 'dns-theme-v4' ), 'show_if' => array( '_dns_v4_faq_popular_mode' => 'chosen' ) ),
+				'_dns_v4_faq_popular_label'   => array( 'type' => 'text', 'label' => __( 'Word in front of them (blank = “Popular:”)', 'dns-theme-v4' ), 'show_if' => array( '_dns_v4_faq_popular_mode' => array( 'auto', 'chosen' ) ) ),
+				'_dns_v4_faq_stats'           => array( 'type' => 'checkbox', 'default' => '1', 'label' => __( 'Show the numbers under the search box (answers, products, topics)', 'dns-theme-v4' ) ),
+				'_dns_v4_h_faq_lines'         => array( 'type' => 'heading', 'label' => __( 'Browse by product', 'dns-theme-v4' ), 'desc' => __( 'The row of buttons that sorts the questions. Choose which products it lists.', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_lines'           => array( 'type' => 'faqcats', 'label' => __( 'Which products?', 'dns-theme-v4' ), 'desc' => __( 'Tick the ones to show. None ticked = all of them. Add new products and topics under FAQs → Categories.', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_tabs_label'      => array( 'type' => 'text', 'label' => __( 'Words above the buttons (blank = “Sort FAQs by product”)', 'dns-theme-v4' ) ),
+				'_dns_v4_h_faq_texts'         => array( 'type' => 'heading', 'label' => __( 'Texts', 'dns-theme-v4' ) ),
 				'_dns_v4_faq_eyebrow'         => array( 'type' => 'text', 'label' => __( 'Eyebrow (small text above the heading)', 'dns-theme-v4' ) ),
 				'_dns_v4_faq_title'           => array( 'type' => 'text', 'label' => __( 'Heading (the main editor above is the intro text under it)', 'dns-theme-v4' ) ),
 				'_dns_v4_faq_lines_eyebrow'   => array( 'type' => 'text', 'label' => __( 'Products section: eyebrow', 'dns-theme-v4' ) ),
@@ -309,6 +318,16 @@ function dns_v4_meta_field( $post_id, $key, $f, $fields = array() ) {
 		case 'products':
 			dns_v4_meta_product_picker( $name . '[]', array_map( 'intval', (array) $v ), isset( $f['max'] ) ? (int) $f['max'] : 8 );
 			break;
+		case 'faqs':
+			dns_v4_meta_product_picker( $name . '[]', array_map( 'intval', (array) $v ), isset( $f['max'] ) ? (int) $f['max'] : 8, DNS_V4_FAQ_CPT );
+			break;
+		case 'faqcats':
+			echo '<span class="dns-v4-checklist" data-checklist>';
+			foreach ( dns_v4_faq_lines() as $line ) {
+				echo '<label class="dns-v4-checklist__row"><input type="checkbox" name="' . esc_attr( $name ) . '[]" value="' . (int) $line->term_id . '"' . checked( in_array( (int) $line->term_id, array_map( 'intval', (array) $v ), true ), true, false ) . '> ' . esc_html( $line->name ) . '</label>';
+			}
+			echo '</span>';
+			break;
 		case 'ids':
 			echo '<input type="text" class="widefat" name="' . esc_attr( $name ) . '" value="' . esc_attr( implode( ',', array_map( 'intval', (array) $v ) ) ) . '">';
 			break;
@@ -338,7 +357,7 @@ add_action(
 		$in = isset( $_POST['dns_v4_meta'] ) ? wp_unslash( $_POST['dns_v4_meta'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 		foreach ( $fields as $key => $f ) {
 			// Only fields that were on the form: switching templates keeps the other template's content.
-			if ( 'heading' === $f['type'] || ( ! array_key_exists( $key, $in ) && ! in_array( $f['type'], array( 'cats', 'products' ), true ) ) ) {
+			if ( 'heading' === $f['type'] || ( ! array_key_exists( $key, $in ) && ! in_array( $f['type'], array( 'cats', 'products', 'faqs', 'faqcats' ), true ) ) ) {
 				continue;
 			}
 			$raw = isset( $in[ $key ] ) ? $in[ $key ] : '';
@@ -370,6 +389,19 @@ add_action(
 					break;
 				case 'products':
 					$val = array_slice( array_values( array_unique( array_filter( array_map( 'absint', (array) $raw ) ) ) ), 0, 8 );
+					break;
+				case 'faqs':
+					// Only real FAQs, in the order picked.
+					$val = array();
+					foreach ( array_values( array_unique( array_filter( array_map( 'absint', (array) $raw ) ) ) ) as $faq_id ) {
+						if ( DNS_V4_FAQ_CPT === get_post_type( $faq_id ) ) {
+							$val[] = $faq_id;
+						}
+					}
+					$val = array_slice( $val, 0, isset( $f['max'] ) ? (int) $f['max'] : 8 );
+					break;
+				case 'faqcats':
+					$val = array_values( array_filter( array_map( 'absint', (array) $raw ) ) );
 					break;
 				case 'ids':
 					$val = array_values( array_filter( array_map( 'absint', explode( ',', (string) $raw ) ) ) );
@@ -593,13 +625,15 @@ function dns_v4_meta_category_checks( $name, $selected, $parent = 0, $depth = 0 
  * assets/js/admin.js talks to the dns_v4_product_search action below.
  *
  * @param string $name  Input name (ends with []).
- * @param int[]  $ids   Chosen product IDs.
- * @param int    $max   Most products that can be chosen.
+ * @param int[]  $ids   Chosen IDs.
+ * @param int    $max   Most items that can be chosen.
+ * @param string $type  'product' (default) or the FAQ post type.
  */
-function dns_v4_meta_product_picker( $name, $ids, $max = 8 ) {
-	echo '<span class="dns-v4-picker" data-product-picker data-name="' . esc_attr( $name ) . '" data-max="' . (int) $max . '" data-nonce="' . esc_attr( wp_create_nonce( 'dns_v4_product_search' ) ) . '">';
+function dns_v4_meta_product_picker( $name, $ids, $max = 8, $type = 'product' ) {
+	$label = DNS_V4_FAQ_CPT === $type ? __( 'Type part of a question…', 'dns-theme-v4' ) : __( 'Type a product name…', 'dns-theme-v4' );
+	echo '<span class="dns-v4-picker" data-product-picker data-post-type="' . esc_attr( $type ) . '" data-name="' . esc_attr( $name ) . '" data-max="' . (int) $max . '" data-nonce="' . esc_attr( wp_create_nonce( 'dns_v4_product_search' ) ) . '">';
 	echo '<span class="dns-v4-picker__chips" data-picker-chips>';
-	foreach ( $ids as $id ) {
+	foreach ( array_filter( array_map( 'intval', (array) $ids ) ) as $id ) {
 		$title = get_the_title( $id );
 		if ( '' === $title ) {
 			continue;
@@ -607,7 +641,7 @@ function dns_v4_meta_product_picker( $name, $ids, $max = 8 ) {
 		echo '<span class="dns-v4-picker__chip" data-id="' . (int) $id . '">' . esc_html( html_entity_decode( $title ) ) . '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . (int) $id . '"><button type="button" aria-label="' . esc_attr( sprintf( /* translators: %s: product name */ __( 'Remove %s', 'dns-theme-v4' ), html_entity_decode( $title ) ) ) . '" data-picker-remove>×</button></span>';
 	}
 	echo '</span>';
-	echo '<input type="search" class="widefat" placeholder="' . esc_attr__( 'Type a product name…', 'dns-theme-v4' ) . '" autocomplete="off" data-picker-search aria-label="' . esc_attr__( 'Search products', 'dns-theme-v4' ) . '">';
+	echo '<input type="search" class="widefat" placeholder="' . esc_attr( $label ) . '" autocomplete="off" data-picker-search aria-label="' . esc_attr( $label ) . '">';
 	echo '<span class="dns-v4-picker__results" data-picker-results hidden></span>';
 	echo '</span>';
 }
@@ -620,15 +654,18 @@ add_action(
 		if ( ! current_user_can( 'edit_posts' ) ) {
 			wp_send_json_error( null, 403 );
 		}
-		$q   = isset( $_GET['q'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_GET['q'] ) ), 0, 60 ) : '';
-		$out = array();
+		$q    = isset( $_GET['q'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_GET['q'] ) ), 0, 60 ) : '';
+		$type = isset( $_GET['type'] ) ? sanitize_key( wp_unslash( $_GET['type'] ) ) : 'product';
+		$type = in_array( $type, array( 'product', DNS_V4_FAQ_CPT ), true ) ? $type : 'product';
+		$out  = array();
 		if ( '' !== $q ) {
 			$ids = get_posts(
 				array(
-					'post_type'      => 'product',
+					'post_type'      => $type,
 					'post_status'    => 'publish',
 					'posts_per_page' => 10,
 					's'              => $q,
+					'search_columns' => array( 'post_title' ), // Names only, so a word in an answer doesn't list the question.
 					'fields'         => 'ids',
 				)
 			);

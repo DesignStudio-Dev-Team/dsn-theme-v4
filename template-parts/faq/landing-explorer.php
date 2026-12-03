@@ -23,7 +23,7 @@ $dns_v4_q       = dns_v4_faq_query();
 $dns_v4_url     = get_post_type_archive_link( DNS_V4_FAQ_CPT );
 $dns_v4_posts   = dns_v4_faq_landing_posts();
 $dns_v4_company = dns_v4_faq_company();
-$dns_v4_by_line = dns_v4_faq_group( $dns_v4_posts, dns_v4_faq_lines() );
+$dns_v4_by_line = dns_v4_faq_filter_lines( dns_v4_faq_group( $dns_v4_posts, dns_v4_faq_lines() ) );
 $dns_v4_lines   = wp_list_pluck( $dns_v4_by_line, 'term' );
 $dns_v4_topic_n = 0;
 foreach ( $dns_v4_lines as $dns_v4_line ) {
@@ -38,26 +38,11 @@ if ( $dns_v4_company ) {
 }
 $dns_v4_half = (int) ceil( count( $dns_v4_company_faqs ) / 2 );
 
-// Popular questions: the first question of each product line, then the first company one.
-$dns_v4_popular = array();
-foreach ( $dns_v4_by_line as $dns_v4_g ) {
-	$dns_v4_popular[] = $dns_v4_g['faqs'][0];
-}
-if ( $dns_v4_company_faqs ) {
-	$dns_v4_popular[] = $dns_v4_company_faqs[0];
-}
+// Popular questions: the dealer's own pick, the automatic list or none (FAQs page → Popular questions).
+$dns_v4_popular = dns_v4_faq_popular( $dns_v4_by_line, $dns_v4_company_faqs );
 
 // Instant search index: question, quick answer, link and product line of every FAQ.
-$dns_v4_index = array();
-foreach ( $dns_v4_posts as $dns_v4_p ) {
-	$dns_v4_terms   = get_the_terms( $dns_v4_p, DNS_V4_FAQ_TAX );
-	$dns_v4_index[] = array(
-		'q' => dns_v4_faq_text( get_the_title( $dns_v4_p ) ),
-		'a' => dns_v4_faq_text( dns_v4_faq_short( $dns_v4_p ) ),
-		'u' => get_permalink( $dns_v4_p ),
-		'c' => $dns_v4_terms && ! is_wp_error( $dns_v4_terms ) ? dns_v4_faq_text( dns_v4_faq_line_of( $dns_v4_terms[0] )->name ) : '',
-	);
-}
+$dns_v4_index = dns_v4_faq_index( $dns_v4_posts );
 $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_opt( 'hours' ) ) ) );
 ?>
 <div class="dns-v4-faq" data-faq-root>
@@ -94,13 +79,14 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 
 			<?php if ( $dns_v4_popular && '' === $dns_v4_q ) : ?>
 				<div class="hero-in mx-auto mt-6 flex max-w-3xl flex-wrap items-center justify-center gap-2" style="--d:320ms">
-					<span class="text-sm font-semibold text-white/55"><?php esc_html_e( 'Popular:', 'dns-theme-v4' ); ?></span>
+					<span class="text-sm font-semibold text-white/55"><?php echo esc_html( dns_v4_faq_copy( 'popular_label', __( 'Popular:', 'dns-theme-v4' ) ) ); ?></span>
 					<?php foreach ( $dns_v4_popular as $dns_v4_p ) : ?>
 						<a href="<?php echo esc_url( get_permalink( $dns_v4_p ) ); ?>" class="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-sm text-white/85 backdrop-blur transition hover:border-white/40 hover:bg-white/10 hover:text-white"><?php echo esc_html( get_the_title( $dns_v4_p ) ); ?></a>
 					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>
 
+			<?php if ( '0' !== (string) dns_v4_faq_page_setting( 'stats', '1' ) ) : ?>
 			<dl class="hero-in mx-auto mt-12 grid max-w-3xl grid-cols-3 gap-4 border-t border-white/10 pt-8" style="--d:400ms">
 				<?php
 				foreach (
@@ -117,6 +103,7 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 					</div>
 				<?php endforeach; ?>
 			</dl>
+			<?php endif; ?>
 		</div>
 	</section>
 
@@ -131,12 +118,14 @@ $dns_v4_hours = array_filter( array_map( 'trim', explode( "\n", (string) dns_v4_
 				<div class="container-x">
 					<?php dns_v4_section_heading( dns_v4_faq_copy( 'lines_eyebrow', __( 'Explore by product', 'dns-theme-v4' ) ), dns_v4_faq_copy( 'lines_title', __( 'Pick a product, find your answer', 'dns-theme-v4' ) ), dns_v4_faq_copy( 'lines_text', __( 'Jump into a topic or open one of the most-asked questions.', 'dns-theme-v4' ) ) ); ?>
 
-					<div class="no-scrollbar -mx-4 mt-10 flex justify-start gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:justify-center sm:px-0" role="tablist" aria-label="<?php esc_attr_e( 'Products', 'dns-theme-v4' ); ?>" data-faq-tabs hidden>
+					<?php // A clear call to action over the buttons, shown with them (they need JavaScript). ?>
+					<p class="mt-10 flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-[.16em] text-ink/70" data-faq-tabs-label hidden><?php echo esc_html( dns_v4_faq_copy( 'tabs_label', __( 'Sort FAQs by product', 'dns-theme-v4' ) ) ); ?><?php dns_v4_the_icon( 'arrow-down', 'h-4 w-4', 2.5 ); ?></p>
+					<div class="no-scrollbar -mx-4 mt-4 flex justify-start gap-2.5 overflow-x-auto px-4 pb-5 pt-2 sm:mx-0 sm:justify-center sm:px-0" role="tablist" aria-label="<?php esc_attr_e( 'Products', 'dns-theme-v4' ); ?>" data-faq-tabs hidden>
 						<?php foreach ( $dns_v4_by_line as $dns_v4_g ) : ?>
-							<button type="button" role="tab" id="tab-<?php echo esc_attr( $dns_v4_g['term']->slug ); ?>" class="tab inline-flex items-center gap-2 !px-5 !py-3 text-[15px] ring-1 ring-ink/10 aria-selected:ring-ink" aria-selected="false" aria-controls="line-<?php echo esc_attr( $dns_v4_g['term']->slug ); ?>" tabindex="-1" data-faq-tab="<?php echo esc_attr( $dns_v4_g['term']->slug ); ?>">
+							<button type="button" role="tab" id="tab-<?php echo esc_attr( $dns_v4_g['term']->slug ); ?>" class="faq-tab" aria-selected="false" aria-controls="line-<?php echo esc_attr( $dns_v4_g['term']->slug ); ?>" tabindex="-1" data-faq-tab="<?php echo esc_attr( $dns_v4_g['term']->slug ); ?>">
 								<?php dns_v4_the_icon( dns_v4_faq_icon( $dns_v4_g['term'] ), 'h-5 w-5' ); ?>
 								<?php echo esc_html( $dns_v4_g['term']->name ); ?>
-								<span class="text-xs opacity-60"><?php echo (int) count( $dns_v4_g['faqs'] ); ?></span>
+								<span class="faq-tab__n"><?php echo (int) count( $dns_v4_g['faqs'] ); ?></span>
 							</button>
 						<?php endforeach; ?>
 					</div>
