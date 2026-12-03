@@ -528,7 +528,7 @@ document.addEventListener( 'change', function ( e ) {
 			}
 			timer = setTimeout( function () {
 				var mine = ++seq;
-				var url = ( window.ajaxurl || '/wp-admin/admin-ajax.php' ) + '?action=dns_v4_product_search&nonce=' + encodeURIComponent( box.getAttribute( 'data-nonce' ) ) + '&q=' + encodeURIComponent( q );
+				var url = ( window.ajaxurl || '/wp-admin/admin-ajax.php' ) + '?action=dns_v4_product_search&nonce=' + encodeURIComponent( box.getAttribute( 'data-nonce' ) ) + '&type=' + encodeURIComponent( box.getAttribute( 'data-post-type' ) || 'product' ) + '&q=' + encodeURIComponent( q );
 				fetch( url, { credentials: 'same-origin' } )
 					.then( function ( r ) { return r.json(); } )
 					.then( function ( d ) {

@@ -4,12 +4,14 @@
  *
  * - left column: the author from their profile
  *   (template-parts/content/author-box.php; unless hidden on this FAQ, see
- *   "Quick answer" box), copy-link and share buttons, the "About this
- *   article" details and a sticky "Sections" list built from the page's
- *   H2s — Quick answer, The full answer, every H2 in the answer, Related
- *   questions;
+ *   "Quick answer" box), copy-link and share buttons, the "About this article" details and a sticky
+ *   "Sections" list built from the page's H2s — Quick answer, The full
+ *   answer, every H2 in the answer (Sources and Related questions are small
+ *   H3 headings and stay out of the list);
  * - main column: quick answer, full answer, CTA and related questions;
- * - right column (wide screens): "Can't find your answer?" card.
+ * - right column (wide screens, a slim 14rem so tables get the room):
+ *   "Can't find your answer?" card and the Anonymous feedback button
+ *   (template-parts/faq/feedback.php).
  *
  * On phones the Sections list becomes a bar pinned under the header. The H2s
  * get anchor IDs on the server (inc/post-toc.php), so the links work without
@@ -29,8 +31,8 @@ while ( have_posts() ) :
 	$dns_v4_author = dns_v4_faq_show_author();
 	$dns_v4_aid    = (int) get_the_author_meta( 'ID' );
 	$dns_v4_long   = dns_v4_faq_long();
-	$dns_v4_toc    = dns_v4_toc_build( $dns_v4_long );
 	$dns_v4_round  = 'grid h-10 w-10 place-items-center rounded-full bg-ink text-white ring-1 ring-white/10 transition hover:bg-primary';
+	$dns_v4_toc    = dns_v4_toc_build( $dns_v4_long, true );
 
 	$dns_v4_args = array(
 		'post_type'      => DNS_V4_FAQ_CPT,
@@ -63,12 +65,6 @@ while ( have_posts() ) :
 		);
 		$dns_v4_items   = array_merge( $dns_v4_items, $dns_v4_toc['items'] );
 	}
-	if ( $dns_v4_related->have_posts() ) {
-		$dns_v4_items[] = array(
-			'id'   => 'related',
-			'text' => __( 'Related questions', 'dns-theme-v4' ),
-		);
-	}
 	$dns_v4_has = count( $dns_v4_items ) >= 2;
 	$dns_v4_h2  = 'scroll-mt-[var(--toc-scroll,10rem)]';
 	?>
@@ -99,10 +95,10 @@ while ( have_posts() ) :
 		</section>
 
 		<article <?php post_class( 'bg-white' ); ?>>
-			<div class="container-x py-10 sm:py-14 md:grid md:grid-cols-12 md:gap-x-8 lg:gap-x-12">
+			<div class="container-x py-10 sm:py-14 md:grid md:grid-cols-12 md:gap-x-8 lg:gap-x-12 xl:grid-cols-[16.5rem_minmax(0,1fr)_14rem]">
 
 				<!-- Left column: author, actions, sections -->
-				<div class="md:col-span-3" data-post-side data-post-id="<?php the_ID(); ?>" data-site="<?php echo esc_attr( home_url( '/' ) ); ?>">
+				<div class="md:col-span-3 xl:col-span-1" data-post-side data-post-id="<?php the_ID(); ?>" data-site="<?php echo esc_attr( home_url( '/' ) ); ?>">
 					<?php
 					if ( $dns_v4_author ) {
 						get_template_part(
@@ -150,7 +146,7 @@ while ( have_posts() ) :
 				</div>
 
 				<!-- Main column -->
-				<div class="min-w-0 md:col-span-9 xl:col-span-6" data-post-body>
+				<div class="min-w-0 md:col-span-9 xl:col-span-1" data-post-body>
 					<?php if ( $dns_v4_has ) : ?>
 						<!-- Phones: Sections bar pinned under the header -->
 						<nav class="sticky top-[calc(var(--toc-top,0px)+var(--dns-v4-adminbar))] z-30 -mx-4 mb-6 border-b border-ink/10 bg-white/95 backdrop-blur sm:-mx-6 md:hidden" aria-label="<?php esc_attr_e( 'On this page', 'dns-theme-v4' ); ?>" data-post-toc>
@@ -185,7 +181,7 @@ while ( have_posts() ) :
 					</div>
 
 					<?php if ( $dns_v4_related->have_posts() ) : ?>
-						<h2 id="related" class="mb-5 mt-14 font-display text-2xl text-ink sm:text-3xl <?php echo esc_attr( $dns_v4_h2 ); ?>"><?php esc_html_e( 'Related questions', 'dns-theme-v4' ); ?></h2>
+						<h3 class="mb-4 mt-12 font-display text-xl text-ink sm:text-2xl"><?php esc_html_e( 'Related questions', 'dns-theme-v4' ); ?></h3>
 						<ul class="m-0 list-none space-y-3 p-0">
 							<?php
 							while ( $dns_v4_related->have_posts() ) :
@@ -207,8 +203,9 @@ while ( have_posts() ) :
 				</div>
 
 				<!-- Right column (wide screens) -->
-				<div class="mt-12 md:col-span-9 md:col-start-4 xl:col-span-3 xl:col-start-auto xl:mt-0">
-					<div class="rounded-card bg-ink p-6 text-white xl:sticky xl:top-[calc(var(--toc-top,0px)+var(--dns-v4-adminbar)+1rem)]">
+				<div class="mt-12 md:col-span-9 md:col-start-4 xl:col-span-1 xl:col-start-auto xl:mt-0">
+					<div class="xl:sticky xl:top-[calc(var(--toc-top,0px)+var(--dns-v4-adminbar)+1rem)]">
+					<div class="rounded-card bg-ink p-5 text-white">
 						<p class="font-display text-xl"><?php esc_html_e( 'Can’t find your answer?', 'dns-theme-v4' ); ?></p>
 						<p class="mt-2 text-sm leading-relaxed text-white/70"><?php esc_html_e( 'One of our specialists will get back to you fast.', 'dns-theme-v4' ); ?></p>
 						<div class="mt-5 flex flex-col gap-2">
@@ -227,9 +224,15 @@ while ( have_posts() ) :
 							</a>
 						<?php endif; ?>
 					</div>
+					<?php if ( dns_v4_faq_feedback_enabled() ) : ?>
+						<button type="button" class="mt-3 flex w-full items-center justify-center gap-2 rounded-btn border border-ink/20 bg-white px-4 py-3 text-sm font-semibold text-ink transition hover:border-ink hover:bg-surface" data-faq-feedback-open aria-haspopup="dialog"><?php dns_v4_the_icon( 'chat', 'h-4 w-4' ); ?><?php esc_html_e( 'Anonymous feedback', 'dns-theme-v4' ); ?></button>
+					<?php endif; ?>
+					</div>
 				</div>
 			</div>
 		</article>
+
+		<?php get_template_part( 'template-parts/faq/feedback' ); ?>
 
 		<?php get_template_part( 'template-parts/faq/cta' ); ?>
 	</div>

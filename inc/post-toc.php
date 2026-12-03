@@ -15,18 +15,23 @@ defined( 'ABSPATH' ) || exit;
  * Give every H2 in the rendered content an ID and collect them.
  *
  * @param string $html Rendered post content.
+ * @param bool   $tidy FAQs: headings such as Sources, References and Related questions stay on the page
+ *                     as smaller (H3) headings and are not listed as sections.
  * @return array{html:string,items:array[]} Content with IDs, and items (id, text).
  */
-function dns_v4_toc_build( $html ) {
+function dns_v4_toc_build( $html, $tidy = false ) {
 	$items = array();
 	$used  = array();
 	$html  = preg_replace_callback(
 		'/<h2(\s[^>]*)?>(.*?)<\/h2>/is',
-		function ( $m ) use ( &$items, &$used ) {
+		function ( $m ) use ( &$items, &$used, $tidy ) {
 			$attrs = isset( $m[1] ) ? $m[1] : '';
 			$text  = trim( html_entity_decode( wp_strip_all_tags( $m[2] ), ENT_QUOTES, 'UTF-8' ) );
 			if ( '' === $text ) {
 				return $m[0];
+			}
+			if ( $tidy && preg_match( '/^(sources?|references?|citations?|further reading|related( questions| articles| faqs)?)\b/i', $text ) ) {
+				return '<h3' . $attrs . '>' . $m[2] . '</h3>';
 			}
 			if ( preg_match( '/\sid=(["\'])(.*?)\1/i', $attrs, $idm ) ) {
 				$id = $idm[2];

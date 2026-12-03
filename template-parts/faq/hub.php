@@ -50,9 +50,12 @@ $dns_v4_intro = $dns_v4_term->description
 ?>
 <div class="dns-v4-faq" data-faq-root>
 
-	<section class="relative isolate overflow-hidden bg-surface">
-		<div class="pointer-events-none absolute -right-32 -top-32 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.16),transparent_65%)]"></div>
-		<div class="pointer-events-none absolute -bottom-40 -left-24 -z-10 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-accent)/.14),transparent_65%)]"></div>
+	<?php // The glow shapes are clipped in their own layer, so the search suggestions can drop below the banner (z-20 keeps them over the next section). ?>
+	<section class="relative isolate z-20 bg-surface">
+		<div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+			<div class="absolute -right-32 -top-32 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.16),transparent_65%)]"></div>
+			<div class="absolute -bottom-40 -left-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-accent)/.14),transparent_65%)]"></div>
+		</div>
 		<div class="container-x py-14 text-center sm:py-20">
 			<nav class="mb-4 flex flex-wrap items-center justify-center gap-2 text-sm font-semibold" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
 				<a class="inline-flex items-center gap-1.5 text-action hover:underline" href="<?php echo esc_url( $dns_v4_landing ); ?>"><?php dns_v4_the_icon( 'arrow-l', 'h-4 w-4' ); ?><?php esc_html_e( 'All FAQs', 'dns-theme-v4' ); ?></a>
@@ -69,13 +72,22 @@ $dns_v4_intro = $dns_v4_term->description
 			</h1>
 			<p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink/65"><?php echo esc_html( $dns_v4_intro ); ?></p>
 
-			<form class="mx-auto mt-9 max-w-2xl" role="search" action="<?php echo esc_url( get_term_link( $dns_v4_term ) ); ?>" method="get" data-faq-search-form>
+			<form class="relative z-30 mx-auto mt-9 max-w-2xl text-left" role="search" action="<?php echo esc_url( get_term_link( $dns_v4_term ) ); ?>" method="get" data-faq-search-form>
 				<label for="dns-v4-faq-search" class="sr-only"><?php esc_html_e( 'Search FAQs', 'dns-theme-v4' ); ?></label>
 				<div class="relative">
 					<span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-ink/40"><?php dns_v4_the_icon( 'search', 'h-5 w-5' ); ?></span>
-					<input id="dns-v4-faq-search" name="q" type="search" autocomplete="off" value="<?php echo esc_attr( $dns_v4_q ); ?>" placeholder="<?php esc_attr_e( 'Search questions — heating, cost, winter…', 'dns-theme-v4' ); ?>" class="input !rounded-full !py-4 pr-24 text-base shadow-lift [padding-left:3.25rem]" data-faq-search>
+					<input id="dns-v4-faq-search" name="q" type="search" autocomplete="off" value="<?php echo esc_attr( $dns_v4_q ); ?>" placeholder="<?php esc_attr_e( 'Search questions — heating, cost, winter…', 'dns-theme-v4' ); ?>" class="input !rounded-full !py-4 pr-24 text-base shadow-lift [padding-left:3.25rem]" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dns-v4-faq-suggest" data-faq-search data-faq-instant>
 					<button type="button" class="absolute right-4 top-1/2 hidden -translate-y-1/2 rounded-full bg-ink/5 px-3 py-1 text-xs font-semibold text-ink/70 hover:bg-ink/10" data-faq-clear><?php esc_html_e( 'Clear', 'dns-theme-v4' ); ?></button>
 				</div>
+				<?php // Matching questions from every FAQ appear under the box as you type, like on the FAQs page. ?>
+				<div class="absolute inset-x-0 top-full z-30 mt-3 overflow-hidden rounded-card bg-white text-left text-ink shadow-2xl ring-1 ring-ink/10" data-faq-suggest-box data-search-url="<?php echo esc_url( add_query_arg( 'q', '', $dns_v4_landing ) ); ?>" hidden>
+					<ul id="dns-v4-faq-suggest" class="m-0 max-h-[60vh] list-none overflow-y-auto p-2" role="listbox" aria-label="<?php esc_attr_e( 'Matching questions', 'dns-theme-v4' ); ?>" data-faq-suggest></ul>
+					<p class="m-0 border-t border-ink/10 bg-surface px-5 py-3 text-sm" data-faq-suggest-foot>
+						<button type="button" class="font-semibold text-action hover:underline" data-faq-suggest-all data-label="<?php /* translators: %s: search text */ esc_attr_e( 'Search every answer for “%s” →', 'dns-theme-v4' ); ?>"></button>
+					</p>
+					<p class="m-0 px-5 py-6 text-center text-sm text-ink/60" data-faq-suggest-empty hidden><?php esc_html_e( 'No matching questions yet — try other words, or ask our team.', 'dns-theme-v4' ); ?></p>
+				</div>
+				<script type="application/json" data-faq-index><?php echo wp_json_encode( dns_v4_faq_index( dns_v4_faq_landing_posts() ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ); ?></script>
 			</form>
 			<p class="mt-4 text-sm text-ink/55" aria-live="polite" data-faq-status data-one="<?php esc_attr_e( '1 question', 'dns-theme-v4' ); ?>" data-many="<?php esc_attr_e( '%d questions', 'dns-theme-v4' ); ?>">
 				<?php /* translators: %d: number of FAQs */ echo esc_html( sprintf( _n( '%d question', '%d questions', $dns_v4_total, 'dns-theme-v4' ), $dns_v4_total ) ); ?>

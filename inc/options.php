@@ -289,6 +289,8 @@ function dns_v4_defaults() {
 		'locations_slug'        => 'locations',
 		'locations_intro'       => __( 'Come sit in the spas, compare models and talk to a local team that will help with financing, delivery and service for years to come.', 'dns-theme-v4' ),
 		'promotions_enabled'    => 0,
+		'faq_feedback'          => 1,
+		'faq_feedback_email'    => '',
 		'popups_enabled'        => 0,
 		'popups_name'           => '',
 		'popups_singular'       => '',

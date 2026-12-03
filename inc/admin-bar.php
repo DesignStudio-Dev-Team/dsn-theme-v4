@@ -36,6 +36,28 @@ add_action(
 	1
 );
 
+// "Edit Page" on a landing page that has its own page (the FAQs page and the lists of the content types).
+add_action(
+	'admin_bar_menu',
+	function ( $bar ) {
+		if ( is_admin() || ! is_user_logged_in() ) {
+			return;
+		}
+		$id = dns_v4_landing_page_id();
+		if ( ! $id || ! current_user_can( 'edit_post', $id ) || ( is_singular() && (int) get_queried_object_id() === $id ) ) {
+			return;
+		}
+		$bar->add_node(
+			array(
+				'id'    => 'dns-v4-edit-page',
+				'title' => __( 'Edit Page', 'dns-theme-v4' ),
+				'href'  => get_edit_post_link( $id, '' ),
+			)
+		);
+	},
+	81
+);
+
 // "Hide toolbar" in the toolbar, next to the user menu.
 add_action(
 	'admin_bar_menu',

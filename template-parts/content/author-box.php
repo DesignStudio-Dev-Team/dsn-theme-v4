@@ -9,6 +9,7 @@
  * $args:
  *  - user  (int)    Author user ID.
  *  - label (string) Optional eyebrow above the name, e.g. "Answered by".
+ *  - links (bool)   Show the social links and Website (default true; FAQs turn them off).
  *
  * @package DNS_V4
  */
@@ -57,7 +58,7 @@ $dns_v4_bio_short = count( $dns_v4_bio_words ) > 40 ? rtrim( implode( ' ', array
 		<div class="mt-4 text-[15px] leading-relaxed text-ink/70 text-pretty [&>p+p]:mt-2 [&_a]:text-action [&_a]:underline"><?php echo wp_kses_post( wpautop( $dns_v4_a['bio'] ) ); ?></div>
 	<?php endif; ?>
 
-	<?php if ( $dns_v4_a['social'] || $dns_v4_a['website'] ) : ?>
+	<?php if ( ( ! isset( $args['links'] ) || $args['links'] ) && ( $dns_v4_a['social'] || $dns_v4_a['website'] ) ) : ?>
 		<div class="mt-4 flex flex-wrap gap-2">
 			<?php foreach ( $dns_v4_a['social'] as $dns_v4_net ) : ?>
 				<a href="<?php echo esc_url( $dns_v4_net[2] ); ?>" class="<?php echo esc_attr( $dns_v4_btn ); ?>" target="_blank" rel="noopener me" aria-label="<?php /* translators: 1: author name, 2: social network, e.g. Facebook */ echo esc_attr( sprintf( __( '%1$s on %2$s', 'dns-theme-v4' ), $dns_v4_a['name'], $dns_v4_net[0] ) ); ?>" title="<?php echo esc_attr( $dns_v4_net[0] ); ?>"><?php dns_v4_the_icon( $dns_v4_net[1], 'h-[18px] w-[18px]' ); ?></a>

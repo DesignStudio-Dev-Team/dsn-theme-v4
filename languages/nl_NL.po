@@ -7024,9 +7024,6 @@ msgstr "Vaak samen gekocht"
 #~ msgid "Ctrl/Cmd-click to select several."
 #~ msgstr "Ctrl/Cmd-klik om er meerdere te selecteren."
 
-#~ msgid "From"
-#~ msgstr "Van"
-
 #~ msgid "To"
 #~ msgstr "Tot"
 
@@ -7452,3 +7449,175 @@ msgstr "Vaak samen gekocht"
 
 #~ msgid "Hide navigation title (only when the item has an image or video — the title becomes its alt text, so it stays accessible)"
 #~ msgstr "Navigatietitel verbergen (alleen als het item een afbeelding of video heeft — de titel wordt de alt-tekst, zodat hij toegankelijk blijft)"
+
+#: inc/faq.php
+msgid "About this FAQ"
+msgstr "Over deze FAQ"
+
+#: inc/faq.php
+msgid "Anonymous"
+msgstr "Anoniem"
+
+#: inc/faq.php
+msgid "Anonymous feedback"
+msgstr "Anonieme feedback"
+
+#: inc/faq.php
+msgid "Automatic — the first question of each product and of your company"
+msgstr "Automatisch — de eerste vraag van elk product en van uw bedrijf"
+
+#: inc/faq.php
+msgid "Don’t show popular questions"
+msgstr "Geen populaire vragen tonen"
+
+#: inc/faq.php
+msgid "Edit Page"
+msgstr "Pagina bewerken"
+
+#: inc/faq.php
+msgid "Email (optional)"
+msgstr "E-mail (optioneel)"
+
+#: inc/faq.php
+msgid "Email new feedback to"
+msgstr "Nieuwe feedback mailen naar"
+
+#: inc/faq.php
+msgid "FAQ feedback"
+msgstr "FAQ-feedback"
+
+#: inc/faq.php
+msgid "FAQ page — what shows and what it says (blank text fields keep the layout’s own text)"
+msgstr "FAQ-pagina — wat er getoond wordt en wat er staat (lege tekstvelden behouden de tekst van de lay-out)"
+
+#: inc/faq.php
+msgid "Feedback"
+msgstr "Feedback"
+
+#: inc/faq.php
+msgid "Feedback is turned off."
+msgstr "Feedback is uitgeschakeld."
+
+#: inc/faq.php
+msgid "Feedback on the FAQ “%s”"
+msgstr "Feedback op de FAQ “%s”"
+
+#: inc/faq.php
+msgid "From"
+msgstr "Van"
+
+#: inc/faq.php
+msgid "Is something unclear, missing or wrong in this answer? Tell us. Your name and email are optional, so you can stay anonymous."
+msgstr "Is iets onduidelijk, ontbreekt iets of klopt iets niet in dit antwoord? Laat het ons weten. Uw naam en e-mail zijn optioneel, dus u kunt anoniem blijven."
+
+#: inc/faq.php
+msgid "Name (optional)"
+msgstr "Naam (optioneel)"
+
+#: inc/faq.php
+msgid "No feedback yet."
+msgstr "Nog geen feedback."
+
+#: inc/faq.php
+msgid "No matching questions yet — try other words, or ask our team."
+msgstr "Nog geen passende vragen — probeer andere woorden, of vraag het ons team."
+
+#: inc/faq.php
+msgid "Optional. Leave blank to only keep it under FAQs → Feedback."
+msgstr "Optioneel. Laat leeg om het alleen onder FAQ’s → Feedback te bewaren."
+
+#: inc/faq.php
+msgid "Please take a moment to write your feedback, then send it."
+msgstr "Neem even de tijd om uw feedback te schrijven en verstuur die daarna."
+
+#: inc/faq.php
+msgid "Please write a few words of feedback."
+msgstr "Schrijf een paar woorden feedback."
+
+#: inc/faq.php
+msgid "Popular questions are the shortcuts under the search box."
+msgstr "Populaire vragen zijn de snelkoppelingen onder het zoekvak."
+
+#: inc/faq.php
+msgid "Search feedback"
+msgstr "Feedback zoeken"
+
+#: inc/faq.php
+msgid "Send feedback"
+msgstr "Feedback versturen"
+
+#: inc/faq.php
+msgid "Show an “Anonymous feedback” button on every FAQ (it opens a small form; name and email are optional, and the comments are kept under FAQs → Feedback)"
+msgstr "Toon een knop “Anonieme feedback” bij elke FAQ (er opent een klein formulier; naam en e-mail zijn optioneel en de opmerkingen worden bewaard onder FAQ’s → Feedback)"
+
+#: inc/faq.php
+msgid "Show the numbers under the search box (answers, products, topics)"
+msgstr "Toon de cijfers onder het zoekvak (antwoorden, producten, onderwerpen)"
+
+#: inc/faq.php
+msgid "Sort FAQs by product"
+msgstr "Sorteer FAQ’s op product"
+
+#: inc/faq.php
+msgid "Thank you!"
+msgstr "Bedankt!"
+
+#: inc/faq.php
+msgid "The questions I choose"
+msgstr "De vragen die ik kies"
+
+#: inc/faq.php
+msgid "The row of buttons that sorts the questions. Choose which products it lists."
+msgstr "De rij knoppen die de vragen sorteert. Kies welke producten erin staan."
+
+#: inc/faq.php
+msgid "The top: search, popular questions, numbers"
+msgstr "De bovenkant: zoeken, populaire vragen, cijfers"
+
+#: inc/faq.php
+msgid "Tick the ones to show. None ticked = all of them. Add new products and topics under FAQs → Categories."
+msgstr "Vink aan wat getoond moet worden. Niets aangevinkt = alles. Voeg nieuwe producten en onderwerpen toe onder FAQ’s → Categorieën."
+
+#: inc/faq.php
+msgid "Type part of a question and click it. They show in this order."
+msgstr "Typ een deel van een vraag en klik erop. Ze worden in deze volgorde getoond."
+
+#: inc/faq.php
+msgid "Type part of a question…"
+msgstr "Typ een deel van een vraag…"
+
+#: inc/faq.php
+msgid "We could not save your feedback. Please try again."
+msgstr "We konden uw feedback niet opslaan. Probeer het opnieuw."
+
+#: inc/faq.php
+msgid "We could not tell which FAQ this is about."
+msgstr "We konden niet bepalen op welke FAQ dit betrekking heeft."
+
+#: inc/faq.php
+msgid "We couldn’t send your feedback. Please try again."
+msgstr "We konden uw feedback niet versturen. Probeer het opnieuw."
+
+#: inc/faq.php
+msgid "Word in front of them (blank = “Popular:”)"
+msgstr "Woord ervoor (leeg = “Populair:”)"
+
+#: inc/faq.php
+msgid "Words above the buttons (blank = “Sort FAQs by product”)"
+msgstr "Woorden boven de knoppen (leeg = “Sorteer FAQ’s op product”)"
+
+#: inc/faq.php
+msgid "You have sent a lot of feedback. Please try again later."
+msgstr "U heeft veel feedback gestuurd. Probeer het later opnieuw."
+
+#: inc/faq.php
+msgid "Your feedback"
+msgstr "Uw feedback"
+
+#: inc/faq.php
+msgid "Your feedback helps us make these answers better."
+msgstr "Uw feedback helpt ons deze antwoorden te verbeteren."
+
+#: inc/faq.php
+msgid "Your popular questions (up to 8)"
+msgstr "Uw populaire vragen (maximaal 8)"

@@ -381,6 +381,13 @@
 			active = -1;
 		}
 
+		// On a category page the box has its own on-page filter, so "search every answer" is a link to the FAQs page.
+		if ( all && box.getAttribute( 'data-search-url' ) ) {
+			all.addEventListener( 'click', function ( e ) {
+				e.preventDefault();
+				window.location.href = box.getAttribute( 'data-search-url' ) + encodeURIComponent( input.value.trim() );
+			} );
+		}
 		input.addEventListener( 'input', render );
 		input.addEventListener( 'focus', function () {
 			if ( input.value.trim().length >= 2 ) {
@@ -448,6 +455,10 @@
 		}
 
 		tablist.hidden = false;
+		var tabsLabel = document.querySelector( '[data-faq-tabs-label]' );
+		if ( tabsLabel ) {
+			tabsLabel.hidden = false;
+		}
 		var fromHash = window.location.hash.indexOf( '#line-' ) === 0 ? window.location.hash.slice( 6 ) : '';
 		var first = tabs.some( function ( t ) { return t.getAttribute( 'data-faq-tab' ) === fromHash; } ) ? fromHash : tabs[ 0 ].getAttribute( 'data-faq-tab' );
 		select( first, false );
@@ -705,6 +716,131 @@
 				input.value = '';
 				typed( q );
 			}
+		} );
+	} );
+	// FAQ feedback: the "Anonymous feedback" button opens a small dialog (focus moves in, Tab stays
+	// inside, Escape closes, focus goes back) and sends the message to the theme's endpoint.
+	ready( function () {
+		var modal = document.querySelector( '[data-faq-feedback]' );
+		if ( ! modal ) {
+			return;
+		}
+		var panel = modal.querySelector( '.modal__panel' );
+		var form = modal.querySelector( '[data-fb-form]' );
+		var wrap = modal.querySelector( '[data-fb-form-wrap]' );
+		var done = modal.querySelector( '[data-fb-done]' );
+		var err = modal.querySelector( '[data-fb-error]' );
+		var send = modal.querySelector( '[data-fb-send]' );
+		var opener = null;
+
+		function focusables() {
+			return Array.prototype.slice.call( panel.querySelectorAll( 'a[href], button, input, textarea, [tabindex]:not([tabindex="-1"])' ) ).filter( function ( el ) {
+				return ! el.disabled && ! el.closest( '[hidden]' ) && el.offsetParent !== null && el.tabIndex !== -1;
+			} );
+		}
+		function open( from ) {
+			opener = from || document.activeElement;
+			wrap.hidden = false;
+			done.hidden = true;
+			err.hidden = true;
+			modal.hidden = false;
+			document.documentElement.classList.add( 'overflow-hidden' );
+			var first = modal.querySelector( '#faq-fb-message' );
+			if ( first ) {
+				first.focus();
+			}
+		}
+		function close() {
+			modal.hidden = true;
+			document.documentElement.classList.remove( 'overflow-hidden' );
+			if ( opener && opener.focus ) {
+				opener.focus();
+			}
+		}
+		function fail( message ) {
+			err.textContent = message;
+			err.hidden = false;
+		}
+
+		Array.prototype.forEach.call( document.querySelectorAll( '[data-faq-feedback-open]' ), function ( b ) {
+			b.addEventListener( 'click', function () {
+				open( b );
+			} );
+		} );
+		modal.addEventListener( 'click', function ( e ) {
+			if ( e.target.closest( '[data-fb-close]' ) ) {
+				close();
+			}
+		} );
+		document.addEventListener( 'keydown', function ( e ) {
+			if ( modal.hidden ) {
+				return;
+			}
+			if ( e.key === 'Escape' ) {
+				close();
+			} else if ( e.key === 'Tab' ) {
+				var f = focusables();
+				if ( ! f.length ) {
+					return;
+				}
+				var first = f[ 0 ];
+				var last = f[ f.length - 1 ];
+				if ( e.shiftKey && document.activeElement === first ) {
+					e.preventDefault();
+					last.focus();
+				} else if ( ! e.shiftKey && document.activeElement === last ) {
+					e.preventDefault();
+					first.focus();
+				}
+			}
+		} );
+
+		form.addEventListener( 'submit', function ( e ) {
+			e.preventDefault();
+			err.hidden = true;
+			var message = form.elements.message.value.trim();
+			if ( message.length < 5 ) {
+				fail( modal.getAttribute( 'data-short' ) );
+				form.elements.message.focus();
+				return;
+			}
+			var label = send.textContent;
+			send.disabled = true;
+			send.textContent = modal.getAttribute( 'data-sending' );
+			fetch( modal.getAttribute( 'data-endpoint' ), {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify( {
+					faq: parseInt( modal.getAttribute( 'data-faq' ), 10 ),
+					t: parseInt( modal.getAttribute( 'data-t' ), 10 ),
+					message: message,
+					name: form.elements.name.value,
+					email: form.elements.email.value,
+					website: form.elements.website.value,
+				} ),
+			} )
+				.then( function ( r ) {
+					return r.json().then( function ( j ) {
+						return { ok: r.ok, body: j };
+					} );
+				} )
+				.then( function ( r ) {
+					if ( r.ok && r.body && r.body.ok ) {
+						wrap.hidden = true;
+						done.hidden = false;
+						form.reset();
+						done.focus();
+					} else {
+						fail( ( r.body && r.body.message ) || modal.getAttribute( 'data-error' ) );
+					}
+				} )
+				.catch( function () {
+					fail( modal.getAttribute( 'data-error' ) );
+				} )
+				.then( function () {
+					send.disabled = false;
+					send.textContent = label;
+				} );
 		} );
 	} );
 }() );
