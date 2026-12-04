@@ -225,6 +225,10 @@ function dns_v4_options_schema() {
 				'faq_landing'   => array( 'type' => 'cards', 'label' => __( 'FAQ landing page (/faqs/) layout', 'dns-theme-v4' ), 'options' => $c['faq_landing'] ),
 				'sec_faq_fb'    => array( 'type' => 'heading', 'label' => __( 'Anonymous feedback', 'dns-theme-v4' ) ),
 				'faq_feedback'  => array( 'type' => 'checkbox', 'label' => __( 'Show an “Anonymous feedback” button on every FAQ (it opens a small form; name and email are optional, and the comments are kept under FAQs → Feedback)', 'dns-theme-v4' ) ),
+				'sec_faq_review' => array( 'type' => 'heading', 'label' => __( 'New FAQs review', 'dns-theme-v4' ) ),
+				'faq_review_days' => array( 'type' => 'number', 'label' => __( 'Days you have to review new FAQs before they go live by themselves (0 = they wait until you approve them)', 'dns-theme-v4' ), 'desc' => __( 'New FAQs wait on a private page (/faqs/new-faqs/) that search engines ignore. You can approve them there at any time to publish them sooner.', 'dns-theme-v4' ) ),
+				'faq_review_link' => array( 'type' => 'checkbox', 'label' => __( 'Let people approve new FAQs with a private link, without logging in (anyone who has the link can approve; you can make a new link at any time)', 'dns-theme-v4' ) ),
+				'faq_review_url'  => array( 'type' => 'reviewlink', 'label' => __( 'Private review link', 'dns-theme-v4' ), 'show_if' => array( 'faq_review_link' => '1' ) ),
 				'faq_feedback_email' => array( 'type' => 'text', 'label' => __( 'Email new feedback to', 'dns-theme-v4' ), 'desc' => __( 'Optional. Leave blank to only keep it under FAQs → Feedback.', 'dns-theme-v4' ), 'show_if' => array( 'faq_feedback' => '1' ) ),
 			),
 		),
@@ -556,8 +560,8 @@ function dns_v4_sanitize_fields( $in, $fields ) {
 	$in  = is_array( $in ) ? $in : array();
 	$out = array();
 	foreach ( $fields as $key => $f ) {
-		if ( 'heading' === $f['type'] || ! dns_v4_setting_available( $f ) ) {
-			continue; // A section title, or a setting that is not offered on this site: left as it is.
+		if ( 'heading' === $f['type'] || 'reviewlink' === $f['type'] || ! dns_v4_setting_available( $f ) ) {
+			continue; // A section title or display-only box, or a setting that is not offered on this site: left as it is.
 		}
 		$raw = isset( $in[ $key ] ) ? $in[ $key ] : null;
 		switch ( $f['type'] ) {
@@ -813,6 +817,10 @@ function dns_v4_render_option_field( $key, $f, $prefix = 'dns_v4_options' ) {
 
 		case 'checkbox':
 			echo '<label class="dns-v4-switch"><input type="checkbox" name="' . esc_attr( $name ) . '" value="1"' . checked( (int) $v, 1, false ) . '><span></span></label><span class="dns-v4-switch__state" data-on="' . esc_attr__( 'On', 'dns-theme-v4' ) . '" data-off="' . esc_attr__( 'Off', 'dns-theme-v4' ) . '">' . ( (int) $v ? esc_html__( 'On', 'dns-theme-v4' ) : esc_html__( 'Off', 'dns-theme-v4' ) ) . '</span>';
+			break;
+
+		case 'reviewlink':
+			dns_v4_faq_review_link_box();
 			break;
 
 		case 'textarea':

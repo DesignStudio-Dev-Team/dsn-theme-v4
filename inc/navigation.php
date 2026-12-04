@@ -514,7 +514,7 @@ function dns_v4_mega_links( $links, $class ) {
 				echo '<p class="eyebrow inline-flex items-center gap-2 text-ink">' . $label . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 		} elseif ( $lm['button'] ) {
-			echo '<li class="py-1.5"><a ' . dns_v4_nav_href( $link ) . ' class="btn btn-accent btn-sm">' . dns_v4_nav_label( $link, 'image', 'h-5 w-auto' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<li class="py-1.5"><a ' . dns_v4_nav_href( $link ) . ' class="btn btn-accent btn-sm min-h-[4.5rem] w-full text-center">' . dns_v4_nav_label( $link, 'image', 'h-5 w-auto' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		} elseif ( $lm['images'] || $lm['video'] ) {
 			echo '<li><a ' . dns_v4_nav_href( $link ) . ' class="group/l grid justify-items-start gap-1.5 py-2 text-[15px] text-action">' . dns_v4_nav_label( $link, 'full', dns_v4_nav_media_class( $link, 'block h-auto w-[170px] max-w-full' ), 'link-underline' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		} else {

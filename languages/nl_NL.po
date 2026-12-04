@@ -7621,3 +7621,163 @@ msgstr "Uw feedback helpt ons deze antwoorden te verbeteren."
 #: inc/faq.php
 msgid "Your popular questions (up to 8)"
 msgstr "Uw populaire vragen (maximaal 8)"
+
+#: inc/faq.php
+msgid "Approve"
+msgstr "Goedkeuren"
+
+#: inc/faq.php
+msgid "Approve and publish now"
+msgstr "Goedkeuren en nu publiceren"
+
+#: inc/faq.php
+msgid "Approved %s"
+msgstr "Goedgekeurd op %s"
+
+#: inc/faq.php
+msgid "Approved. The FAQ is now live in its category."
+msgstr "Goedgekeurd. De FAQ staat nu live in haar categorie."
+
+#: inc/faq.php
+msgid "Choose where it should go live"
+msgstr "Kies waar hij live moet gaan"
+
+#: inc/faq.php
+msgid "Days you have to review new FAQs before they go live by themselves (0 = they wait until you approve them)"
+msgstr "Aantal dagen om nieuwe FAQ’s te beoordelen voordat ze vanzelf live gaan (0 = ze wachten tot u ze goedkeurt)"
+
+#: inc/faq.php
+msgid "Goes live in"
+msgstr "Gaat live in"
+
+#: inc/faq.php
+msgid "In review"
+msgstr "In beoordeling"
+
+#: inc/faq.php
+msgid "In review (%d)"
+msgstr "In beoordeling (%d)"
+
+#: inc/faq.php
+msgid "It goes live by itself on %s."
+msgstr "Hij gaat vanzelf live op %s."
+
+#: inc/faq.php
+msgid "It goes live in: %s."
+msgstr "Hij gaat live in: %s."
+
+#: inc/faq.php
+msgid "Live on %s"
+msgstr "Live op %s"
+
+#: inc/faq.php
+msgid "Needs a category to go live in"
+msgstr "Heeft een categorie nodig om live te gaan"
+
+#: inc/faq.php
+msgid "New FAQ in review"
+msgstr "Nieuwe FAQ in beoordeling"
+
+#: inc/faq.php
+msgid "New FAQs (for review)"
+msgstr "Nieuwe FAQ’s (ter beoordeling)"
+
+#: inc/faq.php
+msgid "New FAQs review"
+msgstr "Beoordeling nieuwe FAQ’s"
+
+#: inc/faq.php
+msgid "New FAQs review page"
+msgstr "Beoordelingspagina nieuwe FAQ’s"
+
+#: inc/faq.php
+msgid "New FAQs to review"
+msgstr "Nieuwe FAQ’s om te beoordelen"
+
+#: inc/faq.php
+msgid "New FAQs wait on a private page (/faqs/new-faqs/) that search engines ignore. You can approve them there at any time to publish them sooner."
+msgstr "Nieuwe FAQ’s wachten op een privépagina (/faqs/new-faqs/) die zoekmachines negeren. U kunt ze daar op elk moment goedkeuren om ze eerder te publiceren."
+
+#: inc/faq.php
+msgid "New answers waiting for you to look them over. They are not shown on your site yet."
+msgstr "Nieuwe antwoorden die op uw beoordeling wachten. Ze worden nog niet op uw site getoond."
+
+#: inc/faq.php
+msgid "New answers written for you. Read them, then approve the ones you like: each goes live when you approve it."
+msgstr "Nieuwe antwoorden, voor u geschreven. Lees ze en keur goed wat u bevalt: elk antwoord gaat live zodra u het goedkeurt."
+
+#: inc/faq.php
+msgid "Review"
+msgstr "Beoordeling"
+
+#: inc/faq.php
+msgid "Review page ↗"
+msgstr "Beoordelingspagina ↗"
+
+#: inc/faq.php
+msgid "Review this FAQ"
+msgstr "Beoordeel deze FAQ"
+
+#: inc/faq.php
+msgid "That FAQ could not be approved. Check that it has a category to go live in."
+msgstr "Die FAQ kon niet worden goedgekeurd. Controleer of er een categorie is om in live te gaan."
+
+#: inc/faq.php
+msgid "This FAQ is hidden from your site until it is approved."
+msgstr "Deze FAQ is verborgen op uw site totdat hij wordt goedgekeurd."
+
+#: inc/faq.php
+msgid "This link has expired. Please go back and try again."
+msgstr "Deze link is verlopen. Ga terug en probeer het opnieuw."
+
+#: inc/faq.php
+msgid "Tick the category it should go live in."
+msgstr "Vink de categorie aan waarin hij live moet gaan."
+
+#: inc/faq.php
+msgid "Waiting for review."
+msgstr "Wacht op beoordeling."
+
+#: inc/faq.php
+msgid "Waiting for your review."
+msgstr "Wacht op uw beoordeling."
+
+#: inc/faq.php
+msgid "Went live %s"
+msgstr "Live gegaan op %s"
+
+#: inc/faq.php
+msgid "You are not allowed to approve this FAQ."
+msgstr "U mag deze FAQ niet goedkeuren."
+
+#: inc/faq.php
+msgid "Your feedback is shared with our team and with the company that builds our website."
+msgstr "Uw feedback wordt gedeeld met ons team en met het bedrijf dat onze website bouwt."
+
+#: inc/faq-review.php
+msgid "New answers written for you. Read them, then approve the ones you like: each goes live when you approve it, or by itself after %d day."
+msgid_plural "New answers written for you. Read them, then approve the ones you like: each goes live when you approve it, or by itself after %d days."
+msgstr[0] "Nieuwe antwoorden, voor u geschreven. Lees ze en keur goed wat u bevalt: elk antwoord gaat live zodra u het goedkeurt, of vanzelf na %d dag."
+msgstr[1] "Nieuwe antwoorden, voor u geschreven. Lees ze en keur goed wat u bevalt: elk antwoord gaat live zodra u het goedkeurt, of vanzelf na %d dagen."
+
+#: inc/faq-review.php
+msgid "Automatically on %1$s (%2$d day left)."
+msgid_plural "Automatically on %1$s (%2$d days left)."
+msgstr[0] "Automatisch op %1$s (nog %2$d dag)."
+msgstr[1] "Automatisch op %1$s (nog %2$d dagen)."
+
+#: inc/faq.php
+msgid "Make a new link"
+msgstr "Nieuwe link maken"
+
+#: inc/faq.php
+msgid "Private review link"
+msgstr "Privé beoordelingslink"
+
+#: inc/faq.php
+msgid "Let people approve new FAQs with a private link, without logging in (anyone who has the link can approve; you can make a new link at any time)"
+msgstr "Laat mensen nieuwe FAQ’s goedkeuren met een privélink, zonder in te loggen (wie de link heeft kan goedkeuren; u kunt op elk moment een nieuwe link maken)"
+
+#: inc/faq.php
+msgid "Send this link to whoever should approve the new FAQs. Anyone who has it can approve, so make a new link (the old one stops working) if it reaches the wrong person. It works once you save."
+msgstr "Stuur deze link naar wie de nieuwe FAQ’s mag goedkeuren. Wie de link heeft kan goedkeuren, dus maak een nieuwe link (de oude werkt dan niet meer) als hij bij de verkeerde persoon terechtkomt. Hij werkt zodra u opslaat."

@@ -7597,3 +7597,151 @@ msgstr ""
 #: inc/faq.php
 msgid "Your popular questions (up to 8)"
 msgstr ""
+
+#: inc/faq.php
+msgid "Approve"
+msgstr ""
+
+#: inc/faq.php
+msgid "Approve and publish now"
+msgstr ""
+
+#: inc/faq.php
+msgid "Approved %s"
+msgstr ""
+
+#: inc/faq.php
+msgid "Approved. The FAQ is now live in its category."
+msgstr ""
+
+#: inc/faq.php
+msgid "Choose where it should go live"
+msgstr ""
+
+#: inc/faq.php
+msgid "Days you have to review new FAQs before they go live by themselves (0 = they wait until you approve them)"
+msgstr ""
+
+#: inc/faq.php
+msgid "Goes live in"
+msgstr ""
+
+#: inc/faq.php
+msgid "In review"
+msgstr ""
+
+#: inc/faq.php
+msgid "In review (%d)"
+msgstr ""
+
+#: inc/faq.php
+msgid "It goes live by itself on %s."
+msgstr ""
+
+#: inc/faq.php
+msgid "It goes live in: %s."
+msgstr ""
+
+#: inc/faq.php
+msgid "Live on %s"
+msgstr ""
+
+#: inc/faq.php
+msgid "Needs a category to go live in"
+msgstr ""
+
+#: inc/faq.php
+msgid "New FAQ in review"
+msgstr ""
+
+#: inc/faq.php
+msgid "New FAQs (for review)"
+msgstr ""
+
+#: inc/faq.php
+msgid "New FAQs review"
+msgstr ""
+
+#: inc/faq.php
+msgid "New FAQs review page"
+msgstr ""
+
+#: inc/faq.php
+msgid "New FAQs to review"
+msgstr ""
+
+#: inc/faq.php
+msgid "New FAQs wait on a private page (/faqs/new-faqs/) that search engines ignore. You can approve them there at any time to publish them sooner."
+msgstr ""
+
+#: inc/faq.php
+msgid "New answers waiting for you to look them over. They are not shown on your site yet."
+msgstr ""
+
+#: inc/faq.php
+msgid "New answers written for you. Read them, then approve the ones you like: each goes live when you approve it."
+msgstr ""
+
+#: inc/faq.php
+msgid "Review"
+msgstr ""
+
+#: inc/faq.php
+msgid "Review page ↗"
+msgstr ""
+
+#: inc/faq.php
+msgid "Review this FAQ"
+msgstr ""
+
+#: inc/faq.php
+msgid "That FAQ could not be approved. Check that it has a category to go live in."
+msgstr ""
+
+#: inc/faq.php
+msgid "This FAQ is hidden from your site until it is approved."
+msgstr ""
+
+#: inc/faq.php
+msgid "This link has expired. Please go back and try again."
+msgstr ""
+
+#: inc/faq.php
+msgid "Tick the category it should go live in."
+msgstr ""
+
+#: inc/faq.php
+msgid "Waiting for review."
+msgstr ""
+
+#: inc/faq.php
+msgid "Waiting for your review."
+msgstr ""
+
+#: inc/faq.php
+msgid "Went live %s"
+msgstr ""
+
+#: inc/faq.php
+msgid "You are not allowed to approve this FAQ."
+msgstr ""
+
+#: inc/faq.php
+msgid "Your feedback is shared with our team and with the company that builds our website."
+msgstr ""
+
+#: inc/faq.php
+msgid "Make a new link"
+msgstr ""
+
+#: inc/faq.php
+msgid "Private review link"
+msgstr ""
+
+#: inc/faq.php
+msgid "Let people approve new FAQs with a private link, without logging in (anyone who has the link can approve; you can make a new link at any time)"
+msgstr ""
+
+#: inc/faq.php
+msgid "Send this link to whoever should approve the new FAQs. Anyone who has it can approve, so make a new link (the old one stops working) if it reaches the wrong person. It works once you save."
+msgstr ""

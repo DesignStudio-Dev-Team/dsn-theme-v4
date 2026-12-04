@@ -291,6 +291,8 @@ function dns_v4_defaults() {
 		'promotions_enabled'    => 0,
 		'faq_feedback'          => 1,
 		'faq_feedback_email'    => '',
+		'faq_review_days'       => 10,
+		'faq_review_link'       => 0,
 		'popups_enabled'        => 0,
 		'popups_name'           => '',
 		'popups_singular'       => '',

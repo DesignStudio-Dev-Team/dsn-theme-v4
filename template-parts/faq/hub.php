@@ -20,6 +20,7 @@ $dns_v4_is_line = (int) $dns_v4_term->term_id === (int) $dns_v4_line->term_id;
 $dns_v4_topics  = dns_v4_faq_topics( $dns_v4_line );
 $dns_v4_landing = get_post_type_archive_link( DNS_V4_FAQ_CPT );
 $dns_v4_q       = dns_v4_faq_query();
+$dns_v4_review  = dns_v4_faq_is_review_term( $dns_v4_term ); // The hidden "new FAQs" page dealers approve on.
 
 if ( ! $dns_v4_is_line ) {
 	$dns_v4_groups = dns_v4_faq_group( $wp_query->posts, array( $dns_v4_term ) );
@@ -43,10 +44,19 @@ if ( '' !== $dns_v4_q ) {
 }
 $dns_v4_total = count( $dns_v4_all ) - count( $dns_v4_hide );
 
-$dns_v4_intro = $dns_v4_term->description
+$dns_v4_intro = $dns_v4_review
+	? sprintf(
+		/* translators: %d: number of days */
+		_n( 'New answers written for you. Read them, then approve the ones you like: each goes live when you approve it, or by itself after %d day.', 'New answers written for you. Read them, then approve the ones you like: each goes live when you approve it, or by itself after %d days.', max( 1, dns_v4_faq_review_days() ), 'dns-theme-v4' ),
+		dns_v4_faq_review_days()
+	)
+	: ( $dns_v4_term->description
 	? $dns_v4_term->description
 	/* translators: %s: product line or topic, e.g. Hot Tubs */
-	: sprintf( __( 'Straight answers about %s from our experts. Get the quick answer in seconds, or read the full answer when you want the detail.', 'dns-theme-v4' ), $dns_v4_term->name );
+	: sprintf( __( 'Straight answers about %s from our experts. Get the quick answer in seconds, or read the full answer when you want the detail.', 'dns-theme-v4' ), $dns_v4_term->name ) );
+if ( $dns_v4_review && ! dns_v4_faq_review_days() ) {
+	$dns_v4_intro = __( 'New answers written for you. Read them, then approve the ones you like: each goes live when you approve it.', 'dns-theme-v4' );
+}
 ?>
 <div class="dns-v4-faq" data-faq-root>
 
@@ -67,10 +77,11 @@ $dns_v4_intro = $dns_v4_term->description
 			<h1 class="mx-auto mt-2 max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-ink text-balance sm:text-5xl lg:text-6xl">
 				<?php
 				/* translators: %s: product line or topic, e.g. Hot Tubs */
-				echo esc_html( $dns_v4_is_line ? sprintf( __( '%s FAQs', 'dns-theme-v4' ), $dns_v4_term->name ) : $dns_v4_term->name );
+				echo esc_html( $dns_v4_review ? __( 'New FAQs to review', 'dns-theme-v4' ) : ( $dns_v4_is_line ? sprintf( __( '%s FAQs', 'dns-theme-v4' ), $dns_v4_term->name ) : $dns_v4_term->name ) );
 				?>
 			</h1>
 			<p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink/65"><?php echo esc_html( $dns_v4_intro ); ?></p>
+			<?php dns_v4_faq_review_notice(); ?>
 
 			<form class="relative z-30 mx-auto mt-9 max-w-2xl text-left" role="search" action="<?php echo esc_url( get_term_link( $dns_v4_term ) ); ?>" method="get" data-faq-search-form>
 				<label for="dns-v4-faq-search" class="sr-only"><?php esc_html_e( 'Search FAQs', 'dns-theme-v4' ); ?></label>
@@ -87,7 +98,7 @@ $dns_v4_intro = $dns_v4_term->description
 					</p>
 					<p class="m-0 px-5 py-6 text-center text-sm text-ink/60" data-faq-suggest-empty hidden><?php esc_html_e( 'No matching questions yet — try other words, or ask our team.', 'dns-theme-v4' ); ?></p>
 				</div>
-				<script type="application/json" data-faq-index><?php echo wp_json_encode( dns_v4_faq_index( dns_v4_faq_landing_posts() ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ); ?></script>
+				<script type="application/json" data-faq-index><?php echo wp_json_encode( dns_v4_faq_index( $dns_v4_review ? $dns_v4_all : dns_v4_faq_landing_posts() ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ); ?></script>
 			</form>
 			<p class="mt-4 text-sm text-ink/55" aria-live="polite" data-faq-status data-one="<?php esc_attr_e( '1 question', 'dns-theme-v4' ); ?>" data-many="<?php esc_attr_e( '%d questions', 'dns-theme-v4' ); ?>">
 				<?php /* translators: %d: number of FAQs */ echo esc_html( sprintf( _n( '%d question', '%d questions', $dns_v4_total, 'dns-theme-v4' ), $dns_v4_total ) ); ?>

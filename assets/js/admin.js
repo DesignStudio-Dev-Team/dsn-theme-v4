@@ -393,6 +393,36 @@ document.addEventListener( 'change', function ( e ) {
 	}
 } );
 
+// "Copy link" beside a read-only box ([data-copy]): copies the box's text and says "Copied".
+document.addEventListener( 'click', function ( e ) {
+	var btn = e.target.closest ? e.target.closest( '[data-copy-button]' ) : null;
+	var box = btn && btn.closest( '[data-copy]' );
+	var src = box && box.querySelector( '[data-copy-source]' );
+	if ( ! src ) {
+		return;
+	}
+	var done = function () {
+		var old = btn.textContent;
+		btn.textContent = btn.dataset.done || old;
+		setTimeout( function () {
+			btn.textContent = old;
+		}, 2000 );
+	};
+	var legacy = function () {
+		try {
+			if ( document.execCommand( 'copy' ) ) {
+				done();
+			}
+		} catch ( err ) {}
+	};
+	src.select();
+	if ( navigator.clipboard && window.isSecureContext ) {
+		navigator.clipboard.writeText( src.value ).then( done, legacy );
+	} else {
+		legacy();
+	}
+} );
+
 // Logo size: the slider drives the preview at the real size, and the preview follows the logo pickers.
 ( function () {
 	document.querySelectorAll( '[data-logo-size]' ).forEach( function ( box ) {
