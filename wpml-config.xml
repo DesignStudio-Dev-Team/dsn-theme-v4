@@ -136,6 +136,9 @@
 
 		<!-- FAQs page template -->
 		<custom-field action="translate">_dns_v4_faq_popular_label</custom-field>
+		<custom-field action="copy">_dns_v4_faq_review_start</custom-field>
+		<custom-field action="ignore">_dns_v4_faq_review_target</custom-field>
+		<custom-field action="ignore">_dns_v4_faq_review_done</custom-field>
 		<custom-field action="translate">_dns_v4_faq_tabs_label</custom-field>
 		<custom-field action="copy">_dns_v4_faq_popular_mode</custom-field>
 		<custom-field action="copy">_dns_v4_faq_popular</custom-field>

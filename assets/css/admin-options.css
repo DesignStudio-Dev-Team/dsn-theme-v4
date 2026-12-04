@@ -235,3 +235,7 @@
 .dns-v4-picker__results button { display: block; width: 100%; padding: 8px 12px; text-align: left; border: 0; border-bottom: 1px solid #f0f0f1; background: transparent; cursor: pointer; font-size: 13px; }
 .dns-v4-picker__results button:hover, .dns-v4-picker__results button:focus-visible { background: #e8f3f5; }
 .dns-v4-picker__results em { display: block; padding: 8px 12px; color: #646970; }
+
+/* Private review link: the link box and its buttons. */
+.dns-v4-copy { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; max-width: 640px; }
+.dns-v4-copy input[data-copy-source] { flex: 1 1 320px; min-width: 0; }

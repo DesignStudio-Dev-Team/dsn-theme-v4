@@ -483,7 +483,13 @@ function dns_v4_gf_rest_submit( WP_REST_Request $req ) {
 
 	// Make {embed_url} and similar merge tags resolve to the page the visitor was on.
 	$page = esc_url_raw( isset( $body['page'] ) ? (string) $body['page'] : '' );
-	if ( $page && 0 === strpos( $page, home_url() ) ) {
+	// Same site only: compare the host, not the start of the text (https://site.com.evil.com).
+	$page_host = $page ? wp_parse_url( $page, PHP_URL_HOST ) : '';
+	$home_host = wp_parse_url( home_url(), PHP_URL_HOST );
+	if ( ! $page_host || strtolower( (string) $page_host ) !== strtolower( (string) $home_host ) ) {
+		$page = '';
+	}
+	if ( $page ) {
 		$parts                  = wp_parse_url( $page );
 		$_SERVER['REQUEST_URI'] = ( isset( $parts['path'] ) ? $parts['path'] : '/' ) . ( isset( $parts['query'] ) ? '?' . $parts['query'] : '' );
 	}

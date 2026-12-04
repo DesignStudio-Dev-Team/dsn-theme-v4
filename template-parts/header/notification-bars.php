@@ -24,6 +24,8 @@
  * @package DSNShowcaseV4
  */
 
+defined( 'ABSPATH' ) || exit;
+
 $dsn_bars = dsn_get_active_notification_bars();
 if ( empty( $dsn_bars ) ) {
 	return;

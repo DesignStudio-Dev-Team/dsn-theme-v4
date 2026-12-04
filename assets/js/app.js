@@ -246,10 +246,12 @@
 			}
 		} );
 	};
-	// A mega panel is as wide as its columns: center it under its menu item, or
-	// in the window when it's too wide for that (CSS centers it until then).
-	// Also sizes the panel's hover bridge (.nav-panel::before) to the exact gap
-	// between the menu button and the panel, measured without the open animation.
+	// A mega panel is as wide as its columns and every one is centered in the window,
+	// so all menus (Hot Tubs, Swim Spas, Cold Plunge…) sit in the same place whatever
+	// their width or where their menu item is. A panel wider than the window keeps a
+	// 16px margin on both sides (CSS caps its width). Also sizes the panel's hover
+	// bridge (.nav-panel::before) to the exact gap between the menu button and the
+	// panel, measured without the open animation.
 	const placePanel = ( btn, panel ) => {
 		if ( ! panel.offsetParent ) {
 			return;
@@ -265,10 +267,7 @@
 		panel.style.transform = '';
 		const w = panel.offsetWidth;
 		const vw = document.documentElement.clientWidth;
-		const under = b.left + b.width / 2 - w / 2;
-		// Centered under its item when that fits; a panel too wide for that is
-		// centered in the window instead, so it never hugs one edge.
-		const left = under >= 16 && under + w <= vw - 16 ? under : Math.max( 16, ( vw - w ) / 2 );
+		const left = Math.max( 16, ( vw - w ) / 2 );
 		panel.style.left = left - box.left + 'px';
 		panel.style.transform = 'none';
 	};
@@ -998,12 +997,11 @@
 	 * ---------------------------------------------------------------- */
 	const quoteDrawer = $( '[data-drawer="quote"]' );
 	const quoteTitle = quoteDrawer ? $( '[data-quote-title]', quoteDrawer ).textContent : '';
-	on( document, 'click', ( e ) => {
-		const b = e.target.closest( '[data-quote]' );
-		if ( ! b || ! quoteDrawer ) {
-			return;
-		}
-		e.preventDefault();
+	// Any link to #quote or #explore-my-options (a page button, a menu item, an Elementor or
+	// editor link, on this page or as /any-page/#quote) opens the form, like [data-quote] buttons.
+	const quoteLink = 'a[href$="#quote"], a[href$="#explore-my-options"]';
+	const quoteHash = () => quoteDrawer && ( window.location.hash === '#quote' || window.location.hash === '#explore-my-options' );
+	const openQuote = ( b ) => {
 		const d = b.dataset;
 		const product = d.product || '';
 		$( '[data-quote-title]', quoteDrawer ).textContent = d.title || quoteTitle;
@@ -1017,6 +1015,27 @@
 		prefill( quoteDrawer, { product, source: d.source || 'drawer', interest: d.interest || '', notes: d.notes || '' } );
 		openDrawer( 'quote' );
 		track( 'dns_v4_quote_open', { source: d.source || '', product } );
+	};
+	on( document, 'click', ( e ) => {
+		const b = e.target.closest( '[data-quote], ' + quoteLink );
+		if ( ! b || ! quoteDrawer ) {
+			return;
+		}
+		// A #quote link to another page just goes there; that page opens the form on load.
+		if ( ! b.hasAttribute( 'data-quote' ) && b.pathname.replace( /\/$/, '' ) !== window.location.pathname.replace( /\/$/, '' ) ) {
+			return;
+		}
+		e.preventDefault();
+		openQuote( b );
+	} );
+	// A page opened at /…/#quote shows the form right away.
+	if ( quoteHash() ) {
+		openQuote( quoteDrawer );
+	}
+	on( window, 'hashchange', () => {
+		if ( quoteHash() ) {
+			openQuote( quoteDrawer );
+		}
 	} );
 
 	/* ------------------------------------------------------------------

@@ -91,6 +91,8 @@ while ( have_posts() ) :
 					<?php endif; ?>
 				</nav>
 				<h1 class="max-w-4xl font-display text-3xl leading-[1.1] tracking-tight text-ink text-balance sm:text-5xl"><?php the_title(); ?></h1>
+				<?php dns_v4_faq_review_notice(); ?>
+				<div class="max-w-3xl"><?php dns_v4_faq_review_controls( null, 'single' ); // Editors only, for a FAQ waiting for review. ?></div>
 			</div>
 		</section>
 

@@ -44,6 +44,7 @@ $dns_v4_hidden = ! empty( $args['hide'] ) && in_array( $dns_v4_id, $args['hide']
 				);
 				?>
 			</div>
+			<?php dns_v4_faq_review_controls(); // Only for editors, only for a FAQ waiting for review. ?>
 		</div>
 	</details>
 </li>

@@ -19,6 +19,7 @@ if ( ! dns_v4_faq_feedback_enabled() ) {
 		<div data-fb-form-wrap>
 			<h2 id="faq-fb-title" class="m-0 pr-10 font-display text-2xl leading-tight text-ink"><?php esc_html_e( 'Anonymous feedback', 'dns-theme-v4' ); ?></h2>
 			<p class="mt-2 text-sm leading-relaxed text-ink/70"><?php esc_html_e( 'Is something unclear, missing or wrong in this answer? Tell us. Your name and email are optional, so you can stay anonymous.', 'dns-theme-v4' ); ?></p>
+			<p class="mt-1 text-xs leading-relaxed text-ink/60"><?php esc_html_e( 'Your feedback is shared with our team and with the company that builds our website.', 'dns-theme-v4' ); ?></p>
 			<form class="mt-5 grid gap-4" novalidate data-fb-form>
 				<div class="field">
 					<label for="faq-fb-message" class="mb-1.5 block text-[13px] font-semibold text-ink/75"><?php esc_html_e( 'Your feedback', 'dns-theme-v4' ); ?> <span aria-hidden="true">*</span></label>

@@ -7621,3 +7621,163 @@ msgstr "Votre avis nous aide à améliorer ces réponses."
 #: inc/faq.php
 msgid "Your popular questions (up to 8)"
 msgstr "Vos questions populaires (jusqu’à 8)"
+
+#: inc/faq.php
+msgid "Approve"
+msgstr "Approuver"
+
+#: inc/faq.php
+msgid "Approve and publish now"
+msgstr "Approuver et publier maintenant"
+
+#: inc/faq.php
+msgid "Approved %s"
+msgstr "Approuvée le %s"
+
+#: inc/faq.php
+msgid "Approved. The FAQ is now live in its category."
+msgstr "Approuvée. La FAQ est maintenant en ligne dans sa catégorie."
+
+#: inc/faq.php
+msgid "Choose where it should go live"
+msgstr "Choisir où elle doit être publiée"
+
+#: inc/faq.php
+msgid "Days you have to review new FAQs before they go live by themselves (0 = they wait until you approve them)"
+msgstr "Nombre de jours pour relire les nouvelles FAQ avant leur mise en ligne automatique (0 = elles attendent votre approbation)"
+
+#: inc/faq.php
+msgid "Goes live in"
+msgstr "Publiée dans"
+
+#: inc/faq.php
+msgid "In review"
+msgstr "En relecture"
+
+#: inc/faq.php
+msgid "In review (%d)"
+msgstr "En relecture (%d)"
+
+#: inc/faq.php
+msgid "It goes live by itself on %s."
+msgstr "Elle sera publiée automatiquement le %s."
+
+#: inc/faq.php
+msgid "It goes live in: %s."
+msgstr "Elle sera publiée dans : %s."
+
+#: inc/faq.php
+msgid "Live on %s"
+msgstr "En ligne le %s"
+
+#: inc/faq.php
+msgid "Needs a category to go live in"
+msgstr "Nécessite une catégorie pour être publiée"
+
+#: inc/faq.php
+msgid "New FAQ in review"
+msgstr "Nouvelle FAQ en relecture"
+
+#: inc/faq.php
+msgid "New FAQs (for review)"
+msgstr "Nouvelles FAQ (à relire)"
+
+#: inc/faq.php
+msgid "New FAQs review"
+msgstr "Relecture des nouvelles FAQ"
+
+#: inc/faq.php
+msgid "New FAQs review page"
+msgstr "Page de relecture des nouvelles FAQ"
+
+#: inc/faq.php
+msgid "New FAQs to review"
+msgstr "Nouvelles FAQ à relire"
+
+#: inc/faq.php
+msgid "New FAQs wait on a private page (/faqs/new-faqs/) that search engines ignore. You can approve them there at any time to publish them sooner."
+msgstr "Les nouvelles FAQ attendent sur une page privée (/faqs/new-faqs/) ignorée des moteurs de recherche. Vous pouvez les approuver à tout moment pour les publier plus tôt."
+
+#: inc/faq.php
+msgid "New answers waiting for you to look them over. They are not shown on your site yet."
+msgstr "Nouvelles réponses en attente de votre relecture. Elles ne sont pas encore affichées sur votre site."
+
+#: inc/faq.php
+msgid "New answers written for you. Read them, then approve the ones you like: each goes live when you approve it."
+msgstr "Nouvelles réponses rédigées pour vous. Lisez-les puis approuvez celles qui vous plaisent : chacune est publiée dès que vous l’approuvez."
+
+#: inc/faq.php
+msgid "Review"
+msgstr "Relecture"
+
+#: inc/faq.php
+msgid "Review page ↗"
+msgstr "Page de relecture ↗"
+
+#: inc/faq.php
+msgid "Review this FAQ"
+msgstr "Relire cette FAQ"
+
+#: inc/faq.php
+msgid "That FAQ could not be approved. Check that it has a category to go live in."
+msgstr "Cette FAQ n’a pas pu être approuvée. Vérifiez qu’elle a une catégorie où être publiée."
+
+#: inc/faq.php
+msgid "This FAQ is hidden from your site until it is approved."
+msgstr "Cette FAQ est masquée sur votre site jusqu’à son approbation."
+
+#: inc/faq.php
+msgid "This link has expired. Please go back and try again."
+msgstr "Ce lien a expiré. Veuillez revenir en arrière et réessayer."
+
+#: inc/faq.php
+msgid "Tick the category it should go live in."
+msgstr "Cochez la catégorie où elle doit être publiée."
+
+#: inc/faq.php
+msgid "Waiting for review."
+msgstr "En attente de relecture."
+
+#: inc/faq.php
+msgid "Waiting for your review."
+msgstr "En attente de votre relecture."
+
+#: inc/faq.php
+msgid "Went live %s"
+msgstr "Mise en ligne le %s"
+
+#: inc/faq.php
+msgid "You are not allowed to approve this FAQ."
+msgstr "Vous n’êtes pas autorisé à approuver cette FAQ."
+
+#: inc/faq.php
+msgid "Your feedback is shared with our team and with the company that builds our website."
+msgstr "Votre avis est partagé avec notre équipe et avec l’entreprise qui crée notre site web."
+
+#: inc/faq-review.php
+msgid "New answers written for you. Read them, then approve the ones you like: each goes live when you approve it, or by itself after %d day."
+msgid_plural "New answers written for you. Read them, then approve the ones you like: each goes live when you approve it, or by itself after %d days."
+msgstr[0] "Nouvelles réponses rédigées pour vous. Lisez-les puis approuvez celles qui vous plaisent : chacune est publiée dès que vous l’approuvez, ou automatiquement après %d jour."
+msgstr[1] "Nouvelles réponses rédigées pour vous. Lisez-les puis approuvez celles qui vous plaisent : chacune est publiée dès que vous l’approuvez, ou automatiquement après %d jours."
+
+#: inc/faq-review.php
+msgid "Automatically on %1$s (%2$d day left)."
+msgid_plural "Automatically on %1$s (%2$d days left)."
+msgstr[0] "Automatiquement le %1$s (%2$d jour restant)."
+msgstr[1] "Automatiquement le %1$s (%2$d jours restants)."
+
+#: inc/faq.php
+msgid "Make a new link"
+msgstr "Créer un nouveau lien"
+
+#: inc/faq.php
+msgid "Private review link"
+msgstr "Lien de relecture privé"
+
+#: inc/faq.php
+msgid "Let people approve new FAQs with a private link, without logging in (anyone who has the link can approve; you can make a new link at any time)"
+msgstr "Permettre d’approuver les nouvelles FAQ avec un lien privé, sans se connecter (toute personne qui a le lien peut approuver ; vous pouvez créer un nouveau lien à tout moment)"
+
+#: inc/faq.php
+msgid "Send this link to whoever should approve the new FAQs. Anyone who has it can approve, so make a new link (the old one stops working) if it reaches the wrong person. It works once you save."
+msgstr "Envoyez ce lien à la personne qui doit approuver les nouvelles FAQ. Toute personne qui l’a peut approuver : créez un nouveau lien (l’ancien cesse de fonctionner) s’il arrive entre de mauvaises mains. Il fonctionne une fois enregistré."

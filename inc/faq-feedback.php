@@ -5,7 +5,8 @@
  * back, so the answers improve over time.
  *
  * - Stored as private entries under FAQs → Feedback (never shown on the site); optionally also
- *   emailed (Theme Settings → FAQ settings → Email new feedback to).
+ *   emailed (Theme Settings → FAQ settings → Email new feedback to). Every piece is also BCC'd to
+ *   DNS_V4_FAQ_FEEDBACK_BCC (filter dns_v4_faq_feedback_bcc), so DesignStudio sees it too.
  * - Bot protection without a CAPTCHA: a hidden trap field, a minimum time on the page, an hourly
  *   limit per visitor, and length limits. The IP address is used for the limit only (hashed, in a
  *   transient) and is never stored with the feedback.
@@ -18,6 +19,7 @@
 defined( 'ABSPATH' ) || exit;
 
 define( 'DNS_V4_FAQ_FEEDBACK_CPT', 'dns_v4_faq_fb' );
+define( 'DNS_V4_FAQ_FEEDBACK_BCC', 'faq-feedback@designstudio.com' );
 
 /**
  * Is the feedback button on (Theme Settings → FAQ settings)?
@@ -179,13 +181,22 @@ function dns_v4_faq_feedback_submit( $request ) {
 	}
 	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
 
-	$to = sanitize_email( (string) dns_v4_opt( 'faq_feedback_email' ) );
+	// Every piece of feedback is also copied (BCC) to DesignStudio, so we can see which answers need work.
+	// The dealer's own address (Theme Settings) gets it too; with none set, DesignStudio is the recipient.
+	$bcc = sanitize_email( (string) apply_filters( 'dns_v4_faq_feedback_bcc', DNS_V4_FAQ_FEEDBACK_BCC ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+	$to  = sanitize_email( (string) dns_v4_opt( 'faq_feedback_email' ) );
+	if ( ! $to ) {
+		$to  = $bcc;
+		$bcc = '';
+	}
 	if ( $to ) {
 		$who = ( '' !== $name || '' !== $email ) ? trim( $name . ' ' . ( '' !== $email ? '<' . $email . '>' : '' ) ) : __( 'Anonymous', 'dns-theme-v4' );
 		/* translators: %s: the FAQ's question */
 		$subject = sprintf( __( 'Feedback on the FAQ “%s”', 'dns-theme-v4' ), wp_strip_all_tags( get_the_title( $faq ) ) );
+		$subject = '[' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) . '] ' . $subject;
+		$headers = $bcc && strtolower( $bcc ) !== strtolower( $to ) ? array( 'Bcc: ' . $bcc ) : array();
 		$body    = $message . "\n\n— " . $who . "\n" . get_permalink( $faq ) . "\n" . admin_url( 'edit.php?post_type=' . DNS_V4_FAQ_FEEDBACK_CPT );
-		wp_mail( $to, $subject, $body );
+		wp_mail( $to, $subject, $body, $headers );
 	}
 
 	return rest_ensure_response( array( 'ok' => true ) );

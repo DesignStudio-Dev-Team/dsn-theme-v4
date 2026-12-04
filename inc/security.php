@@ -732,6 +732,9 @@ add_action(
 	'send_headers',
 	function () {
 		header( 'X-Content-Type-Options: nosniff' );
+		// Other sites can't put this one inside a frame (clickjacking). Elementor's editor preview
+		// and the Customizer frame the site from the same address, which SAMEORIGIN allows.
+		header( 'X-Frame-Options: SAMEORIGIN' );
 		header( 'Referrer-Policy: strict-origin-when-cross-origin' );
 	}
 );

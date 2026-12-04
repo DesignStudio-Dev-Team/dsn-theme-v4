@@ -566,6 +566,8 @@ function dns_v4_faq_categories() {
 				'hide_empty' => true,
 				'orderby'    => 'term_id',
 				'order'      => 'ASC',
+				// The hidden "new-faqs" review category is not a product line or topic (inc/faq-review.php).
+				'exclude'    => function_exists( 'dns_v4_faq_review_id' ) && dns_v4_faq_review_id() ? array( dns_v4_faq_review_id() ) : array(),
 			)
 		);
 		$terms = is_wp_error( $terms ) ? array() : $terms;
@@ -1007,7 +1009,8 @@ function dns_v4_faq_print_schema( $faqs, $full = false ) {
 add_action(
 	'wp_head',
 	function () {
-		if ( ! dns_v4_is_faq_page() ) {
+		// No structured data for answers that aren't published yet (inc/faq-review.php).
+		if ( ! dns_v4_is_faq_page() || ( function_exists( 'dns_v4_faq_review_request' ) && dns_v4_faq_review_request() ) ) {
 			return;
 		}
 		dns_v4_faq_print_schema( dns_v4_faq_visible_posts(), is_singular( DNS_V4_FAQ_CPT ) );
