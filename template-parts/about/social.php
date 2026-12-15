@@ -24,7 +24,7 @@ $dns_v4_names  = array(
 	'other'     => '',
 );
 ?>
-<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[calc(var(--header-h,80px)+5.5rem)] bg-surface">
+<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[var(--about-stack,9rem)] bg-surface">
 	<div class="container-x">
 		<?php dns_v4_section_heading( dns_v4_about_title( 'social', __( 'See what we’re up to', 'dns-theme-v4' ) ), (string) dns_v4_about( 'social_text' ) ?: __( 'Installs, behind-the-scenes moments and happy backyards, fresh from our feeds.', 'dns-theme-v4' ) ); ?>
 

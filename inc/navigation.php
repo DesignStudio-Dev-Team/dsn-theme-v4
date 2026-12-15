@@ -395,6 +395,22 @@ function dns_v4_nav_media_class( $item, $compact ) {
 }
 
 /**
+ * Size classes for an image in a mega menu link list. A logo on a light tile (the "Background behind
+ * image" option) always gets the same box, with the picture fitted inside it, so a brand logo that
+ * is square or very wide can't make its tile taller than the others. A photo keeps its own shape.
+ *
+ * @param array $item Menu item.
+ * @return string Classes.
+ */
+function dns_v4_nav_logo_class( $item ) {
+	$m = dns_v4_nav_media( $item );
+	if ( $m['bg'] && 1 === count( $m['images'] ) && ! $m['video'] ) {
+		return 'block h-14 w-[170px] max-w-full object-contain';
+	}
+	return dns_v4_nav_media_class( $item, 'block h-auto w-[170px] max-w-full' );
+}
+
+/**
  * Desktop navigation.
  *
  * @param array  $items Items.
@@ -530,7 +546,7 @@ function dns_v4_mega_links( $links, $class ) {
 		} elseif ( $lm['button'] ) {
 			echo '<li class="py-1.5"><a ' . dns_v4_nav_href( $link ) . ' class="btn btn-accent btn-sm min-h-[4.5rem] w-full text-center">' . dns_v4_nav_label( $link, 'image', 'h-5 w-auto' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		} elseif ( $lm['images'] || $lm['video'] ) {
-			echo '<li><a ' . dns_v4_nav_href( $link ) . ' class="group/l grid justify-items-start gap-1.5 py-2 text-[15px] text-action">' . dns_v4_nav_label( $link, 'full', dns_v4_nav_media_class( $link, 'block h-auto w-[170px] max-w-full' ), 'link-underline' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<li><a ' . dns_v4_nav_href( $link ) . ' class="group/l grid justify-items-start gap-1.5 py-2 text-[15px] text-action">' . dns_v4_nav_label( $link, 'full', dns_v4_nav_logo_class( $link ), 'link-underline' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		} else {
 			// The arrow follows the text directly, so link and arrow read as one.
 			echo '<li><a ' . dns_v4_nav_href( $link ) . ' class="group/l inline-flex items-center gap-1.5 rounded-btn py-2 text-[15px] text-action' . ( $more ? ' font-semibold' : '' ) . '"><span class="' . ( $lm['hide_title'] ? 'sr-only' : 'link-underline' ) . '">' . esc_html( $link['title'] ) . '</span>' . dns_v4_menu_price_html( $lm ) . dns_v4_icon( 'arrow', 'h-4 w-4 shrink-0 -translate-x-1 opacity-0 transition group-hover/l:translate-x-0 group-hover/l:opacity-100 group-focus-visible/l:translate-x-0 group-focus-visible/l:opacity-100' ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

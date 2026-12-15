@@ -15,7 +15,7 @@ $dns_v4_rooms  = dns_v4_showrooms();
 $dns_v4_plain  = $dns_v4_rooms ? array() : dns_v4_locations();
 $dns_v4_photos = dns_v4_about_rows( 'storefronts', 'image' );
 ?>
-<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[calc(var(--header-h,80px)+5.5rem)] bg-surface">
+<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[var(--about-stack,9rem)] bg-surface">
 	<div class="container-x">
 		<?php dns_v4_section_heading( dns_v4_about_title( 'locations', __( 'Come see us in person', 'dns-theme-v4' ) ), (string) dns_v4_about( 'locations_text' ) ?: __( 'Stop by, look around and talk with a local team that knows your area.', 'dns-theme-v4' ) ); ?>
 

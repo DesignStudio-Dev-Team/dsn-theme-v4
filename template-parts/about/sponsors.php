@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 $dns_v4_id       = isset( $args['id'] ) ? $args['id'] : 'about-sponsors';
 $dns_v4_sponsors = dns_v4_about_rows( 'sponsors', 'name' );
 ?>
-<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[calc(var(--header-h,80px)+5.5rem)] bg-white">
+<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[var(--about-stack,9rem)] bg-white">
 	<div class="container-x">
 		<?php dns_v4_section_heading( dns_v4_about_title( 'sponsors', __( 'Giving back close to home', 'dns-theme-v4' ) ), (string) dns_v4_about( 'sponsors_text' ) ?: __( 'We live and work here too. These are some of the causes and teams we’re proud to support.', 'dns-theme-v4' ) ); ?>
 		<ul class="m-0 mt-12 grid list-none gap-8 p-0 md:grid-cols-2">

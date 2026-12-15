@@ -42,12 +42,84 @@
 			}
 			nav.style.top = top + 'px';
 			document.documentElement.style.setProperty( '--about-nav-h', nav.offsetHeight + 'px' );
+			// Everything that sticks above the content: a block jumped to must start just under this.
+			document.documentElement.style.setProperty( '--about-stack', ( top + nav.offsetHeight ) + 'px' );
 		};
 		place();
 		window.addEventListener( 'resize', place );
 		window.addEventListener( 'scroll', place, { passive: true } );
 		if ( header && 'ResizeObserver' in window ) {
 			new ResizeObserver( place ).observe( header );
+		}
+
+		// Jump to a block so that its top edge sits right under the sticky header and bar. The header can
+		// change height while the page scrolls, so after the jump we measure again and correct.
+		var jump = function ( target ) {
+			var tries = 0;
+			var want = function () {
+				place();
+				return Math.round( target.getBoundingClientRect().top + window.pageYOffset - ( parseFloat( nav.style.top ) || 0 ) - nav.offsetHeight );
+			};
+			// When the scrolling has finished (the 'scrollend' event, or a timer where a browser lacks it)
+			// the header may have changed height, so measure again and nudge into place.
+			var check = function () {
+				var diff = want() - window.pageYOffset;
+				if ( Math.abs( diff ) > 2 && tries < 4 ) {
+					tries++;
+					window.scrollTo( { top: want(), behavior: 'instant' } );
+					window.setTimeout( check, 250 );
+				}
+			};
+			var settle = function () {
+				var done = false;
+				var once = function () {
+					if ( done ) {
+						return;
+					}
+					done = true;
+					window.removeEventListener( 'scrollend', once );
+					check();
+				};
+				window.addEventListener( 'scrollend', once );
+				window.setTimeout( once, reduce ? 100 : 1800 );
+			};
+			window.scrollTo( { top: want(), behavior: reduce ? 'instant' : 'smooth' } );
+			settle();
+		};
+		document.addEventListener( 'click', function ( e ) {
+			var a = e.target.closest ? e.target.closest( 'a[href*="#about-"]' ) : null;
+			if ( ! a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || 0 !== e.button ) {
+				return;
+			}
+			var url;
+			try {
+				url = new URL( a.href, window.location.href );
+			} catch ( err ) {
+				return;
+			}
+			if ( url.pathname !== window.location.pathname || ! /^#about-/.test( url.hash ) ) {
+				return;
+			}
+			var target = document.getElementById( url.hash.slice( 1 ) );
+			if ( ! target ) {
+				return;
+			}
+			e.preventDefault();
+			jump( target );
+			if ( window.history && history.replaceState ) {
+				history.replaceState( null, '', url.hash );
+			}
+			target.setAttribute( 'tabindex', '-1' );
+			target.focus( { preventScroll: true } );
+		} );
+		// A link to a block typed straight into the address bar (page.com/about-us/#about-team).
+		if ( /^#about-/.test( window.location.hash ) ) {
+			var first = document.getElementById( window.location.hash.slice( 1 ) );
+			if ( first ) {
+				window.addEventListener( 'load', function () {
+					jump( first );
+				} );
+			}
 		}
 
 		var mark = function ( id ) {

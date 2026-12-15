@@ -20,7 +20,7 @@ foreach ( $dns_v4_people as $dns_v4_p ) {
 	}
 }
 ?>
-<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[calc(var(--header-h,80px)+5.5rem)] bg-white" data-team>
+<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[var(--about-stack,9rem)] bg-white" data-team>
 	<div class="container-x">
 		<?php dns_v4_section_heading( dns_v4_about_title( 'team', __( 'The people behind the name', 'dns-theme-v4' ) ), (string) dns_v4_about( 'team_text' ) ?: __( 'Friendly, local and glad to help.', 'dns-theme-v4' ) ); ?>
 
