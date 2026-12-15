@@ -155,6 +155,55 @@ function dns_v4_client_ip() {
 // ── Session IP lock ─────────────────────────────────────────────────────────
 
 /**
+ * Whether this request comes from the web server itself. WordPress and plugins
+ * call the site from the server with the visitor's login cookie (Action
+ * Scheduler's async queue runner, Site Health, the theme/plugin editor check),
+ * so those requests arrive from the server's IP, not the IP that logged in.
+ *
+ * Behind a local proxy (RunCloud's NGINX + Apache stack) SERVER_ADDR is a
+ * loopback address and NGINX passes the address the request came in on as
+ * X-Server-Addr, replacing any value the visitor sent; the header is read only
+ * in that case.
+ *
+ * @return bool
+ */
+function dns_v4_is_loopback_request() {
+	static $result = null;
+	if ( null !== $result ) {
+		return $result;
+	}
+
+	$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? trim( sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) ) : '';
+	$server = isset( $_SERVER['SERVER_ADDR'] ) ? trim( sanitize_text_field( wp_unslash( $_SERVER['SERVER_ADDR'] ) ) ) : '';
+	if ( ! filter_var( $remote, FILTER_VALIDATE_IP ) ) {
+		$result = false;
+		return $result;
+	}
+
+	$is_local = function ( $ip ) {
+		return '::1' === $ip || 0 === strpos( $ip, '127.' ) || 0 === strpos( $ip, '::ffff:127.' );
+	};
+
+	$own = array();
+	if ( '' !== $server ) {
+		$own[] = $server;
+	}
+	if ( $is_local( $server ) && ! empty( $_SERVER['HTTP_X_SERVER_ADDR'] ) ) {
+		$own[] = trim( sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_SERVER_ADDR'] ) ) );
+	}
+
+	/**
+	 * IP addresses of this server (requests from them skip the session IP lock).
+	 *
+	 * @param string[] $own Default: SERVER_ADDR, plus X-Server-Addr behind a local proxy.
+	 */
+	$own = (array) apply_filters( 'dns_v4_server_ips', $own );
+
+	$result = $is_local( $remote ) || in_array( $remote, $own, true );
+	return $result;
+}
+
+/**
  * Whether the session IP lock is switched on for this site.
  *
  * @return bool
@@ -166,7 +215,7 @@ function dns_v4_ip_lock_enabled() {
 	if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		return false;
 	}
-	return ! wp_doing_cron();
+	return ! wp_doing_cron() && ! dns_v4_is_loopback_request();
 }
 
 /**
