@@ -25,7 +25,6 @@ function dns_v4_home_field_groups() {
 		'quiz_title'    => __( 'Hot Tub Finder', 'dns-theme-v4' ),
 		'trust_items'   => __( 'Trust bar', 'dns-theme-v4' ),
 		'why_title'     => __( 'Why buy from us', 'dns-theme-v4' ),
-		'offer_eyebrow' => __( 'Limited-time offer', 'dns-theme-v4' ),
 		'testimonials'  => __( 'Testimonials', 'dns-theme-v4' ),
 		'cta_title'     => __( 'Final call to action', 'dns-theme-v4' ),
 	);

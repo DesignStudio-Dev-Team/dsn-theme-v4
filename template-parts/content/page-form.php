@@ -63,7 +63,6 @@ $dns_v4_hide     = '1' === get_post_meta( $dns_v4_id, '_dsn_two_col_hide_title',
 		</div>
 		<div class="lg:sticky lg:top-[calc(7rem+var(--dns-v4-adminbar))] lg:self-start" id="page-form">
 			<div class="rounded-card bg-white p-6 shadow-lift ring-1 ring-ink/5 sm:p-8">
-				<p class="eyebrow text-primary"><?php esc_html_e( 'Free consultation', 'dns-theme-v4' ); ?></p>
 				<h2 class="mt-2 font-display text-3xl leading-tight text-ink"><?php echo esc_html( $dns_v4_head ? $dns_v4_head : dns_v4_opt( 'hero_form_title' ) ); ?></h2>
 				<div class="mt-2 space-y-3 text-ink/60 [&_a]:font-medium [&_a]:text-action [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5"><?php echo $dns_v4_text ? wp_kses_post( wpautop( $dns_v4_text ) ) : '<p>' . esc_html( dns_v4_opt( 'hero_form_text' ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 				<div class="mt-6">

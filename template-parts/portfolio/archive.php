@@ -1,7 +1,7 @@
 <?php
 /**
  * Portfolio archive (/{slug}/) and town pages (/{slug}/town/{town}/): hero,
- * town filter, story cards, pagination and a "share your story" band.
+ * town filter, story cards and pagination ("One of our customers?" sits in the hero).
  *
  * @package DNS_V4
  */
@@ -24,7 +24,8 @@ $dns_v4_share = dns_v4_portfolio_share_url();
 ?>
 <section class="relative isolate overflow-hidden bg-ink text-white">
 	<div class="pointer-events-none absolute -right-32 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.5),transparent_65%)]" aria-hidden="true"></div>
-	<div class="container-x py-14 sm:py-20">
+	<?php // A compact band so the stories start right away: the path, the title and intro on the left, "One of our customers?" on the right. ?>
+	<div class="container-x py-6 sm:py-9">
 		<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
 			<a class="text-action hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a>
 			<span class="mx-1.5" aria-hidden="true">/</span>
@@ -35,26 +36,35 @@ $dns_v4_share = dns_v4_portfolio_share_url();
 				<span aria-current="page"><?php echo esc_html( $dns_v4_name ); ?></span>
 			<?php endif; ?>
 		</nav>
-		<p class="eyebrow mt-6 text-accent"><?php echo esc_html( $dns_v4_name ); ?></p>
-		<h1 class="mt-3 max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-			<?php
-			echo $dns_v4_town
-				/* translators: %s: town */
-				? esc_html( sprintf( __( 'Our customers in %s', 'dns-theme-v4' ), $dns_v4_town->name ) )
-				: esc_html( dns_v4_opt( 'stories_title' ) );
-			?>
-		</h1>
-		<p class="mt-5 max-w-2xl text-lg leading-relaxed text-white/80 text-pretty"><?php echo esc_html( dns_v4_opt( 'portfolio_intro' ) ); ?></p>
-		<?php if ( $dns_v4_share ) : ?>
-			<a class="btn btn-accent mt-8" href="<?php echo esc_url( $dns_v4_share ); ?>"><?php esc_html_e( 'Share your story', 'dns-theme-v4' ); ?></a>
-		<?php endif; ?>
+		<div class="mt-4 grid items-end gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+			<div>
+				<h1 class="max-w-3xl font-display text-3xl leading-[1.05] tracking-tight text-balance sm:text-4xl lg:text-5xl">
+					<?php
+					echo $dns_v4_town
+						/* translators: %s: town */
+						? esc_html( sprintf( __( 'Our customers in %s', 'dns-theme-v4' ), $dns_v4_town->name ) )
+						: esc_html( dns_v4_opt( 'stories_title' ) );
+					?>
+				</h1>
+				<p class="mt-3 line-clamp-2 max-w-2xl text-base leading-relaxed text-white/80 text-pretty sm:text-lg"><?php echo esc_html( dns_v4_opt( 'portfolio_intro' ) ); ?></p>
+			</div>
+			<?php if ( $dns_v4_share ) : ?>
+				<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-card bg-white/10 p-5 ring-1 ring-white/15 lg:ml-auto lg:max-w-md">
+					<div>
+						<p class="font-display text-xl leading-tight"><?php esc_html_e( 'One of our customers?', 'dns-theme-v4' ); ?></p>
+						<p class="mt-1 text-sm text-white/75"><?php esc_html_e( 'Share your story and photos. We read every one.', 'dns-theme-v4' ); ?></p>
+					</div>
+					<a class="btn btn-accent shrink-0" href="<?php echo esc_url( $dns_v4_share ); ?>"><?php esc_html_e( 'Share your story', 'dns-theme-v4' ); ?></a>
+				</div>
+			<?php endif; ?>
+		</div>
 	</div>
 </section>
 
-<section class="section bg-surface">
+<section class="bg-surface py-8 sm:py-12">
 	<div class="container-x">
 		<?php if ( count( $dns_v4_towns ) > 1 ) : ?>
-			<nav class="mb-10 flex flex-wrap gap-2" aria-label="<?php esc_attr_e( 'Filter by town', 'dns-theme-v4' ); ?>">
+			<nav class="mb-6 flex flex-wrap gap-2" aria-label="<?php esc_attr_e( 'Filter by town', 'dns-theme-v4' ); ?>">
 				<a class="chip <?php echo $dns_v4_town ? 'bg-white' : 'chip--active'; ?>" href="<?php echo esc_url( $dns_v4_all ); ?>"<?php echo $dns_v4_town ? '' : ' aria-current="page"'; ?>><?php esc_html_e( 'All towns', 'dns-theme-v4' ); ?></a>
 				<?php foreach ( $dns_v4_towns as $dns_v4_t ) : ?>
 					<?php $dns_v4_on = $dns_v4_town && (int) $dns_v4_town->term_id === (int) $dns_v4_t->term_id; ?>
@@ -87,17 +97,3 @@ $dns_v4_share = dns_v4_portfolio_share_url();
 		<?php endif; ?>
 	</div>
 </section>
-
-<?php if ( $dns_v4_share && have_posts() ) : ?>
-	<section class="section">
-		<div class="container-x">
-			<div class="flex flex-col items-start justify-between gap-6 rounded-card bg-ink p-8 text-white sm:p-12 md:flex-row md:items-center">
-				<div>
-					<p class="font-display text-3xl leading-tight"><?php esc_html_e( 'One of our customers?', 'dns-theme-v4' ); ?></p>
-					<p class="mt-2 max-w-xl text-white/75"><?php esc_html_e( 'Tell us your story and send a few photos. We’d love to feature you and your backyard.', 'dns-theme-v4' ); ?></p>
-				</div>
-				<a class="btn btn-accent btn-lg shrink-0" href="<?php echo esc_url( $dns_v4_share ); ?>"><?php esc_html_e( 'Share your story', 'dns-theme-v4' ); ?></a>
-			</div>
-		</div>
-	</section>
-<?php endif; ?>

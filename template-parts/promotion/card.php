@@ -71,7 +71,7 @@ $dns_v4_dates    = $dns_v4_p['hide_dates'] ? '' : dns_v4_promotion_dates( $dns_v
 			<a class="after:absolute after:inset-0 hover:underline" href="<?php echo esc_url( $dns_v4_p['url'] ); ?>"><?php echo esc_html( $dns_v4_p['title'] ); ?></a>
 		</h3>
 		<?php if ( $dns_v4_p['excerpt'] ) : ?>
-			<p class="mt-2 text-[15px] leading-relaxed text-ink/70"><?php echo esc_html( wp_html_excerpt( $dns_v4_p['excerpt'], 150, '…' ) ); ?></p>
+			<p class="mt-2 line-clamp-2 text-[15px] leading-relaxed text-ink/70"><?php echo esc_html( wp_html_excerpt( $dns_v4_p['excerpt'], 150, '…' ) ); ?></p>
 		<?php endif; ?>
 		<?php if ( $dns_v4_dates ) : ?>
 			<p class="mt-3 inline-flex items-center gap-2 text-sm text-ink/65"><?php dns_v4_the_icon( 'calendar', 'h-4 w-4 shrink-0' ); ?><?php echo esc_html( $dns_v4_dates ); ?></p>

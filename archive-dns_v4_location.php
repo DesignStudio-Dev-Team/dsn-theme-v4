@@ -31,8 +31,7 @@ $dns_v4_name = dns_v4_locations_label();
 			<a class="text-action hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a>
 			<span class="mx-1.5" aria-hidden="true">/</span><span aria-current="page"><?php echo esc_html( $dns_v4_name ); ?></span>
 		</nav>
-		<p class="eyebrow mt-6 text-accent"><?php esc_html_e( 'Visit us', 'dns-theme-v4' ); ?></p>
-		<h1 class="mt-3 max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl"><?php echo esc_html( $dns_v4_name ); ?></h1>
+		<h1 class="mt-6 max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl"><?php echo esc_html( $dns_v4_name ); ?></h1>
 		<?php if ( dns_v4_opt( 'locations_intro' ) ) : ?>
 			<p class="mt-5 max-w-2xl text-lg leading-relaxed text-white/80 text-pretty"><?php echo esc_html( dns_v4_opt( 'locations_intro' ) ); ?></p>
 		<?php endif; ?>
@@ -56,7 +55,7 @@ $dns_v4_name = dns_v4_locations_label();
 <section class="section bg-white">
 	<div class="container-x">
 		<?php if ( $dns_v4_showrooms ) : ?>
-			<?php dns_v4_section_heading( __( 'Showrooms', 'dns-theme-v4' ), __( 'Come sit in the spas and talk to our team.', 'dns-theme-v4' ) ); ?>
+			<?php dns_v4_section_heading( __( 'Come sit in the spas and talk to our team.', 'dns-theme-v4' ) ); ?>
 			<ul class="m-0 mt-12 grid list-none gap-6 p-0 <?php echo esc_attr( dns_v4_grid_class( 'locations' ) ); ?>">
 				<?php foreach ( $dns_v4_showrooms as $dns_v4_i => $dns_v4_s ) : ?>
 					<li><?php get_template_part( 'template-parts/location/card', null, array( 'location' => $dns_v4_s, 'i' => $dns_v4_i ) ); ?></li>
@@ -75,7 +74,7 @@ $dns_v4_name = dns_v4_locations_label();
 <?php if ( $dns_v4_groups ) : ?>
 	<section class="section border-t border-ink/10 bg-white" id="towns">
 		<div class="container-x">
-			<?php dns_v4_section_heading( __( 'Areas we serve', 'dns-theme-v4' ), __( 'Close to home, wherever home is.', 'dns-theme-v4' ), __( 'We deliver, install and service spas in all of these towns. Pick yours to see your nearest showroom and how to get there.', 'dns-theme-v4' ) ); ?>
+			<?php dns_v4_section_heading( __( 'Close to home, wherever home is.', 'dns-theme-v4' ), __( 'We deliver, install and service spas in all of these towns. Pick yours to see your nearest showroom and how to get there.', 'dns-theme-v4' ) ); ?>
 			<div class="mt-12 grid gap-10 <?php echo count( $dns_v4_groups ) > 1 ? 'md:grid-cols-2' : ''; ?>">
 				<?php foreach ( $dns_v4_groups as $dns_v4_g ) : ?>
 					<div class="reveal">

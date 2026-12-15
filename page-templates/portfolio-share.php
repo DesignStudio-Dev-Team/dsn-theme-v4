@@ -34,7 +34,6 @@ while ( have_posts() ) :
 	<section class="section bg-surface">
 		<div class="container-x grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
 			<div>
-				<p class="eyebrow text-primary"><?php esc_html_e( 'How it works', 'dns-theme-v4' ); ?></p>
 				<h2 class="mt-3 font-display text-3xl leading-tight text-ink sm:text-4xl"><?php esc_html_e( 'Your story, in your words', 'dns-theme-v4' ); ?></h2>
 				<ul class="m-0 mt-6 list-none space-y-4 p-0 text-ink/75">
 					<?php

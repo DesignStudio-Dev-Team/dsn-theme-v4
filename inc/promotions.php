@@ -807,6 +807,37 @@ function dns_v4_promotion_products( $promo, $limit = 8 ) {
 }
 
 /**
+ * The year-round offers (Promotions → Settings): rows that have a title, with
+ * a safe icon name and link. Empty when the switch is off.
+ *
+ * @return array[] Each: icon, title, text, link.
+ */
+function dns_v4_promotion_evergreen() {
+	static $cache = array();
+	$key = dns_v4_lang_key( 'evergreen' );
+	if ( isset( $cache[ $key ] ) ) {
+		return $cache[ $key ];
+	}
+	$out = array();
+	if ( dns_v4_opt( 'promotions_evergreen_on' ) ) {
+		foreach ( (array) dns_v4_opt( 'promotions_evergreen' ) as $row ) {
+			$title = isset( $row['title'] ) ? trim( (string) $row['title'] ) : '';
+			if ( '' === $title ) {
+				continue;
+			}
+			$out[] = array(
+				'icon'  => ! empty( $row['icon'] ) ? sanitize_key( $row['icon'] ) : 'tag',
+				'title' => $title,
+				'text'  => isset( $row['text'] ) ? trim( (string) $row['text'] ) : '',
+				'link'  => isset( $row['link'] ) ? trim( (string) $row['link'] ) : '',
+			);
+		}
+	}
+	$cache[ $key ] = $out;
+	return $out;
+}
+
+/**
  * Products on sale for the Promotions page's "On sale now" shop block:
  * every product with a sale price running in WooCommerce, plus the products
  * in the "On Sale Now" category (slug on-sale-now), or only that category

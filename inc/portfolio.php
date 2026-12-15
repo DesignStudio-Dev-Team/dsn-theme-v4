@@ -377,6 +377,9 @@ add_action(
 	'add_meta_boxes',
 	function () {
 		if ( dns_v4_portfolio_enabled() ) {
+			// Say what the Excerpt box is for: it is the short quote on the cards.
+			remove_meta_box( 'postexcerpt', DNS_V4_PORTFOLIO_CPT, 'normal' );
+			add_meta_box( 'postexcerpt', __( 'Short quote for the cards', 'dns-theme-v4' ), 'post_excerpt_meta_box', DNS_V4_PORTFOLIO_CPT, 'normal', 'default' );
 			/* translators: %s: name for one portfolio item, e.g. Story */
 			add_meta_box( 'dns_v4_story', sprintf( __( '%s details', 'dns-theme-v4' ), dns_v4_portfolio_label( 'singular' ) ), 'dns_v4_portfolio_meta_box', DNS_V4_PORTFOLIO_CPT, 'normal', 'high' );
 		}
@@ -397,10 +400,11 @@ function dns_v4_portfolio_meta_box( $post ) {
 	$fields  = array(
 		'_os_name'  => array( __( 'Customer name, as shown', 'dns-theme-v4' ), __( 'e.g. “Megan R.” or “The Andersons”', 'dns-theme-v4' ), 'text' ),
 		'_os_model' => array( __( 'Product', 'dns-theme-v4' ), __( 'e.g. Limelight® Pulse, 16×32 in-ground pool', 'dns-theme-v4' ), 'text' ),
-		'_os_town'  => array( __( 'Town', 'dns-theme-v4' ), __( 'town only — never a street address; it gets its own page', 'dns-theme-v4' ), 'text' ),
+		'_os_town'  => array( __( 'Town', 'dns-theme-v4' ), __( 'town only — never a street address. It is added to Towns automatically and gets its own page, so you don’t need the Towns menu', 'dns-theme-v4' ), 'text' ),
 		'_os_state' => array( __( 'State', 'dns-theme-v4' ), '', 'text' ),
 		'_os_video' => array( __( 'Video link', 'dns-theme-v4' ), __( 'YouTube or Vimeo — optional', 'dns-theme-v4' ), 'url' ),
 	);
+	echo '<p class="description">' . esc_html__( 'Where things show: the Main photo and More photos are the carousel at the top of the story. The Short quote (below) is the card text on the Portfolio page. The editor above holds the full review, shown in two lines with a “Read more” link. The Customer photo is the small round picture next to their name.', 'dns-theme-v4' ) . '</p>';
 	echo '<div class="dns-v4-story-grid">';
 	foreach ( $fields as $key => $f ) {
 		$id = 'dns-v4' . str_replace( '_', '-', $key );
@@ -436,7 +440,7 @@ function dns_v4_portfolio_meta_box( $post ) {
 		echo '</div>';
 	}
 	echo '</div>';
-	echo '<p class="description">' . esc_html__( 'Tip: the Excerpt box holds the short quote shown on the cards; the full story goes in the editor. The web address is made from Product and Town (e.g. limelight-pulse-owner-in-vernon) unless you change it yourself.', 'dns-theme-v4' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Tip: The web address is made from Product and Town (e.g. limelight-pulse-owner-in-vernon) unless you change it yourself.', 'dns-theme-v4' ) . '</p>';
 }
 
 /**

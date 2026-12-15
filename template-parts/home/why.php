@@ -23,7 +23,7 @@ $dns_v4_img    = ! empty( $dns_v4_slides[1]['image'] ) ? (int) $dns_v4_slides[1]
 			</div>
 		</div>
 		<div>
-			<?php dns_v4_section_heading( __( 'Why buy from us', 'dns-theme-v4' ), dns_v4_opt( 'why_title' ), dns_v4_opt( 'why_text' ), 'left' ); ?>
+			<?php dns_v4_section_heading( dns_v4_opt( 'why_title' ), dns_v4_opt( 'why_text' ), 'left' ); ?>
 			<div class="mt-10 grid gap-x-8 gap-y-9 sm:grid-cols-2">
 				<?php foreach ( $dns_v4_items as $dns_v4_i => $dns_v4_w ) : ?>
 					<div class="reveal" style="--d:<?php echo (int) $dns_v4_i * 80; ?>ms">

@@ -20,7 +20,7 @@ foreach ( $dns_v4_tubs as $dns_v4_p ) {
 ?>
 <section class="section bg-white" data-filter-group>
 	<div class="container-x">
-		<?php dns_v4_section_heading( __( 'Featured models', 'dns-theme-v4' ), __( 'Find the one that feels like yours.', 'dns-theme-v4' ), __( 'Explore our most-loved models, then come visit us — a locally owned team that’s happy to help with financing.', 'dns-theme-v4' ) ); ?>
+		<?php dns_v4_section_heading( __( 'Find the one that feels like yours.', 'dns-theme-v4' ), __( 'Explore our most-loved models, then come visit us — a locally owned team that’s happy to help with financing.', 'dns-theme-v4' ) ); ?>
 
 		<?php if ( count( $dns_v4_groups ) > 1 ) : ?>
 			<div class="reveal mt-10 flex justify-center">

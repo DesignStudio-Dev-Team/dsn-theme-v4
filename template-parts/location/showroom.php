@@ -37,17 +37,7 @@ $dns_v4_map_title = sprintf( __( 'Map of %s', 'dns-theme-v4' ), $dns_v4_l['name'
 					<a class="text-action hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_LOCATION_CPT ) ); ?>"><?php echo esc_html( $dns_v4_name ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>
 					<span aria-current="page"><?php echo esc_html( $dns_v4_l['name'] ); ?></span>
 				</nav>
-				<p class="eyebrow mt-6 text-accent">
-					<?php
-					echo esc_html(
-						$dns_v4_l['place']
-							/* translators: %s: city, state */
-							? sprintf( __( 'Hot tub showroom in %s', 'dns-theme-v4' ), $dns_v4_l['place'] )
-							: __( 'Hot tub showroom', 'dns-theme-v4' )
-					);
-					?>
-				</p>
-				<h1 class="mt-3 font-display text-4xl leading-[1.06] tracking-tight text-balance sm:text-5xl lg:text-6xl"><?php echo esc_html( $dns_v4_l['name'] ); ?></h1>
+				<h1 class="mt-6 font-display text-4xl leading-[1.06] tracking-tight text-balance sm:text-5xl lg:text-6xl"><?php echo esc_html( $dns_v4_l['name'] ); ?></h1>
 				<?php if ( $dns_v4_l['excerpt'] ) : ?>
 					<p class="mt-5 max-w-xl text-lg leading-relaxed text-white/80 text-pretty"><?php echo esc_html( $dns_v4_l['excerpt'] ); ?></p>
 				<?php endif; ?>
@@ -142,7 +132,7 @@ $dns_v4_map_title = sprintf( __( 'Map of %s', 'dns-theme-v4' ), $dns_v4_l['name'
 <?php if ( $dns_v4_towns ) : ?>
 	<section class="section border-t border-ink/10 bg-white" id="towns">
 		<div class="container-x">
-			<?php /* translators: %s: showroom name */ dns_v4_section_heading( __( 'Areas we serve', 'dns-theme-v4' ), sprintf( __( 'Towns served by %s', 'dns-theme-v4' ), $dns_v4_l['name'] ), __( 'We deliver, install and service spas in all of these towns.', 'dns-theme-v4' ) ); ?>
+			<?php /* translators: %s: showroom name */ dns_v4_section_heading( sprintf( __( 'Towns served by %s', 'dns-theme-v4' ), $dns_v4_l['name'] ), __( 'We deliver, install and service spas in all of these towns.', 'dns-theme-v4' ) ); ?>
 			<ul class="m-0 mt-10 flex list-none flex-wrap justify-center gap-2 p-0">
 				<?php foreach ( $dns_v4_towns as $dns_v4_t ) : ?>
 					<li><a class="chip bg-surface hover:border-current" href="<?php echo esc_url( $dns_v4_t['url'] ); ?>"><?php echo esc_html( $dns_v4_t['name'] ); ?></a></li>
@@ -155,7 +145,7 @@ $dns_v4_map_title = sprintf( __( 'Map of %s', 'dns-theme-v4' ), $dns_v4_l['name'
 <?php if ( $dns_v4_others ) : ?>
 	<section class="section bg-white <?php echo $dns_v4_towns ? 'pt-0' : 'border-t border-ink/10'; ?>">
 		<div class="container-x">
-			<?php dns_v4_section_heading( $dns_v4_name, __( 'Our other showrooms', 'dns-theme-v4' ) ); ?>
+			<?php dns_v4_section_heading( __( 'Our other showrooms', 'dns-theme-v4' ) ); ?>
 			<ul class="m-0 mt-12 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
 				<?php foreach ( array_slice( $dns_v4_others, 0, 3 ) as $dns_v4_i => $dns_v4_s ) : ?>
 					<li><?php get_template_part( 'template-parts/location/card', null, array( 'location' => $dns_v4_s, 'i' => $dns_v4_i ) ); ?></li>

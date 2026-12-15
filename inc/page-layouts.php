@@ -221,6 +221,7 @@ function dns_v4_single_use_templates() {
 		'page-templates/portfolio-share.php',
 		'page-templates/blog-landing.php',
 		'page-templates/wishlist.php',
+		'page-templates/about.php',
 	);
 }
 

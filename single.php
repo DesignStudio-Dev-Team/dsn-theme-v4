@@ -119,7 +119,6 @@ while ( have_posts() ) :
 			<!-- Right column on wide screens, under the article otherwise -->
 			<div class="mt-12 md:col-span-9 md:col-start-4 xl:col-span-3 xl:col-start-10 xl:mt-0 xl:self-start xl:sticky xl:top-[calc(var(--toc-top,0px)+var(--dns-v4-adminbar)+1rem)]">
 				<div class="rounded-card bg-ink p-7 text-white">
-					<p class="eyebrow text-white"><?php esc_html_e( 'Talk to an expert', 'dns-theme-v4' ); ?></p>
 					<p class="mt-3 font-display text-2xl leading-tight text-balance"><?php esc_html_e( 'Questions about your backyard, budget or model?', 'dns-theme-v4' ); ?></p>
 					<p class="mt-3 text-sm text-white/80"><?php esc_html_e( 'Get honest answers, today’s pricing and financing help from our local team.', 'dns-theme-v4' ); ?></p>
 					<?php echo dns_v4_quote_button( dns_v4_opt( 'quote_label' ), 'btn btn-accent mt-6 w-full', array( 'source' => 'article-sidebar' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

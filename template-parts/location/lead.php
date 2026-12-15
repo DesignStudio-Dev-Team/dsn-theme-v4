@@ -3,7 +3,7 @@
  * Band at the foot of the Locations and Promotions pages: why shop local, and
  * the page form (Theme Settings → Forms & Pop-ups, or a form shortcode of its own).
  *
- * Args: title, text, eyebrow, form (a form shortcode instead of the page
+ * Args: title, text, form (a form shortcode instead of the page
  * form), id (the section's anchor).
  *
  * @package DNS_V4
@@ -13,7 +13,6 @@ defined( 'ABSPATH' ) || exit;
 
 $dns_v4_title   = ! empty( $args['title'] ) ? (string) $args['title'] : __( 'Let’s find the right fit for your backyard.', 'dns-theme-v4' );
 $dns_v4_text    = ! empty( $args['text'] ) ? (string) $args['text'] : __( 'Tell us a little about what you’re looking for. A member of our local team will get back to you with pricing, current promotions and financing options — no pressure, no obligation.', 'dns-theme-v4' );
-$dns_v4_eyebrow = ! empty( $args['eyebrow'] ) ? (string) $args['eyebrow'] : __( 'Shop local', 'dns-theme-v4' );
 $dns_v4_id      = ! empty( $args['id'] ) ? (string) $args['id'] : 'location-quote';
 $dns_v4_form    = isset( $args['form'] ) ? (string) $args['form'] : '';
 $dns_v4_points  = array(
@@ -25,7 +24,7 @@ $dns_v4_points  = array(
 <section class="section bg-surface" id="<?php echo esc_attr( $dns_v4_id ); ?>">
 	<div class="container-x grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
 		<div>
-			<?php dns_v4_section_heading( $dns_v4_eyebrow, $dns_v4_title, $dns_v4_text, 'left' ); ?>
+			<?php dns_v4_section_heading( $dns_v4_title, $dns_v4_text, 'left' ); ?>
 			<ul class="m-0 mt-8 grid list-none gap-5 p-0">
 				<?php foreach ( $dns_v4_points as $dns_v4_i => $dns_v4_p ) : ?>
 					<li class="reveal flex gap-4" style="--d:<?php echo (int) $dns_v4_i * 80; ?>ms">

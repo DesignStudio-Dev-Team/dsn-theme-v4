@@ -7175,9 +7175,6 @@ msgstr "Vaak samen gekocht"
 #~ msgid "Interest"
 #~ msgstr "Interesse"
 
-#~ msgid "Timeline"
-#~ msgstr "Planning"
-
 #~ msgid "Quiz answers"
 #~ msgstr "Quizantwoorden"
 
@@ -7781,3 +7778,549 @@ msgstr "Laat mensen nieuwe FAQ’s goedkeuren met een privélink, zonder in te l
 #: inc/faq.php
 msgid "Send this link to whoever should approve the new FAQs. Anyone who has it can approve, so make a new link (the old one stops working) if it reaches the wrong person. It works once you save."
 msgstr "Stuur deze link naar wie de nieuwe FAQ’s mag goedkeuren. Wie de link heeft kan goedkeuren, dus maak een nieuwe link (de oude werkt dan niet meer) als hij bij de verkeerde persoon terechtkomt. Hij werkt zodra u opslaat."
+
+#: inc/about.php
+msgid "(opens in a new tab)"
+msgstr "(opent in een nieuw tabblad)"
+
+#: inc/about.php
+msgid "A great backyard takes more than a hot tub. These neighbours help us do it right."
+msgstr "Een mooie tuin vraagt meer dan een hottub. Deze buren helpen ons het goed te doen."
+
+#: inc/about.php
+msgid "About Us page"
+msgstr "Pagina Over ons"
+
+#: inc/about.php
+msgid "About us"
+msgstr "Over ons"
+
+#: inc/about.php
+msgid "Add a cause or team"
+msgstr "Een goed doel of team toevoegen"
+
+#: inc/about.php
+msgid "Add a milestone"
+msgstr "Een mijlpaal toevoegen"
+
+#: inc/about.php
+msgid "Add a number"
+msgstr "Een cijfer toevoegen"
+
+#: inc/about.php
+msgid "Add a partner"
+msgstr "Een partner toevoegen"
+
+#: inc/about.php
+msgid "Add a person"
+msgstr "Een persoon toevoegen"
+
+#: inc/about.php
+msgid "Add a photo"
+msgstr "Een foto toevoegen"
+
+#: inc/about.php
+msgid "Add a post"
+msgstr "Een bericht toevoegen"
+
+#: inc/about.php
+msgid "Add a promise"
+msgstr "Een belofte toevoegen"
+
+#: inc/about.php
+msgid "Add an award"
+msgstr "Een prijs toevoegen"
+
+#: inc/about.php
+msgid "Application: %s"
+msgstr "Sollicitatie: %s"
+
+#: inc/about.php
+msgid "Apply by %s."
+msgstr "Solliciteer vóór %s."
+
+#: inc/about.php
+msgid "Apply by email"
+msgstr "Solliciteer per e-mail"
+
+#: inc/about.php
+msgid "Apply now"
+msgstr "Nu solliciteren"
+
+#: inc/about.php
+msgid "Awards"
+msgstr "Prijzen"
+
+#: inc/about.php
+msgid "Awards and recognition you are proud of."
+msgstr "Prijzen en erkenning waar je trots op bent."
+
+#: inc/about.php
+msgid "Better together: the local pros we work with"
+msgstr "Samen sterker: de lokale vakmensen met wie we werken"
+
+#: inc/about.php
+msgid "Can be done from home"
+msgstr "Kan vanuit huis"
+
+#: inc/about.php
+msgid "Careers"
+msgstr "Vacatures"
+
+#: inc/about.php
+msgid "Come grow with us"
+msgstr "Groei met ons mee"
+
+#: inc/about.php
+msgid "Come see us in person"
+msgstr "Kom langs en maak kennis"
+
+#: inc/about.php
+msgid "Community"
+msgstr "Gemeenschap"
+
+#: inc/about.php
+msgid "Connect with %s"
+msgstr "Neem contact op met %s"
+
+#: inc/about.php
+msgid "Contract"
+msgstr "Contract"
+
+#: inc/about.php
+msgid "Customer support"
+msgstr "Klantenservice"
+
+#: inc/about.php
+msgid "Email for applications"
+msgstr "E-mailadres voor sollicitaties"
+
+#: inc/about.php
+msgid "Everyone"
+msgstr "Iedereen"
+
+#: inc/about.php
+msgid "Filter the team"
+msgstr "Het team filteren"
+
+#: inc/about.php
+msgid "Follow along"
+msgstr "Volg ons"
+
+#: inc/about.php
+msgid "Friendly, local and glad to help."
+msgstr "Vriendelijk, lokaal en graag van dienst."
+
+#: inc/about.php
+msgid "Full-time"
+msgstr "Voltijd"
+
+#: inc/about.php
+msgid "Get in touch"
+msgstr "Neem contact op"
+
+#: inc/about.php
+msgid "Give people a “Group” (a department or a showroom) and visitors can filter the team by it."
+msgstr "Geef mensen een “Groep” (een afdeling of een showroom) en bezoekers kunnen het team daarop filteren."
+
+#: inc/about.php
+msgid "Giving back close to home"
+msgstr "Iets terugdoen dicht bij huis"
+
+#: inc/about.php
+msgid "Heading (blank = the standard one)"
+msgstr "Kop (leeg = de standaardkop)"
+
+#: inc/about.php
+msgid "Headline (blank = the page title)"
+msgstr "Kop (leeg = de paginatitel)"
+
+#: inc/about.php
+msgid "How we got here"
+msgstr "Hoe we hier kwamen"
+
+#: inc/about.php
+msgid "Installs, behind-the-scenes moments and happy backyards, fresh from our feeds."
+msgstr "Installaties, momenten achter de schermen en blije tuinen, vers uit onze feeds."
+
+#: inc/about.php
+msgid "Interested?"
+msgstr "Interesse?"
+
+#: inc/about.php
+msgid "Internship"
+msgstr "Stage"
+
+#: inc/about.php
+msgid "Intro text on the Careers page"
+msgstr "Introtekst op de vacaturepagina"
+
+#: inc/about.php
+msgid "Job opening"
+msgstr "Vacature"
+
+#: inc/about.php
+msgid "Job openings, each on its own page that Google can show as a job. Only needed if you hire often; for a few openings the Careers block of the About Us page is enough. The newest openings also show on the About Us page."
+msgstr "Vacatures, elk op een eigen pagina die Google als vacature kan tonen. Alleen nodig als je vaak mensen zoekt; voor een paar vacatures volstaat het blok Vacatures op de pagina Over ons. De nieuwste vacatures staan ook op de pagina Over ons."
+
+#: inc/about.php
+msgid "Job type"
+msgstr "Soort baan"
+
+#: inc/about.php
+msgid "Join a friendly local team that helps families enjoy their backyards. See what is open right now."
+msgstr "Word deel van een vriendelijk lokaal team dat gezinnen helpt genieten van hun tuin. Bekijk wat er nu open staat."
+
+#: inc/about.php
+msgid "Join our team"
+msgstr "Word deel van ons team"
+
+#: inc/about.php
+msgid "Last day to apply (optional: the opening leaves the list after this day)"
+msgstr "Laatste dag om te solliciteren (optioneel: de vacature verdwijnt na deze dag uit de lijst)"
+
+#: inc/about.php
+msgid "Learn more"
+msgstr "Meer weten"
+
+#: inc/about.php
+msgid "Local businesses you work with: electricians, deck builders, landscapers, concrete crews."
+msgstr "Lokale bedrijven met wie je samenwerkt: elektriciens, terrasbouwers, hoveniers, betonploegen."
+
+#: inc/about.php
+msgid "Locations and storefronts"
+msgstr "Locaties en winkelpanden"
+
+#: inc/about.php
+msgid "Meet the team"
+msgstr "Maak kennis met het team"
+
+#: inc/about.php
+msgid "Milestones (any order: they are shown oldest first)"
+msgstr "Mijlpalen (in willekeurige volgorde: de oudste staat bovenaan)"
+
+#: inc/about.php
+msgid "Name for one item (e.g. Job opening, Position)"
+msgstr "Naam voor één item (bijv. Vacature, Functie)"
+
+#: inc/about.php
+msgid "Name shown on the site (e.g. Careers, Jobs, Join Our Team)"
+msgstr "Naam op de site (bijv. Vacatures, Werken bij, Word deel van ons team)"
+
+#: inc/about.php
+msgid "No openings right now"
+msgstr "Op dit moment geen vacatures"
+
+#: inc/about.php
+msgid "On social"
+msgstr "Op social media"
+
+#: inc/about.php
+msgid "Opening details"
+msgstr "Gegevens van de vacature"
+
+#: inc/about.php
+msgid "Or an email to send applications to (blank = the email under Careers → Settings)"
+msgstr "Of een e-mailadres voor sollicitaties (leeg = het e-mailadres onder Vacatures → Instellingen)"
+
+#: inc/about.php
+msgid "Our journey"
+msgstr "Ons verhaal in jaren"
+
+#: inc/about.php
+msgid "Our story"
+msgstr "Ons verhaal"
+
+#: inc/about.php
+msgid "Our team"
+msgstr "Ons team"
+
+#: inc/about.php
+msgid "Part-time"
+msgstr "Deeltijd"
+
+#: inc/about.php
+msgid "Partners"
+msgstr "Partners"
+
+#: inc/about.php
+msgid "Pay (optional)"
+msgstr "Salaris (optioneel)"
+
+#: inc/about.php
+msgid "People"
+msgstr "Mensen"
+
+#: inc/about.php
+msgid "Photo (your showroom, your team or a customer’s backyard; blank = the featured image)"
+msgstr "Foto (je showroom, je team of de tuin van een klant; leeg = de uitgelichte afbeelding)"
+
+#: inc/about.php
+msgid "Photo beside the story"
+msgstr "Foto naast het verhaal"
+
+#: inc/about.php
+msgid "Posts and reels"
+msgstr "Berichten en reels"
+
+#: inc/about.php
+msgid "Proudly serving"
+msgstr "Met trots actief in"
+
+#: inc/about.php
+msgid "Questions, service or a little advice: our local team is happy to help, for as long as you own your spa."
+msgstr "Vragen, onderhoud of een beetje advies: ons lokale team helpt je graag, zolang je je spa hebt."
+
+#: inc/about.php
+msgid "Read our story"
+msgstr "Lees ons verhaal"
+
+#: inc/about.php
+msgid "Recognition we’re proud of"
+msgstr "Erkenning waar we trots op zijn"
+
+#: inc/about.php
+msgid "Seasonal"
+msgstr "Seizoenswerk"
+
+#: inc/about.php
+msgid "See all openings"
+msgstr "Bekijk alle vacatures"
+
+#: inc/about.php
+msgid "See the details"
+msgstr "Bekijk de details"
+
+#: inc/about.php
+msgid "See what we’re up to"
+msgstr "Zie waar we mee bezig zijn"
+
+#: inc/about.php
+msgid "Send us your details"
+msgstr "Stuur ons je gegevens"
+
+#: inc/about.php
+msgid "Separate them with commas, for example Minneapolis, St. Paul, Eden Prairie."
+msgstr "Scheid ze met komma’s, bijvoorbeeld Minneapolis, St. Paul, Eden Prairie."
+
+#: inc/about.php
+msgid "Set photo"
+msgstr "Foto instellen"
+
+#: inc/about.php
+msgid "Short intro under the heading (optional)"
+msgstr "Korte inleiding onder de kop (optioneel)"
+
+#: inc/about.php
+msgid "Short text under the headline"
+msgstr "Korte tekst onder de kop"
+
+#: inc/about.php
+msgid "Show that you care about your customers long after the sale."
+msgstr "Laat zien dat je je klanten ook na de verkoop niet vergeet."
+
+#: inc/about.php
+msgid "Show the careers block"
+msgstr "Het blok Vacatures tonen"
+
+#: inc/about.php
+msgid "Show the locations block"
+msgstr "Het blok Locaties tonen"
+
+#: inc/about.php
+msgid "Show your best posts, especially videos and reels. A video file from your Media Library plays right on the page; a YouTube link plays when it is clicked; any other link opens the post."
+msgstr "Toon je beste berichten, vooral video’s en reels. Een videobestand uit je mediabibliotheek speelt direct op de pagina; een YouTube-link speelt na een klik; elke andere link opent het bericht."
+
+#: inc/about.php
+msgid "Show your phone number and the “Explore My Options” button under the promises"
+msgstr "Je telefoonnummer en de knop “Ontdek mijn opties” onder de beloftes tonen"
+
+#: inc/about.php
+msgid "Show “Follow along” buttons with your social profiles (Theme Settings → General)"
+msgstr "Knoppen “Volg ons” met je socialemediaprofielen tonen (Thema-instellingen → Algemeen)"
+
+#: inc/about.php
+msgid "Showroom details"
+msgstr "Details van de showroom"
+
+#: inc/about.php
+msgid "Small line above the headline (e.g. Family-owned since 1998)"
+msgstr "Kleine regel boven de kop (bijv. Familiebedrijf sinds 1998)"
+
+#: inc/about.php
+msgid "Social media"
+msgstr "Sociale media"
+
+#: inc/about.php
+msgid "Social post"
+msgstr "Social-mediabericht"
+
+#: inc/about.php
+msgid "Sponsorships and community"
+msgstr "Sponsoring en gemeenschap"
+
+#: inc/about.php
+msgid "Stop by, look around and talk with a local team that knows your area."
+msgstr "Kom langs, kijk rond en praat met een lokaal team dat jouw regio kent."
+
+#: inc/about.php
+msgid "Storefront and showroom photos"
+msgstr "Foto’s van winkelpand en showroom"
+
+#: inc/about.php
+msgid "Support"
+msgstr "Service"
+
+#: inc/about.php
+msgid "Team"
+msgstr "Team"
+
+#: inc/about.php
+msgid "Team or department"
+msgstr "Team of afdeling"
+
+#: inc/about.php
+msgid "The first thing visitors see: say who you are and why you are the local leader. The page title is the headline unless you write a different one here."
+msgstr "Het eerste wat bezoekers zien: zeg wie je bent en waarom je de lokale marktleider bent. De paginatitel is de kop, tenzij je hier een andere schrijft."
+
+#: inc/about.php
+msgid "The local causes, teams and events you support."
+msgstr "De lokale goede doelen, teams en evenementen die je steunt."
+
+#: inc/about.php
+msgid "The milestones of your company: founding, new product lines, new showrooms, new owners or managers."
+msgstr "De mijlpalen van je bedrijf: oprichting, nieuwe productlijnen, nieuwe showrooms, nieuwe eigenaren of managers."
+
+#: inc/about.php
+msgid "The page text above (the big box) is your story. Add a photo beside it here."
+msgstr "De paginatekst hierboven (het grote vak) is je verhaal. Voeg hier een foto ernaast toe."
+
+#: inc/about.php
+msgid "The page text above is the job description. Use “Excerpt” for the short line shown on the list, and “Photo” for a picture."
+msgstr "De paginatekst hierboven is de functieomschrijving. Gebruik “Samenvatting” voor de korte regel in de lijst en “Foto” voor een afbeelding."
+
+#: inc/about.php
+msgid "The people behind the name"
+msgstr "De mensen achter de naam"
+
+#: inc/about.php
+msgid "This opening is closed. Take a look at what else is open."
+msgstr "Deze vacature is gesloten. Kijk wat er nog meer openstaat."
+
+#: inc/about.php
+msgid "Timeline"
+msgstr "Tijdlijn"
+
+#: inc/about.php
+msgid "Top of the page"
+msgstr "Bovenaan de pagina"
+
+#: inc/about.php
+msgid "Towns or regions you serve"
+msgstr "Plaatsen of regio’s waar je actief bent"
+
+#: inc/about.php
+msgid "Turn on Careers (when off, its pages and admin menu are hidden; your openings are kept)"
+msgstr "Vacatures aanzetten (uit = de pagina’s en het beheermenu zijn verborgen; je vacatures blijven bewaard)"
+
+#: inc/about.php
+msgid "Used for every opening that has no link or email of its own. The “Apply” button opens the visitor’s email with this address."
+msgstr "Gebruikt voor elke vacature zonder eigen link of e-mailadres. De knop “Solliciteer” opent de e-mail van de bezoeker met dit adres."
+
+#: inc/about.php
+msgid "Used for the button when there are no openings listed under Careers."
+msgstr "Gebruikt voor de knop als er geen vacatures onder Vacatures staan."
+
+#: inc/about.php
+msgid "Visit our showroom"
+msgstr "Bezoek onze showroom"
+
+#: inc/about.php
+msgid "Visit website"
+msgstr "Bezoek de website"
+
+#: inc/about.php
+msgid "We live and work here too. These are some of the causes and teams we’re proud to support."
+msgstr "Wij wonen en werken hier ook. Dit zijn enkele van de goede doelen en teams die we met trots steunen."
+
+#: inc/about.php
+msgid "Web address (e.g. careers, jobs, join-us) — must not match the address of an existing page"
+msgstr "Webadres (bijv. vacatures, werken-bij, word-deel-van-ons-team) — mag niet gelijk zijn aan het adres van een bestaande pagina"
+
+#: inc/about.php
+msgid "We’re always glad to meet good people. Get in touch and tell us about yourself."
+msgstr "We maken graag kennis met goede mensen. Neem contact op en vertel over jezelf."
+
+#: inc/about.php
+msgid "We’re here long after the sale"
+msgstr "We zijn er ook lang na de verkoop"
+
+#: inc/about.php
+msgid "Where applications go. The name, web address and intro text are under Content Types."
+msgstr "Waar sollicitaties naartoe gaan. De naam, het webadres en de introtekst staan onder Inhoudstypen."
+
+#: inc/about.php
+msgid "Where to apply or learn more (a link, or an email address)"
+msgstr "Waar je kunt solliciteren of meer te weten komt (een link of een e-mailadres)"
+
+#: inc/about.php
+msgid "Where to apply: a link (optional)"
+msgstr "Waar solliciteren: een link (optioneel)"
+
+#: inc/about.php
+msgid "Who you support"
+msgstr "Wie je steunt"
+
+#: inc/about.php
+msgid "With the Careers content type on (Theme Settings → Content Types), your newest open jobs show here by themselves. Without it, write a short text and add a link or an email."
+msgstr "Met het inhoudstype Vacatures aan (Thema-instellingen → Inhoudstypen) verschijnen je nieuwste openstaande vacatures hier vanzelf. Zonder schrijf je een korte tekst en voeg je een link of e-mailadres toe."
+
+#: inc/about.php
+msgid "Work from home"
+msgstr "Thuiswerk"
+
+#: inc/about.php
+msgid "Your numbers — they count up when visitors scroll to them. Best with 3 or 4 (e.g. 25+ · Years in business, 12,000 · Happy families)."
+msgstr "Je cijfers — ze tellen op als bezoekers ernaartoe scrollen. Het best met 3 of 4 (bijv. 25+ · Jaren in bedrijf, 12.000 · Tevreden gezinnen)."
+
+#: inc/about.php
+msgid "Your service promises (3 or 4 work best)"
+msgstr "Je servicebeloftes (3 of 4 werkt het best)"
+
+#: inc/about.php
+msgid "Your showrooms come from Locations in the admin menu (or the main address under Theme Settings → General). Add photos of your storefronts and showroom floors here."
+msgstr "Je showrooms komen uit Locaties in het beheermenu (of het hoofdadres onder Thema-instellingen → Algemeen). Voeg hier foto’s van je winkelpanden en showroomvloeren toe."
+
+#: inc/about.php
+msgid "about %s (opens in a new tab)"
+msgstr "over %s (opent in een nieuw tabblad)"
+
+#: inc/about.php
+msgid "e.g. $22–$28 an hour plus commission"
+msgstr "bijv. $22–$28 per uur plus commissie"
+
+#: inc/about.php
+msgid "e.g. Eden Prairie, MN"
+msgstr "bijv. Eden Prairie, MN"
+
+#: inc/about.php
+msgid "e.g. Sales, Service, Delivery"
+msgstr "bijv. Verkoop, Service, Levering"
+
+#: inc/about.php
+msgid "for %s (opens in a new tab)"
+msgstr "voor %s (opent in een nieuw tabblad)"
+
+#: inc/about.php
+msgid "https://…"
+msgstr "https://…"
+
+#: inc/about.php
+msgid "jobs@example.com"
+msgstr "vacatures@voorbeeld.nl"
+
+#: template-parts/about/careers.php
+msgid "See the %d opening"
+msgid_plural "See all %d openings"
+msgstr[0] "Bekijk de %d vacature"
+msgstr[1] "Bekijk alle %d vacatures"

@@ -12,7 +12,6 @@ defined( 'ABSPATH' ) || exit;
 		<div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgb(var(--c-primary)/.55),transparent_60%)]"></div>
 		<div class="container-x grid gap-12 py-16 lg:grid-cols-2 lg:py-24">
 			<div class="self-center">
-				<p class="eyebrow text-accent"><?php esc_html_e( 'No pressure. Just answers.', 'dns-theme-v4' ); ?></p>
 				<h2 class="mt-3 font-display text-4xl leading-tight lg:text-5xl"><?php echo esc_html( dns_v4_opt( 'cta_title' ) ); ?></h2>
 				<p class="mt-5 max-w-lg text-lg text-white/70"><?php echo esc_html( dns_v4_opt( 'cta_text' ) ); ?></p>
 				<ul class="mt-8 space-y-3 text-white/80">

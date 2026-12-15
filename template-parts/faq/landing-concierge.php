@@ -123,8 +123,7 @@ $dns_v4_i18n = array(
 		<div class="pointer-events-none absolute -bottom-48 -right-24 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-accent)/.14),transparent_65%)]"></div>
 		<div class="container-x grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
 			<div class="hero-in">
-				<p class="eyebrow text-primary"><?php echo esc_html( dns_v4_faq_copy( 'eyebrow', __( 'FAQ concierge', 'dns-theme-v4' ) ) ); ?></p>
-				<h1 class="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-ink text-balance sm:text-5xl lg:text-6xl"><?php echo esc_html( dns_v4_faq_copy( 'title', __( 'Answers, the way you’d ask a person', 'dns-theme-v4' ) ) ); ?></h1>
+				<h1 class="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-ink text-balance sm:text-5xl lg:text-6xl"><?php echo esc_html( dns_v4_faq_copy( 'title', dns_v4_faq_default( 'title' ) ) ); ?></h1>
 				<div class="mt-5 max-w-xl text-lg leading-relaxed text-ink/65 [&>*+*]:mt-4 [&_a]:text-action [&_a]:underline"><?php echo dns_v4_faq_intro( __( 'Tell our concierge what you’re thinking about and it walks you to the answer in three taps — or just type your question.', 'dns-theme-v4' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 				<ol class="m-0 mt-8 grid list-none gap-3 p-0">
 					<?php foreach ( array( __( 'Pick a product', 'dns-theme-v4' ), __( 'Choose a topic', 'dns-theme-v4' ), __( 'Get the answer instantly', 'dns-theme-v4' ) ) as $dns_v4_i => $dns_v4_step ) : ?>
@@ -194,7 +193,7 @@ $dns_v4_i18n = array(
 		<?php if ( $dns_v4_map ) : ?>
 			<section id="products" class="section scroll-mt-[calc(var(--header-h,80px)+1rem)] pt-14 sm:pt-16 lg:pt-20">
 				<div class="container-x">
-					<?php dns_v4_section_heading( dns_v4_faq_copy( 'lines_eyebrow', __( 'Browse by product', 'dns-theme-v4' ) ), dns_v4_faq_copy( 'lines_title', __( 'What can we help you with?', 'dns-theme-v4' ) ), dns_v4_faq_copy( 'lines_text', __( 'Every product has its own questions, grouped by topic — from buying and delivery to care and everyday use.', 'dns-theme-v4' ) ) ); ?>
+					<?php dns_v4_section_heading( dns_v4_faq_copy( 'lines_title', dns_v4_faq_default( 'lines_title' ) ), dns_v4_faq_copy( 'lines_text', dns_v4_faq_default( 'lines_text' ) ) ); ?>
 					<ul class="m-0 mt-12 grid list-none gap-6 p-0 sm:grid-cols-2 <?php echo esc_attr( $dns_v4_cols ); ?>">
 						<?php
 						foreach ( $dns_v4_map as $dns_v4_i => $dns_v4_col ) :
@@ -244,10 +243,9 @@ $dns_v4_i18n = array(
 				<div class="container-x">
 					<?php
 					dns_v4_section_heading(
-						dns_v4_faq_copy( 'company_eyebrow', __( 'Our company', 'dns-theme-v4' ) ),
 						/* translators: %s: site name */
-						dns_v4_faq_copy( 'company_title', sprintf( __( 'Questions about %s', 'dns-theme-v4' ), get_bloginfo( 'name' ) ) ),
-						dns_v4_faq_copy( 'company_text', $dns_v4_company->description ),
+						dns_v4_faq_copy( 'company_title', dns_v4_faq_default( 'company_title' ) ),
+						dns_v4_faq_copy( 'company_text', dns_v4_faq_default( 'company_text' ) ),
 						'center',
 						true
 					);

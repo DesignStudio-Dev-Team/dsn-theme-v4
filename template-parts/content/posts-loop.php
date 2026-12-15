@@ -37,7 +37,6 @@ if ( ! have_posts() ) {
 			?>
 			<div class="reveal flex flex-col justify-between rounded-card bg-ink p-7 text-white">
 				<div>
-					<p class="eyebrow text-accent"><?php esc_html_e( 'Shopping for a hot tub?', 'dns-theme-v4' ); ?></p>
 					<p class="mt-3 font-display text-2xl leading-tight"><?php esc_html_e( 'Get honest advice and today’s pricing from a local expert.', 'dns-theme-v4' ); ?></p>
 				</div>
 				<div class="mt-6 grid gap-2">

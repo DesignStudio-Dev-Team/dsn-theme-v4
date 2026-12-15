@@ -36,7 +36,6 @@ $dns_v4_pagin = 'pager mt-12';
 				<?php if ( $dns_v4_d['cat_slug'] ) : ?>
 					<a class="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-action hover:underline" href="<?php echo esc_url( $dns_v4_d['home_url'] ); ?>"><?php dns_v4_the_icon( 'arrow-l', 'h-4 w-4' ); ?><?php esc_html_e( 'All articles', 'dns-theme-v4' ); ?></a>
 				<?php endif; ?>
-				<p class="eyebrow flex items-center gap-2 text-white"><span class="h-2 w-2 rounded-full bg-accent"></span><?php echo $dns_v4_d['cat_slug'] ? esc_html__( 'Category', 'dns-theme-v4' ) : esc_html__( 'The blog', 'dns-theme-v4' ); ?></p>
 				<h1 class="mt-3 font-display text-4xl leading-[1.05] tracking-tight text-white text-balance sm:text-5xl lg:text-6xl">
 					<?php echo esc_html( $dns_v4_d['title'] ); ?>
 					<?php if ( $dns_v4_d['paged'] > 1 ) : ?>

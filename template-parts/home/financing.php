@@ -24,7 +24,6 @@ $dns_v4_benefits = array_filter( array_map( 'trim', explode( "\n", (string) dns_
 $dns_v4_uid      = wp_unique_id( 'fin-' );
 $dns_v4_title    = ! empty( $args['title'] ) ? $args['title'] : dns_v4_opt( 'financing_title' );
 $dns_v4_text     = ! empty( $args['text'] ) ? $args['text'] : dns_v4_opt( 'financing_text' );
-$dns_v4_eyebrow  = ! empty( $args['eyebrow'] ) ? $args['eyebrow'] : dns_v4_opt( 'financing_eyebrow' );
 
 // Never ship the retired "less than a night out" claim, even if it was saved earlier.
 if ( false !== stripos( $dns_v4_title, 'night out' ) ) {
@@ -38,7 +37,7 @@ $dns_v4_year_label = function ( $months ) {
 <section class="section bg-white" id="financing">
 	<div class="container-x grid items-center gap-12 lg:grid-cols-[.95fr_1.05fr] lg:gap-20">
 		<div>
-			<?php dns_v4_section_heading( $dns_v4_eyebrow, $dns_v4_title, $dns_v4_text, 'left' ); ?>
+			<?php dns_v4_section_heading( $dns_v4_title, $dns_v4_text, 'left' ); ?>
 			<?php if ( $dns_v4_benefits ) : ?>
 				<ul class="reveal mt-8 space-y-3.5">
 					<?php foreach ( $dns_v4_benefits as $dns_v4_b ) : ?>

@@ -26,7 +26,7 @@ $dns_v4_tiers = $dns_v4_value ? dns_v4_sort_tiers( (array) get_terms( array( 'ta
 <section class="section bg-surface" id="collections">
 	<div class="container-x">
 		<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-			<?php dns_v4_section_heading( __( 'Shop by collection', 'dns-theme-v4' ), __( 'A hot tub for every backyard — and every budget.', 'dns-theme-v4' ), '', 'left' ); ?>
+			<?php dns_v4_section_heading( __( 'A hot tub for every backyard — and every budget.', 'dns-theme-v4' ), '', 'left' ); ?>
 			<a href="<?php echo esc_url( get_term_link( $dns_v4_parent ) ); ?>" class="btn btn-outline reveal self-start lg:self-auto"><?php esc_html_e( 'View all models', 'dns-theme-v4' ); ?><?php dns_v4_the_icon( 'arrow', 'h-4 w-4' ); ?></a>
 		</div>
 

@@ -43,9 +43,15 @@ define( 'DNS_V4_FAQ_PAGE_TEMPLATE', 'page-templates/faqs.php' );
  * Are FAQs turned on (Theme Settings → Content Types)? When off, nothing
  * is registered, so the FAQ pages and admin menu disappear; FAQs stay saved.
  *
+ * When the DSN FAQ plugin is active it owns the FAQ pages, so this module stays
+ * quiet (the plugin registers the same post type and reads the same FAQs).
+ *
  * @return bool
  */
 function dns_v4_faq_enabled() {
+	if ( defined( 'DSNFAQ_VERSION' ) ) {
+		return false;
+	}
 	return (bool) dns_v4_opt( 'faq_enabled' );
 }
 
@@ -357,7 +363,7 @@ function dns_v4_faq_page_id() {
  * A landing page text from the FAQs page fields (_dns_v4_faq_<key>), or the
  * layout's own text when the field is blank or there is no FAQs page.
  *
- * @param string $key     Field key (eyebrow, title, lines_title, cta_text…).
+ * @param string $key     Field key (title, lines_title, cta_text…).
  * @param string $default Layout text.
  * @return string Plain text.
  */
@@ -365,6 +371,36 @@ function dns_v4_faq_copy( $key, $default ) {
 	$id    = dns_v4_faq_page_id();
 	$value = $id ? trim( (string) get_post_meta( $id, '_dns_v4_faq_' . $key, true ) ) : '';
 	return '' !== $value ? $value : (string) $default;
+}
+
+/**
+ * The wording the FAQs page shows when its own fields are blank, for the layout in use
+ * (the FAQs page fields are pre-filled with it, so a dealer sees what each box controls).
+ *
+ * @param string $key Field key (title, lines_title, company_text, cta_text…).
+ * @return string Plain text ('' when the key has no default).
+ */
+function dns_v4_faq_default( $key ) {
+	static $cache = array();
+	$layout = function_exists( 'dns_v4_faq_landing_layout' ) ? dns_v4_faq_landing_layout() : 'concierge';
+	$ck     = dns_v4_lang_key( $layout );
+	if ( ! isset( $cache[ $ck ] ) ) {
+		$explorer = 'explorer' === $layout;
+		$company  = dns_v4_faq_company();
+		$cache[ $ck ] = array(
+			'title'         => $explorer ? __( 'How can we help?', 'dns-theme-v4' ) : __( 'Answers, the way you’d ask a person', 'dns-theme-v4' ),
+			'lines_title'   => $explorer ? __( 'Pick a product, find your answer', 'dns-theme-v4' ) : __( 'What can we help you with?', 'dns-theme-v4' ),
+			'lines_text'    => $explorer ? __( 'Jump into a topic or open one of the most-asked questions.', 'dns-theme-v4' ) : __( 'Every product has its own questions, grouped by topic — from buying and delivery to care and everyday use.', 'dns-theme-v4' ),
+			'popular_label' => __( 'Popular:', 'dns-theme-v4' ),
+			'tabs_label'    => __( 'Sort FAQs by product', 'dns-theme-v4' ),
+			/* translators: %s: site name */
+			'company_title' => sprintf( __( 'Questions about %s', 'dns-theme-v4' ), get_bloginfo( 'name' ) ),
+			'company_text'  => $company ? (string) $company->description : '',
+			'cta_title'     => __( 'Get your answer from a real person', 'dns-theme-v4' ),
+			'cta_text'      => __( 'Tell us what you’re wondering and one of our specialists will reply fast — no pressure, no obligation.', 'dns-theme-v4' ),
+		);
+	}
+	return isset( $cache[ $ck ][ $key ] ) ? $cache[ $ck ][ $key ] : '';
 }
 
 /**

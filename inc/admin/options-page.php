@@ -32,6 +32,10 @@ function dns_v4_setting_available( $def ) {
 			case 'gravityforms':
 				$ok = class_exists( 'GFAPI' );
 				break;
+			case 'faq_enabled':
+				// The DSN FAQ plugin has its own settings page, so the theme's FAQ settings are left out.
+				$ok = ! defined( 'DSNFAQ_VERSION' ) && (bool) dns_v4_opt( 'faq_enabled' );
+				break;
 			default:
 				$ok = (bool) dns_v4_opt( (string) $token );
 		}
@@ -139,7 +143,6 @@ function dns_v4_options_schema() {
 			'fields' => array(
 				'financing_enabled'        => array( 'type' => 'checkbox', 'label' => __( 'Show the financing calculator and “as low as” estimates', 'dns-theme-v4' ) ),
 				'_section_fin_copy'        => array( 'type' => 'heading', 'label' => __( 'What visitors read', 'dns-theme-v4' ), 'desc' => __( 'Lead with the benefit to the buyer, not the price.', 'dns-theme-v4' ), 'show_if' => array( 'financing_enabled' => '1' ) ),
-				'financing_eyebrow'        => array( 'type' => 'text', 'label' => __( 'Eyebrow', 'dns-theme-v4' ), 'show_if' => array( 'financing_enabled' => '1' ) ),
 				'financing_title'          => array( 'type' => 'text', 'label' => __( 'Headline', 'dns-theme-v4' ), 'show_if' => array( 'financing_enabled' => '1' ) ),
 				'financing_text'           => array( 'type' => 'textarea', 'label' => __( 'Intro text', 'dns-theme-v4' ), 'show_if' => array( 'financing_enabled' => '1' ) ),
 				'financing_benefits'       => array( 'type' => 'textarea', 'label' => __( 'Benefit bullets (one per line)', 'dns-theme-v4' ), 'show_if' => array( 'financing_enabled' => '1' ) ),
@@ -167,7 +170,7 @@ function dns_v4_options_schema() {
 				'portfolio_singular'   => array( 'type' => 'text', 'label' => __( 'Name for one item (e.g. Story, Project)', 'dns-theme-v4' ), 'show_if' => array( 'portfolio_enabled' => '1' ) ),
 				'portfolio_slug'       => array( 'type' => 'text', 'label' => __( 'Web address (e.g. portfolio, owner-stories, our-work, happy-customers) — must not match the address of an existing page', 'dns-theme-v4' ), 'show_if' => array( 'portfolio_enabled' => '1' ) ),
 				'portfolio_url_name'   => array( 'type' => 'checkbox', 'label' => __( 'Start each story’s web address with the customer’s first name (megan-limelight-owner-in-vernon instead of limelight-owner-in-vernon)', 'dns-theme-v4' ), 'show_if' => array( 'portfolio_enabled' => '1' ) ),
-				'portfolio_intro'      => array( 'type' => 'textarea', 'label' => __( 'Intro text on the Portfolio page', 'dns-theme-v4' ), 'show_if' => array( 'portfolio_enabled' => '1' ) ),
+				'portfolio_intro'      => array( 'type' => 'textarea', 'label' => __( 'Intro sentence under the page title', 'dns-theme-v4' ), 'desc' => __( 'Shown in the banner at the top of the Portfolio page (up to two lines, so keep it short).', 'dns-theme-v4' ), 'show_if' => array( 'portfolio_enabled' => '1' ) ),
 				'content_video'        => array( 'type' => 'heading', 'label' => __( 'Video Library', 'dns-theme-v4' ), 'desc' => __( 'Your own videos, each on its own watch page that Google can index as a video. Videos play from your Media Library (upload the MP4) — never from YouTube or Vimeo embeds.', 'dns-theme-v4' ) ),
 				'video_enabled'        => array( 'type' => 'checkbox', 'label' => __( 'Turn on the Video Library (when off, its pages, video sitemap and admin menu are hidden; your videos are kept)', 'dns-theme-v4' ) ),
 				'video_name'       => array( 'type' => 'text', 'label' => __( 'Name shown on the site (e.g. Video Library, Videos, How-To Videos)', 'dns-theme-v4' ), 'show_if' => array( 'video_enabled' => '1' ) ),
@@ -180,6 +183,12 @@ function dns_v4_options_schema() {
 				'locations_singular'   => array( 'type' => 'text', 'label' => __( 'Name for one item (e.g. Location, Showroom)', 'dns-theme-v4' ), 'show_if' => array( 'locations_enabled' => '1' ) ),
 				'locations_slug'       => array( 'type' => 'text', 'label' => __( 'Web address (e.g. locations, showrooms, visit) — must not match the address of an existing page', 'dns-theme-v4' ), 'show_if' => array( 'locations_enabled' => '1' ) ),
 				'locations_intro'      => array( 'type' => 'textarea', 'label' => __( 'Intro text on the Locations page', 'dns-theme-v4' ), 'show_if' => array( 'locations_enabled' => '1' ) ),
+				'content_careers'      => array( 'type' => 'heading', 'label' => __( 'Careers', 'dns-theme-v4' ), 'desc' => __( 'Job openings, each on its own page that Google can show as a job. Only needed if you hire often; for a few openings the Careers block of the About Us page is enough. The newest openings also show on the About Us page.', 'dns-theme-v4' ) ),
+				'careers_enabled'      => array( 'type' => 'checkbox', 'label' => __( 'Turn on Careers (when off, its pages and admin menu are hidden; your openings are kept)', 'dns-theme-v4' ) ),
+				'careers_name'         => array( 'type' => 'text', 'label' => __( 'Name shown on the site (e.g. Careers, Jobs, Join Our Team)', 'dns-theme-v4' ), 'show_if' => array( 'careers_enabled' => '1' ) ),
+				'careers_singular'     => array( 'type' => 'text', 'label' => __( 'Name for one item (e.g. Job opening, Position)', 'dns-theme-v4' ), 'show_if' => array( 'careers_enabled' => '1' ) ),
+				'careers_slug'         => array( 'type' => 'text', 'label' => __( 'Web address (e.g. careers, jobs, join-us) — must not match the address of an existing page', 'dns-theme-v4' ), 'show_if' => array( 'careers_enabled' => '1' ) ),
+				'careers_intro'        => array( 'type' => 'textarea', 'label' => __( 'Intro text on the Careers page', 'dns-theme-v4' ), 'show_if' => array( 'careers_enabled' => '1' ) ),
 				'content_promotions'   => array( 'type' => 'heading', 'label' => __( 'Promotions', 'dns-theme-v4' ), 'desc' => __( 'Sales, financing offers and in-store events, edited under the Promotions admin menu. Each one shows between its start and end time, then moves to Draft by itself; it can also announce itself in the notification bar.', 'dns-theme-v4' ) ),
 				'promotions_enabled'   => array( 'type' => 'checkbox', 'label' => __( 'Turn on Promotions (when off, the Promotions pages, their notification bars and the admin menu are hidden; your promotions are kept)', 'dns-theme-v4' ) ),
 				'promotions_name'         => array( 'type' => 'text', 'label' => __( 'Name shown on the site (e.g. Promotions, Specials, Offers, Events)', 'dns-theme-v4' ), 'show_if' => array( 'promotions_enabled' => '1' ) ),
@@ -220,16 +229,17 @@ function dns_v4_options_schema() {
 			'slug'   => 'dns-v4-faq-settings',
 			'parent' => 'edit.php?post_type=' . DNS_V4_FAQ_CPT,
 			'title'  => sprintf( __( '%s settings', 'dns-theme-v4' ), __( 'FAQ', 'dns-theme-v4' ) ),
-			'desc'   => __( 'How the FAQ landing page (/faqs/) looks. Preview either layout with ?faq_layout=concierge or ?faq_layout=explorer in the address.', 'dns-theme-v4' ),
+			'desc'   => __( 'Settings for the whole FAQ area: which layout the FAQs page uses, feedback from visitors, and how new FAQs are reviewed.', 'dns-theme-v4' ),
 			'fields' => array(
-				'faq_landing'   => array( 'type' => 'cards', 'label' => __( 'FAQ landing page (/faqs/) layout', 'dns-theme-v4' ), 'options' => $c['faq_landing'] ),
-				'sec_faq_fb'    => array( 'type' => 'heading', 'label' => __( 'Anonymous feedback', 'dns-theme-v4' ) ),
-				'faq_feedback'  => array( 'type' => 'checkbox', 'label' => __( 'Show an “Anonymous feedback” button on every FAQ (it opens a small form; name and email are optional, and the comments are kept under FAQs → Feedback)', 'dns-theme-v4' ) ),
-				'sec_faq_review' => array( 'type' => 'heading', 'label' => __( 'New FAQs review', 'dns-theme-v4' ) ),
-				'faq_review_days' => array( 'type' => 'number', 'label' => __( 'Days you have to review new FAQs before they go live by themselves (0 = they wait until you approve them)', 'dns-theme-v4' ), 'desc' => __( 'New FAQs wait on a private page (/faqs/new-faqs/) that search engines ignore. You can approve them there at any time to publish them sooner.', 'dns-theme-v4' ) ),
-				'faq_review_link' => array( 'type' => 'checkbox', 'label' => __( 'Let people approve new FAQs with a private link, without logging in (anyone who has the link can approve; you can make a new link at any time)', 'dns-theme-v4' ) ),
+				'sec_faq_page'  => array( 'type' => 'heading', 'label' => __( 'The FAQs page (/faqs/)', 'dns-theme-v4' ), 'desc' => __( 'Its words, search box and which products show are set on the FAQs page itself (Pages → FAQs).', 'dns-theme-v4' ) ),
+				'faq_landing'   => array( 'type' => 'cards', 'label' => __( 'Layout of the FAQs page', 'dns-theme-v4' ), 'desc' => __( 'Concierge guides visitors to an answer. Explorer is a search-first page. To compare, add ?faq_layout=concierge or ?faq_layout=explorer to the page address.', 'dns-theme-v4' ), 'options' => $c['faq_landing'] ),
+				'sec_faq_fb'    => array( 'type' => 'heading', 'label' => __( 'Visitor feedback', 'dns-theme-v4' ), 'desc' => __( 'Lets visitors tell you when an answer was missing or unclear.', 'dns-theme-v4' ) ),
+				'faq_feedback'  => array( 'type' => 'checkbox', 'label' => __( 'Show an “Anonymous feedback” button on every FAQ', 'dns-theme-v4' ), 'desc' => __( 'It opens a small form. Name and email are optional. Comments are kept under FAQs → Feedback.', 'dns-theme-v4' ) ),
+				'faq_feedback_email' => array( 'type' => 'text', 'label' => __( 'Also email new feedback to', 'dns-theme-v4' ), 'desc' => __( 'Optional. Leave blank to only keep it under FAQs → Feedback.', 'dns-theme-v4' ), 'show_if' => array( 'faq_feedback' => '1' ) ),
+				'sec_faq_review' => array( 'type' => 'heading', 'label' => __( 'Review new FAQs before they go public', 'dns-theme-v4' ), 'desc' => __( 'New FAQs wait on a private page (/faqs/new-faqs/) that search engines ignore, so you can read them first.', 'dns-theme-v4' ) ),
+				'faq_review_days' => array( 'type' => 'number', 'label' => __( 'Days to review a new FAQ', 'dns-theme-v4' ), 'desc' => __( 'After this many days a FAQ goes live by itself. 0 means it waits until you approve it. You can always approve one sooner on the private page.', 'dns-theme-v4' ) ),
+				'faq_review_link' => array( 'type' => 'checkbox', 'label' => __( 'Let someone approve new FAQs without logging in', 'dns-theme-v4' ), 'desc' => __( 'They use a private link. Anyone who has the link can approve, so share it carefully; you can make a new link at any time.', 'dns-theme-v4' ) ),
 				'faq_review_url'  => array( 'type' => 'reviewlink', 'label' => __( 'Private review link', 'dns-theme-v4' ), 'show_if' => array( 'faq_review_link' => '1' ) ),
-				'faq_feedback_email' => array( 'type' => 'text', 'label' => __( 'Email new feedback to', 'dns-theme-v4' ), 'desc' => __( 'Optional. Leave blank to only keep it under FAQs → Feedback.', 'dns-theme-v4' ), 'show_if' => array( 'faq_feedback' => '1' ) ),
 			),
 		),
 		'portfolio_settings' => array(
@@ -240,7 +250,7 @@ function dns_v4_options_schema() {
 			'title'  => sprintf( __( '%s settings', 'dns-theme-v4' ), dns_v4_portfolio_label() ),
 			'desc'   => __( 'How the Portfolio page looks. Its name, web address and intro text are under Content Types.', 'dns-theme-v4' ),
 			'fields' => array(
-				'portfolio_layout' => array( 'type' => 'cards', 'label' => __( 'Stories on the page: cards per row', 'dns-theme-v4' ), 'options' => $c['grid_layout'] ),
+				'portfolio_layout' => array( 'type' => 'cards', 'label' => __( 'Cards per row', 'dns-theme-v4' ), 'desc' => __( 'How many customer cards sit side by side on the Portfolio page and on each town page.', 'dns-theme-v4' ), 'options' => $c['grid_layout'] ),
 			),
 		),
 		'video_settings' => array(
@@ -265,6 +275,17 @@ function dns_v4_options_schema() {
 				'locations_layout' => array( 'type' => 'cards', 'label' => __( 'Showrooms on the page: cards per row', 'dns-theme-v4' ), 'options' => $c['grid_layout'] ),
 			),
 		),
+		'careers_settings' => array(
+			'requires' => 'careers_enabled',
+			'label'  => __( 'Settings', 'dns-theme-v4' ),
+			'slug'   => 'dns-v4-careers-settings',
+			'parent' => 'edit.php?post_type=' . DNS_V4_CAREER_CPT,
+			'title'  => sprintf( __( '%s settings', 'dns-theme-v4' ), dns_v4_careers_label() ),
+			'desc'   => __( 'Where applications go. The name, web address and intro text are under Content Types.', 'dns-theme-v4' ),
+			'fields' => array(
+				'careers_email' => array( 'type' => 'text', 'label' => __( 'Email for applications', 'dns-theme-v4' ), 'desc' => __( 'Used for every opening that has no link or email of its own. The “Apply” button opens the visitor’s email with this address.', 'dns-theme-v4' ) ),
+			),
+		),
 		'promotions_settings' => array(
 			'requires' => 'promotions_enabled',
 			'label'  => __( 'Settings', 'dns-theme-v4' ),
@@ -274,6 +295,11 @@ function dns_v4_options_schema() {
 			'desc'   => __( 'How the Promotions page looks, its “on sale now” shop block, and the defaults every promotion starts from. Its name, web address and intro text are under Content Types.', 'dns-theme-v4' ),
 			'fields' => array(
 				'promotions_layout' => array( 'type' => 'cards', 'label' => __( 'Offers on the page: cards per row', 'dns-theme-v4' ), 'options' => $c['grid_layout'] ),
+				'sec_promo_evergreen'     => array( 'type' => 'heading', 'label' => __( 'Year-round offers', 'dns-theme-v4' ) ),
+				'promotions_evergreen_on' => array( 'type' => 'checkbox', 'label' => __( 'Show the year-round offers (savings that never end, so the page is never empty). Delete the ones you don’t offer.', 'dns-theme-v4' ) ),
+				'promotions_evergreen_title' => array( 'type' => 'text', 'label' => __( 'Year-round offers: heading', 'dns-theme-v4' ), 'show_if' => array( 'promotions_evergreen_on' => '1' ) ),
+				'promotions_evergreen_text'  => array( 'type' => 'textarea', 'label' => __( 'Year-round offers: intro text', 'dns-theme-v4' ), 'show_if' => array( 'promotions_evergreen_on' => '1' ) ),
+				'promotions_evergreen'    => array( 'type' => 'repeater', 'dynamic' => true, 'rows' => 8, 'add' => __( 'Add an offer', 'dns-theme-v4' ), 'label' => __( 'Year-round offers (for example financing, senior or military discounts, trade-ins)', 'dns-theme-v4' ), 'sub' => array( 'icon' => 'icon', 'title' => 'text*:Offer (e.g. Military discount)', 'text' => 'text*:Short line (e.g. Thank you for your service)', 'link' => 'url*:Link, optional (blank = opens the quote form)' ), 'show_if' => array( 'promotions_evergreen_on' => '1' ) ),
 				'sec_promo_sale'          => array( 'type' => 'heading', 'label' => __( 'Sale products', 'dns-theme-v4' ) ),
 				'promotions_shop'         => array( 'type' => 'select', 'label' => __( 'Sale products on the Promotions page (an “On sale now” shop block; WooCommerce)', 'dns-theme-v4' ), 'options' => $c['promotions_shop'], 'requires' => 'woocommerce' ),
 				'promotions_shop_title'   => array( 'type' => 'text', 'label' => __( 'Sale products: heading', 'dns-theme-v4' ), 'requires' => 'woocommerce' ),
@@ -301,10 +327,10 @@ function dns_v4_options_schema() {
 			'slug'   => 'dns-v4-blog-settings',
 			'parent' => 'edit.php',
 			'title'  => __( 'Blog settings', 'dns-theme-v4' ),
-			'desc'   => __( 'How your blog looks and whether posts show their author.', 'dns-theme-v4' ),
+			'desc'   => __( 'Two settings for the whole blog: how the list of articles looks, and whether the author’s name shows. The intro sentence and articles per page are set on the Blog page itself (Pages → the page that uses the Blog Landing template).', 'dns-theme-v4' ),
 			'fields' => array(
-				'blog_layout'   => array( 'type' => 'cards', 'label' => __( 'Blog', 'dns-theme-v4' ), 'options' => $c['blog_layout'] ),
-				'blog_author'   => array( 'type' => 'checkbox', 'label' => __( 'Show the author on blog posts and FAQs (each blog post can override this in its “Author” box; when off, no FAQ shows its author)', 'dns-theme-v4' ) ),
+				'blog_layout'   => array( 'type' => 'cards', 'label' => __( 'How the list of articles looks', 'dns-theme-v4' ), 'desc' => __( 'Visitors on the Blog page can switch between grid and list themselves; this is the view they start with.', 'dns-theme-v4' ), 'options' => $c['blog_layout'] ),
+				'blog_author'   => array( 'type' => 'checkbox', 'label' => __( 'Show the author’s name on blog posts and FAQs', 'dns-theme-v4' ), 'desc' => __( 'Turn off to hide it everywhere. A single blog post can hide or show it on its own in its “Author” box; FAQs follow this setting only.', 'dns-theme-v4' ) ),
 			),
 		),
 	);
@@ -321,7 +347,6 @@ function dns_v4_home_fields() {
 	return array(
 		'home_order'      => array( 'type' => 'sections', 'label' => __( 'Sections — drag order & visibility', 'dns-theme-v4' ) ),
 		'hero_layout'     => array( 'type' => 'cards', 'label' => __( 'Homepage hero', 'dns-theme-v4' ), 'options' => $c['hero_layout'] ),
-		'hero_eyebrow'    => array( 'type' => 'text', 'label' => __( 'Hero eyebrow', 'dns-theme-v4' ) ),
 		'hero_title'      => array( 'type' => 'text', 'label' => __( 'Hero headline', 'dns-theme-v4' ) ),
 		'hero_subtitle'   => array( 'type' => 'textarea', 'label' => __( 'Hero subtitle', 'dns-theme-v4' ) ),
 		'hero_cta2_text'  => array( 'type' => 'text', 'label' => __( 'Hero button (the hot tub finder by default)', 'dns-theme-v4' ) ),
@@ -341,7 +366,6 @@ function dns_v4_home_fields() {
 		'why_title'       => array( 'type' => 'text', 'label' => __( 'Why us: headline', 'dns-theme-v4' ) ),
 		'why_text'        => array( 'type' => 'textarea', 'label' => __( 'Why us: intro', 'dns-theme-v4' ) ),
 		'why_items'       => array( 'type' => 'repeater', 'label' => __( 'Why us: reasons', 'dns-theme-v4' ), 'rows' => 4, 'sub' => array( 'icon' => 'icon', 'title' => 'text', 'text' => 'text' ) ),
-		'offer_eyebrow'   => array( 'type' => 'text', 'label' => __( 'Offer: eyebrow', 'dns-theme-v4' ) ),
 		'offer_title'     => array( 'type' => 'text', 'label' => __( 'Offer: headline', 'dns-theme-v4' ) ),
 		'offer_text'      => array( 'type' => 'textarea', 'label' => __( 'Offer: text', 'dns-theme-v4' ) ),
 		'offer_end'       => array( 'type' => 'date', 'label' => __( 'Offer: countdown end date (optional)', 'dns-theme-v4' ) ),
@@ -959,6 +983,17 @@ function dns_v4_admin_repeater_row( $name, $i, $row, $sub ) {
 			$html .= '<input type="url" name="' . esc_attr( $sname ) . '" value="' . esc_attr( $val ) . '" placeholder="' . esc_attr( $hint ) . '">';
 		} elseif ( 'textarea' === $type ) {
 			$html .= '<textarea name="' . esc_attr( $sname ) . '" rows="2" placeholder="' . esc_attr( $hint ) . '">' . esc_textarea( $val ) . '</textarea>';
+		} elseif ( 'media' === $type ) {
+			ob_start();
+			dns_v4_admin_media_input( $sname, (int) $val );
+			$html .= ob_get_clean();
+		} elseif ( 'select' === $type ) {
+			// Choices are written "value=Label,value=Label" where a hint would go.
+			$html .= '<select name="' . esc_attr( $sname ) . '">';
+			foreach ( dns_v4_repeater_choices( $hint ) as $ck => $cl ) {
+				$html .= '<option value="' . esc_attr( $ck ) . '"' . selected( (string) $val, (string) $ck, false ) . '>' . esc_html( $cl ) . '</option>';
+			}
+			$html .= '</select>';
 		} elseif ( 'icon' === $type ) {
 			$html .= '<select name="' . esc_attr( $sname ) . '">';
 			foreach ( $icons as $ic ) {

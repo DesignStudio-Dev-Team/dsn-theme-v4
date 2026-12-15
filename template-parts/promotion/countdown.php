@@ -32,12 +32,19 @@ $dns_v4_parts = array(
 $dns_v4_when = dns_v4_promotion_when( $dns_v4_to );
 ?>
 <div class="promo-countdown mt-6" data-promo-timer data-to="<?php echo esc_attr( $dns_v4_to * 1000 ); ?>" data-mode="<?php echo $dns_v4_up ? 'start' : 'end'; ?>">
-	<p class="text-xs font-bold uppercase tracking-[.18em] <?php echo $dns_v4_dark ? 'text-white/75' : 'text-ink/65'; ?>"><?php echo $dns_v4_up ? esc_html__( 'Starts in', 'dns-theme-v4' ) : esc_html__( 'Offer ends in', 'dns-theme-v4' ); ?></p>
-	<div class="mt-2 grid max-w-sm grid-cols-4 gap-2 sm:gap-3" aria-hidden="true">
-		<?php foreach ( $dns_v4_parts as $dns_v4_k => $dns_v4_part ) : ?>
-			<div class="min-w-0 rounded-btn px-1 py-2 text-center sm:py-2.5 <?php echo $dns_v4_dark ? 'bg-white/10 ring-1 ring-white/15' : 'bg-white ring-1 ring-ink/10'; ?>">
-				<span class="block font-display text-2xl tabular-nums sm:text-3xl" data-cd="<?php echo esc_attr( $dns_v4_k ); ?>"><?php echo esc_html( str_pad( (string) $dns_v4_part[0], 2, '0', STR_PAD_LEFT ) ); ?></span>
-				<span class="text-[10px] uppercase tracking-[.14em] <?php echo $dns_v4_dark ? 'text-white/75' : 'text-ink/65'; ?>"><?php echo esc_html( $dns_v4_part[1] ); ?></span>
+	<p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[.18em] <?php echo $dns_v4_dark ? 'text-white/80' : 'text-ink/70'; ?>">
+		<span class="relative flex h-2 w-2" aria-hidden="true"><span class="absolute inline-flex h-full w-full rounded-full bg-accent opacity-70 motion-safe:animate-ping"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span></span>
+		<?php echo $dns_v4_up ? esc_html__( 'Starts in', 'dns-theme-v4' ) : esc_html__( 'Offer ends in', 'dns-theme-v4' ); ?>
+	</p>
+	<?php // Solid tiles (white on dark offers, ink on light ones) with an accent underline and colons between, so the time reads at a glance. ?>
+	<div class="mt-3 flex max-w-md items-stretch gap-1.5 sm:gap-2.5" aria-hidden="true">
+		<?php $dns_v4_n = 0; foreach ( $dns_v4_parts as $dns_v4_k => $dns_v4_part ) : ?>
+			<?php if ( $dns_v4_n++ ) : ?>
+				<span class="self-center pb-3 font-display text-2xl leading-none <?php echo $dns_v4_dark ? 'text-white/60' : 'text-ink/50'; ?>">:</span>
+			<?php endif; ?>
+			<div class="min-w-0 flex-1 rounded-btn border-b-4 border-accent px-1 pb-2 pt-3 text-center shadow-soft <?php echo $dns_v4_dark ? 'bg-white text-ink' : 'bg-ink text-white'; ?>">
+				<span class="block font-display text-3xl leading-none tabular-nums sm:text-4xl" data-cd="<?php echo esc_attr( $dns_v4_k ); ?>"><?php echo esc_html( str_pad( (string) $dns_v4_part[0], 2, '0', STR_PAD_LEFT ) ); ?></span>
+				<span class="mt-1.5 block text-[10px] font-semibold uppercase tracking-[.14em] <?php echo $dns_v4_dark ? 'text-ink/70' : 'text-white/75'; ?>"><?php echo esc_html( $dns_v4_part[1] ); ?></span>
 			</div>
 		<?php endforeach; ?>
 	</div>
