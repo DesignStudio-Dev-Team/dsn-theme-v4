@@ -14,7 +14,7 @@ $dns_v4_image = (int) dns_v4_about( 'story_image' );
 $dns_v4_stats = dns_v4_about_rows( 'hero_stats', 'value' );
 $dns_v4_since = $dns_v4_stats ? $dns_v4_stats[0] : array();
 ?>
-<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[calc(var(--header-h,80px)+5.5rem)] overflow-hidden bg-white">
+<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[var(--about-stack,9rem)] overflow-hidden bg-white">
 	<div class="container-x grid items-center gap-12 <?php echo $dns_v4_image ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20' : ''; ?>">
 		<?php if ( $dns_v4_image ) : ?>
 			<div class="reveal about-tilt relative mx-auto w-full max-w-md lg:max-w-none" data-about-tilt>

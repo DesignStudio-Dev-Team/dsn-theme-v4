@@ -13,7 +13,7 @@ $dns_v4_id    = isset( $args['id'] ) ? $args['id'] : 'about-support';
 $dns_v4_items = dns_v4_about_rows( 'support', 'title' );
 $dns_v4_phone = (string) dns_v4_opt( 'phone' );
 ?>
-<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[calc(var(--header-h,80px)+5.5rem)] bg-primary text-white">
+<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[var(--about-stack,9rem)] bg-primary text-white">
 	<div class="container-x">
 		<?php dns_v4_section_heading( dns_v4_about_title( 'support', __( 'We’re here long after the sale', 'dns-theme-v4' ) ), (string) dns_v4_about( 'support_text' ) ?: __( 'Questions, service or a little advice: our local team is happy to help, for as long as you own your spa.', 'dns-theme-v4' ), 'center', true ); ?>
 		<?php if ( $dns_v4_items ) : ?>

@@ -21,7 +21,7 @@ $dns_v4_faces = array_slice( array_filter( $dns_v4_crew, function ( $dns_v4_c ) 
 	return ! empty( $dns_v4_c['photo'] );
 } ), 0, 5 );
 ?>
-<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[calc(var(--header-h,80px)+5.5rem)] bg-white">
+<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[var(--about-stack,9rem)] bg-white">
 	<div class="container-x grid items-start gap-10 <?php echo $dns_v4_jobs ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16' : ''; ?>">
 		<div class="reveal relative overflow-hidden rounded-card bg-primary p-8 <?php echo $dns_v4_jobs ? 'lg:sticky lg:top-[calc(var(--header-h,80px)+var(--about-nav-h,60px)+1.5rem)]' : ''; ?> text-white shadow-lift sm:p-10 <?php echo $dns_v4_jobs ? '' : 'mx-auto max-w-2xl text-center'; ?>">
 			<div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-accent/30 blur-3xl" aria-hidden="true"></div>

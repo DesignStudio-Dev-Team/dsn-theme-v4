@@ -19,7 +19,7 @@ foreach ( $dns_v4_items as $dns_v4_n => $dns_v4_item ) {
 }
 asort( $dns_v4_order, SORT_NUMERIC );
 ?>
-<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[calc(var(--header-h,80px)+5.5rem)] overflow-hidden bg-ink text-white">
+<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[var(--about-stack,9rem)] overflow-hidden bg-ink text-white">
 	<div class="container-x">
 		<?php dns_v4_section_heading( dns_v4_about_title( 'timeline', __( 'How we got here', 'dns-theme-v4' ) ), (string) dns_v4_about( 'timeline_text' ), 'center', true ); ?>
 		<ol class="about-tl relative m-0 mt-14 list-none p-0" data-timeline>

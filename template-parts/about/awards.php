@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 $dns_v4_id     = isset( $args['id'] ) ? $args['id'] : 'about-awards';
 $dns_v4_awards = dns_v4_about_rows( 'awards', 'title' );
 ?>
-<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[calc(var(--header-h,80px)+5.5rem)] bg-ink text-white">
+<section id="<?php echo esc_attr( $dns_v4_id ); ?>" class="section scroll-mt-[var(--about-stack,9rem)] bg-ink text-white">
 	<div class="container-x">
 		<?php dns_v4_section_heading( dns_v4_about_title( 'awards', __( 'Recognition we’re proud of', 'dns-theme-v4' ) ), (string) dns_v4_about( 'awards_text' ), 'center', true ); ?>
 		<ul class="m-0 mt-12 grid list-none gap-5 p-0 sm:grid-cols-2 lg:grid-cols-4">
