@@ -346,6 +346,14 @@ function dns_v4_nav_label( $item, $media, $class, $title_wrap = '' ) {
 		$html = dns_v4_menu_image_html( $m, $class, $alt );
 	}
 	$price = dns_v4_menu_price_html( $m );
+	// Only a large image carries the badge on its corner; a small logo keeps it beside it.
+	$big   = false !== strpos( $class, 'h-auto' );
+	$badge = dns_v4_menu_badge_html( $m, $html && $big );
+	if ( $html && $badge && $big ) {
+		// With an image or video the badge sits on its bottom-right corner instead of after the title.
+		$html = '<span class="relative block w-fit max-w-full">' . $html . $badge . '</span>';
+		$badge = '';
+	}
 	if ( ! $html && ! $price && $m['hide_title'] ) {
 		$m['hide_title'] = false; // Never leave a link without a name.
 	}
@@ -355,7 +363,11 @@ function dns_v4_nav_label( $item, $media, $class, $title_wrap = '' ) {
 		// Only the price signs show: the title stays for screen readers.
 		$html .= '<span class="sr-only">' . esc_html( $item['title'] ) . '</span>';
 	}
-	return $html . $price;
+	if ( ! empty( $m['subtle'] ) && ! $m['button'] && ! $m['column_title'] ) {
+		// A secondary choice: smaller and lighter than its neighbours (the link keeps its colour).
+		$html = '<span class="text-[13px] font-normal">' . $html . '</span>';
+	}
+	return $html . $price . $badge;
 }
 
 /**
@@ -420,7 +432,9 @@ function dns_v4_nav_desktop( $items, $tone = 'dark' ) {
 				if ( $cm['button'] ) {
 					echo '<li class="px-2 py-1"><a ' . dns_v4_nav_href( $child ) . ' class="btn btn-accent btn-sm w-full">' . dns_v4_nav_label( $child, 'image', 'h-5 w-auto' ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				} else {
-					echo '<li><a ' . dns_v4_nav_href( $child ) . ' class="flex items-center gap-2 rounded-btn px-4 py-2.5 text-[15px] text-ink/80 hover:bg-surface hover:text-primary">' . dns_v4_nav_label( $child, 'image', 'h-6 w-auto' ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					// A "full width" image is shown large here too (the badge then sits on its corner).
+					$big = $cm['full'] && $cm['images'];
+					echo '<li><a ' . dns_v4_nav_href( $child ) . ' class="' . ( $big ? 'block' : 'flex items-center gap-2' ) . ' rounded-btn px-4 py-2.5 text-[15px] text-ink/80 hover:bg-surface hover:text-primary">' . dns_v4_nav_label( $child, 'image', $big ? 'block h-auto w-[170px] max-w-full' : 'h-6 w-auto' ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				}
 			}
 			if ( dns_v4_nav_has_url( $item ) ) {

@@ -164,13 +164,13 @@ function dns_v4_finance_config() {
 /**
  * Shortcode: [dns_v4_financing] — the full financing block anywhere
  * (pages, posts, page builders). Optional attributes override the copy:
- * [dns_v4_financing title="…" text="…" eyebrow="…"].
+ * [dns_v4_financing title="…" text="…"].
  *
  * @param array $atts Attributes.
  * @return string
  */
 function dns_v4_financing_shortcode( $atts ) {
-	$atts = shortcode_atts( array( 'title' => '', 'text' => '', 'eyebrow' => '' ), $atts, 'dns_v4_financing' );
+	$atts = shortcode_atts( array( 'title' => '', 'text' => '' ), $atts, 'dns_v4_financing' );
 	ob_start();
 	get_template_part( 'template-parts/home/financing', null, array_merge( array_filter( $atts ), array( 'force' => true ) ) );
 	return ob_get_clean();

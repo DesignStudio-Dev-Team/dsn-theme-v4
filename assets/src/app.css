@@ -88,6 +88,31 @@
 	.btn-outline { @apply border border-ink/15 bg-white text-ink hover:border-ink hover:bg-ink hover:text-white; }
 	.btn-ghost-light { @apply border border-white/30 bg-white/5 text-white backdrop-blur hover:border-white hover:bg-white hover:text-ink; }
 	.icon-btn { @apply grid h-11 w-11 place-items-center rounded-full text-ink transition hover:bg-ink/5; }
+	/* Button & link interactions: a springy lift, a one-time glare sweep, a squish when pressed,
+	   trailing icons that nudge forward, underlines that draw in. Pure CSS (no JS); everything
+	   is switched off under prefers-reduced-motion. The glare sits behind the label (z-index -1 in
+	   the button's own stacking context), so the text contrast never changes. */
+	.btn, .icon-btn, .chip, .pager .page-numbers, .shop-cols { transition-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+	.btn { position: relative; isolation: isolate; overflow: hidden; }
+	.btn::before { content: ""; position: absolute; inset: -1px; z-index: -1; pointer-events: none; opacity: 0; transform: translateX(-120%) skewX(-18deg); background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .28) 50%, transparent 70%); }
+	.btn:hover::before, .btn:focus-visible::before { opacity: 1; transform: translateX(120%) skewX(-18deg); transition: transform .7s cubic-bezier(.65, 0, .35, 1), opacity .2s; }
+	.btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.02); }
+	.btn:active:not(:disabled) { transform: translateY(0) scale(.97); transition-duration: .08s; }
+	.btn > svg:last-child:not(:first-child) { transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+	.btn:hover > svg:last-child:not(:first-child) { transform: translateX(3px); }
+	.icon-btn:hover { transform: scale(1.1); }
+	.icon-btn:active { transform: scale(.94); transition-duration: .08s; }
+	.chip:hover { transform: translateY(-2px); }
+	.chip:active, .pager a.page-numbers:active { transform: scale(.95); transition-duration: .08s; }
+	.pager a.page-numbers:hover { transform: translateY(-2px); }
+	/* Text links: the underline fades in and rises into place (links that already carry underline-on-hover). */
+	a.hover\:underline, .footer-link { text-decoration-line: underline; text-decoration-color: transparent; text-underline-offset: 6px; transition: text-decoration-color .25s ease, text-underline-offset .25s ease, color .2s; }
+	a.hover\:underline:hover, a.hover\:underline:focus-visible, .footer-link:hover, .footer-link:focus-visible { text-decoration-color: currentColor; text-underline-offset: 3px; }
+	@media (prefers-reduced-motion: reduce) {
+		.btn::before { display: none; }
+		.btn:hover:not(:disabled), .btn:active:not(:disabled), .icon-btn:hover, .icon-btn:active, .chip:hover, .chip:active, .pager a.page-numbers:hover, .pager a.page-numbers:active, .btn:hover > svg:last-child:not(:first-child) { transform: none; }
+		a.hover\:underline, .footer-link { text-underline-offset: 3px; }
+	}
 	.cart-count { @apply absolute -right-0.5 -top-0.5 grid h-5 min-w-[20px] place-items-center rounded-full bg-accent px-1 text-[11px] font-bold text-on-accent; }
 
 	.chip { @apply inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-ink/10 px-4 py-2 text-sm font-medium text-ink/80 transition hover:border-primary hover:text-primary; }
@@ -139,6 +164,9 @@
 	/* Labels never wrap; on small laptops (1024–1279px) links are a little tighter so the header fits. */
 	.nav-link { @apply relative inline-flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-[15px] font-semibold text-ink/85 transition hover:text-primary aria-expanded:text-primary lg:max-xl:px-2 lg:max-xl:text-[14px] xl:px-4; }
 	.nav-link[aria-current="page"] { @apply text-primary; }
+	/* The bar under a main-menu item draws in from the centre on hover, open and current. */
+	.nav-link::after { content: ""; position: absolute; left: 1rem; right: 1rem; bottom: .3rem; height: 2px; border-radius: 2px; background: currentColor; transform: scaleX(0); transition: transform .3s cubic-bezier(.65, 0, .35, 1); pointer-events: none; }
+	.nav-link:hover::after, .nav-link:focus-visible::after, .nav-link[aria-expanded="true"]::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); }
 	.nav-panel { @apply absolute z-50; }
 	.nav-dropdown { @apply left-1/2 top-full mt-2 w-64 -translate-x-1/2 rounded-card bg-white p-2 shadow-lift ring-1 ring-ink/5; }
 	/* Mega panel: as wide as its columns, centered under its item (app.js nudges it to stay on screen).
@@ -248,8 +276,6 @@
 	.popups--center .popup__media { @apply md:h-auto md:min-h-[300px]; }
 	.popups--center .popup__img { @apply md:absolute md:inset-0; }
 	.popup__body { @apply flex min-w-0 flex-col justify-center gap-3 p-6 sm:p-8; }
-	.popup__eyebrow { @apply m-0 text-accent; }
-	.popup--dark .popup__eyebrow, .popup--brand .popup__eyebrow { @apply text-white/80; }
 	.popup__title { @apply m-0 font-display text-2xl leading-tight sm:text-3xl; padding-right: 2.25rem; }
 	.popup__text { @apply text-[15px] leading-relaxed text-ink/75; }
 	.popup--dark .popup__text, .popup--brand .popup__text { @apply text-white/85; }
@@ -476,6 +502,39 @@
 	/* Reveal on scroll */
 	.js .reveal { @apply translate-y-5 opacity-0 transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)]; transition-delay: var(--d, 0ms); }
 	.js .reveal.is-in { @apply translate-y-0 opacity-100; }
+
+	/* About Us page: depth, hover and scroll effects (assets/js/about.js). All motion is off under prefers-reduced-motion. */
+	.about-tilt { perspective: 1100px; }
+	.about-tilt__in { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s cubic-bezier(.2,.8,.2,1); transform-style: preserve-3d; will-change: transform; }
+	.about-float { animation: dns-v4-about-float 7s ease-in-out infinite; }
+	@keyframes dns-v4-about-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+	.about-pop { animation: dns-v4-about-pop .45s cubic-bezier(.34,1.56,.64,1) both; animation-delay: var(--d, 0ms); }
+	@keyframes dns-v4-about-pop { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+	.about-shine { position: relative; overflow: hidden; isolation: isolate; }
+	.about-shine::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / .28) 50%, transparent 65%); transform: translateX(-120%); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+	.about-shine:hover::after, .about-shine:focus-within::after { transform: translateX(120%); }
+	.about-ring { animation: dns-v4-about-ring 2.4s ease-out infinite; }
+	@keyframes dns-v4-about-ring { 0% { box-shadow: 0 0 0 0 rgb(255 255 255 / .55); } 100% { box-shadow: 0 0 0 18px rgb(255 255 255 / 0); } }
+	.about-progress { position: absolute; inset: auto 0 -1px 0; height: 3px; transform-origin: left; transform: scaleX(var(--about-p, 0)); background: rgb(var(--c-accent)); }
+	/* Timeline: the line fills as the visitor scrolls; milestones light up when reached. */
+	.about-tl { --tl-fill: 0px; }
+	.about-tl::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: 11px; width: 2px; background: rgb(255 255 255 / .2); }
+	.about-tl::after { content: ""; position: absolute; top: 8px; left: 11px; width: 2px; height: var(--tl-fill); max-height: calc(100% - 16px); background: linear-gradient(rgb(var(--c-accent)), rgb(var(--c-accent) / .6)); box-shadow: 0 0 12px rgb(var(--c-accent) / .6); }
+	@media (min-width: 1024px) { .about-tl::before, .about-tl::after { left: 50%; margin-left: -1px; } }
+	.about-tl.is-ready .about-tl__dot { background: rgb(var(--c-ink)); border-color: rgb(255 255 255 / .35); transform: scale(.8); }
+	.about-tl.is-ready .about-tl__item.is-reached .about-tl__dot { background: rgb(var(--c-accent)); border-color: rgb(var(--c-ink)); transform: scale(1.1); box-shadow: 0 0 0 6px rgb(var(--c-accent) / .25); }
+	.about-tl__dot { transition: transform .5s cubic-bezier(.34,1.56,.64,1), background-color .4s, box-shadow .5s; }
+	.about-tl.is-ready .about-tl__card { opacity: .82; transform: translateY(6px); transition: opacity .5s, transform .5s; }
+	.about-tl.is-ready .about-tl__item.is-reached .about-tl__card { opacity: 1; transform: none; }
+	/* Lightbox for the showroom photos */
+	.about-lightbox { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-rows: 1fr auto; background: rgb(8 18 20 / .94); padding: 1rem; }
+	.about-lightbox[hidden] { display: none; }
+	.about-lightbox img { max-width: 100%; max-height: calc(100vh - 7rem); max-height: calc(100dvh - 7rem); margin: auto; border-radius: var(--radius-card, 1rem); object-fit: contain; animation: dns-v4-about-pop .35s both; }
+	@media (prefers-reduced-motion: reduce) {
+		.about-tilt__in, .about-tl__dot, .about-tl__card { transition: none !important; transform: none !important; }
+		.about-float, .about-ring, .about-pop, .about-lightbox img { animation: none !important; }
+		.about-shine::after { display: none; }
+	}
 
 	/* Long-form content */
 	.prose-dns-v4 { @apply text-[17px] leading-[1.75] text-ink/80; }

@@ -7745,3 +7745,543 @@ msgstr ""
 #: inc/faq.php
 msgid "Send this link to whoever should approve the new FAQs. Anyone who has it can approve, so make a new link (the old one stops working) if it reaches the wrong person. It works once you save."
 msgstr ""
+
+#: inc/about.php
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: inc/about.php
+msgid "A great backyard takes more than a hot tub. These neighbours help us do it right."
+msgstr ""
+
+#: inc/about.php
+msgid "About Us page"
+msgstr ""
+
+#: inc/about.php
+msgid "About us"
+msgstr ""
+
+#: inc/about.php
+msgid "Add a cause or team"
+msgstr ""
+
+#: inc/about.php
+msgid "Add a milestone"
+msgstr ""
+
+#: inc/about.php
+msgid "Add a number"
+msgstr ""
+
+#: inc/about.php
+msgid "Add a partner"
+msgstr ""
+
+#: inc/about.php
+msgid "Add a person"
+msgstr ""
+
+#: inc/about.php
+msgid "Add a photo"
+msgstr ""
+
+#: inc/about.php
+msgid "Add a post"
+msgstr ""
+
+#: inc/about.php
+msgid "Add a promise"
+msgstr ""
+
+#: inc/about.php
+msgid "Add an award"
+msgstr ""
+
+#: inc/about.php
+msgid "Application: %s"
+msgstr ""
+
+#: inc/about.php
+msgid "Apply by %s."
+msgstr ""
+
+#: inc/about.php
+msgid "Apply by email"
+msgstr ""
+
+#: inc/about.php
+msgid "Apply now"
+msgstr ""
+
+#: inc/about.php
+msgid "Awards"
+msgstr ""
+
+#: inc/about.php
+msgid "Awards and recognition you are proud of."
+msgstr ""
+
+#: inc/about.php
+msgid "Better together: the local pros we work with"
+msgstr ""
+
+#: inc/about.php
+msgid "Can be done from home"
+msgstr ""
+
+#: inc/about.php
+msgid "Careers"
+msgstr ""
+
+#: inc/about.php
+msgid "Come grow with us"
+msgstr ""
+
+#: inc/about.php
+msgid "Come see us in person"
+msgstr ""
+
+#: inc/about.php
+msgid "Community"
+msgstr ""
+
+#: inc/about.php
+msgid "Connect with %s"
+msgstr ""
+
+#: inc/about.php
+msgid "Contract"
+msgstr ""
+
+#: inc/about.php
+msgid "Customer support"
+msgstr ""
+
+#: inc/about.php
+msgid "Email for applications"
+msgstr ""
+
+#: inc/about.php
+msgid "Everyone"
+msgstr ""
+
+#: inc/about.php
+msgid "Filter the team"
+msgstr ""
+
+#: inc/about.php
+msgid "Follow along"
+msgstr ""
+
+#: inc/about.php
+msgid "Friendly, local and glad to help."
+msgstr ""
+
+#: inc/about.php
+msgid "Full-time"
+msgstr ""
+
+#: inc/about.php
+msgid "Get in touch"
+msgstr ""
+
+#: inc/about.php
+msgid "Give people a “Group” (a department or a showroom) and visitors can filter the team by it."
+msgstr ""
+
+#: inc/about.php
+msgid "Giving back close to home"
+msgstr ""
+
+#: inc/about.php
+msgid "Heading (blank = the standard one)"
+msgstr ""
+
+#: inc/about.php
+msgid "Headline (blank = the page title)"
+msgstr ""
+
+#: inc/about.php
+msgid "How we got here"
+msgstr ""
+
+#: inc/about.php
+msgid "Installs, behind-the-scenes moments and happy backyards, fresh from our feeds."
+msgstr ""
+
+#: inc/about.php
+msgid "Interested?"
+msgstr ""
+
+#: inc/about.php
+msgid "Internship"
+msgstr ""
+
+#: inc/about.php
+msgid "Intro text on the Careers page"
+msgstr ""
+
+#: inc/about.php
+msgid "Job opening"
+msgstr ""
+
+#: inc/about.php
+msgid "Job openings, each on its own page that Google can show as a job. Only needed if you hire often; for a few openings the Careers block of the About Us page is enough. The newest openings also show on the About Us page."
+msgstr ""
+
+#: inc/about.php
+msgid "Job type"
+msgstr ""
+
+#: inc/about.php
+msgid "Join a friendly local team that helps families enjoy their backyards. See what is open right now."
+msgstr ""
+
+#: inc/about.php
+msgid "Join our team"
+msgstr ""
+
+#: inc/about.php
+msgid "Last day to apply (optional: the opening leaves the list after this day)"
+msgstr ""
+
+#: inc/about.php
+msgid "Learn more"
+msgstr ""
+
+#: inc/about.php
+msgid "Local businesses you work with: electricians, deck builders, landscapers, concrete crews."
+msgstr ""
+
+#: inc/about.php
+msgid "Locations and storefronts"
+msgstr ""
+
+#: inc/about.php
+msgid "Meet the team"
+msgstr ""
+
+#: inc/about.php
+msgid "Milestones (any order: they are shown oldest first)"
+msgstr ""
+
+#: inc/about.php
+msgid "Name for one item (e.g. Job opening, Position)"
+msgstr ""
+
+#: inc/about.php
+msgid "Name shown on the site (e.g. Careers, Jobs, Join Our Team)"
+msgstr ""
+
+#: inc/about.php
+msgid "No openings right now"
+msgstr ""
+
+#: inc/about.php
+msgid "On social"
+msgstr ""
+
+#: inc/about.php
+msgid "Opening details"
+msgstr ""
+
+#: inc/about.php
+msgid "Or an email to send applications to (blank = the email under Careers → Settings)"
+msgstr ""
+
+#: inc/about.php
+msgid "Our journey"
+msgstr ""
+
+#: inc/about.php
+msgid "Our story"
+msgstr ""
+
+#: inc/about.php
+msgid "Our team"
+msgstr ""
+
+#: inc/about.php
+msgid "Part-time"
+msgstr ""
+
+#: inc/about.php
+msgid "Partners"
+msgstr ""
+
+#: inc/about.php
+msgid "Pay (optional)"
+msgstr ""
+
+#: inc/about.php
+msgid "People"
+msgstr ""
+
+#: inc/about.php
+msgid "Photo (your showroom, your team or a customer’s backyard; blank = the featured image)"
+msgstr ""
+
+#: inc/about.php
+msgid "Photo beside the story"
+msgstr ""
+
+#: inc/about.php
+msgid "Posts and reels"
+msgstr ""
+
+#: inc/about.php
+msgid "Proudly serving"
+msgstr ""
+
+#: inc/about.php
+msgid "Questions, service or a little advice: our local team is happy to help, for as long as you own your spa."
+msgstr ""
+
+#: inc/about.php
+msgid "Read our story"
+msgstr ""
+
+#: inc/about.php
+msgid "Recognition we’re proud of"
+msgstr ""
+
+#: inc/about.php
+msgid "Seasonal"
+msgstr ""
+
+#: inc/about.php
+msgid "See all openings"
+msgstr ""
+
+#: inc/about.php
+msgid "See the details"
+msgstr ""
+
+#: inc/about.php
+msgid "See what we’re up to"
+msgstr ""
+
+#: inc/about.php
+msgid "Send us your details"
+msgstr ""
+
+#: inc/about.php
+msgid "Separate them with commas, for example Minneapolis, St. Paul, Eden Prairie."
+msgstr ""
+
+#: inc/about.php
+msgid "Set photo"
+msgstr ""
+
+#: inc/about.php
+msgid "Short intro under the heading (optional)"
+msgstr ""
+
+#: inc/about.php
+msgid "Short text under the headline"
+msgstr ""
+
+#: inc/about.php
+msgid "Show that you care about your customers long after the sale."
+msgstr ""
+
+#: inc/about.php
+msgid "Show the careers block"
+msgstr ""
+
+#: inc/about.php
+msgid "Show the locations block"
+msgstr ""
+
+#: inc/about.php
+msgid "Show your best posts, especially videos and reels. A video file from your Media Library plays right on the page; a YouTube link plays when it is clicked; any other link opens the post."
+msgstr ""
+
+#: inc/about.php
+msgid "Show your phone number and the “Explore My Options” button under the promises"
+msgstr ""
+
+#: inc/about.php
+msgid "Show “Follow along” buttons with your social profiles (Theme Settings → General)"
+msgstr ""
+
+#: inc/about.php
+msgid "Showroom details"
+msgstr ""
+
+#: inc/about.php
+msgid "Small line above the headline (e.g. Family-owned since 1998)"
+msgstr ""
+
+#: inc/about.php
+msgid "Social media"
+msgstr ""
+
+#: inc/about.php
+msgid "Social post"
+msgstr ""
+
+#: inc/about.php
+msgid "Sponsorships and community"
+msgstr ""
+
+#: inc/about.php
+msgid "Stop by, look around and talk with a local team that knows your area."
+msgstr ""
+
+#: inc/about.php
+msgid "Storefront and showroom photos"
+msgstr ""
+
+#: inc/about.php
+msgid "Support"
+msgstr ""
+
+#: inc/about.php
+msgid "Team"
+msgstr ""
+
+#: inc/about.php
+msgid "Team or department"
+msgstr ""
+
+#: inc/about.php
+msgid "The first thing visitors see: say who you are and why you are the local leader. The page title is the headline unless you write a different one here."
+msgstr ""
+
+#: inc/about.php
+msgid "The local causes, teams and events you support."
+msgstr ""
+
+#: inc/about.php
+msgid "The milestones of your company: founding, new product lines, new showrooms, new owners or managers."
+msgstr ""
+
+#: inc/about.php
+msgid "The page text above (the big box) is your story. Add a photo beside it here."
+msgstr ""
+
+#: inc/about.php
+msgid "The page text above is the job description. Use “Excerpt” for the short line shown on the list, and “Photo” for a picture."
+msgstr ""
+
+#: inc/about.php
+msgid "The people behind the name"
+msgstr ""
+
+#: inc/about.php
+msgid "This opening is closed. Take a look at what else is open."
+msgstr ""
+
+#: inc/about.php
+msgid "Timeline"
+msgstr ""
+
+#: inc/about.php
+msgid "Top of the page"
+msgstr ""
+
+#: inc/about.php
+msgid "Towns or regions you serve"
+msgstr ""
+
+#: inc/about.php
+msgid "Turn on Careers (when off, its pages and admin menu are hidden; your openings are kept)"
+msgstr ""
+
+#: inc/about.php
+msgid "Used for every opening that has no link or email of its own. The “Apply” button opens the visitor’s email with this address."
+msgstr ""
+
+#: inc/about.php
+msgid "Used for the button when there are no openings listed under Careers."
+msgstr ""
+
+#: inc/about.php
+msgid "Visit our showroom"
+msgstr ""
+
+#: inc/about.php
+msgid "Visit website"
+msgstr ""
+
+#: inc/about.php
+msgid "We live and work here too. These are some of the causes and teams we’re proud to support."
+msgstr ""
+
+#: inc/about.php
+msgid "Web address (e.g. careers, jobs, join-us) — must not match the address of an existing page"
+msgstr ""
+
+#: inc/about.php
+msgid "We’re always glad to meet good people. Get in touch and tell us about yourself."
+msgstr ""
+
+#: inc/about.php
+msgid "We’re here long after the sale"
+msgstr ""
+
+#: inc/about.php
+msgid "Where applications go. The name, web address and intro text are under Content Types."
+msgstr ""
+
+#: inc/about.php
+msgid "Where to apply or learn more (a link, or an email address)"
+msgstr ""
+
+#: inc/about.php
+msgid "Where to apply: a link (optional)"
+msgstr ""
+
+#: inc/about.php
+msgid "Who you support"
+msgstr ""
+
+#: inc/about.php
+msgid "With the Careers content type on (Theme Settings → Content Types), your newest open jobs show here by themselves. Without it, write a short text and add a link or an email."
+msgstr ""
+
+#: inc/about.php
+msgid "Work from home"
+msgstr ""
+
+#: inc/about.php
+msgid "Your numbers — they count up when visitors scroll to them. Best with 3 or 4 (e.g. 25+ · Years in business, 12,000 · Happy families)."
+msgstr ""
+
+#: inc/about.php
+msgid "Your service promises (3 or 4 work best)"
+msgstr ""
+
+#: inc/about.php
+msgid "Your showrooms come from Locations in the admin menu (or the main address under Theme Settings → General). Add photos of your storefronts and showroom floors here."
+msgstr ""
+
+#: inc/about.php
+msgid "about %s (opens in a new tab)"
+msgstr ""
+
+#: inc/about.php
+msgid "e.g. $22–$28 an hour plus commission"
+msgstr ""
+
+#: inc/about.php
+msgid "e.g. Eden Prairie, MN"
+msgstr ""
+
+#: inc/about.php
+msgid "e.g. Sales, Service, Delivery"
+msgstr ""
+
+#: inc/about.php
+msgid "for %s (opens in a new tab)"
+msgstr ""
+
+#: inc/about.php
+msgid "https://…"
+msgstr ""
+
+#: inc/about.php
+msgid "jobs@example.com"
+msgstr ""

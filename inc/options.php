@@ -116,9 +116,9 @@ function dns_v4_choices() {
 			'minimal' => __( 'Minimal — single row', 'dns-theme-v4' ),
 		),
 		'blog_layout'     => array(
-			'magazine' => __( 'Magazine — featured post + grid', 'dns-theme-v4' ),
-			'grid'     => __( 'Grid', 'dns-theme-v4' ),
-			'list'     => __( 'List', 'dns-theme-v4' ),
+			'magazine' => __( 'Magazine — newest post big, then a grid (the Blog page already features new articles at the top, so there it looks like Grid)', 'dns-theme-v4' ),
+			'grid'     => __( 'Grid — cards side by side', 'dns-theme-v4' ),
+			'list'     => __( 'List — one article per row', 'dns-theme-v4' ),
 		),
 		'grid_layout'     => array(
 			'cols3' => __( 'Standard — three across', 'dns-theme-v4' ),
@@ -288,6 +288,12 @@ function dns_v4_defaults() {
 		'locations_singular'    => __( 'Location', 'dns-theme-v4' ),
 		'locations_slug'        => 'locations',
 		'locations_intro'       => __( 'Come sit in the spas, compare models and talk to a local team that will help with financing, delivery and service for years to come.', 'dns-theme-v4' ),
+		'careers_enabled'       => 0,
+		'careers_name'          => __( 'Careers', 'dns-theme-v4' ),
+		'careers_singular'      => __( 'Job opening', 'dns-theme-v4' ),
+		'careers_slug'          => 'careers',
+		'careers_intro'         => __( 'Join a friendly local team that helps families enjoy their backyards. See what is open right now.', 'dns-theme-v4' ),
+		'careers_email'         => '',
 		'promotions_enabled'    => 0,
 		'faq_feedback'          => 1,
 		'faq_feedback_email'    => '',
@@ -302,7 +308,17 @@ function dns_v4_defaults() {
 		'promotions_name'       => __( 'Promotions', 'dns-theme-v4' ),
 		'promotions_singular'   => __( 'Promotion', 'dns-theme-v4' ),
 		'promotions_slug'       => 'promotions',
-		'promotions_intro'      => __( 'Current sales, financing offers and in-store events from your local team. Every offer has a clear end date, so you always know how long you have.', 'dns-theme-v4' ),
+		'promotions_intro'      => __( 'Current sales, financing offers and in-store events from your local team.', 'dns-theme-v4' ),
+		'promotions_evergreen_on'    => 1,
+		'promotions_evergreen_title' => __( 'Savings that are always available', 'dns-theme-v4' ),
+		'promotions_evergreen_text'  => __( 'No countdown here. These are year-round ways to save with your local team.', 'dns-theme-v4' ),
+		'promotions_evergreen'       => array(
+			array( 'icon' => 'dollar', 'title' => __( 'Low-interest financing', 'dns-theme-v4' ), 'text' => __( 'Flexible payment plans, including low-interest options.', 'dns-theme-v4' ), 'link' => '' ),
+			array( 'icon' => 'heart', 'title' => __( 'Shop local and save', 'dns-theme-v4' ), 'text' => __( 'A locally owned team that delivers and services your spa.', 'dns-theme-v4' ), 'link' => '' ),
+			array( 'icon' => 'users', 'title' => __( 'Senior discount', 'dns-theme-v4' ), 'text' => __( 'Ask us about our senior discount.', 'dns-theme-v4' ), 'link' => '' ),
+			array( 'icon' => 'shield', 'title' => __( 'Military discount', 'dns-theme-v4' ), 'text' => __( 'Thank you for your service. Ask about our military discount.', 'dns-theme-v4' ), 'link' => '' ),
+			array( 'icon' => 'sparkle', 'title' => __( 'Trade-in program', 'dns-theme-v4' ), 'text' => __( 'Ask how your current spa can count toward a new one.', 'dns-theme-v4' ), 'link' => '' ),
+		),
 		'promotions_form'       => '', // Default form shortcode on promotion pages ('' = the theme's quote form).
 		'promotions_shop'       => 'sale',
 		'promotions_shop_title' => __( 'On sale now', 'dns-theme-v4' ),
@@ -321,7 +337,6 @@ function dns_v4_defaults() {
 		'color_surface'       => dns_v4_legacy( 'color_bg', '#f5f7f3' ),
 
 		// Hero.
-		'hero_eyebrow'        => __( 'Your local hot tub showroom', 'dns-theme-v4' ),
 		'hero_title'          => __( 'Your private resort, delivered to the backyard.', 'dns-theme-v4' ),
 		'hero_subtitle'       => dns_v4_legacy( 'hero_subtitle', __( 'A hot tub is an investment in your health and your family’s happiness. Shop local for honest advice, help with financing, and delivery, setup and water care with every purchase.', 'dns-theme-v4' ) ),
 		// The hero's one action is the finder; a quote button there is optional.
@@ -352,7 +367,6 @@ function dns_v4_defaults() {
 			array( 'icon' => 'sparkle', 'title' => __( 'Water care for life', 'dns-theme-v4' ), 'text' => __( 'Free water testing in store, plus the chemicals and advice to keep it crystal clear.', 'dns-theme-v4' ) ),
 			array( 'icon' => 'wrench', 'title' => __( 'Local service team', 'dns-theme-v4' ), 'text' => __( 'Factory-certified technicians who answer the phone — and show up.', 'dns-theme-v4' ) ),
 		),
-		'offer_eyebrow'       => __( 'Limited-time event', 'dns-theme-v4' ),
 		'offer_title'         => dns_v4_legacy_offer_title(),
 		'offer_text'          => __( 'Event pricing on select showroom and floor models. Lock in your price with a no-obligation quote before it ends.', 'dns-theme-v4' ),
 		'offer_end'           => '',
@@ -373,7 +387,6 @@ function dns_v4_defaults() {
 
 		// Financing (see inc/financing.php).
 		'financing_enabled'   => 1,
-		'financing_eyebrow'   => __( 'Invest in your wellbeing', 'dns-theme-v4' ),
 		'financing_title'     => __( 'Invest in wellness. Invest in the people you love.', 'dns-theme-v4' ),
 		'financing_text'      => __( 'Deeper sleep, less stress, soothing hydrotherapy for tired muscles — and more unplugged time together. Choose what you’d like to finance and see how it can fit your monthly budget.', 'dns-theme-v4' ),
 		'financing_benefits'  => __( "Melt away stress and sleep more soundly\nEase sore muscles and joints with warm hydrotherapy\nMake more screen-free time for family and friends", 'dns-theme-v4' ),
@@ -506,9 +519,9 @@ function dns_v4_opt_source( $key ) {
 function dns_v4_retired_defaults() {
 	return array(
 		'quote_label'    => array( 'Get My Price' ),
+		'promotions_intro' => array( 'Current sales, financing offers and in-store events from your local team. Every offer has a clear end date, so you always know how long you have.' ),
 		'hero_cta_text'  => array( 'Get My Price' ),
 		'hero_cta2_text' => array( 'Find My Hot Tub' ),
-		'hero_eyebrow'   => array( 'Minnesota’s wet-test hot tub showroom' ),
 		'hero_subtitle'  => array(
 			'Wet-test real spas in our showroom and get delivery, setup, and water care built into every purchase.',
 			'Try real spas in our showroom and get delivery, setup, and water care built into every purchase.',
@@ -681,10 +694,10 @@ function dns_v4_home_page_id() {
 function dns_v4_home_keys() {
 	return array(
 		'home_order', 'home_disabled', 'hero_layout', 'quiz_title', 'quiz_text', 'quiz_form',
-		'hero_eyebrow', 'hero_title', 'hero_subtitle', 'hero_cta_text', 'hero_cta2_text', 'hero_cta2_link',
+		'hero_title', 'hero_subtitle', 'hero_cta_text', 'hero_cta2_text', 'hero_cta2_link',
 		'hero_media_type', 'hero_image', 'hero_video', 'hero_form_title', 'hero_form_text', 'form_hero', 'hero_slides',
 		'trust_items', 'why_title', 'why_text', 'why_items',
-		'offer_eyebrow', 'offer_title', 'offer_text', 'offer_end', 'offer_image',
+		'offer_title', 'offer_text', 'offer_end', 'offer_image',
 		'offer_cta_text', 'offer_cta_link', 'offer_cta2_text', 'offer_cta2_link',
 		'testimonials', 'stories_title', 'stories_text', 'cta_title', 'cta_text',
 	);

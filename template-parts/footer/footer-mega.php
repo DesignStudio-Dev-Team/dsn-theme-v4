@@ -12,7 +12,6 @@ $dns_v4_locations = dns_v4_locations();
 	<div class="container-x relative">
 		<div class="relative -mb-px grid items-center gap-8 border-b border-white/10 py-14 lg:grid-cols-[1.2fr_1fr] lg:py-16">
 			<div>
-				<p class="eyebrow text-accent"><?php esc_html_e( 'Your backyard retreat starts here', 'dns-theme-v4' ); ?></p>
 				<p class="mt-3 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl"><?php esc_html_e( 'Get pricing, promos & a free backyard consult.', 'dns-theme-v4' ); ?></p>
 			</div>
 			<div class="flex flex-col gap-3 sm:flex-row lg:justify-end">

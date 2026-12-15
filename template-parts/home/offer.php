@@ -38,7 +38,6 @@ if ( $dns_v4_cta2 && '' === $dns_v4_link2 ) {
 		<div class="reveal relative isolate grid overflow-hidden rounded-card bg-primary text-white lg:grid-cols-[1.2fr_1fr]">
 			<div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,.18),transparent_55%)]"></div>
 			<div class="p-6 sm:p-12 lg:p-14">
-				<p class="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-[.18em]"><?php dns_v4_the_icon( 'gift', 'h-4 w-4' ); ?><?php echo esc_html( dns_v4_opt( 'offer_eyebrow' ) ); ?></p>
 				<h2 class="mt-5 font-display text-3xl leading-tight sm:text-4xl lg:text-5xl"><?php echo esc_html( dns_v4_opt( 'offer_title' ) ); ?></h2>
 				<p class="mt-4 max-w-lg text-lg text-white/80"><?php echo esc_html( dns_v4_opt( 'offer_text' ) ); ?></p>
 				<?php if ( $dns_v4_end ) : ?>

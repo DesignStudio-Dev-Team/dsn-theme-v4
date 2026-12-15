@@ -62,6 +62,7 @@ function dns_v4_meta_groups() {
 			),
 		),
 		// "Custom HTML (code)": the Full Width file name is kept, so pages that use it keep working.
+		'page-templates/about.php'            => dns_v4_about_group(),
 		'page-templates/full-width.php'       => array(
 			'title'  => __( 'Custom HTML (code)', 'dns-theme-v4' ),
 			'fields' => array(
@@ -89,35 +90,31 @@ function dns_v4_meta_groups() {
 			),
 		),
 		'page-templates/blog-landing.php'     => array(
-			'title'  => __( 'Blog landing', 'dns-theme-v4' ),
+			'title'  => __( 'Blog page: intro and posts per page', 'dns-theme-v4' ),
 			'fields' => array(
-				'_dsn_blog_landing_intro'    => array( 'type' => 'textarea', 'label' => __( 'Intro text', 'dns-theme-v4' ) ),
-				'_dsn_blog_landing_per_page' => array( 'type' => 'number', 'label' => __( 'Posts per page', 'dns-theme-v4' ) ),
+				'_dsn_blog_landing_intro'    => array( 'type' => 'textarea', 'label' => __( 'Intro sentence under the page title', 'dns-theme-v4' ), 'desc' => __( 'Shown in the dark banner at the top, under the title, and used as the description in search results. Leave blank to use the text from the main page editor.', 'dns-theme-v4' ) ),
+				'_dsn_blog_landing_per_page' => array( 'type' => 'number', 'min' => 3, 'max' => 24, 'label' => __( 'Articles per page', 'dns-theme-v4' ), 'desc' => __( 'How many articles show before the page numbers. Choose 3 to 24; blank = 12.', 'dns-theme-v4' ) ),
 			),
 		),
 		'page-templates/faqs.php'             => array(
-			'title'  => __( 'FAQ page — what shows and what it says (blank text fields keep the layout’s own text)', 'dns-theme-v4' ),
+			'title'  => __( 'FAQs page: what shows and what it says', 'dns-theme-v4' ),
 			'fields' => array(
-				'_dns_v4_h_faq_hero'          => array( 'type' => 'heading', 'label' => __( 'The top: search, popular questions, numbers', 'dns-theme-v4' ), 'desc' => __( 'Popular questions are the shortcuts under the search box.', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_popular_mode'    => array( 'type' => 'radio', 'default' => 'auto', 'label' => __( 'Popular questions', 'dns-theme-v4' ), 'options' => array( 'auto' => __( 'Automatic — the first question of each product and of your company', 'dns-theme-v4' ), 'chosen' => __( 'The questions I choose', 'dns-theme-v4' ), 'off' => __( 'Don’t show popular questions', 'dns-theme-v4' ) ) ),
+				'_dns_v4_h_faq_hero'          => array( 'type' => 'heading', 'label' => __( 'Under the search box (Explorer layout only)', 'dns-theme-v4' ), 'desc' => __( 'These three settings only apply when FAQs → Settings uses the Explorer layout. The Concierge layout does not show them.', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_popular_mode'    => array( 'type' => 'radio', 'default' => 'auto', 'label' => __( 'Popular questions (shortcuts under the search box)', 'dns-theme-v4' ), 'options' => array( 'auto' => __( 'Automatic — the first question of each product and of your company', 'dns-theme-v4' ), 'chosen' => __( 'The questions I choose', 'dns-theme-v4' ), 'off' => __( 'Don’t show popular questions', 'dns-theme-v4' ) ) ),
 				'_dns_v4_faq_popular'         => array( 'type' => 'faqs', 'max' => 8, 'label' => __( 'Your popular questions (up to 8)', 'dns-theme-v4' ), 'desc' => __( 'Type part of a question and click it. They show in this order.', 'dns-theme-v4' ), 'show_if' => array( '_dns_v4_faq_popular_mode' => 'chosen' ) ),
-				'_dns_v4_faq_popular_label'   => array( 'type' => 'text', 'label' => __( 'Word in front of them (blank = “Popular:”)', 'dns-theme-v4' ), 'show_if' => array( '_dns_v4_faq_popular_mode' => array( 'auto', 'chosen' ) ) ),
-				'_dns_v4_faq_stats'           => array( 'type' => 'checkbox', 'default' => '1', 'label' => __( 'Show the numbers under the search box (answers, products, topics)', 'dns-theme-v4' ) ),
-				'_dns_v4_h_faq_lines'         => array( 'type' => 'heading', 'label' => __( 'Browse by product', 'dns-theme-v4' ), 'desc' => __( 'The row of buttons that sorts the questions. Choose which products it lists.', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_popular_label'   => array( 'type' => 'text', 'prefill' => 'popular_label', 'label' => __( 'Word in front of the shortcuts', 'dns-theme-v4' ), 'desc' => __( 'Change it to use your own word; clear the box to go back to “Popular:”.', 'dns-theme-v4' ), 'show_if' => array( '_dns_v4_faq_popular_mode' => array( 'auto', 'chosen' ) ) ),
+				'_dns_v4_faq_stats'           => array( 'type' => 'checkbox', 'default' => '1', 'label' => __( 'Show the numbers (how many answers, products and topics)', 'dns-theme-v4' ) ),
+				'_dns_v4_h_faq_lines'         => array( 'type' => 'heading', 'label' => __( 'Products shown', 'dns-theme-v4' ), 'desc' => __( 'The product cards or tabs that sort the questions. Works in both layouts.', 'dns-theme-v4' ) ),
 				'_dns_v4_faq_lines'           => array( 'type' => 'faqcats', 'label' => __( 'Which products?', 'dns-theme-v4' ), 'desc' => __( 'Tick the ones to show. None ticked = all of them. Add new products and topics under FAQs → Categories.', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_tabs_label'      => array( 'type' => 'text', 'label' => __( 'Words above the buttons (blank = “Sort FAQs by product”)', 'dns-theme-v4' ) ),
-				'_dns_v4_h_faq_texts'         => array( 'type' => 'heading', 'label' => __( 'Texts', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_eyebrow'         => array( 'type' => 'text', 'label' => __( 'Eyebrow (small text above the heading)', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_title'           => array( 'type' => 'text', 'label' => __( 'Heading (the main editor above is the intro text under it)', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_lines_eyebrow'   => array( 'type' => 'text', 'label' => __( 'Products section: eyebrow', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_lines_title'     => array( 'type' => 'text', 'label' => __( 'Products section: heading', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_lines_text'      => array( 'type' => 'textarea', 'label' => __( 'Products section: text', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_company_eyebrow' => array( 'type' => 'text', 'label' => __( 'Company questions: eyebrow', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_company_title'   => array( 'type' => 'text', 'label' => __( 'Company questions: heading', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_company_text'    => array( 'type' => 'textarea', 'label' => __( 'Company questions: text', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_cta_eyebrow'     => array( 'type' => 'text', 'label' => __( 'Contact band at the bottom: eyebrow (shown on every FAQ page)', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_cta_title'       => array( 'type' => 'text', 'label' => __( 'Contact band: heading', 'dns-theme-v4' ) ),
-				'_dns_v4_faq_cta_text'        => array( 'type' => 'textarea', 'label' => __( 'Contact band: text', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_tabs_label'      => array( 'type' => 'text', 'prefill' => 'tabs_label', 'label' => __( 'Words above the product tabs (Explorer layout only)', 'dns-theme-v4' ), 'desc' => __( 'Change it to use your own words; clear the box to go back to the original.', 'dns-theme-v4' ) ),
+				'_dns_v4_h_faq_texts'         => array( 'type' => 'heading', 'label' => __( 'Wording on the page', 'dns-theme-v4' ), 'desc' => __( 'Each box shows the wording your page uses now. Change it to use your own; clear it to go back to the original. Works in both layouts.', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_title'           => array( 'type' => 'text', 'prefill' => 'title', 'label' => __( 'Page heading', 'dns-theme-v4' ), 'desc' => __( 'The big title at the top. The main editor above is the intro paragraph under it.', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_lines_title'     => array( 'type' => 'text', 'prefill' => 'lines_title', 'label' => __( 'Products section: heading', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_lines_text'      => array( 'type' => 'textarea', 'prefill' => 'lines_text', 'label' => __( 'Products section: text', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_company_title'   => array( 'type' => 'text', 'prefill' => 'company_title', 'label' => __( 'Your company’s questions: heading', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_company_text'    => array( 'type' => 'textarea', 'prefill' => 'company_text', 'label' => __( 'Your company’s questions: text', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_cta_title'       => array( 'type' => 'text', 'prefill' => 'cta_title', 'label' => __( 'Contact band at the bottom: heading', 'dns-theme-v4' ) ),
+				'_dns_v4_faq_cta_text'        => array( 'type' => 'textarea', 'prefill' => 'cta_text', 'label' => __( 'Contact band at the bottom: text', 'dns-theme-v4' ) ),
 			),
 		),
 	);
@@ -240,6 +237,10 @@ function dns_v4_meta_field( $post_id, $key, $f, $fields = array() ) {
 	if ( ( '' === $v || array() === $v ) && isset( $f['default'] ) ) {
 		$v = $f['default'];
 	}
+	// A field with 'prefill' starts with the wording the site shows now, so a dealer sees what the box controls.
+	if ( ! empty( $f['prefill'] ) && '' === trim( (string) $v ) ) {
+		$v = dns_v4_faq_default( $f['prefill'] );
+	}
 	$name = 'dns_v4_meta[' . $key . ']';
 	// Fields that only apply with another option on (assets/js/admin.js keeps them in step).
 	$cond = '';
@@ -288,6 +289,24 @@ function dns_v4_meta_field( $post_id, $key, $f, $fields = array() ) {
 		echo '</fieldset>';
 		return;
 	}
+	if ( 'repeater' === $f['type'] ) {
+		// A list the dealer adds rows to (team, timeline, awards …): saved as one array.
+		$rows = is_array( $v ) ? array_values( $v ) : array();
+		$max  = isset( $f['rows'] ) ? (int) $f['rows'] : 12;
+		echo '<div class="dns-v4-meta__row dns-v4-meta__repeater"' . $cond . '><p><strong>' . esc_html( $dns_v4_title ) . '</strong>' . ( '' !== $dns_v4_hint ? '<br>' . $dns_v4_hint_html : '' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+		echo '<div class="dns-v4-repeater is-dynamic" data-repeater data-max="' . (int) $max . '" data-next="' . (int) max( 1, count( $rows ) ) . '">';
+		echo '<div class="dns-v4-repeater__rows" data-repeater-rows>';
+		foreach ( $rows ? $rows : array( array() ) as $i => $row ) {
+			echo dns_v4_admin_repeater_row( $name, $i, is_array( $row ) ? $row : array(), $f['sub'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper.
+		}
+		echo '</div>';
+		echo '<template data-repeater-template>' . dns_v4_admin_repeater_row( $name, '__i__', array(), $f['sub'] ) . '</template>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<button type="button" class="button dns-v4-repeater__add" data-repeater-add>+ ' . esc_html( ! empty( $f['add'] ) ? $f['add'] : __( 'Add row', 'dns-theme-v4' ) ) . '</button> ';
+		/* translators: %d: maximum number of rows */
+		echo '<span class="dns-v4-repeater__limit" data-repeater-limit hidden>' . esc_html( sprintf( __( 'Maximum of %d reached.', 'dns-theme-v4' ), $max ) ) . '</span>';
+		echo '</div></div>';
+		return;
+	}
 	echo '<p class="dns-v4-meta__row"' . $cond . '><label><strong>' . esc_html( $dns_v4_title ) . '</strong><br>';
 	switch ( $f['type'] ) {
 		case 'textarea':
@@ -332,7 +351,7 @@ function dns_v4_meta_field( $post_id, $key, $f, $fields = array() ) {
 			echo '<input type="text" class="widefat" name="' . esc_attr( $name ) . '" value="' . esc_attr( implode( ',', array_map( 'intval', (array) $v ) ) ) . '">';
 			break;
 		case 'number':
-			echo '<input type="number" min="1" max="60" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '">';
+			echo '<input type="number" min="' . (int) ( isset( $f['min'] ) ? $f['min'] : 1 ) . '" max="' . (int) ( isset( $f['max'] ) ? $f['max'] : 60 ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '">';
 			break;
 		default:
 			echo '<input type="text" class="widefat" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '">';
@@ -406,6 +425,9 @@ add_action(
 				case 'ids':
 					$val = array_values( array_filter( array_map( 'absint', explode( ',', (string) $raw ) ) ) );
 					break;
+				case 'repeater':
+					$val = dns_v4_sanitize_repeater( $raw, $f['sub'], isset( $f['rows'] ) ? (int) $f['rows'] : 12 );
+					break;
 				case 'specs':
 					$val = array();
 					foreach ( preg_split( '/\r\n|\n/', (string) $raw ) as $line ) {
@@ -418,6 +440,10 @@ add_action(
 				default:
 					$val = sanitize_text_field( $raw );
 			}
+			// Untouched pre-filled wording is not stored, so it keeps following the layout and the language.
+			if ( ! empty( $f['prefill'] ) && is_string( $val ) && trim( wp_strip_all_tags( $val ) ) === trim( wp_strip_all_tags( dns_v4_faq_default( $f['prefill'] ) ) ) ) {
+				$val = '';
+			}
 			if ( '' === $val || array() === $val ) {
 				delete_post_meta( $post_id, $key );
 			} else {
@@ -426,6 +452,78 @@ add_action(
 		}
 	}
 );
+
+/**
+ * The choices of a repeater "select" column, written "value=Label,value=Label".
+ *
+ * @param string $text Choice list.
+ * @return string[] value => label.
+ */
+function dns_v4_repeater_choices( $text ) {
+	$out = array();
+	foreach ( explode( ',', (string) $text ) as $pair ) {
+		$bits = array_map( 'trim', explode( '=', $pair, 2 ) );
+		if ( '' !== $bits[0] ) {
+			$out[ $bits[0] ] = isset( $bits[1] ) && '' !== $bits[1] ? $bits[1] : $bits[0];
+		}
+	}
+	return $out;
+}
+
+/**
+ * Clean the rows of a repeater field before saving. Column types follow
+ * dns_v4_admin_repeater_row(): text, textarea, url, media (attachment ID), number,
+ * date, select. Rows with nothing in them are dropped.
+ *
+ * @param mixed    $raw  Posted rows.
+ * @param string[] $sub  Column specs, "type:Label (hint)".
+ * @param int      $max  Most rows kept.
+ * @return array[] Clean rows (empty array = nothing to save).
+ */
+function dns_v4_sanitize_repeater( $raw, $sub, $max = 12 ) {
+	$rows = array();
+	foreach ( is_array( $raw ) ? $raw : array() as $row ) {
+		if ( ! is_array( $row ) ) {
+			continue;
+		}
+		$clean = array();
+		foreach ( $sub as $sk => $spec ) {
+			$parts = explode( ':', $spec, 2 );
+			$type  = rtrim( $parts[0], '*' );
+			$v     = isset( $row[ $sk ] ) ? $row[ $sk ] : '';
+			$v     = is_array( $v ) ? '' : $v;
+			if ( 'media' === $type ) {
+				$clean[ $sk ] = absint( $v );
+			} elseif ( 'number' === $type ) {
+				$clean[ $sk ] = '' === trim( (string) $v ) ? '' : absint( preg_replace( '/[^\d]/', '', (string) $v ) );
+			} elseif ( 'date' === $type ) {
+				$clean[ $sk ] = preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $v ) ? (string) $v : '';
+			} elseif ( 'url' === $type ) {
+				$clean[ $sk ] = esc_url_raw( trim( (string) $v ) );
+			} elseif ( 'textarea' === $type ) {
+				$clean[ $sk ] = sanitize_textarea_field( $v );
+			} elseif ( 'select' === $type ) {
+				$hint         = isset( $parts[1] ) && preg_match( '/\((.*)\)$/u', $parts[1], $m ) ? $m[1] : '';
+				$choices      = dns_v4_repeater_choices( $hint );
+				$clean[ $sk ] = isset( $choices[ (string) $v ] ) ? (string) $v : (string) key( $choices );
+			} else {
+				$clean[ $sk ] = sanitize_text_field( $v );
+			}
+		}
+		// A row that only holds a default choice (e.g. a platform) is empty.
+		$filled = false;
+		foreach ( $clean as $sk => $cv ) {
+			$type = rtrim( (string) strtok( $sub[ $sk ], ':' ), '*' );
+			if ( 'select' !== $type && '' !== $cv && 0 !== $cv ) {
+				$filled = true;
+			}
+		}
+		if ( $filled ) {
+			$rows[] = $clean;
+		}
+	}
+	return array_slice( $rows, 0, max( 1, (int) $max ) );
+}
 
 /**
  * Product fields.
@@ -477,7 +575,7 @@ add_action(
 		}
 		wp_enqueue_media();
 		wp_enqueue_script( 'dns-v4-admin', DNS_V4_URI . '/assets/js/admin.js', array(), (string) filemtime( DNS_V4_DIR . '/assets/js/admin.js' ), true );
-		wp_add_inline_style( 'common', '.dns-v4-meta__row--editor{margin:16px 0}.dns-v4-meta__row--editor p{margin-bottom:6px}.dns-v4-media{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dns-v4-media__preview img{max-height:60px;max-width:120px;border-radius:4px;display:block}' );
+		wp_add_inline_style( 'common', '.dns-v4-meta__row--editor{margin:16px 0}.dns-v4-meta__row--editor p{margin-bottom:6px}.dns-v4-media{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.dns-v4-media__preview img{max-height:60px;max-width:120px;border-radius:4px;display:block}.dns-v4-repeater__row{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;padding:10px;background:#f6f7f7;border:1px solid #e2e4e7;border-radius:6px}.dns-v4-repeater__fields{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 12px}.dns-v4-repeater__fld{display:flex;flex-direction:column;gap:2px;font-size:12px;color:#50575e}.dns-v4-repeater__fld.is-wide{grid-column:span 2}.dns-v4-repeater__fld input[type=text],.dns-v4-repeater__fld input[type=url],.dns-v4-repeater__fld input[type=number],.dns-v4-repeater__fld input[type=date],.dns-v4-repeater__fld select,.dns-v4-repeater__fld textarea{width:100%;max-width:none}.dns-v4-repeater__remove{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#a00}.dns-v4-repeater__n{display:none}' );
 	}
 );
 

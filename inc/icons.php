@@ -68,6 +68,12 @@ function dns_v4_icon_paths() {
 		'x'         => '<path d="M4 4h4.5L20 20h-4.5Z"/><path d="m4 20 6.6-6.6M13.4 10.6 20 4"/>',
 		'chat'      => '<path d="M4 5.5h16v11H9l-4 3.5v-3.5H4z"/>',
 		'tag'       => '<path d="M12.5 3.5H20v7.5L11 20 4 13 12.5 3.5Z"/><circle cx="16" cy="8" r="1.4"/>',
+		'tiktok'    => '<path d="M16 3v11.5a4.5 4.5 0 1 1-4.5-4.5"/><path d="M16 3c.4 2.6 2.2 4.4 5 4.6"/>',
+		'award'     => '<circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/>',
+		'briefcase' => '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+		'building'  => '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+		'external'  => '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+		'headset'   => '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2ZM3 15a2 2 0 0 0 2 2h1v-5H5a2 2 0 0 0-2 2Z"/><path d="M18 19a4 4 0 0 1-4 3h-2"/>',
 		'thumbs-up' => '<path d="M7 11v9H4v-9h3Z"/><path d="M7 11l4-7c1.4 0 2.5 1.1 2.5 2.5V9H18a2 2 0 0 1 2 2.4l-1.3 6A2 2 0 0 1 16.7 19H7"/>',
 	);
 }

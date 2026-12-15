@@ -13,6 +13,10 @@
  *  - Hide navigation title — only when the item has media: the title moves
  *    to the image's alt text / the video's label so the link stays
  *    accessible;
+ *  - Badge — a small label after the title (e.g. "Early 2027", "New"), so
+ *    an item can announce a coming release without any page behind it;
+ *  - Subtle link — a smaller, lighter-weight link for secondary choices
+ *    (e.g. "Used hot tubs" under Buyer resources);
  *  - Display as a button — in every menu;
  *  - Style as a column title — mega menu column links only.
  *
@@ -55,7 +59,7 @@ function dns_v4_menu_icon_choices() {
  * @return array type (logo|slider|video), images (int[]), video (int),
  *               full, bg, hide_title (only true when there is media or
  *               price signs to show instead of the title), button, column_title,
- *               divider (bool), icon,
+ *               divider (bool), badge (string), subtle (bool), icon,
  *               price (number of price signs, 0–5), price_grey (how many
  *               of them, at the end, are grey).
  */
@@ -82,6 +86,7 @@ function dns_v4_menu_item_data( $item_id ) {
 		$images = array_slice( $images, 0, 1 );
 	}
 	$icon  = (string) get_post_meta( $item_id, '_dsn_icon', true );
+	$badge = mb_substr( trim( (string) get_post_meta( $item_id, '_dns_v4_menu_badge', true ) ), 0, 24 );
 	$signs = min( 5, absint( get_post_meta( $item_id, '_dns_v4_menu_price_signs', true ) ) );
 
 	$cache[ $item_id ] = array(
@@ -94,6 +99,8 @@ function dns_v4_menu_item_data( $item_id ) {
 		'button'       => '1' === get_post_meta( $item_id, '_dsn_menu_is_button', true ),
 		'column_title' => '1' === get_post_meta( $item_id, '_dsn_menu_is_column_title', true ),
 		'divider'      => '1' === get_post_meta( $item_id, '_dns_v4_menu_divider', true ),
+		'badge'        => $badge,
+		'subtle'       => '1' === get_post_meta( $item_id, '_dns_v4_menu_subtle', true ),
 		'icon'         => array_key_exists( $icon, dns_v4_menu_icon_choices() ) ? $icon : '',
 		'price'        => $signs,
 		'price_grey'   => min( $signs, absint( get_post_meta( $item_id, '_dns_v4_menu_price_grey', true ) ) ),
@@ -117,6 +124,8 @@ function dns_v4_menu_item_defaults() {
 		'button'       => false,
 		'column_title' => false,
 		'divider'      => false,
+		'badge'        => '',
+		'subtle'       => false,
 		'icon'         => '',
 		'price'        => 0,
 		'price_grey'   => 0,
@@ -134,6 +143,22 @@ function dns_v4_menu_item_defaults() {
 function dns_v4_menu_price_symbol() {
 	$symbol = function_exists( 'get_woocommerce_currency_symbol' ) ? html_entity_decode( get_woocommerce_currency_symbol(), ENT_QUOTES, 'UTF-8' ) : '$';
 	return (string) apply_filters( 'dns_v4_menu_price_symbol', '' !== $symbol ? $symbol : '$' );
+}
+
+/**
+ * The small badge after a menu item's title (e.g. "Early 2027"). Part of the
+ * link's name for screen readers.
+ *
+ * @param array $m       Item options.
+ * @param bool  $overlay True to place it over the item's image or video (bottom right) instead of after the title.
+ * @return string HTML ('' when the item has no badge).
+ */
+function dns_v4_menu_badge_html( $m, $overlay = false ) {
+	if ( empty( $m['badge'] ) ) {
+		return '';
+	}
+	$pos = $overlay ? 'absolute bottom-2 right-2 bg-accent text-on-accent shadow-soft' : 'ms-2 bg-ink/10 align-middle text-ink';
+	return '<span class="nav-badge ' . $pos . ' inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase leading-none tracking-[.08em]">' . esc_html( $m['badge'] ) . '</span>';
 }
 
 /**
@@ -299,6 +324,13 @@ function dns_v4_menu_item_fields( $item_id, $item ) {
 			<br><span><?php esc_html_e( 'Shown after the title: 5 signs with 2 grey shows $$$$$ with the last two grey. The other signs use the menu link’s colour.', 'dns-theme-v4' ); ?></span>
 		</p>
 
+		<p class="description description-wide">
+			<label>
+				<?php esc_html_e( 'Badge (a small label after the title, or on the image when there is one, e.g. Early 2027 or New)', 'dns-theme-v4' ); ?><br>
+				<input type="text" class="widefat" maxlength="24" name="<?php echo esc_attr( $name ); ?>[badge]" value="<?php echo esc_attr( $m['badge'] ); ?>">
+			</label>
+		</p>
+
 		<fieldset class="description description-wide dns-v4-menu-media">
 			<legend><?php esc_html_e( 'Media (shown in mega menu columns; a logo also shows in other menus)', 'dns-theme-v4' ); ?></legend>
 			<?php
@@ -333,6 +365,7 @@ function dns_v4_menu_item_fields( $item_id, $item ) {
 				'full'         => array( $m['full'], __( 'Full width image (fills the mega menu column instead of the compact size)', 'dns-theme-v4' ) ),
 				'bg'           => array( $m['bg'], __( 'Add a light background behind the image', 'dns-theme-v4' ) ),
 				'hide_title'   => array( '1' === get_post_meta( $item_id, '_dsn_menu_hide_title', true ), __( 'Hide navigation title (only when the item has an image, video or price signs — screen readers still hear the title)', 'dns-theme-v4' ) ),
+				'subtle'       => array( $m['subtle'], __( 'Subtle link (smaller, lighter text for a secondary choice, e.g. Used hot tubs under Buyer resources)', 'dns-theme-v4' ) ),
 				'button'       => array( $m['button'], __( 'Display as a button', 'dns-theme-v4' ) ),
 				'column_title' => array( $m['column_title'], __( 'Style as a column title (mega menu column links only — drag it below other links to start a second heading in the same column)', 'dns-theme-v4' ) ),
 				'divider'      => array( $m['divider'], __( 'Divider line above this item (light grey line between links in mega menu columns and dropdowns)', 'dns-theme-v4' ) ),
@@ -412,6 +445,13 @@ function dns_v4_menu_item_save( $menu_id, $item_id ) {
 		delete_post_meta( $item_id, '_dsn_menu_image' );
 	}
 
+	$badge = isset( $in['badge'] ) ? mb_substr( sanitize_text_field( $in['badge'] ), 0, 24 ) : '';
+	if ( '' !== $badge ) {
+		update_post_meta( $item_id, '_dns_v4_menu_badge', $badge );
+	} else {
+		delete_post_meta( $item_id, '_dns_v4_menu_badge' );
+	}
+
 	$icon = isset( $in['icon'] ) ? sanitize_key( $in['icon'] ) : '';
 	if ( $icon && array_key_exists( $icon, dns_v4_menu_icon_choices() ) ) {
 		update_post_meta( $item_id, '_dsn_icon', $icon );
@@ -440,6 +480,7 @@ function dns_v4_menu_item_save( $menu_id, $item_id ) {
 		'button'       => '_dsn_menu_is_button',
 		'column_title' => '_dsn_menu_is_column_title',
 		'divider'      => '_dns_v4_menu_divider',
+		'subtle'       => '_dns_v4_menu_subtle',
 	);
 	foreach ( $flags as $key => $meta ) {
 		if ( ! empty( $in[ $key ] ) ) {

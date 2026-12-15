@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 get_header();
-get_template_part( 'template-parts/content/page-hero', null, array( 'eyebrow' => __( 'Your shortlist', 'dns-theme-v4' ), 'text' => __( 'Models and products you’ve saved. Share the list with us for a bundled quote.', 'dns-theme-v4' ) ) );
+get_template_part( 'template-parts/content/page-hero', null, array( 'text' => __( 'Models and products you’ve saved. Share the list with us for a bundled quote.', 'dns-theme-v4' ) ) );
 ?>
 <section class="section pt-12">
 	<div class="container-x">

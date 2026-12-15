@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared hero pieces: eyebrow, headline, subtitle, buttons, proof row.
+ * Shared hero pieces: headline, subtitle, buttons, proof row.
  *
  * @package DNS_V4
  */
@@ -11,13 +11,7 @@ $dns_v4_align = isset( $args['align'] ) ? $args['align'] : 'left';
 $dns_v4_size  = isset( $args['size'] ) ? $args['size'] : 'xl';
 $dns_v4_cta2  = dns_v4_opt( 'hero_cta2_link' );
 ?>
-<?php if ( dns_v4_opt( 'hero_eyebrow' ) ) : ?>
-	<p class="hero-eyebrow hero-in inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[.16em] <?php echo $dns_v4_dark ? 'bg-white/10 text-white ring-1 ring-white/20 backdrop-blur' : 'bg-primary/10 text-primary'; ?>">
-		<span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-accent"></span></span>
-		<?php echo esc_html( dns_v4_opt( 'hero_eyebrow' ) ); ?>
-	</p>
-<?php endif; ?>
-<h1 class="hero-in mt-5 font-display leading-[1.02] tracking-tight text-balance <?php echo 'xxl' === $dns_v4_size ? 'text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]' : 'text-[2.6rem] sm:text-5xl lg:text-6xl xl:text-7xl'; ?> <?php echo $dns_v4_dark ? 'text-white' : 'text-ink'; ?>" style="--d:80ms">
+<h1 class="hero-in font-display leading-[1.02] tracking-tight text-balance <?php echo 'xxl' === $dns_v4_size ? 'text-5xl sm:text-6xl lg:text-7xl xl:text-[5.5rem]' : 'text-[2.6rem] sm:text-5xl lg:text-6xl xl:text-7xl'; ?> <?php echo $dns_v4_dark ? 'text-white' : 'text-ink'; ?>" style="--d:80ms">
 	<?php echo esc_html( dns_v4_opt( 'hero_title' ) ); ?>
 </h1>
 <?php if ( dns_v4_opt( 'hero_subtitle' ) ) : ?>

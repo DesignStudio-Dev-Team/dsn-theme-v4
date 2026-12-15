@@ -127,7 +127,12 @@ function dns_v4_form_is_native( $code ) {
  */
 function dns_v4_form_once( $code ) {
 	static $drawn = array();
-	if ( '' === $code || isset( $drawn[ $code ] ) ) {
+	if ( '' === $code ) {
+		return '';
+	}
+	// A form the theme draws itself gives every copy its own element IDs, so it may repeat
+	// (e.g. the same form in the page's call to action and in the slide-out).
+	if ( isset( $drawn[ $code ] ) && ! dns_v4_form_is_native( $code ) ) {
 		return '';
 	}
 	$drawn[ $code ] = true;

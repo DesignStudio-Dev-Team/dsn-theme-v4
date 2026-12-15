@@ -21,7 +21,8 @@ Only a few templates, so it's clear which one to pick:
   - **Extras:** *Add the Hot Tub Finder quiz under the page*, and **Campaign mode** for ads and emails (logo and phone only in the header, no menu, a short footer, no exit pop-up or floating button). These were the *Hot Tub Finder* and *Campaign Landing* templates.
 - **Only what applies shows.** Each template has its own box under the editor, and changing the **Template** dropdown swaps the box straight away, no save needed. Inside the box, fields appear only when they apply: the Lead page fields only with Layout *Lead page* (the video field only when the media type is Video), the column fields only with *Two columns*, the title alignment only while the title is shown. Content in a layout you're not using is kept, so switching back brings it back.
 - **Custom HTML (code)** — a page built from code (e.g. a page made with an AI coding tool). Paste the HTML, with its own `<style>` and `<script>`, into the **Custom HTML (code)** box; it runs exactly as written, full width. **Around the code:** the site header and footer, or *Nothing* — a blank page with only your code (paste a whole HTML document, or just the body). Only administrators (users allowed to post scripts) can save code that runs scripts; for anyone else scripts are removed on save. A blank page has no theme, so add your own analytics tag if you need it. With no code, the page text shows full width (what *Full Width* did — same template file, so those pages keep working).
-- **FAQs**, **Blog Landing**, **Store Landing (E-Store)**, **Share Your Story** and **Saved Items (Wishlist)** — the special pages, unchanged. FAQs, Share Your Story, Blog Landing and Saved Items are needed once per site: when a page (in that language) already uses one, it disappears from the Template dropdown on other pages; it comes back if that page is deleted.
+- **About Us** — a ready-made company page (see *About Us page* below).
+- **FAQs**, **Blog Landing**, **Store Landing (E-Store)**, **Share Your Story** and **Saved Items (Wishlist)** — the special pages, unchanged. FAQs, Share Your Story, Blog Landing, Saved Items and About Us are needed once per site: when a page (in that language) already uses one, it disappears from the Template dropdown on other pages; it comes back if that page is deleted.
 - **Removed:** *Two Columns*, *Interest / Lead Page*, *Campaign Landing*, *Contact & Showrooms* and *Hot Tub Finder*. Pages that used them were moved to the default template once, with their content and the matching options turned on (Interest, Campaign Landing and Contact pages get the lead form layout; Campaign Landing pages Campaign mode, with their image, form, subtitle and bullets moved into the lead form fields; Hot Tub Finder pages the quiz). The homepage keeps its own design whatever template it had. For a contact page, use the default template with the lead form layout; your showrooms are on the Locations pages.
 
 Code: `page.php`, `inc/page-layouts.php`, `template-parts/content/page-form.php`, `template-parts/content/page-columns.php`, `page-templates/full-width.php`, the field groups in `inc/meta-boxes.php`.
@@ -72,6 +73,7 @@ Code: `inc/admin/options-page.php` (the groups are `dns_v4_options_schema()`; a 
 **Accessible by design (ADA / WCAG 2.2 AA).** Every page type passes an automated accessibility check on phones, tablets and desktops, in light and dark mode, and the theme keeps it that way as you change settings:
 
 - **Readable text and buttons with any palette:** grey and white text never get fainter than your colours allow, and button colours adjust slightly so their text stays readable.
+- **Buttons and links come alive:** buttons lift and squish, a soft glare sweeps across them, arrows nudge forward, menu items draw an underline and links fade theirs in. It is all CSS and switches off for visitors who ask their device for less motion.
 - **Keyboard and screen reader friendly:** menus, the mega menu, the quote form, search and the mobile menu all work with the keyboard (Tab, arrow keys, Escape), and focus always goes back where it came from. The Hot Tub Finder announces each step.
 - **Motion you can stop:** background videos have a pause button and stay still for visitors who turned on "reduce motion"; sliders stop once a visitor uses their arrows.
 - **Images in your posts:** a linked image without a description gets one automatically from its Media Library details.
@@ -110,14 +112,14 @@ The homepage's text, images, section order, trust bar, why-us items, offer banne
 
 **Limited-time offer banner** (Homepage content → Limited-time offer):
 
-- **Text:** eyebrow, headline, text, countdown end date and image.
+- **Text:** headline, text, countdown end date and image.
 - **Main button:** its text and link. Leave the link blank (or `#quote`) to open the quote form. The same works anywhere: give any button or link (menu item, page, Elementor, editor) the address `#quote` or `#explore-my-options` and it opens the Explore My Options form; a link such as `/contact/#quote` opens it when that page loads.
 - **Second button:** its text and link. Leave the link blank to use your Floor Models category; leave the text blank to hide the button.
 
 **Split + form hero:**
 
 - **Video and image as produced:** there is no darkening layer over the video or image. Only a slim fade at the top keeps the transparent header's white menu readable.
-- **Text panel:** the text (eyebrow, headline, subtitle, buttons, trust points) sits in its own dark glass panel, so the rest of the footage stays uncovered.
+- **Text panel:** the text (headline, subtitle, buttons, trust points) sits in its own dark glass panel, so the rest of the footage stays uncovered.
 - **Form slide-in:** the price form is hidden at first, so the hero doesn't show a quote button and a form at the same time. On desktop it slides in from the right after 10 seconds while the hero is on screen.
   - It comes back on every page load: nothing is stored in the browser.
   - The close button hides it until the next page load. It also stays away on a page where the visitor already opened the quote form.
@@ -164,6 +166,8 @@ Set **Theme Settings → Header & Footer → Main navigation** to *WordPress men
 - **Full width image:** the media fills the column instead of the compact size.
 - **Add a light background behind the image:** a soft frame, good for logos on white.
 - **Hide navigation title:** only works when the item has an image, a video or price signs. Only the image or the signs show (e.g. just $$$$$), and screen readers still announce the title.
+- **Badge:** a small label after the title (or on the image corner when the item has an image), e.g. *Early 2027* or *New*. Use it to announce a coming product (a link with no page behind it yet) without writing content first.
+- **Subtle link:** a smaller, lighter link for a secondary choice, e.g. *Used hot tubs* under Buyer resources.
 - **Display as a button:** the link becomes a button, in any menu.
 - **Style as a column title:** for links inside a mega menu column. The link shows like the column's heading. Drag it below other links to start a second group in the same column.
 - **Divider line above this item:** a light grey line above the link, to separate groups of links in a mega menu column or a dropdown.
@@ -194,7 +198,7 @@ Code: `inc/menu-items.php` (the options), `inc/navigation.php` (all menus), the 
   - **Comparing:** add `?faq_layout=concierge` or `?faq_layout=explorer` to the address to preview a layout. Previews are kept out of search engines.
 - **FAQs page template (edit the texts yourself):** create a page (e.g. *FAQs*), choose the **FAQs** template and save it once. The **FAQ page texts** box then appears under the editor:
   - The **main editor** is the intro text under the heading.
-  - Fields for the eyebrow, the heading, the products section, the company questions section and the contact band at the bottom (the contact band texts also show on the product line and single FAQ pages).
+  - Fields for the heading, the products section, the company questions section and the contact band at the bottom (the contact band texts also show on the product line and single FAQ pages).
   - **Layout** lets this page use Concierge or Explorer, or follow the site setting.
   - **The top: search, popular questions, numbers** — choose the **popular questions** under the search box: *Automatic* (the first question of each product and of your company), *The questions I choose* (pick up to 8 by typing part of the question), or none; change the word in front of them, and show or hide the numbers (answers, products, topics).
   - **Browse by product** — tick which products get a button in the row that sorts the FAQs (none ticked = all of them) and change the prompt above it ("Sort FAQs by product"). The buttons are grey with a pointer under the chosen one.
@@ -229,6 +233,7 @@ Every content type starts **switched off on a new install**; turn on the ones yo
 - **Video Library:** off by default. Turn it on to give each of your own videos a watch page Google can index.
 - **Locations:** off on a new install. When off, the footer, homepage "Visit us" section and contact page use the main address under Theme Settings → General.
 - **Promotions:** off on a new install. Sales and events with start and end times; each can announce itself in the notification bar.
+- **Careers:** off on a new install. Job openings, each with its own page that Google can show as a job (see *Careers* below).
 - **Popups:** off on a new install. Pop-up messages with their own start and end times (see *Popups* below).
 
 ## Portfolio
@@ -243,9 +248,9 @@ One page per happy customer: their story in their own words, photos of the job, 
 - **Adding a story:** in the new admin menu (named as above), add the customer's **name as shown** ("Megan R.", "The Andersons"), **Product**, **Town**, **State**, an optional **Video link** (YouTube or Vimeo), a **Customer photo** (a small round picture beside their name on the cards; without one, the first letter of their name is shown on a coloured circle, like Google reviews), the **Main photo** and **More photos**. The full story goes in the editor. The **Excerpt** box holds the short quote for the cards.
 - **Web addresses of stories** are made from Product and Town, e.g. `/portfolio/limelight-pulse-owner-in-vernon/`, so customers' names stay out of the address. Tick **Start each story's web address with the customer's first name** for `/portfolio/megan-limelight-pulse-owner-in-vernon/` instead. If you type your own address in the editor, it is kept.
 - **Pages:**
-  - `/portfolio/`: all stories as photo cards, filtered by town.
+  - `/portfolio/`: a compact top band (title, a two-line intro and a **One of our customers?** box with the Share your story button) so the stories start right away; all stories as photo cards, filtered by town.
   - `/portfolio/town/vernon/`: the stories from one town.
-  - Each story: main photo and quote, the full story, the video, and the photos in a viewer (arrows, swipe, Esc). There are buttons to share a story or get a price, and more stories underneath.
+  - Each story: the dark banner at the top holds the title, details, the review (two lines, with **Read more** to unfold all of it) and the photos one at a time (previous / next buttons; tap a photo for the viewer with arrows, swipe, Esc). Below are the video, buttons to share a story or get a price, and more stories underneath.
 - **Homepage block** (the *Testimonials* section): 3 random stories. Each card has a small photo the quote wraps around (up to about 8 lines), the customer, product and town, and links to the full story. Below the cards are **See all…** and **Share your own story** links. With fewer than 3 stories (or the Portfolio off), your Testimonials list fills the rest. The headline and intro are under Homepage content → Testimonials.
 - **Share Your Story page:** created automatically the first time the Portfolio is on (you can edit its title and text like any page).
   - **The form:** customers send their name as shown, email (kept private), town, state, what you did for them, their story, up to 6 photos, an optional photo of themselves (their round picture on the cards, up to 5 MB), a video link and their permission to publish.
@@ -303,6 +308,39 @@ Your showrooms and the towns each one serves, as three kinds of landing page bui
 
 Code: `inc/locations.php`, `template-parts/location/*` (`card.php`, `showroom.php`, `town.php`, `lead.php`), `archive-dns_v4_location.php`, `single-dns_v4_location.php`.
 
+## About Us page
+
+A ready-made company page: add a page, pick the **About Us** template and fill in the **About Us page** box under the editor. Every block hides itself when it is empty, so use only what fits. The page text (the big editor box) is your **story**. A sticky **On this page** bar jumps between the blocks that are showing and shows how far down the page the visitor is.
+
+It is made to feel alive: photos tilt gently with the mouse, floating cards drift as you scroll, showroom photos open in a full-screen viewer (arrow keys and Esc work), team bios slide up over the photo, the timeline line fills as you scroll, and cards lift when hovered. Visitors who ask their device to reduce motion get a calm version. Photos matter most here: use real pictures of your showroom, team and projects (portrait 4:5 for people).
+
+- **Top of the page:** a headline (the page title unless you write another), a short text, a photo, the towns you serve as small tags, and up to four **numbers that count up** as visitors scroll to them (e.g. 25+ Years in business).
+- **Locations and storefronts:** your showrooms come from **Locations** (or the main address under Theme Settings → General when Locations is off): photo, address, hours, phone and directions. Add photos of your storefronts and showroom floors in a gallery with captions.
+- **Team:** people with photo, name, role, a short bio and an optional link. Give people a **Group** (a department, or a showroom for bigger companies) and visitors get buttons to filter the team by it.
+- **Timeline:** milestones (founded, a new product line, a new showroom, new owners or managers) shown oldest first along a line down the page, with an optional photo each.
+- **Social media:** your best posts and reels as tall cover tiles. A video file from your Media Library plays right in the tile; a YouTube link plays in the tile when clicked (nothing from YouTube loads before that); any other link (Instagram, TikTok, Facebook) opens the post. "Follow along" buttons use your social links from Theme Settings → General.
+- **Careers:** with the Careers content type on, your newest open jobs show here by themselves, with a link to all of them. Without it, write a short text and add a link or an email address for the button.
+- **Partners:** local businesses you work with (electricians, deck builders…), with logo, what they do and a link.
+- **Sponsorships and community:** the causes, teams and events you support.
+- **Awards:** plaques with year, name, who gave it and a badge.
+- **Customer support:** your service promises (three or four with an icon each) and, if you like, your phone number and the **Explore My Options** button.
+- Lists are add-a-row lists (**+ Add**, **×** to remove). Search engines get *AboutPage* data with your awards and team.
+- The page is needed once per site; it disappears from the Template dropdown on other pages once one page uses it.
+
+Code: `inc/about.php`, `page-templates/about.php`, `template-parts/about/*` (`hero.php`, `nav.php`, `story.php`, `locations.php`, `team.php`, `timeline.php`, `social.php`, `careers.php`, `partners.php`, `sponsors.php`, `awards.php`, `support.php`), `assets/js/about.js`, the add-a-row list field in `inc/meta-boxes.php` (`dns_v4_sanitize_repeater()`).
+
+## Careers
+
+Job openings for businesses that hire often. Turn it on under Theme Settings → Content Types (off on a new install; your openings are kept if you turn it off). It adds a **Careers** admin menu; the name, web address and intro text are under Content Types, and the email that applications go to is under Careers → Settings.
+
+- **Each opening:** the page text is the job description. The **Opening details** box has the team or department, where, job type (full-time, part-time, seasonal, contract, internship), pay, work-from-home, where to apply (a link, or an email — blank uses the email in Careers → Settings) and a **last day to apply**.
+- **The list** (`/careers/`): every open job on one page. After its last day an opening leaves the list by itself, and its own page says it is closed and asks search engines to drop it.
+- **Applying:** the **Apply** button opens a link or the visitor's email. There is no application form, so applicants' details stay in your own inbox or hiring system.
+- **For search engines:** each opening carries Google *job posting* data (title, place, type, closing date, work-from-home).
+- **About Us:** the newest open jobs also show in the About Us page's Careers block.
+
+Code: `inc/careers.php`, `template-parts/career/*` (`card.php`, `archive.php`), `single-dns_v4_career.php`, `archive-dns_v4_career.php`.
+
 ## Promotions
 
 Sales, financing offers, rebates, free extras, clearance and in-store events, each with a **start and end date and time**. Edit them under the **Promotions** admin menu. The name, web address and intro text are under Promotions → Settings (on by default).
@@ -335,7 +373,8 @@ Sales, financing offers, rebates, free extras, clearance and in-store events, ea
   - Each kind has an **icon** (pick from the theme's icons), an **order** (lower numbers come first in the filter buttons) and an **In-store event** tick (adds the "Where" field, Add to calendar and a "Save my spot" button).
   - Each kind has its own page, e.g. `/promotions/kind/financing/`, with only that kind's offers. Its **description** is the intro at the top. The kind badge on a promotion page links to it.
   - A promotion whose kind is deleted shows as "Special offer" until you pick another.
-- **Promotions page** (`/promotions/`): the spotlight offer (or the one ending soonest) with a live countdown, code and buttons; every other offer as a ticket-style card with time left, a progress bar and the code to copy; filter buttons by kind; an **On sale now** shop block; "Coming soon" teasers; and a form. With nothing running it says so and invites visitors to ask about today's pricing.
+- **Promotions page** (`/promotions/`): the spotlight offer (or the one ending soonest) with a live countdown, code and buttons; every other offer as a ticket-style card with time left, a progress bar and the code to copy; filter buttons by kind; an **On sale now** shop block; **Year-round offers** (savings that never end, so the page is never empty); "Coming soon" teasers; and a form. The countdown is a row of solid time tiles, and the intro, the short line on each offer and the card text are kept to two lines.
+- **Year-round offers:** five ready-made savings that run all year (low-interest financing, shop local and save, senior discount, military discount, trade-in program). Under Promotions → Settings → **Year-round offers** you can switch the block off, change the heading and text, and edit, add or delete offers (icon, title, a short line and an optional link; with no link the button opens the quote form). Delete the ones you don't offer.
 - **On sale now** (WooCommerce): a shop block on the Promotions page with up to 8 products (photo, sale badge, was/now price, Add to cart). Set it under Promotions → Settings → **Sale products**: Product cards everywhere show a two-line title (a long name is cut at two lines) and a label row of the same height, so prices and buttons line up across each row.
   - **Every product with a sale price, plus the "On Sale Now" category** (default): any product whose WooCommerce sale price is running shows up by itself, and leaves when the sale ends.
   - **Only products in the "On Sale Now" category**: create a product category with the web address `on-sale-now` and put the products you want in it.
@@ -346,7 +385,7 @@ Sales, financing offers, rebates, free extras, clearance and in-store events, ea
 - **Admin list:** status (Running, Scheduled, Ended), dates, kind and whether it has a bar. The Kinds list shows each kind's icon and order.
 - **For search engines:** each promotion is marked up as a sale event (or an event) with its offer, dates and showrooms; the Promotions page lists the running ones.
 
-Code: `inc/promotions.php`, `template-parts/promotion/*` (`card.php`, `spotlight.php`, `countdown.php`, `code.php`, `cta.php`), `archive-dns_v4_promotion.php` (also used for kind pages via `taxonomy-dns_v4_promo_kind.php`), `single-dns_v4_promotion.php`, the "Promotions" block in `assets/js/app.js` and in `assets/js/admin.js`.
+Code: `inc/promotions.php`, `template-parts/promotion/*` (`card.php`, `spotlight.php`, `countdown.php`, `code.php`, `cta.php`, `evergreen.php`), `archive-dns_v4_promotion.php` (also used for kind pages via `taxonomy-dns_v4_promo_kind.php`), `single-dns_v4_promotion.php`, the "Promotions" block in `assets/js/app.js` and in `assets/js/admin.js`.
 
 ## Popups
 
@@ -372,7 +411,7 @@ Everything is under **Theme Settings → General** (the footer tagline is under 
 
 ## Admin: repeaters and the Financing tab
 
-Lists in the options screen (promotion messages, financing product tabs and scheduled rate events) are real repeaters: **+ Add** a row, **×** to remove it, with a labelled field per column and a maximum per list. The Financing tab is split into sections: Show financing, What visitors read, What can be financed, and Terms and rates. Code: `dns_v4_admin_repeater_row()` and the schema in `inc/admin/options-page.php`, behaviour in `assets/js/admin.js`.
+Lists in the options screen and in page boxes (promotion messages, About Us team and timeline, financing product tabs and scheduled rate events) are real repeaters: **+ Add** a row, **×** to remove it, with a labelled field per column and a maximum per list. The Financing tab is split into sections: Show financing, What visitors read, What can be financed, and Terms and rates. Code: `dns_v4_admin_repeater_row()` and the schema in `inc/admin/options-page.php`, behaviour in `assets/js/admin.js`.
 
 **No clutter on the options screens.** Warnings, errors and update prompts from plugins and WordPress are hidden on Theme Settings, Notification Bars and Edit Notification Bar, so only the theme's own messages show (such as "Notification bar saved." or a missing-message error). Every other admin screen still shows them as usual. Code: `dns_v4_is_options_screen()` in `inc/admin/options-page.php`.
 
@@ -464,7 +503,7 @@ Settings are in **Theme Settings → Financing Calculator**.
 - **Default APR, plus scheduled rate events:** for example, 0% APR from Mar 1 to Mar 30. An event can be limited to terms up to N months. Rates switch automatically on the visitor's date, so cached pages stay correct.
 - **Wellness-led copy and benefit bullets:** the dealer can edit all of it.
 - **"See my payment options" button:** opens the quote form with the estimate attached, e.g. *Swim Spa financing: $40,000 over 72 months (est. $701/mo)*.
-- **Shortcode:** use `[dns_v4_financing]` on any page, post or page builder. `title`, `text` and `eyebrow` attributes override the copy.
+- **Shortcode:** use `[dns_v4_financing]` on any page, post or page builder. `title` and `text` attributes override the copy.
 
 The module lives in `inc/financing.php` + `template-parts/home/financing.php`, plus the "Financing calculator" section of `assets/js/app.js`. It reads its whole config from a `data-finance-config` attribute, so it can be ported to other themes as a self-contained block.
 

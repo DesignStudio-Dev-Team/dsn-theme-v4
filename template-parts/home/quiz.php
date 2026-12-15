@@ -62,7 +62,7 @@ $dns_v4_gate = $dns_v4_inline ? '' : dns_v4_form_once( dns_v4_form_for( 'quiz' )
 	<div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,rgb(var(--c-primary)/.55),transparent_55%),radial-gradient(ellipse_at_top_right,rgb(var(--c-accent)/.18),transparent_50%)]"></div>
 	<div class="container-x grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
 		<div class="lg:pt-6">
-			<?php dns_v4_section_heading( __( 'Hot tub finder', 'dns-theme-v4' ), dns_v4_opt( 'quiz_title' ), dns_v4_opt( 'quiz_text' ), 'left', true ); ?>
+			<?php dns_v4_section_heading( dns_v4_opt( 'quiz_title' ), dns_v4_opt( 'quiz_text' ), 'left', true ); ?>
 			<ul class="reveal mt-8 space-y-3 text-white/75">
 				<?php foreach ( array( __( 'Personal model matches', 'dns-theme-v4' ), __( 'Today’s pricing & promotions', 'dns-theme-v4' ), __( 'No obligation — ever', 'dns-theme-v4' ) ) as $dns_v4_b ) : ?>
 					<li class="flex items-center gap-3"><?php dns_v4_the_icon( 'check', 'h-5 w-5 text-accent', 2.5 ); ?><?php echo esc_html( $dns_v4_b ); ?></li>
@@ -94,7 +94,6 @@ $dns_v4_gate = $dns_v4_inline ? '' : dns_v4_form_once( dns_v4_form_for( 'quiz' )
 
 			<?php if ( '' !== $dns_v4_gate ) : ?>
 				<div class="mt-8" data-quiz-gate hidden>
-					<p class="eyebrow text-primary"><?php esc_html_e( 'Your matches are ready', 'dns-theme-v4' ); ?></p>
 					<p class="mt-2 font-display text-2xl leading-tight sm:text-3xl"><?php esc_html_e( 'Where should we send them?', 'dns-theme-v4' ); ?></p>
 					<p class="mt-2 text-ink/70"><?php esc_html_e( 'Tell us how to reach you and we’ll show the models that fit, along with today’s pricing.', 'dns-theme-v4' ); ?></p>
 					<div class="dns-v4-gf dns-v4-form mt-5" data-form-place="quiz"><?php echo $dns_v4_gate; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the shortcode's own output. ?></div>
@@ -102,7 +101,6 @@ $dns_v4_gate = $dns_v4_inline ? '' : dns_v4_form_once( dns_v4_form_for( 'quiz' )
 			<?php endif; ?>
 
 			<div class="mt-8" data-quiz-results hidden>
-				<p class="eyebrow text-primary"><?php esc_html_e( 'Recommended for you', 'dns-theme-v4' ); ?></p>
 				<p class="mt-2 font-display text-2xl sm:text-3xl"><?php esc_html_e( 'Models that fit your life', 'dns-theme-v4' ); ?></p>
 				<div class="mt-6 grid gap-4 sm:grid-cols-3" data-quiz-list></div>
 				<div class="mt-6 flex flex-col gap-3 sm:flex-row">

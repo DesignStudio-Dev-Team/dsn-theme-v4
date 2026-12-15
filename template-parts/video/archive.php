@@ -32,8 +32,7 @@ $dns_v4_all    = get_post_type_archive_link( DNS_V4_VIDEO_CPT );
 				<span aria-current="page"><?php echo esc_html( $dns_v4_name ); ?></span>
 			<?php endif; ?>
 		</nav>
-		<p class="eyebrow mt-6 text-accent"><?php echo esc_html( $dns_v4_topic ? $dns_v4_name : dns_v4_video_label( 'singular' ) ); ?></p>
-		<h1 class="mt-3 max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl"><?php echo esc_html( $dns_v4_topic ? $dns_v4_topic->name : $dns_v4_name ); ?></h1>
+		<h1 class="mt-6 max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl"><?php echo esc_html( $dns_v4_topic ? $dns_v4_topic->name : $dns_v4_name ); ?></h1>
 		<p class="mt-5 max-w-2xl text-lg leading-relaxed text-white/80 text-pretty"><?php echo esc_html( $dns_v4_topic && $dns_v4_topic->description ? $dns_v4_topic->description : dns_v4_opt( 'video_intro' ) ); ?></p>
 	</div>
 </section>

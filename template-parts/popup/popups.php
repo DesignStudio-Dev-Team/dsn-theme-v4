@@ -39,9 +39,6 @@ $dns_v4_preview = (bool) dns_v4_popup_preview_id();
 						<div class="popup__media"><?php echo $dns_v4_media; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 					<?php endif; ?>
 					<div class="popup__body">
-						<?php if ( '' !== $dns_v4_p['eyebrow'] ) : ?>
-							<p class="eyebrow popup__eyebrow"><?php echo esc_html( $dns_v4_p['eyebrow'] ); ?></p>
-						<?php endif; ?>
 						<?php if ( '' !== trim( $dns_v4_p['title'] ) ) : ?>
 							<h2 id="<?php echo esc_attr( $dns_v4_tid ); ?>" class="popup__title"><?php echo esc_html( $dns_v4_p['title'] ); ?></h2>
 						<?php endif; ?>

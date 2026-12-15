@@ -391,19 +391,15 @@ function dns_v4_money( $amount ) {
 /**
  * Section heading block.
  *
- * @param string $eyebrow Eyebrow.
  * @param string $title   Title.
  * @param string $text    Intro.
  * @param string $align   'center' | 'left'.
  * @param bool   $dark    Dark background.
  */
-function dns_v4_section_heading( $eyebrow, $title, $text = '', $align = 'center', $dark = false ) {
+function dns_v4_section_heading( $title, $text = '', $align = 'center', $dark = false ) {
 	$wrap = 'center' === $align ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl';
 	echo '<div class="' . esc_attr( $wrap ) . ' reveal">';
-	if ( $eyebrow ) {
-		echo '<p class="eyebrow ' . ( $dark ? 'text-accent' : 'text-primary' ) . '">' . esc_html( $eyebrow ) . '</p>';
-	}
-	echo '<h2 class="mt-3 font-display text-3xl leading-tight tracking-tight sm:text-4xl lg:text-5xl ' . ( $dark ? 'text-white' : 'text-ink' ) . '">' . esc_html( $title ) . '</h2>';
+	echo '<h2 class="font-display text-3xl leading-tight tracking-tight sm:text-4xl lg:text-5xl ' . ( $dark ? 'text-white' : 'text-ink' ) . '">' . esc_html( $title ) . '</h2>';
 	if ( $text ) {
 		echo '<p class="mt-4 text-lg leading-relaxed ' . ( $dark ? 'text-white/70' : 'text-ink/65' ) . '">' . esc_html( $text ) . '</p>';
 	}
@@ -518,6 +514,9 @@ function dns_v4_header_types() {
 	}
 	if ( defined( 'DNS_V4_LOCATION_CPT' ) && function_exists( 'dns_v4_locations_enabled' ) && dns_v4_locations_enabled() ) {
 		$types[ DNS_V4_LOCATION_CPT ] = dns_v4_locations_label();
+	}
+	if ( defined( 'DNS_V4_CAREER_CPT' ) && function_exists( 'dns_v4_careers_enabled' ) && dns_v4_careers_enabled() ) {
+		$types[ DNS_V4_CAREER_CPT ] = dns_v4_careers_label();
 	}
 	return $types;
 }

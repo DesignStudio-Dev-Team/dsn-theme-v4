@@ -39,10 +39,12 @@ require DNS_V4_DIR . '/inc/faq-review.php';
 require DNS_V4_DIR . '/inc/portfolio.php';
 require DNS_V4_DIR . '/inc/video-library.php';
 require DNS_V4_DIR . '/inc/locations.php';
+require DNS_V4_DIR . '/inc/careers.php';
 require DNS_V4_DIR . '/inc/promotions.php';
 require DNS_V4_DIR . '/inc/popups.php';
 require DNS_V4_DIR . '/inc/blog-hub.php';
 require DNS_V4_DIR . '/inc/post-toc.php';
+require DNS_V4_DIR . '/inc/about.php';
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require DNS_V4_DIR . '/inc/woocommerce.php';

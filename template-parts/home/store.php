@@ -27,7 +27,7 @@ $dns_v4_cats = array_filter( array( dns_v4_cat( 'spaguard' ), dns_v4_cat( 'frog-
 <section class="section bg-surface">
 	<div class="container-x">
 		<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-			<?php dns_v4_section_heading( __( 'Shop water care', 'dns-theme-v4' ), __( 'Crystal-clear water, delivered.', 'dns-theme-v4' ), __( 'The same chemicals and accessories our service team uses — order online for delivery or in-store pickup.', 'dns-theme-v4' ), 'left' ); ?>
+			<?php dns_v4_section_heading( __( 'Crystal-clear water, delivered.', 'dns-theme-v4' ), __( 'The same chemicals and accessories our service team uses — order online for delivery or in-store pickup.', 'dns-theme-v4' ), 'left' ); ?>
 			<div class="reveal flex flex-wrap gap-2">
 				<?php foreach ( $dns_v4_cats as $dns_v4_t ) : ?>
 					<a class="chip bg-white" href="<?php echo esc_url( get_term_link( $dns_v4_t ) ); ?>"><?php echo esc_html( html_entity_decode( $dns_v4_t->name ) ); ?></a>

@@ -28,7 +28,7 @@ if ( ! class_exists( 'GFAPI' ) ) {
  * @return string[]
  */
 function dns_v4_gf_supported_types() {
-	return array( 'text', 'textarea', 'email', 'phone', 'number', 'website', 'hidden', 'html', 'section', 'page', 'select', 'radio', 'checkbox', 'multi_choice', 'name' );
+	return array( 'text', 'textarea', 'email', 'phone', 'number', 'website', 'hidden', 'html', 'section', 'page', 'select', 'radio', 'checkbox', 'multi_choice', 'name', 'address' );
 }
 
 /**
@@ -49,6 +49,13 @@ function dns_v4_gf_unsupported_reason( $form ) {
 	foreach ( $form['fields'] as $field ) {
 		if ( ! in_array( $field->type, dns_v4_gf_supported_types(), true ) ) {
 			return 'field type ' . $field->type;
+		}
+		if ( 'address' === $field->type ) {
+			foreach ( (array) $field->inputs as $in ) {
+				if ( empty( $in['isHidden'] ) && in_array( substr( (string) $in['id'], -1 ), array( '4', '6' ), true ) ) {
+					return 'field ' . $field->id . ' state or country';
+				}
+			}
 		}
 		// "Other" only renders on radio-style choices in Gravity Forms; on checkbox-style fields the flag is inert.
 		$is_radio = 'radio' === $field->type || ( 'multi_choice' === $field->type && 'radio' === $field->inputType );
@@ -285,7 +292,16 @@ function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos
 	$aria  = ( $field->description ? ' aria-describedby="' . $id . '_desc"' : '' ) . ( $field->isRequired ? ' aria-required="true"' : '' );
 	$label_hidden = 'hidden_label' === $field->labelPlacement ? ' screen-reader-text' : '';
 	$ph    = $field->placeholder ? ' placeholder="' . esc_attr( $field->placeholder ) . '"' : '';
-	$is_group = in_array( $type, array( 'radio', 'checkbox', 'multi_choice', 'name' ), true ) || ( 'email' === $type && is_array( $field->inputs ) );
+	// An address: only the parts that are not hidden (a ZIP-only address is one plain box).
+	$addr = array();
+	if ( 'address' === $type ) {
+		foreach ( (array) $field->inputs as $in ) {
+			if ( empty( $in['isHidden'] ) ) {
+				$addr[] = $in;
+			}
+		}
+	}
+	$is_group = in_array( $type, array( 'radio', 'checkbox', 'multi_choice', 'name' ), true ) || ( 'address' === $type && count( $addr ) > 1 ) || ( 'email' === $type && is_array( $field->inputs ) );
 	$label_text = (string) $field->label;
 
 	// A name field with only a first and a last name is one "Full name" box (shorter form); the
@@ -362,6 +378,20 @@ function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos
 				}
 				$sub      = str_replace( '.', '_', $in['id'] );
 				$control .= '<label class="gfn-sub__item"><input class="input" type="text" name="input_' . esc_attr( $sub ) . '" autocomplete="' . esc_attr( '3' === substr( $in['id'], -1 ) ? 'given-name' : ( '6' === substr( $in['id'], -1 ) ? 'family-name' : 'off' ) ) . '"' . ( ! empty( $in['placeholder'] ) ? ' placeholder="' . esc_attr( $in['placeholder'] ) . '"' : '' ) . '><span class="gfn-sub__label">' . esc_html( ! empty( $in['customLabel'] ) ? $in['customLabel'] : $in['label'] ) . '</span></label>';
+			}
+			$control .= '</div>';
+			break;
+		case 'address':
+			$ac_map = array( '1' => 'address-line1', '2' => 'address-line2', '3' => 'address-level2', '5' => 'postal-code' );
+			if ( 1 === count( $addr ) ) {
+				$sfx     = substr( (string) $addr[0]['id'], -1 );
+				$control = '<input class="input" type="text"' . ( '5' === $sfx ? ' inputmode="numeric" maxlength="10"' : '' ) . ' autocomplete="' . esc_attr( isset( $ac_map[ $sfx ] ) ? $ac_map[ $sfx ] : 'off' ) . '" id="' . $id . '" name="input_' . esc_attr( str_replace( '.', '_', $addr[0]['id'] ) ) . '"' . $ph . $aria . '>';
+				break;
+			}
+			$control = '<div class="gfn-sub">';
+			foreach ( $addr as $in ) {
+				$sfx      = substr( (string) $in['id'], -1 );
+				$control .= '<label class="gfn-sub__item"><input class="input" type="text" name="input_' . esc_attr( str_replace( '.', '_', $in['id'] ) ) . '" autocomplete="' . esc_attr( isset( $ac_map[ $sfx ] ) ? $ac_map[ $sfx ] : 'off' ) . '"' . ( ! empty( $in['placeholder'] ) ? ' placeholder="' . esc_attr( $in['placeholder'] ) . '"' : '' ) . '><span class="gfn-sub__label">' . esc_html( ! empty( $in['customLabel'] ) ? $in['customLabel'] : $in['label'] ) . '</span></label>';
 			}
 			$control .= '</div>';
 			break;

@@ -17,7 +17,6 @@ get_template_part(
 	array(
 		/* translators: %s search */
 		'title'     => sprintf( __( 'Results for “%s”', 'dns-theme-v4' ), esc_html( $dns_v4_q ) ),
-		'eyebrow'   => __( 'Search', 'dns-theme-v4' ),
 		'no_crumbs' => true,
 	)
 );

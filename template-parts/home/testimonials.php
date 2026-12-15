@@ -38,7 +38,6 @@ $dns_v4_share = dns_v4_portfolio_enabled() ? dns_v4_portfolio_share_url() : '';
 <section class="section overflow-hidden bg-surface">
 	<div class="container-x">
 		<div class="reveal mx-auto max-w-4xl text-center">
-			<p class="eyebrow text-primary"><?php echo esc_html( dns_v4_portfolio_enabled() ? dns_v4_portfolio_label() : __( 'Owner stories', 'dns-theme-v4' ) ); ?></p>
 			<h2 class="mt-3 font-display text-3xl leading-tight tracking-tight text-ink text-balance sm:text-4xl lg:text-5xl"><?php echo esc_html( dns_v4_opt( 'stories_title' ) ); ?></h2>
 			<?php if ( dns_v4_opt( 'stories_text' ) ) : ?>
 				<p class="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-ink/65"><?php echo esc_html( dns_v4_opt( 'stories_text' ) ); ?></p>

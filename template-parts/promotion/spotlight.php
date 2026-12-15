@@ -44,7 +44,7 @@ $dns_v4_dates = $dns_v4_p['hide_dates'] ? '' : dns_v4_promotion_dates( $dns_v4_p
 			</h2>
 		<?php endif; ?>
 		<?php if ( $dns_v4_p['subhead'] ) : ?>
-			<p class="mt-3 max-w-lg text-lg <?php echo $dns_v4_dark ? 'text-white/80' : 'text-ink/70'; ?>"><?php echo esc_html( $dns_v4_p['subhead'] ); ?></p>
+			<p class="mt-3 line-clamp-2 max-w-lg text-lg <?php echo $dns_v4_dark ? 'text-white/80' : 'text-ink/70'; ?>"><?php echo esc_html( $dns_v4_p['subhead'] ); ?></p>
 		<?php endif; ?>
 		<?php get_template_part( 'template-parts/promotion/countdown', null, array( 'promo' => $dns_v4_p, 'dark' => $dns_v4_dark ) ); ?>
 		<?php get_template_part( 'template-parts/promotion/code', null, array( 'promo' => $dns_v4_p, 'dark' => $dns_v4_dark ) ); ?>

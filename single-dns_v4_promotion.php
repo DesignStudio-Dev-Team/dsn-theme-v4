@@ -196,7 +196,7 @@ while ( have_posts() ) :
 	<?php if ( $dns_v4_products ) : ?>
 		<section class="section border-t border-ink/10 bg-white">
 			<div class="container-x">
-				<?php dns_v4_section_heading( __( 'Included in this offer', 'dns-theme-v4' ), __( 'Models in this offer', 'dns-theme-v4' ), '', 'left' ); ?>
+				<?php dns_v4_section_heading( __( 'Models in this offer', 'dns-theme-v4' ), '', 'left' ); ?>
 				<ul class="m-0 mt-10 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
 					<?php foreach ( $dns_v4_products as $dns_v4_prod ) : ?>
 						<li><?php get_template_part( 'template-parts/product/card', null, array( 'product' => $dns_v4_prod ) ); ?></li>
@@ -231,7 +231,6 @@ while ( have_posts() ) :
 			array_merge(
 				$dns_v4_form,
 				array(
-					'eyebrow' => $dns_v4_p['kind_label'],
 					'id'      => 'promo-form',
 				)
 			)

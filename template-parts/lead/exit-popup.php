@@ -19,7 +19,6 @@ $dns_v4_img = (int) dns_v4_opt( 'exit_image' );
 			<p class="absolute bottom-5 left-5 right-5 font-display text-2xl leading-tight text-white"><?php esc_html_e( 'Know exactly what to ask before you buy.', 'dns-theme-v4' ); ?></p>
 		</div>
 		<div class="p-6 sm:p-8">
-			<p class="eyebrow text-accent"><?php esc_html_e( 'Free guide', 'dns-theme-v4' ); ?></p>
 			<h2 id="exit-title" class="mt-2 font-display text-2xl leading-tight text-ink sm:text-3xl"><?php echo esc_html( dns_v4_opt( 'exit_title' ) ); ?></h2>
 			<p class="mt-3 text-ink/65"><?php echo esc_html( dns_v4_opt( 'exit_text' ) ); ?></p>
 			<div class="mt-5">

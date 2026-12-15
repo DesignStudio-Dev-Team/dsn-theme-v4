@@ -24,7 +24,6 @@ $dns_v4_tiles = array(
 			<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgb(var(--c-primary)/.7),transparent_65%)]"></div>
 			<div class="relative flex items-start justify-between gap-4">
 				<div>
-					<p class="eyebrow text-accent" data-quote-eyebrow><?php esc_html_e( 'Fast, no-pressure quote', 'dns-theme-v4' ); ?></p>
 					<h2 id="quote-title" class="mt-2 font-display text-3xl leading-tight" data-quote-title><?php echo esc_html( dns_v4_opt( 'hero_form_title' ) ); ?></h2>
 				</div>
 				<button type="button" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/10 hover:bg-white/20" data-drawer-close aria-label="<?php esc_attr_e( 'Close', 'dns-theme-v4' ); ?>"><?php dns_v4_the_icon( 'close', 'h-5 w-5' ); ?></button>

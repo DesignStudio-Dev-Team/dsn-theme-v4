@@ -24,7 +24,6 @@ while ( have_posts() ) :
 		'template-parts/content/page-hero',
 		null,
 		array(
-			'eyebrow' => __( 'Shop online', 'dns-theme-v4' ),
 			'text'    => ( $dns_v4_intro && false === stripos( $dns_v4_intro, 'template' ) ) ? $dns_v4_intro : __( 'Water care, covers, steps and accessories — the same products our service team trusts. Fast local delivery or free in-store pickup.', 'dns-theme-v4' ),
 		)
 	);
@@ -38,7 +37,6 @@ while ( have_posts() ) :
 				<div class="container-x">
 					<div class="reveal flex flex-wrap items-end justify-between gap-3">
 						<div>
-							<p class="eyebrow text-primary"><?php esc_html_e( 'Shop by category', 'dns-theme-v4' ); ?></p>
 							<h2 id="shop-by-category" class="mt-2 font-display text-3xl text-ink sm:text-4xl"><?php esc_html_e( 'Find what you need', 'dns-theme-v4' ); ?></h2>
 						</div>
 					</div>

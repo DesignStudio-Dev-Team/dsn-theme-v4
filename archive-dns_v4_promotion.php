@@ -31,6 +31,8 @@ $dns_v4_intro = $dns_v4_kind && '' !== trim( $dns_v4_kind['text'] ) ? $dns_v4_ki
 if ( '' === trim( wp_strip_all_tags( (string) $dns_v4_intro ) ) ) {
 	$dns_v4_intro = dns_v4_defaults()['promotions_intro'];
 }
+// Year-round offers (main page only): they keep the page full when no timed offer is running.
+$dns_v4_evergreen = $dns_v4_kind ? array() : dns_v4_promotion_evergreen();
 $dns_v4_total = count( $dns_v4_running ) + ( $dns_v4_spot ? 1 : 0 );
 // "On sale now" shop block: products with a sale price / in the On Sale Now category (main page only).
 $dns_v4_shop  = $dns_v4_kind ? array( 'products' => array() ) : dns_v4_promotion_sale_products( 8 );
@@ -81,11 +83,10 @@ if ( ! $dns_v4_kind ) {
 		</div>
 		<div class="mt-5 grid items-end gap-x-12 gap-y-3 sm:mt-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
 			<div>
-				<p class="eyebrow inline-flex items-center gap-2 text-accent"><?php echo $dns_v4_kind ? dns_v4_icon( $dns_v4_kind['icon'], 'h-4 w-4' ) . esc_html( $dns_v4_name ) : esc_html__( 'Current offers', 'dns-theme-v4' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 				<h1 class="mt-2 max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-balance sm:text-5xl"><?php echo esc_html( $dns_v4_title ); ?></h1>
 			</div>
 			<?php if ( $dns_v4_intro ) : ?>
-				<p class="max-w-2xl text-base leading-relaxed text-white/80 text-pretty sm:text-lg lg:pb-1"><?php echo esc_html( wp_strip_all_tags( $dns_v4_intro ) ); ?></p>
+				<p class="line-clamp-2 max-w-2xl text-base leading-relaxed text-white/80 text-pretty sm:text-lg lg:pb-1"><?php echo esc_html( wp_strip_all_tags( $dns_v4_intro ) ); ?></p>
 			<?php endif; ?>
 		</div>
 	</div>
@@ -100,10 +101,9 @@ if ( ! $dns_v4_kind ) {
 <?php endif; ?>
 
 <?php if ( $dns_v4_running ) : ?>
-	<section class="promo-list bg-surface py-8 sm:py-10 lg:py-12<?php echo $dns_v4_soon || $dns_v4_shop['products'] ? '' : ' pb-0'; ?>" id="offers">
+	<section class="promo-list bg-surface py-8 sm:py-10 lg:py-12<?php echo $dns_v4_soon || $dns_v4_shop['products'] || $dns_v4_evergreen ? '' : ' pb-0'; ?>" id="offers">
 		<div class="container-x">
 			<div>
-				<p class="eyebrow text-primary"><?php esc_html_e( 'Don’t miss out', 'dns-theme-v4' ); ?></p>
 				<h2 class="mt-2 font-display text-3xl leading-tight text-ink sm:text-4xl"><?php esc_html_e( 'More offers running now', 'dns-theme-v4' ); ?></h2>
 			</div>
 			<?php // One row: the kind filters on the left, the 2 / 3 / 4 column buttons beside them on the right. ?>
@@ -135,7 +135,11 @@ if ( ! $dns_v4_kind ) {
 	</section>
 <?php endif; ?>
 
-<?php if ( ! $dns_v4_total ) : ?>
+<?php if ( $dns_v4_evergreen ) : ?>
+	<?php get_template_part( 'template-parts/promotion/evergreen', null, array( 'bg' => 'bg-white' ) ); ?>
+<?php endif; ?>
+
+<?php if ( ! $dns_v4_total && ! $dns_v4_evergreen ) : ?>
 	<section class="section bg-white">
 		<div class="container-x">
 			<div class="mx-auto max-w-2xl rounded-card bg-surface p-8 text-center sm:p-12">
@@ -158,11 +162,10 @@ if ( ! $dns_v4_kind ) {
 <?php endif; ?>
 
 <?php if ( $dns_v4_shop['products'] ) : ?>
-	<section class="section bg-white<?php echo $dns_v4_total ? '' : ' border-t border-ink/10'; ?>" id="on-sale" aria-labelledby="on-sale-title">
+	<section class="section <?php echo $dns_v4_evergreen ? 'bg-surface' : 'bg-white'; ?><?php echo $dns_v4_total || $dns_v4_evergreen ? '' : ' border-t border-ink/10'; ?>" id="on-sale" aria-labelledby="on-sale-title">
 		<div class="container-x">
 			<div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
 				<div class="max-w-2xl">
-					<p class="eyebrow inline-flex items-center gap-2 text-primary"><?php dns_v4_the_icon( 'cart', 'h-4 w-4' ); ?><?php esc_html_e( 'Shop the sale', 'dns-theme-v4' ); ?></p>
 					<h2 id="on-sale-title" class="mt-2 font-display text-3xl leading-tight text-ink sm:text-4xl"><?php echo esc_html( dns_v4_opt( 'promotions_shop_title' ) ); ?></h2>
 					<?php if ( dns_v4_opt( 'promotions_shop_text' ) ) : ?>
 						<p class="mt-3 text-lg text-ink/70"><?php echo esc_html( dns_v4_opt( 'promotions_shop_text' ) ); ?></p>
@@ -184,7 +187,6 @@ if ( ! $dns_v4_kind ) {
 <?php if ( $dns_v4_soon ) : ?>
 	<section class="section promo-list bg-surface pb-0<?php echo $dns_v4_running ? ' border-t border-ink/10' : ''; ?>" id="coming-soon">
 		<div class="container-x">
-			<p class="eyebrow text-primary"><?php esc_html_e( 'Mark your calendar', 'dns-theme-v4' ); ?></p>
 			<h2 class="mt-2 font-display text-3xl leading-tight text-ink sm:text-4xl"><?php esc_html_e( 'Coming soon', 'dns-theme-v4' ); ?></h2>
 			<ul class="promo-masonry m-0 mt-10 list-none p-0" data-cols="<?php echo (int) dns_v4_masonry_cols( 'promotions' ); ?>" data-promo-masonry>
 				<?php foreach ( $dns_v4_soon as $dns_v4_i => $dns_v4_r ) : ?>

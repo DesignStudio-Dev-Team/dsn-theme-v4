@@ -128,7 +128,6 @@ $dns_v4_filters_args = array(
 								<div class="relative flex h-full min-h-[320px] flex-col justify-between overflow-hidden rounded-card bg-ink p-6 text-white">
 									<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgb(var(--c-primary)/.7),transparent_60%)]"></div>
 									<div class="relative">
-										<p class="eyebrow text-accent"><?php esc_html_e( 'Not sure yet?', 'dns-theme-v4' ); ?></p>
 										<p class="mt-3 font-display text-2xl leading-tight"><?php esc_html_e( 'Find your perfect match in 60 seconds.', 'dns-theme-v4' ); ?></p>
 										<p class="mt-2 text-sm text-white/70"><?php esc_html_e( 'Four quick questions. Personalized picks and pricing.', 'dns-theme-v4' ); ?></p>
 									</div>

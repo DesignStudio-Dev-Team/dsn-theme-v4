@@ -150,7 +150,6 @@ function dns_v4_popup( $post ) {
 		'title'    => get_the_title( $post ),
 		'text'     => (string) $post->post_content,
 		'image'    => (int) get_post_thumbnail_id( $post ),
-		'eyebrow'  => (string) $get( 'eyebrow' ),
 		'cta_text' => (string) $get( 'cta_text' ),
 		'cta_link' => (string) $get( 'cta_link' ),
 		'cta2_text' => (string) $get( 'cta2_text' ),
@@ -452,7 +451,6 @@ function dns_v4_popup_meta_box( $post ) {
 			<p class="description"><?php esc_html_e( 'The title above is the headline, the editor is the text and the Popup picture (on the right) is the picture.', 'dns-theme-v4' ); ?></p>
 			<div class="dns-v4-promo__cols">
 				<?php
-				$field( 'eyebrow', __( 'Small label above the headline (optional)', 'dns-theme-v4' ), 'text', __( 'For example: Limited time', 'dns-theme-v4' ), ' maxlength="40"' );
 				$select(
 					'style',
 					__( 'Colours', 'dns-theme-v4' ),
@@ -512,7 +510,6 @@ function dns_v4_popup_save( $post_id ) {
 		'where'     => array_keys( dns_v4_popup_where_choices() ),
 		'device'    => array( 'all', 'desktop', 'mobile' ),
 		'style'     => array( 'light', 'dark', 'brand' ),
-		'eyebrow'   => 40,
 		'cta_text'  => 40,
 		'cta_link'  => 'url',
 		'cta2_text' => 40,
