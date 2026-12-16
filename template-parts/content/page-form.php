@@ -55,11 +55,13 @@ $dns_v4_hide     = '1' === get_post_meta( $dns_v4_id, '_dsn_two_col_hide_title',
 					<div class="absolute bottom-5 left-5 rounded-btn bg-[#fff]/95 px-4 py-3 shadow-lg"><?php echo dns_v4_img( $dns_v4_logo, 'medium', array( 'class' => 'h-8 w-auto', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 				<?php endif; ?>
 			</div>
+			<?php if ( dns_v4_opt( 'show_trust_boxes' ) ) : ?>
 			<ul class="mt-8 grid gap-4 sm:grid-cols-3">
 				<?php foreach ( array_slice( (array) dns_v4_opt( 'trust_items' ), 0, 3 ) as $dns_v4_t ) : ?>
 					<li class="flex items-center gap-3 rounded-card bg-white p-4 text-sm font-semibold text-ink ring-1 ring-ink/5"><?php dns_v4_the_icon( $dns_v4_t['icon'], 'h-5 w-5 shrink-0 text-primary' ); ?><?php echo esc_html( $dns_v4_t['text'] ); ?></li>
 				<?php endforeach; ?>
 			</ul>
+			<?php endif; ?>
 		</div>
 		<div class="lg:sticky lg:top-[calc(7rem+var(--dns-v4-adminbar))] lg:self-start" id="page-form">
 			<div class="rounded-card bg-white p-6 shadow-lift ring-1 ring-ink/5 sm:p-8">

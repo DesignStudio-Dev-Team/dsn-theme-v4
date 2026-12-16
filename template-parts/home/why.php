@@ -9,6 +9,15 @@ defined( 'ABSPATH' ) || exit;
 $dns_v4_items  = (array) dns_v4_opt( 'why_items' );
 $dns_v4_slides = (array) dns_v4_opt( 'hero_slides' );
 $dns_v4_img    = ! empty( $dns_v4_slides[1]['image'] ) ? (int) $dns_v4_slides[1]['image'] : (int) dns_v4_opt( 'hero_image' );
+$dns_v4_card   = array(
+	'title' => trim( (string) dns_v4_opt( 'why_card_title' ) ),
+	'text'  => trim( (string) dns_v4_opt( 'why_card_text' ) ),
+	'cta'   => trim( (string) dns_v4_opt( 'why_card_cta' ) ),
+	'icon'  => 'dollar',
+);
+// A child theme can supply its own card (headline, text, button, icon) with this filter.
+$dns_v4_card = apply_filters( 'dns_v4_why_card', $dns_v4_card );
+$dns_v4_card = array_merge( array( 'title' => '', 'text' => '', 'cta' => '', 'icon' => 'dollar' ), (array) $dns_v4_card );
 ?>
 <section class="section bg-white">
 	<div class="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
@@ -16,11 +25,18 @@ $dns_v4_img    = ! empty( $dns_v4_slides[1]['image'] ) ? (int) $dns_v4_slides[1]
 			<div class="relative aspect-[4/5] overflow-hidden rounded-card bg-ink sm:aspect-[5/4] lg:aspect-[4/5]">
 				<?php echo dns_v4_img( $dns_v4_img, 'large', array( 'class' => 'absolute inset-0 h-full w-full object-cover', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
-			<div class="absolute -bottom-6 left-6 right-6 rounded-card bg-white p-5 shadow-lift sm:left-auto sm:right-[-1.5rem] sm:w-72">
-				<p class="flex items-center gap-2 font-semibold text-ink"><?php dns_v4_the_icon( 'dollar', 'h-5 w-5 text-accent' ); ?><?php esc_html_e( 'We’ll help with financing', 'dns-theme-v4' ); ?></p>
-				<p class="mt-2 text-sm leading-relaxed text-ink/75"><?php esc_html_e( 'Flexible payment plans that fit your monthly budget — just ask.', 'dns-theme-v4' ); ?></p>
-				<?php echo dns_v4_quote_button( __( 'See my payment options', 'dns-theme-v4' ), 'mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent', array( 'source' => 'why-us-financing', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			</div>
+			<?php // The card over the photo is edited on the homepage (Why us); an empty headline hides it. ?>
+			<?php if ( '' !== $dns_v4_card['title'] ) : ?>
+				<div class="absolute -bottom-6 left-6 right-6 rounded-card bg-white p-5 shadow-lift sm:left-auto sm:right-[-1.5rem] sm:w-72">
+					<p class="flex items-center gap-2 font-semibold text-ink"><?php if ( 'none' !== $dns_v4_card['icon'] ) { dns_v4_the_icon( (string) $dns_v4_card['icon'], 'h-5 w-5 text-accent' ); } ?><?php echo esc_html( $dns_v4_card['title'] ); ?></p>
+					<?php if ( '' !== $dns_v4_card['text'] ) : ?>
+						<p class="mt-2 text-sm leading-relaxed text-ink/75"><?php echo esc_html( $dns_v4_card['text'] ); ?></p>
+					<?php endif; ?>
+					<?php if ( '' !== $dns_v4_card['cta'] ) : ?>
+						<?php echo dns_v4_quote_button( $dns_v4_card['cta'], 'mt-3 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent', array( 'source' => 'why-us-financing', 'interest' => 'Hot Tubs' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
 		</div>
 		<div>
 			<?php dns_v4_section_heading( dns_v4_opt( 'why_title' ), dns_v4_opt( 'why_text' ), 'left' ); ?>

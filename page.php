@@ -94,7 +94,9 @@ while ( have_posts() ) :
 		// What each layout had under it before: the lead page its "why us" and
 		// stories, the two-column page its call-to-action band.
 		if ( 'form' === $dns_v4_opts['layout'] && ! $dns_v4_opts['campaign'] ) {
-			get_template_part( 'template-parts/home/why' );
+			if ( dns_v4_opt( 'show_why_block' ) ) {
+				get_template_part( 'template-parts/home/why' );
+			}
 			get_template_part( 'template-parts/home/testimonials' );
 		} elseif ( $dns_v4_cols && ! $dns_v4_opts['campaign'] ) {
 			get_template_part( 'template-parts/home/cta' );
