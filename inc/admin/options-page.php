@@ -66,6 +66,9 @@ function dns_v4_options_schema() {
 				'address_line2'      => array( 'type' => 'text', 'label' => __( 'Main address, line 2 (city, state, ZIP)', 'dns-theme-v4' ) ),
 				'map_url'            => array( 'type' => 'url', 'label' => __( 'Directions link (blank = Google Maps search)', 'dns-theme-v4' ) ),
 				'hours'              => array( 'type' => 'textarea', 'label' => __( 'Showroom hours', 'dns-theme-v4' ) ),
+				'sec_proof'          => array( 'type' => 'heading', 'label' => __( 'Trust boxes & “Why shop with us”', 'dns-theme-v4' ) ),
+				'show_trust_boxes'   => array( 'type' => 'checkbox', 'label' => __( 'Show the three trust boxes (authorized dealer, locally owned, financing) on lead pages and product pages', 'dns-theme-v4' ) ),
+				'show_why_block'     => array( 'type' => 'checkbox', 'label' => __( 'Show the “Why shop with us” block (photo, benefits and financing card) under lead pages and quote-style products', 'dns-theme-v4' ) ),
 				'sec_social'         => array( 'type' => 'heading', 'label' => __( 'Social links', 'dns-theme-v4' ) ),
 				'social_facebook'    => array( 'type' => 'url', 'label' => 'Facebook' ),
 				'social_instagram'   => array( 'type' => 'url', 'label' => 'Instagram' ),
@@ -366,6 +369,9 @@ function dns_v4_home_fields() {
 		'why_title'       => array( 'type' => 'text', 'label' => __( 'Why us: headline', 'dns-theme-v4' ) ),
 		'why_text'        => array( 'type' => 'textarea', 'label' => __( 'Why us: intro', 'dns-theme-v4' ) ),
 		'why_items'       => array( 'type' => 'repeater', 'label' => __( 'Why us: reasons', 'dns-theme-v4' ), 'rows' => 4, 'sub' => array( 'icon' => 'icon', 'title' => 'text', 'text' => 'text' ) ),
+		'why_card_title'  => array( 'type' => 'text', 'label' => __( 'Why us: photo card headline', 'dns-theme-v4' ), 'desc' => __( 'The small card over the photo. Leave empty to hide the card.', 'dns-theme-v4' ) ),
+		'why_card_text'   => array( 'type' => 'text', 'label' => __( 'Why us: photo card text', 'dns-theme-v4' ) ),
+		'why_card_cta'    => array( 'type' => 'text', 'label' => __( 'Why us: photo card button', 'dns-theme-v4' ), 'desc' => __( 'Opens the quote form. Leave empty to show no button.', 'dns-theme-v4' ) ),
 		'offer_title'     => array( 'type' => 'text', 'label' => __( 'Offer: headline', 'dns-theme-v4' ) ),
 		'offer_text'      => array( 'type' => 'textarea', 'label' => __( 'Offer: text', 'dns-theme-v4' ) ),
 		'offer_end'       => array( 'type' => 'date', 'label' => __( 'Offer: countdown end date (optional)', 'dns-theme-v4' ) ),
@@ -875,7 +881,8 @@ function dns_v4_render_option_field( $key, $f, $prefix = 'dns_v4_options' ) {
 			$sections = dns_v4_home_sections();
 			$all      = array_keys( $sections );
 			$order    = array_values( array_unique( array_merge( array_intersect( array_filter( explode( ',', (string) $v ) ), $all ), $all ) ) );
-			$disabled = (array) dns_v4_opt_source( 'home_disabled' );
+			// On the homepage the switched-off sections are saved with that page, so read them from there (not from the site-wide option), or the ticks come back after saving.
+			$disabled = (array) ( 'dns_v4_options' === $prefix ? dns_v4_opt_source( 'home_disabled' ) : dns_v4_home_source( 'home_disabled' ) );
 			echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="' . esc_attr( implode( ',', $order ) ) . '" data-sections-input>';
 			echo '<ol class="dns-v4-sections" data-sections>';
 			foreach ( $order as $s ) {

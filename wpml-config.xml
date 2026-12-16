@@ -299,6 +299,9 @@
 				</key>
 			</key>
 			<key name="why_title" />
+			<key name="why_card_title" />
+			<key name="why_card_text" />
+			<key name="why_card_cta" />
 			<key name="why_text" />
 			<key name="why_items">
 				<key name="*">

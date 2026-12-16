@@ -186,6 +186,7 @@ while ( have_posts() ) :
 						</div>
 					<?php endif; ?>
 
+					<?php if ( dns_v4_opt( 'show_trust_boxes' ) ) : ?>
 					<ul class="mt-6 grid grid-cols-3 gap-2 text-center text-xs text-ink/60">
 						<?php
 						$dns_v4_trust = ( $dns_v4_quote || 'reserve' === $dns_v4_mode ) ? array_slice( (array) dns_v4_opt( 'trust_items' ), 0, 3 ) : array(
@@ -198,6 +199,7 @@ while ( have_posts() ) :
 							<li class="rounded-btn bg-surface px-2 py-3"><?php dns_v4_the_icon( $dns_v4_t['icon'], 'mx-auto mb-1.5 h-5 w-5 text-primary' ); ?><?php echo esc_html( $dns_v4_t['text'] ); ?></li>
 						<?php endforeach; ?>
 					</ul>
+					<?php endif; ?>
 
 					<p class="mt-5 text-xs text-ink/45">
 						<?php if ( $product->get_sku() ) : ?>
@@ -239,7 +241,7 @@ while ( have_posts() ) :
 		</section>
 	<?php endif; ?>
 
-	<?php if ( $dns_v4_quote ) : ?>
+	<?php if ( $dns_v4_quote && dns_v4_opt( 'show_why_block' ) ) : ?>
 		<?php get_template_part( 'template-parts/home/why' ); ?>
 	<?php endif; ?>
 
