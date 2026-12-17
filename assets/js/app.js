@@ -1123,9 +1123,12 @@
 				const picked = radio.find( ( n ) => n.checked );
 				return picked ? picked.value : '';
 			}
+			if ( named.length && named[ 0 ].tagName === 'SELECT' && named[ 0 ].multiple ) {
+				return Array.from( named[ 0 ].selectedOptions ).map( ( o ) => o.value );
+			}
 			return named.length ? named[ 0 ].value : '';
 		};
-		const match = ( val, op, target ) => {
+		const match =( val, op, target ) => {
 			const a = String( val == null ? '' : val ).toLowerCase();
 			const b = String( target == null ? '' : target ).toLowerCase();
 			switch ( op ) {
@@ -1232,14 +1235,27 @@
 					setError( el, '' );
 					return;
 				}
-				const inputs = $$( 'input:not([type=hidden]), select, textarea', el );
+				// Address line 2 is never required; a required list needs one filled box, not all of them.
+				const inputs = $$( 'input:not([type=hidden]), select, textarea', el ).filter( ( i ) => ! ( el.dataset.type === 'address' && /_2$/.test( i.name ) ) );
 				let msg = '';
 				if ( el.classList.contains( 'is-required' ) ) {
 					const choice = inputs.filter( ( i ) => i.type === 'checkbox' || i.type === 'radio' );
-					const empty = choice.length ? ! choice.some( ( i ) => i.checked ) : inputs.some( ( i ) => ! i.value.trim() );
+					let empty;
+					if ( choice.length ) {
+						empty = ! choice.some( ( i ) => i.checked );
+					} else if ( el.dataset.type === 'list' ) {
+						empty = ! inputs.some( ( i ) => i.value.trim() );
+					} else {
+						empty = inputs.some( ( i ) => ! i.value.trim() );
+					}
 					if ( empty ) {
 						msg = t.required;
 					}
+				}
+				// Files: the type, size and number are checked before anything is sent.
+				if ( ! msg ) {
+					const fbox = $( '[data-gfn-file]', el );
+					msg = fbox ? fileProblem( fbox ) : '';
 				}
 				if ( ! msg && el.classList.contains( 'is-required' ) ) {
 					const full = $( '[data-gfn-fullname]', el );
@@ -1268,6 +1284,107 @@
 			}
 			return ! firstBad;
 		};
+
+		// ----- File uploads and lists -----
+		// The rules sit on the field (data-exts, data-max-mb, data-max-files) so a visitor hears about a wrong file before sending.
+		const fileProblem = ( box ) => {
+			const input = $( 'input[type=file]', box );
+			const files = Array.from( ( input && input.files ) || [] );
+			const exts = ( box.dataset.exts || '' ).split( ',' ).filter( Boolean );
+			const maxMb = parseFloat( box.dataset.maxMb ) || 0;
+			const maxN = parseInt( box.dataset.maxFiles, 10 ) || 0;
+			if ( maxN && files.length > maxN ) {
+				return ( t.fileMany || '' ).replace( '%d', maxN );
+			}
+			for ( let k = 0; k < files.length; k++ ) {
+				const ext = ( files[ k ].name.split( '.' ).pop() || '' ).toLowerCase();
+				if ( exts.length && exts.indexOf( ext ) === -1 ) {
+					return t.fileType;
+				}
+				if ( maxMb && files[ k ].size > maxMb * 1048576 ) {
+					return t.fileSize;
+				}
+			}
+			return '';
+		};
+		const drawFiles = ( box ) => {
+			const input = $( 'input[type=file]', box );
+			const list = $( '[data-gfn-file-list]', box );
+			list.innerHTML = Array.from( input.files || [] )
+				.map( ( f, k ) => '<li><span>' + esc( f.name ) + '</span><button type="button" class="gfn-file__del" data-gfn-file-del="' + k + '" aria-label="' + esc( ( t.removeFile || '' ) + ' ' + f.name ) + '">&times;</button></li>' )
+				.join( '' );
+		};
+		const dateOut = ( iso, fmt ) => {
+			const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec( iso );
+			if ( ! m ) {
+				return '';
+			}
+			const sep = fmt.indexOf( '_dash' ) > -1 ? '-' : fmt.indexOf( '_dot' ) > -1 ? '.' : '/';
+			const part = { m: m[ 2 ], d: m[ 3 ], y: m[ 1 ] };
+			return fmt.slice( 0, 3 ).split( '' ).map( ( c ) => part[ c ] ).join( sep );
+		};
+		on( form, 'change', ( e ) => {
+			if ( e.target.type !== 'file' ) {
+				return;
+			}
+			const box = e.target.closest( '[data-gfn-file]' );
+			if ( e.target.multiple ) {
+				// Picking again adds to the files already chosen (a plain file box would replace them).
+				const dt = box._dt || ( box._dt = new DataTransfer() );
+				Array.from( e.target.files ).forEach( ( f ) => {
+					if ( ! Array.from( dt.files ).some( ( x ) => x.name === f.name && x.size === f.size && x.lastModified === f.lastModified ) ) {
+						dt.items.add( f );
+					}
+				} );
+				e.target.files = dt.files;
+			}
+			drawFiles( box );
+			setError( e.target.closest( '.gfn-field' ), fileProblem( box ) );
+		} );
+		on( form, 'click', ( e ) => {
+			const del = e.target.closest( '[data-gfn-file-del]' );
+			if ( del ) {
+				const box = del.closest( '[data-gfn-file]' );
+				const input = $( 'input[type=file]', box );
+				const drop = parseInt( del.dataset.gfnFileDel, 10 );
+				if ( input.multiple ) {
+					const dt = new DataTransfer();
+					Array.from( input.files ).forEach( ( f, k ) => k !== drop && dt.items.add( f ) );
+					box._dt = dt;
+					input.files = dt.files;
+				} else {
+					input.value = '';
+				}
+				drawFiles( box );
+				setError( box.closest( '.gfn-field' ), '' );
+				input.focus();
+				return;
+			}
+			const add = e.target.closest( '[data-gfn-list-add]' );
+			const rem = e.target.closest( '[data-gfn-list-del]' );
+			const list = ( add || rem ) ? ( add || rem ).closest( '[data-gfn-list]' ) : null;
+			if ( ! list ) {
+				return;
+			}
+			const rows = $$( '[data-gfn-list-row]', list );
+			if ( add ) {
+				const max = parseInt( list.dataset.max, 10 ) || 0;
+				if ( ! max || rows.length < max ) {
+					const row = rows[ rows.length - 1 ].cloneNode( true );
+					$$( 'input', row ).forEach( ( i ) => ( i.value = '' ) );
+					rows[ rows.length - 1 ].after( row );
+					$( 'input', row ).focus();
+				}
+			} else {
+				const row = rem.closest( '[data-gfn-list-row]' );
+				if ( rows.length > 1 ) {
+					row.remove();
+					$( '[data-gfn-list-row] input', list ).focus();
+				} else {
+					$$( 'input', row ).forEach( ( i ) => ( i.value = '' ) );
+				}
+			}
+		} );
 
 		on( form, 'change', applyLogic );
 		on( form, 'input', ( e ) => {
@@ -1314,13 +1431,28 @@
 			const matches = await findMatches();
 			$$( '.dns-v4-recs input', form ).forEach( ( i ) => ( i.value = matches.map( ( p ) => p.name ).join( ', ' ) ) );
 			const values = {};
-			$$( 'input[name^="input_"], select[name^="input_"], textarea[name^="input_"]', form ).forEach( ( i ) => {
-				if ( ( i.type === 'checkbox' || i.type === 'radio' ) && ! i.checked ) {
-					return;
-				}
-				values[ i.name ] = i.value;
-			} );
-			// "Full name" goes back to the first and last name Gravity Forms stores.
+				// name="input_5[]" boxes (date parts, time, list rows, multi-select) travel as one list, in page order.
+				const put = ( n, v ) => {
+					if ( n.slice( -2 ) === '[]' ) {
+						const k = n.slice( 0, -2 );
+						( values[ k ] = values[ k ] || [] ).push( v );
+					} else {
+						values[ n ] = v;
+					}
+				};
+				$$( 'input[name^="input_"], select[name^="input_"], textarea[name^="input_"]', form ).forEach( ( i ) => {
+					if ( i.type === 'file' || ( ( i.type === 'checkbox' || i.type === 'radio' ) && ! i.checked ) ) {
+						return;
+					}
+					if ( i.tagName === 'SELECT' && i.multiple ) {
+						Array.from( i.selectedOptions ).forEach( ( o ) => put( i.name, o.value ) );
+						return;
+					}
+					put( i.name, i.value );
+				} );
+				// The browser's date picker gives 2026-03-04; Gravity Forms wants the field's own format.
+				$$( '[data-gfn-date]', form ).forEach( ( i ) => ( values[ i.dataset.gfnName ] = dateOut( i.value, i.dataset.gfnDate ) ) );
+				// "Full name" goes back to the first and last name Gravity Forms stores.
 			$$( '[data-gfn-fullname]', form ).forEach( ( i ) => {
 				const fid = i.dataset.gfnFullname;
 				const name = i.value.trim().replace( /\s+/g, ' ' );
@@ -1330,11 +1462,26 @@
 				values[ `input_${ fid }_6` ] = cut < 0 ? '' : name.slice( cut + 1 );
 			} );
 			try {
-				const res = await fetch( `${ L.rest }gf/${ cfg.formId }`, {
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify( { values, page: window.location.href, dns_v4_hp: ( $( '[name="dns_v4_hp"]', form ) || {} ).value || '' } ),
-				} );
+				const hp = ( $( '[name="dns_v4_hp"]', form ) || {} ).value || '';
+				const chosen = $$( 'input[type=file]', form ).filter( ( i ) => i.files && i.files.length );
+				let init;
+				if ( chosen.length ) {
+					// Files go as multipart, next to the same answers.
+					const fd = new FormData();
+					Object.keys( values ).forEach( ( k ) => {
+						if ( values[ k ] === undefined ) {
+							return;
+						}
+						[].concat( values[ k ] ).forEach( ( v ) => fd.append( Array.isArray( values[ k ] ) ? k + '[]' : k, v ) );
+					} );
+					fd.append( 'page', window.location.href );
+					fd.append( 'dns_v4_hp', hp );
+					chosen.forEach( ( i ) => Array.from( i.files ).forEach( ( f ) => fd.append( i.name, f ) ) );
+					init = { method: 'POST', body: fd };
+				} else {
+					init = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( { values, page: window.location.href, dns_v4_hp: hp } ) };
+				}
+				const res = await fetch( `${ L.rest }gf/${ cfg.formId }`, init );
 				const json = await res.json().catch( () => ( {} ) );
 				if ( ! res.ok ) {
 					throw new Error( json.message || t.network );
