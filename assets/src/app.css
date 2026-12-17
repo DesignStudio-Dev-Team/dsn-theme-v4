@@ -110,6 +110,8 @@
 	a.hover\:underline:hover, a.hover\:underline:focus-visible, .footer-link:hover, .footer-link:focus-visible { text-decoration-color: currentColor; text-underline-offset: 3px; }
 	@media (prefers-reduced-motion: reduce) {
 		.btn::before { display: none; }
+		.floating-quote::before { display: none; }
+		.floating-quote.is-visible:hover, .floating-quote.is-visible:focus-visible, .floating-quote.is-visible:active, .floating-quote:hover > svg, .floating-quote:focus-visible > svg { transform: none; }
 		.btn:hover:not(:disabled), .btn:active:not(:disabled), .icon-btn:hover, .icon-btn:active, .chip:hover, .chip:active, .pager a.page-numbers:hover, .pager a.page-numbers:active, .btn:hover > svg:last-child:not(:first-child) { transform: none; }
 		a.hover\:underline, .footer-link { text-underline-offset: 3px; }
 	}
@@ -308,6 +310,14 @@
 	@media (max-width: 359.98px) { .mobile-bar__cta svg { display: none; } }
 	.floating-quote { @apply fixed bottom-6 right-6 z-[55] hidden translate-y-24 items-center gap-2 rounded-full bg-accent px-5 py-3.5 text-sm font-bold text-on-accent opacity-0 shadow-[0_16px_40px_-10px_rgb(var(--c-accent)/.8)] transition duration-500 hover:-translate-y-0.5 lg:inline-flex; }
 	.floating-quote.is-visible { @apply translate-y-0 opacity-100; }
+	/* Same feel as .btn: a springy lift, a one-time glare sweep behind the label, the sparkle icon turns, a squish when pressed. */
+	.floating-quote { overflow: hidden; isolation: isolate; transition-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+	.floating-quote::before { content: ""; position: absolute; inset: -1px; z-index: -1; pointer-events: none; opacity: 0; transform: translateX(-120%) skewX(-18deg); background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .3) 50%, transparent 70%); }
+	.floating-quote.is-visible:hover, .floating-quote.is-visible:focus-visible { transform: translateY(-3px) scale(1.04); transition-duration: .25s; box-shadow: 0 22px 44px -10px rgb(var(--c-accent) / .85); }
+	.floating-quote.is-visible:hover::before, .floating-quote.is-visible:focus-visible::before { opacity: 1; transform: translateX(120%) skewX(-18deg); transition: transform .7s cubic-bezier(.65, 0, .35, 1), opacity .2s; }
+	.floating-quote.is-visible:active { transform: translateY(0) scale(.96); transition-duration: .08s; }
+	.floating-quote > svg { transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+	.floating-quote:hover > svg, .floating-quote:focus-visible > svg { transform: rotate(72deg) scale(1.15); }
 
 	/* Product cards */
 	.product-card__media { @apply rounded-card bg-surface; }
