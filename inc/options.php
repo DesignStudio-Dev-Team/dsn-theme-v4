@@ -86,8 +86,9 @@ function dns_v4_choices() {
 			'centered' => __( 'Boutique — centered logo, split navigation', 'dns-theme-v4' ),
 			'overlay'  => __( 'Cinematic — transparent over the hero', 'dns-theme-v4' ),
 		),
+		'header_gradient' => dns_v4_header_gradient_choices(),
 		'promotions_shop' => array(
-			'sale'     => __( 'Every product with a sale price, plus the “On Sale Now” category', 'dns-theme-v4' ),
+			'sale'   => __( 'Every product with a sale price, plus the “On Sale Now” category', 'dns-theme-v4' ),
 			'category' => __( 'Only products in the “On Sale Now” category', 'dns-theme-v4' ),
 			'off'      => __( 'Don’t show sale products', 'dns-theme-v4' ),
 		),
@@ -250,6 +251,7 @@ function dns_v4_defaults() {
 		// Layouts.
 		'header_layout'       => 'classic',
 		'header_overlay_on'   => array(),
+		'header_gradient'     => 'off',
 		'header_sticky'       => 1,
 		'topbar'              => 1,
 		'topbar_social'       => 1,

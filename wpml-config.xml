@@ -249,6 +249,7 @@
 
 		<custom-field action="copy">_dns_v4_buy_mode</custom-field>
 		<custom-field action="copy">_dns_v4_header</custom-field>
+		<custom-field action="copy">_dns_v4_header_gradient</custom-field>
 
 		<!-- Popups (inc/popups.php). -->
 		<custom-field action="copy">_dns_v4_popup_start</custom-field>
