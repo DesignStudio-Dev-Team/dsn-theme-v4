@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DNS_V4_VERSION', '4.0.0' );
+define( 'DNS_V4_VERSION', '4.0.2' );
 define( 'DNS_V4_DIR', get_template_directory() );
 define( 'DNS_V4_URI', get_template_directory_uri() );
 
@@ -21,6 +21,7 @@ require DNS_V4_DIR . '/inc/admin-bar.php';
 require DNS_V4_DIR . '/inc/icons.php';
 require DNS_V4_DIR . '/inc/notifications/notifications.php';
 require DNS_V4_DIR . '/inc/setup.php';
+require DNS_V4_DIR . '/inc/updater.php';
 require DNS_V4_DIR . '/inc/classic-editor.php';
 require DNS_V4_DIR . '/inc/assets.php';
 require DNS_V4_DIR . '/inc/menu-items.php';

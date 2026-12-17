@@ -1,11 +1,12 @@
 {
   "name": "dns-v4",
-  "version": "4.0.0",
+  "version": "4.0.2",
   "private": true,
   "description": "Tailwind build tooling for the DesignStudio v4 WordPress theme.",
   "scripts": {
     "build": "tailwindcss -i ./assets/src/app.css -o ./assets/css/app.css --minify",
-    "watch": "tailwindcss -i ./assets/src/app.css -o ./assets/css/app.css --watch"
+    "watch": "tailwindcss -i ./assets/src/app.css -o ./assets/css/app.css --watch",
+    "release": "node tools/release.js"
   },
   "devDependencies": {
     "tailwindcss": "^3.4.17"
