@@ -581,6 +581,16 @@ After changing theme strings, regenerate `languages/dns-theme-v4.pot` (e.g. `wp 
 
 Code: `inc/security.php` (session IP lock, long staff logins, protected security plugins, raw HTML for administrators only; `dns_v4_client_ip()` is used for rate limits in `inc/rest.php`, `inc/gravity-forms.php` and `inc/portfolio.php`).
 
+## Theme updates
+
+Sites see **Update available** for the theme (Appearance → Themes and Dashboard → Updates) when a newer release is published on GitHub, and update with one click. Dealer changes live in the child theme and the database, so an update never touches them. WordPress asks GitHub about twice a day; **Dashboard → Updates → Check again** asks right away.
+
+- **Setting the version number:** run `npm run release 4.1.0` (your new number). It checks the number is higher than the last release and any git tag, writes it into `style.css`, `functions.php` (`DNS_V4_VERSION`) and `package.json`, rebuilds the CSS and prints the git steps. It commits and pushes nothing itself. Code: `tools/release.js`.
+- **Publishing an update (for us):** in the GitHub repository choose Releases → Draft a new release, make a tag like `v4.1.0` (the same number `npm run release` wrote), write what changed, and publish. Tick "Set as the latest release". Drafts and pre-releases are ignored. A zip named `dsn-theme-v4….zip` attached to the release is used if there is one; otherwise GitHub's own zip of the tag.
+- The installer renames GitHub's folder to `dsn-theme-v4` and also writes the release number into `style.css`, as a safety net if the number was forgotten.
+- **Switching it off on one site:** add `define( 'DNS_V4_UPDATES', false );` to `wp-config.php`. **Another repository:** define `DNS_V4_UPDATE_REPO` as `owner/name`.
+- Nothing about the site is sent to GitHub: only the public release list is read. Code: `inc/updater.php`.
+
 ## Update emails
 
 WordPress, plugin and theme auto-update emails are switched off, so dealers don't get an email every time something updates. So are the "new WordPress version available" email and WP Activity Log's weekly summary. Only WordPress's "critical" email still goes out: it means a core update failed and the site may be down. Code: the "Update emails" section of `inc/setup.php`.
