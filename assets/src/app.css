@@ -782,6 +782,34 @@
 	.gfn-alert { @apply mt-4 rounded-btn bg-red-50 px-4 py-3 text-sm text-red-700; }
 	html.dark .gfn-alert { background: rgb(127 29 29 / .35); @apply text-red-200; }
 	.gfn-confirmation { @apply rounded-card bg-primary/5 p-6 text-ink ring-1 ring-primary/20 focus:outline-none; }
+	/* More field types: date and time (three boxes), address (street on its own row), multi-select, picture choices,
+	   file uploads and lists. All of them reuse .input, so light and dark mode follow the other boxes. */
+	.gfn-sub--date, .gfn-sub--time { @apply sm:grid-cols-3; }
+	.gfn-sub--time24 { @apply sm:grid-cols-2; }
+	.gfn-sub--address > :nth-child(-n+2) { @apply sm:col-span-2; }
+	.gfn-sub--post-image { @apply mt-3; }
+	.gfn-multi { @apply h-auto min-h-[7rem] py-2; }
+	.gfn-multi option { @apply rounded px-2 py-1; }
+	input[type="date"].input { @apply min-h-[3rem]; }
+	.gfn-consent { @apply min-h-0 items-start gap-3 py-3; }
+	.gfn-consent input { position: static; width: 1.1rem; height: 1.1rem; margin-top: .2rem; opacity: 1; flex: none; accent-color: rgb(var(--c-primary)); }
+	.gfn-consent:has(input:checked) { background-color: color-mix(in srgb, rgb(var(--c-primary)) 9%, #fff); color: rgb(var(--c-ink)); border-color: rgb(var(--c-primary)); }
+	.gfn-choice--image { @apply flex-col items-stretch gap-2 p-2 text-center; }
+	.gfn-choice__img { @apply block h-32 w-full rounded-btn object-cover; }
+	.gfn-file { @apply rounded-btn border border-dashed border-ink/25 bg-white p-3; }
+	.gfn-file__input { @apply block w-full text-sm text-ink/75; }
+	.gfn-file__input::file-selector-button { @apply btn btn-outline btn-sm mr-3 cursor-pointer; }
+	.gfn-file__rules { @apply mt-2 text-xs text-ink/55; }
+	.gfn-file__list { @apply m-0 mt-2 list-none space-y-1 p-0; }
+	.gfn-file__list:empty { @apply hidden; }
+	.gfn-file__list li { @apply flex items-center justify-between gap-3 rounded-btn bg-ink/5 px-3 py-1.5 text-sm text-ink; }
+	.gfn-file__list li span { @apply min-w-0 truncate; }
+	.gfn-file__del { @apply inline-flex h-7 w-7 flex-none items-center justify-center rounded-full text-lg leading-none text-ink/70 hover:bg-ink/10 hover:text-ink; }
+	.gfn-list { @apply space-y-2; }
+	.gfn-list__head, .gfn-list__row { @apply grid items-center gap-2; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)) 5.5rem; }
+	.gfn-list__head span { @apply px-1 text-xs font-semibold text-ink/60; }
+	.gfn-list__actions { @apply flex gap-1; }
+	@media (max-width: 479px) { .gfn-list__head, .gfn-list__row { grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); } .gfn-list__actions { grid-column: 1 / -1; } }
 
 	/* Gravity Forms */
 	.dns-v4-gf .gform_wrapper.gravity-theme .gfield_label { @apply text-[13px] font-semibold text-ink/75; }
@@ -848,6 +876,26 @@ html.dark .select2-container--default .select2-selection--single .select2-select
 html.dark .select2-container--default .select2-search--dropdown .select2-search__field { background: rgb(var(--c-page)); color: rgb(var(--c-text)); border-color: rgb(255 255 255 / .15); }
 html.dark .select2-container--default .select2-results__option--highlighted[aria-selected], html.dark .select2-container--default .select2-results__option--highlighted[data-selected] { background: rgb(var(--c-primary)); color: #fff; }
 html.dark .dns-v4-gf .gform_wrapper, html.dark .dns-v4-gf .gfield_label, html.dark .dns-v4-gf legend { color: rgb(var(--c-text)) !important; }
+/* Gravity Forms' own look (Orbital) for the few forms the theme still lets Gravity Forms draw (CAPTCHA, card payment,
+   repeaters, add-on fields, Save & Continue, calculations): its colour, radius and font settings are replaced with the
+   theme's, so such a form still looks like the rest of the site in light and dark mode. */
+.gform_wrapper.gform-theme {
+	--gf-color-primary: rgb(var(--c-primary)); --gf-color-primary-rgb: var(--c-primary); --gf-color-primary-darker: rgb(var(--c-primary)); --gf-color-primary-lighter: rgb(var(--c-primary));
+	--gf-ctrl-accent: rgb(var(--c-primary)); --gf-ctrl-border-color: rgb(var(--c-ink) / .2); --gf-ctrl-border-color-focus: rgb(var(--c-primary));
+	--gf-ctrl-bg-color: rgb(var(--c-card)); --gf-ctrl-color: rgb(var(--c-ink)); --gf-ctrl-radius: var(--radius-btn);
+	--gf-ctrl-btn-radius: var(--radius-btn); --gf-ctrl-btn-bg-color-primary: rgb(var(--c-accent)); --gf-ctrl-btn-color-primary: rgb(var(--c-on-accent));
+	--gf-ctrl-label-color-primary: rgb(var(--c-ink) / .75); --gf-ctrl-label-color-secondary: rgb(var(--c-ink) / .75); --gf-ctrl-desc-color: rgb(var(--c-ink) / .65);
+	--gf-font-family-base: inherit; --gf-radius: var(--radius-btn);
+}
+.gform_wrapper .gform_button, .gform_wrapper .gform-button, .gform_wrapper .button.gform_button { border-radius: var(--radius-btn); font-weight: 700; background-color: rgb(var(--c-accent)); border-color: rgb(var(--c-accent)); color: rgb(var(--c-on-accent)); }
+.gform-theme.gform-theme--framework.gform_wrapper .button.gform_button, .gform-theme.gform-theme--framework.gform_wrapper .button.gform_next_button { --gf-local-bg-color: rgb(var(--c-accent)); --gf-local-border-color: rgb(var(--c-accent)); --gf-local-color: rgb(var(--c-on-accent)); --gf-local-radius: var(--radius-btn); --gf-local-font-weight: 700; }
+.gform-theme.gform-theme--framework.gform_wrapper .button.gform_previous_button, .gform-theme.gform-theme--framework.gform_wrapper .button.gform_save_link { --gf-local-bg-color: transparent; --gf-local-border-color: rgb(var(--c-ink) / .25); --gf-local-color: rgb(var(--c-ink)); --gf-local-radius: var(--radius-btn); }
+.gform-theme.gform-theme--framework.gform_wrapper .button.gform_save_link { --gf-local-color: rgb(var(--c-action-text)); }
+.gform_wrapper .gform_previous_button, .gform_wrapper .gform_save_link { background-color: transparent; color: rgb(var(--c-ink)); border: 1px solid rgb(var(--c-ink) / .25); }
+.gform_wrapper .gform_save_link { color: rgb(var(--c-action-text)); }
+.gform_wrapper .gfield_validation_message, .gform_wrapper .validation_message { color: #b91c1c; }
+html.dark .gform_wrapper .gfield_validation_message, html.dark .gform_wrapper .validation_message { color: #fca5a5; }
+html.dark .gform_wrapper.gform-theme--framework input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]), html.dark .gform_wrapper.gform-theme--framework select, html.dark .gform_wrapper.gform-theme--framework textarea { background-color: #fff; color: rgb(var(--c-page)); }
 
 /* Mode switch: smooth cross-fade only while toggling. */
 html.mode-switching *, html.mode-switching *::before, html.mode-switching *::after { transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease !important; }

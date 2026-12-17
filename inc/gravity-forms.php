@@ -9,9 +9,11 @@
  * the entry, sends notifications, runs add-on feeds and resolves
  * confirmations exactly as configured in the form editor.
  *
- * Forms using a feature the renderer doesn't support (file upload, CAPTCHA,
- * pricing, calculations, save & continue…) fall back to Gravity Forms' own
- * output automatically, so nothing breaks — those pages load jQuery as before.
+ * Forms using a feature the renderer doesn't draw itself (CAPTCHA, credit card,
+ * pricing and calculations, repeaters, add-on fields, save & continue…) fall back
+ * to Gravity Forms' own output automatically, so nothing breaks. That output is
+ * dressed in the theme's look by the "Gravity Forms' own form" block of app.css,
+ * and those pages load jQuery as before.
  *
  * @package DNS_V4
  */
@@ -28,7 +30,37 @@ if ( ! class_exists( 'GFAPI' ) ) {
  * @return string[]
  */
 function dns_v4_gf_supported_types() {
-	return array( 'text', 'textarea', 'email', 'phone', 'number', 'website', 'hidden', 'html', 'section', 'page', 'select', 'radio', 'checkbox', 'multi_choice', 'name', 'address' );
+	return array(
+		// Standard.
+		'text', 'textarea', 'select', 'multiselect', 'number', 'checkbox', 'radio', 'hidden', 'html', 'section', 'page',
+		// Advanced.
+		'name', 'date', 'time', 'phone', 'address', 'website', 'email', 'fileupload', 'list', 'consent', 'multi_choice', 'image_choice',
+		// Post fields (the form creates a post; Gravity Forms does that when the entry is saved).
+		'post_title', 'post_content', 'post_excerpt', 'post_tags', 'post_custom_field', 'post_image',
+		// The submit button as a field (the button itself is always drawn by the theme).
+		'submit',
+	);
+}
+
+/**
+ * The input type a field is drawn as. Post fields and "custom field" style fields
+ * carry the kind of box they need in inputType.
+ *
+ * @param GF_Field $field Field.
+ * @return string
+ */
+function dns_v4_gf_effective_type( $field ) {
+	switch ( $field->type ) {
+		case 'post_title':
+		case 'post_tags':
+			return 'text';
+		case 'post_content':
+		case 'post_excerpt':
+			return 'textarea';
+		case 'post_custom_field':
+			return $field->inputType ? $field->inputType : 'text';
+	}
+	return $field->type;
 }
 
 /**
@@ -50,16 +82,13 @@ function dns_v4_gf_unsupported_reason( $form ) {
 		if ( ! in_array( $field->type, dns_v4_gf_supported_types(), true ) ) {
 			return 'field type ' . $field->type;
 		}
-		if ( 'address' === $field->type ) {
-			foreach ( (array) $field->inputs as $in ) {
-				if ( empty( $in['isHidden'] ) && in_array( substr( (string) $in['id'], -1 ), array( '4', '6' ), true ) ) {
-					return 'field ' . $field->id . ' state or country';
-				}
-			}
+		// A "custom field" post field can be any kind of box; only the ones drawn here are allowed.
+		if ( 'post_custom_field' === $field->type && ! in_array( dns_v4_gf_effective_type( $field ), array( 'text', 'textarea', 'select', 'multiselect', 'number', 'checkbox', 'radio', 'hidden', 'list', 'date', 'time', 'phone', 'website', 'email', 'fileupload' ), true ) ) {
+			return 'field ' . $field->id . ' custom field type';
 		}
 		// "Other" only renders on radio-style choices in Gravity Forms; on checkbox-style fields the flag is inert.
 		$is_radio = 'radio' === $field->type || ( 'multi_choice' === $field->type && 'radio' === $field->inputType );
-		if ( ( $is_radio && ! empty( $field->enableOtherChoice ) ) || ! empty( $field->enableCalculation ) || ! empty( $field->enablePasswordInput ) ) {
+		if ( ( $is_radio && ! empty( $field->enableOtherChoice ) ) || ! empty( $field->enableCalculation ) ) {
 			return 'field ' . $field->id . ' option';
 		}
 	}
@@ -183,6 +212,11 @@ function dns_v4_gf_render( $atts ) {
 			'sending'  => __( 'Sending…', 'dns-theme-v4' ),
 			/* translators: 1: current step, 2: total steps */
 			'step'     => __( 'Step %1$s of %2$s', 'dns-theme-v4' ),
+			'fileType' => __( 'This file type is not allowed.', 'dns-theme-v4' ),
+			'fileSize' => __( 'The file is too big.', 'dns-theme-v4' ),
+			/* translators: %d: number of files */
+			'fileMany' => __( 'You can upload up to %d files.', 'dns-theme-v4' ),
+			'removeFile' => __( 'Remove', 'dns-theme-v4' ),
 		),
 	);
 	$button  = ! empty( $form['button']['text'] ) ? $form['button']['text'] : __( 'Submit', 'dns-theme-v4' );
@@ -254,12 +288,12 @@ function dns_v4_gf_render( $atts ) {
  */
 function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos ) {
 	// Admin-only fields are never shown to visitors (same as Gravity Forms).
-	if ( 'administrative' === $field->visibility ) {
+	if ( 'administrative' === $field->visibility || 'submit' === $field->type ) {
 		return '';
 	}
 	$fid   = (int) $field->id;
 	$id    = 'gfn_' . $form['id'] . ( isset( $form['dns_copy'] ) ? $form['dns_copy'] : '' ) . '_' . $fid;
-	$type  = $field->type;
+	$type  = dns_v4_gf_effective_type( $field );
 	$value = dns_v4_gf_field_value( $field, $field_values );
 
 	if ( 'hidden' === $type || 'hidden' === $field->visibility ) {
@@ -301,7 +335,11 @@ function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos
 			}
 		}
 	}
-	$is_group = in_array( $type, array( 'radio', 'checkbox', 'multi_choice', 'name' ), true ) || ( 'address' === $type && count( $addr ) > 1 ) || ( 'email' === $type && is_array( $field->inputs ) );
+	$is_group = in_array( $type, array( 'radio', 'checkbox', 'multi_choice', 'image_choice', 'name', 'time', 'list', 'consent' ), true )
+		|| ( 'address' === $type && count( $addr ) > 1 )
+		|| ( 'date' === $type && 'datepicker' !== $field->dateType )
+		|| ( 'post_image' === $field->type && ( $field->displayTitle || $field->displayCaption || $field->displayDescription ) )
+		|| ( 'email' === $type && is_array( $field->inputs ) );
 	$label_text = (string) $field->label;
 
 	// A name field with only a first and a last name is one "Full name" box (shorter form); the
@@ -347,7 +385,8 @@ function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos
 		case 'radio':
 		case 'checkbox':
 		case 'multi_choice':
-			$multi    = 'checkbox' === $type || ( 'multi_choice' === $type && 'radio' !== $field->inputType );
+		case 'image_choice':
+			$multi    = 'checkbox' === $type || ( in_array( $type, array( 'multi_choice', 'image_choice' ), true ) && 'radio' !== $field->inputType );
 			$inputs   = array_values( (array) $field->inputs );
 			// Gravity Forms links inputs to choices by `key` (their order can differ); fall back to position.
 			$by_key = array();
@@ -362,9 +401,42 @@ function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos
 				$in   = ( ! empty( $c['key'] ) && isset( $by_key[ $c['key'] ] ) ) ? $by_key[ $c['key'] ] : ( isset( $inputs[ $i ] ) ? $inputs[ $i ] : null );
 				$name = $multi && $in ? 'input_' . str_replace( '.', '_', $in['id'] ) : 'input_' . $fid;
 				$on   = is_array( $value ) ? in_array( $v, $value, true ) : ( '' !== (string) $value ? $value === $v : ! empty( $c['isSelected'] ) );
-				$control .= '<label class="gfn-choice"><input type="' . ( $multi ? 'checkbox' : 'radio' ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '"' . checked( $on, true, false ) . '><span>' . wp_kses_post( html_entity_decode( $c['text'] ) ) . '</span></label>';
+				// An image choice shows its picture above the words (a choice without a picture shows the words only).
+				$pic = '';
+				if ( 'image_choice' === $type && ! empty( $c['attachment_id'] ) ) {
+					$pic = wp_get_attachment_image( (int) $c['attachment_id'], 'medium', false, array( 'class' => 'gfn-choice__img', 'alt' => '', 'loading' => 'lazy' ) );
+				}
+				$text = ( 'image_choice' === $type && 'hide' === $field->imageChoiceLabelVisibility ) ? '<span class="screen-reader-text">' . wp_kses_post( html_entity_decode( $c['text'] ) ) . '</span>' : '<span>' . wp_kses_post( html_entity_decode( $c['text'] ) ) . '</span>';
+				$control .= '<label class="gfn-choice' . ( $pic ? ' gfn-choice--image' : '' ) . '"><input type="' . ( $multi ? 'checkbox' : 'radio' ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $v ) . '"' . checked( $on, true, false ) . '>' . $pic . $text . '</label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 			$control .= '</div>';
+			break;
+		case 'multiselect':
+			$control = '<select class="input gfn-multi" multiple size="' . (int) min( 7, max( 4, count( (array) $field->choices ) ) ) . '" id="' . $id . '" name="input_' . $fid . '[]"' . $aria . '>';
+			$picked  = is_array( $value ) ? $value : ( '' !== (string) $value ? array_map( 'trim', explode( ',', (string) $value ) ) : array() );
+			foreach ( (array) $field->choices as $c ) {
+				$v        = '' !== (string) $c['value'] ? $c['value'] : $c['text'];
+				$control .= '<option value="' . esc_attr( $v ) . '"' . selected( $picked ? in_array( $v, $picked, true ) : ! empty( $c['isSelected'] ), true, false ) . '>' . esc_html( html_entity_decode( $c['text'] ) ) . '</option>';
+			}
+			$control .= '</select>';
+			break;
+		case 'date':
+			$control = dns_v4_gf_date_control( $field, $id, $aria, $value );
+			break;
+		case 'time':
+			$control = dns_v4_gf_time_control( $field, $id, $value );
+			break;
+		case 'fileupload':
+			$control = dns_v4_gf_file_control( $field, $id, $aria );
+			break;
+		case 'list':
+			$control = dns_v4_gf_list_control( $field, $id, $value );
+			break;
+		case 'consent':
+			$rev     = (string) GFFormsModel::get_latest_form_revisions_id( (int) $form['id'] );
+			$control = '<label class="gfn-choice gfn-consent"><input type="checkbox" id="' . $id . '" name="input_' . $fid . '_1" value="1"' . $aria . '><span>' . wp_kses_post( $field->checkboxLabel ) . '</span></label>'
+				. '<input type="hidden" name="input_' . $fid . '_2" value="' . esc_attr( trim( (string) $field->checkboxLabel ) ) . '">'
+				. '<input type="hidden" name="input_' . $fid . '_3" value="' . esc_attr( $rev ) . '">';
 			break;
 		case 'name':
 			if ( $full_name ) {
@@ -376,24 +448,13 @@ function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos
 				if ( ! empty( $in['isHidden'] ) ) {
 					continue;
 				}
-				$sub      = str_replace( '.', '_', $in['id'] );
-				$control .= '<label class="gfn-sub__item"><input class="input" type="text" name="input_' . esc_attr( $sub ) . '" autocomplete="' . esc_attr( '3' === substr( $in['id'], -1 ) ? 'given-name' : ( '6' === substr( $in['id'], -1 ) ? 'family-name' : 'off' ) ) . '"' . ( ! empty( $in['placeholder'] ) ? ' placeholder="' . esc_attr( $in['placeholder'] ) . '"' : '' ) . '><span class="gfn-sub__label">' . esc_html( ! empty( $in['customLabel'] ) ? $in['customLabel'] : $in['label'] ) . '</span></label>';
+				$sfx      = substr( (string) $in['id'], -1 );
+				$control .= dns_v4_gf_sub_input( $in, '3' === $sfx ? 'given-name' : ( '6' === $sfx ? 'family-name' : ( '2' === $sfx ? 'honorific-prefix' : ( '8' === $sfx ? 'honorific-suffix' : 'off' ) ) ) );
 			}
 			$control .= '</div>';
 			break;
 		case 'address':
-			$ac_map = array( '1' => 'address-line1', '2' => 'address-line2', '3' => 'address-level2', '5' => 'postal-code' );
-			if ( 1 === count( $addr ) ) {
-				$sfx     = substr( (string) $addr[0]['id'], -1 );
-				$control = '<input class="input" type="text"' . ( '5' === $sfx ? ' inputmode="numeric" maxlength="10"' : '' ) . ' autocomplete="' . esc_attr( isset( $ac_map[ $sfx ] ) ? $ac_map[ $sfx ] : 'off' ) . '" id="' . $id . '" name="input_' . esc_attr( str_replace( '.', '_', $addr[0]['id'] ) ) . '"' . $ph . $aria . '>';
-				break;
-			}
-			$control = '<div class="gfn-sub">';
-			foreach ( $addr as $in ) {
-				$sfx      = substr( (string) $in['id'], -1 );
-				$control .= '<label class="gfn-sub__item"><input class="input" type="text" name="input_' . esc_attr( str_replace( '.', '_', $in['id'] ) ) . '" autocomplete="' . esc_attr( isset( $ac_map[ $sfx ] ) ? $ac_map[ $sfx ] : 'off' ) . '"' . ( ! empty( $in['placeholder'] ) ? ' placeholder="' . esc_attr( $in['placeholder'] ) . '"' : '' ) . '><span class="gfn-sub__label">' . esc_html( ! empty( $in['customLabel'] ) ? $in['customLabel'] : $in['label'] ) . '</span></label>';
-			}
-			$control .= '</div>';
+			$control = dns_v4_gf_address_control( $field, $form, $addr, $id, $ph, $aria, $value );
 			break;
 		case 'email':
 			if ( is_array( $field->inputs ) && count( $field->inputs ) > 1 ) {
@@ -420,7 +481,8 @@ function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos
 			$auto    = array( 'first name' => 'given-name', 'last name' => 'family-name' );
 			$ac      = isset( $auto[ strtolower( trim( $field->label ) ) ] ) ? ' autocomplete="' . $auto[ strtolower( trim( $field->label ) ) ] . '"' : '';
 			$fill    = in_array( strtolower( (string) $field->inputName ), array( 'current_page_url', 'page_url', 'embed_url', 'source_url' ), true ) && '' === $value;
-			$control = '<input class="input" type="text" id="' . $id . '" name="input_' . $fid . '" value="' . esc_attr( $value ) . '"' . $ph . $aria . $ac . ( $field->maxLength ? ' maxlength="' . (int) $field->maxLength . '"' : '' ) . ( $fill ? ' data-gfn-url' : '' ) . '>';
+			$pw      = ! empty( $field->enablePasswordInput );
+				$control = '<input class="input" type="' . ( $pw ? 'password' : 'text' ) . '"' . ( $pw ? ' autocomplete="new-password"' : '' ) . ' id="' . $id . '" name="input_' . $fid . '" value="' . esc_attr( is_array( $value ) ? '' : $value ) . '"' . $ph . $aria . $ac . ( $field->maxLength ? ' maxlength="' . (int) $field->maxLength . '"' : '' ) . ( $fill ? ' data-gfn-url' : '' ) . '>';
 	}
 
 	$label = $is_group
@@ -429,6 +491,315 @@ function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos
 	$inner = $label . ( 'above' === $desc_pos ? $desc . $control : $control . $desc ) . '<p class="gfn-error" data-gfn-error hidden></p>';
 	$tag   = $is_group ? 'fieldset' : 'div';
 	return '<' . $tag . ' class="' . $class . '"' . $attrs . $style . '>' . $inner . '</' . $tag . '>';
+}
+
+/* ---------------------------------------------------------------------------
+ * Field controls that are more than one box.
+ * ------------------------------------------------------------------------ */
+
+/**
+ * One labelled part of a compound field (a name part, an address part): a text
+ * box, or a drop-down when it has choices (name prefix) or an option list.
+ *
+ * @param array      $in      Input definition from the field's inputs.
+ * @param string     $auto    Autocomplete token.
+ * @param array|null $options Drop-down options (value => text), or null for a text box.
+ * @param string     $picked  Pre-selected option value.
+ * @return string
+ */
+function dns_v4_gf_sub_input( $in, $auto = 'off', $options = null, $picked = '' ) {
+	$name  = 'input_' . str_replace( '.', '_', (string) $in['id'] );
+	$label = ! empty( $in['customLabel'] ) ? $in['customLabel'] : ( isset( $in['label'] ) ? $in['label'] : '' );
+	// A prefix (Mr., Ms. …) comes with its own choices.
+	if ( null === $options && ! empty( $in['choices'] ) && is_array( $in['choices'] ) ) {
+		$options = array();
+		foreach ( $in['choices'] as $c ) {
+			$v = '' !== (string) $c['value'] ? $c['value'] : $c['text'];
+			$options[ (string) $v ] = $c['text'];
+			if ( '' === $picked && ! empty( $c['isSelected'] ) ) {
+				$picked = (string) $v;
+			}
+		}
+	}
+	if ( is_array( $options ) ) {
+		$box = '<select class="input" name="' . esc_attr( $name ) . '" autocomplete="' . esc_attr( $auto ) . '">';
+		if ( ! array_key_exists( '', $options ) ) {
+			$box .= '<option value="">' . esc_html( ! empty( $in['placeholder'] ) ? $in['placeholder'] : '' ) . '</option>';
+		}
+		foreach ( $options as $v => $text ) {
+			$box .= '<option value="' . esc_attr( (string) $v ) . '"' . selected( (string) $v === (string) $picked && '' !== (string) $v, true, false ) . '>' . esc_html( html_entity_decode( (string) $text ) ) . '</option>';
+		}
+		$box .= '</select>';
+	} else {
+		$box = '<input class="input" type="text" name="' . esc_attr( $name ) . '" autocomplete="' . esc_attr( $auto ) . '"' . ( ! empty( $in['placeholder'] ) ? ' placeholder="' . esc_attr( $in['placeholder'] ) . '"' : '' ) . ' value="' . esc_attr( $picked ) . '">';
+	}
+	return '<label class="gfn-sub__item">' . $box . '<span class="gfn-sub__label">' . esc_html( $label ) . '</span></label>';
+}
+
+/**
+ * An address: street, line 2, city, state / province (a drop-down for the US and
+ * Canada), ZIP / postal code and country (a drop-down). Only the parts the form
+ * shows are drawn; a form that fixes the country (United States, Canadian) sends it
+ * without asking.
+ *
+ * @param GF_Field $field Field.
+ * @param array    $form  Form.
+ * @param array    $addr  Visible input definitions.
+ * @param string   $id    Element id.
+ * @param string   $ph    Placeholder attribute.
+ * @param string   $aria  Aria attributes.
+ * @param mixed    $value Pre-filled value.
+ * @return string
+ */
+function dns_v4_gf_address_control( $field, $form, $addr, $id, $ph, $aria, $value ) {
+	$fid    = (int) $field->id;
+	$types  = $field->get_address_types( (int) $form['id'] );
+	$atype  = $field->addressType ? $field->addressType : $field->get_default_address_type( (int) $form['id'] );
+	$def    = isset( $types[ $atype ] ) ? $types[ $atype ] : array();
+	$fixed  = ! empty( $def['country'] ) ? (string) $def['country'] : '';
+	$ac_map = array( '1' => 'address-line1', '2' => 'address-line2', '3' => 'address-level2', '4' => 'address-level1', '5' => 'postal-code', '6' => 'country-name' );
+
+	// A single visible part is one plain box (a ZIP-only address).
+	if ( 1 === count( $addr ) ) {
+		$sfx = substr( (string) $addr[0]['id'], -1 );
+		return '<input class="input" type="text"' . ( '5' === $sfx ? ' inputmode="numeric" maxlength="10"' : '' ) . ' autocomplete="' . esc_attr( isset( $ac_map[ $sfx ] ) ? $ac_map[ $sfx ] : 'off' ) . '" id="' . $id . '" name="input_' . esc_attr( str_replace( '.', '_', $addr[0]['id'] ) ) . '"' . $ph . $aria . '>';
+	}
+
+	$out = '<div class="gfn-sub gfn-sub--address">';
+	// A United States / Canadian address sends its country without asking, even when the form hides that part.
+	if ( $fixed ) {
+		$shown = false;
+		foreach ( $addr as $in ) {
+			$shown = $shown || '6' === substr( (string) $in['id'], -1 );
+		}
+		if ( ! $shown ) {
+			$out .= '<input type="hidden" name="input_' . $fid . '_6" value="' . esc_attr( $fixed ) . '">';
+		}
+	}
+	foreach ( $addr as $in ) {
+		$sfx = substr( (string) $in['id'], -1 );
+		if ( '6' === $sfx ) {
+			// The country: fixed by the address type, hidden in the form, or chosen from the list.
+			if ( $fixed || $field->hideCountry ) {
+				$out .= '<input type="hidden" name="input_' . $fid . '_6" value="' . esc_attr( $fixed ? $fixed : (string) $field->defaultCountry ) . '">';
+				continue;
+			}
+			$list = array( '' => '' );
+			foreach ( $field->get_countries() as $country ) {
+				$list[ $country ] = $country;
+			}
+			$out .= dns_v4_gf_sub_input( $in, $ac_map['6'], $list, (string) $field->defaultCountry );
+			continue;
+		}
+		if ( '4' === $sfx && ! empty( $def['states'] ) && is_array( $def['states'] ) ) {
+			$list = array( '' => '' );
+			foreach ( $def['states'] as $code => $state ) {
+				if ( is_array( $state ) || '' === (string) $state ) {
+					continue;
+				}
+				$list[ (string) $state ] = $state;
+			}
+			$picked = (string) $field->defaultState;
+			if ( 'canadian' === $atype && $field->defaultProvince ) {
+				$picked = (string) $field->defaultProvince;
+			}
+			$out .= dns_v4_gf_sub_input( $in, $ac_map['4'], $list, $picked );
+			continue;
+		}
+		$out .= dns_v4_gf_sub_input( $in, isset( $ac_map[ $sfx ] ) ? $ac_map[ $sfx ] : 'off' );
+	}
+	return $out . '</div>';
+}
+
+/**
+ * A date: a date picker (the browser's own), three boxes or three drop-downs, in
+ * the order of the field's date format. The picker is sent in the field's format.
+ *
+ * @param GF_Field $field Field.
+ * @param string   $id    Element id.
+ * @param string   $aria  Aria attributes.
+ * @param mixed    $value Pre-filled value.
+ * @return string
+ */
+function dns_v4_gf_date_control( $field, $id, $aria, $value ) {
+	$fid   = (int) $field->id;
+	$fmt   = $field->dateFormat ? (string) $field->dateFormat : 'mdy';
+	$dtype = $field->dateType ? (string) $field->dateType : 'datefield';
+	$parts = ( is_string( $value ) && '' !== $value ) ? GFCommon::parse_date( $value, $fmt ) : array();
+	if ( 'datepicker' === $dtype ) {
+		$iso = ! empty( $parts ) ? sprintf( '%04d-%02d-%02d', (int) $parts['year'], (int) $parts['month'], (int) $parts['day'] ) : '';
+		return '<input class="input" type="date" id="' . $id . '" name="gfn_date_' . $fid . '" data-gfn-date="' . esc_attr( $fmt ) . '" data-gfn-name="input_' . $fid . '" value="' . esc_attr( $iso ) . '"' . $aria . '>';
+	}
+	$map    = array( 'm' => '1', 'd' => '2', 'y' => '3' );
+	$labels = array( 'm' => __( 'Month', 'dns-theme-v4' ), 'd' => __( 'Day', 'dns-theme-v4' ), 'y' => __( 'Year', 'dns-theme-v4' ) );
+	$keys   = array( 'm' => 'month', 'd' => 'day', 'y' => 'year' );
+	$ins    = array();
+	foreach ( (array) $field->inputs as $in ) {
+		$ins[ substr( (string) $in['id'], -1 ) ] = $in;
+	}
+	$out = '<div class="gfn-sub gfn-sub--date">';
+	foreach ( str_split( substr( $fmt, 0, 3 ) ) as $pos => $o ) {
+		if ( ! isset( $map[ $o ] ) ) {
+			continue;
+		}
+		$in    = isset( $ins[ $map[ $o ] ] ) ? $ins[ $map[ $o ] ] : array();
+		$label = ! empty( $in['customLabel'] ) ? $in['customLabel'] : $labels[ $o ];
+		$ph    = ! empty( $in['placeholder'] ) ? $in['placeholder'] : '';
+		$val   = '';
+		if ( ! empty( $parts ) ) {
+			$val = (string) (int) $parts[ $keys[ $o ] ];
+		} elseif ( is_array( $value ) && isset( $value[ $pos ] ) ) {
+			$val = (string) $value[ $pos ];
+		}
+		if ( 'datedropdown' === $dtype ) {
+			if ( 'm' === $o ) {
+				$range = range( 1, 12 );
+			} elseif ( 'd' === $o ) {
+				$range = range( 1, 31 );
+			} else {
+				$range = range( (int) gmdate( 'Y' ) + 5, 1920 );
+			}
+			$box = '<select class="input" name="input_' . $fid . '[]" autocomplete="off"><option value="">' . esc_html( $ph ? $ph : $label ) . '</option>';
+			foreach ( $range as $n ) {
+				$box .= '<option value="' . (int) $n . '"' . selected( (string) $n === $val, true, false ) . '>' . (int) $n . '</option>';
+			}
+			$box .= '</select>';
+		} else {
+			$box = '<input class="input" type="text" inputmode="numeric" maxlength="' . ( 'y' === $o ? 4 : 2 ) . '" name="input_' . $fid . '[]" placeholder="' . esc_attr( $ph ? $ph : ( 'y' === $o ? 'YYYY' : ( 'm' === $o ? 'MM' : 'DD' ) ) ) . '" value="' . esc_attr( $val ) . '" autocomplete="off">';
+		}
+		$out .= '<label class="gfn-sub__item">' . $box . '<span class="gfn-sub__label">' . esc_html( $label ) . '</span></label>';
+	}
+	return $out . '</div>';
+}
+
+/**
+ * A time: hour, minute and (in 12-hour format) AM / PM.
+ *
+ * @param GF_Field $field Field.
+ * @param string   $id    Element id.
+ * @param mixed    $value Pre-filled value.
+ * @return string
+ */
+function dns_v4_gf_time_control( $field, $id, $value ) {
+	$fid  = (int) $field->id;
+	$h24  = '24' === (string) $field->timeFormat;
+	$h    = '';
+	$m    = '';
+	$ap   = '';
+	if ( is_array( $value ) ) {
+		$h  = isset( $value[0] ) ? (string) $value[0] : '';
+		$m  = isset( $value[1] ) ? (string) $value[1] : '';
+		$ap = isset( $value[2] ) ? strtolower( (string) $value[2] ) : '';
+	} elseif ( is_string( $value ) && preg_match( '/^(\d{1,2}):(\d{2})\s*(am|pm)?$/i', trim( $value ), $mm ) ) {
+		$h  = $mm[1];
+		$m  = $mm[2];
+		$ap = isset( $mm[3] ) ? strtolower( $mm[3] ) : '';
+	}
+	$ins = array();
+	foreach ( (array) $field->inputs as $in ) {
+		$ins[ substr( (string) $in['id'], -1 ) ] = $in;
+	}
+	$hl = ! empty( $ins['1']['customLabel'] ) ? $ins['1']['customLabel'] : __( 'Hour', 'dns-theme-v4' );
+	$ml = ! empty( $ins['2']['customLabel'] ) ? $ins['2']['customLabel'] : __( 'Minute', 'dns-theme-v4' );
+	$out = '<div class="gfn-sub gfn-sub--time' . ( $h24 ? ' gfn-sub--time24' : '' ) . '">'
+		. '<label class="gfn-sub__item"><input class="input" type="number" inputmode="numeric" min="' . ( $h24 ? 0 : 1 ) . '" max="' . ( $h24 ? 23 : 12 ) . '" step="1" id="' . esc_attr( $id ) . '" name="input_' . $fid . '[]" placeholder="' . esc_attr( ! empty( $ins['1']['placeholder'] ) ? $ins['1']['placeholder'] : __( 'HH', 'dns-theme-v4' ) ) . '" value="' . esc_attr( $h ) . '"><span class="gfn-sub__label">' . esc_html( $hl ) . '</span></label>'
+		. '<label class="gfn-sub__item"><input class="input" type="number" inputmode="numeric" min="0" max="59" step="1" name="input_' . $fid . '[]" placeholder="' . esc_attr( ! empty( $ins['2']['placeholder'] ) ? $ins['2']['placeholder'] : _x( 'MM', 'Abbreviation: Minutes', 'dns-theme-v4' ) ) . '" value="' . esc_attr( $m ) . '"><span class="gfn-sub__label">' . esc_html( $ml ) . '</span></label>';
+	if ( ! $h24 ) {
+		$out .= '<label class="gfn-sub__item"><select class="input" name="input_' . $fid . '[]"><option value="am"' . selected( 'pm' !== $ap, true, false ) . '>AM</option><option value="pm"' . selected( 'pm', $ap, false ) . '>PM</option></select><span class="gfn-sub__label">' . esc_html__( 'AM / PM', 'dns-theme-v4' ) . '</span></label>';
+	}
+	return $out . '</div>';
+}
+
+/**
+ * A file upload: one file, or several when the field allows it. The rules (types,
+ * size, how many) are read by the script so a visitor is told before sending.
+ *
+ * @param GF_Field $field Field.
+ * @param string   $id    Element id.
+ * @param string   $aria  Aria attributes.
+ * @return string
+ */
+function dns_v4_gf_file_control( $field, $id, $aria ) {
+	$fid   = (int) $field->id;
+	$multi = ! empty( $field->multipleFiles );
+	$exts  = array();
+	if ( ! empty( $field->allowedExtensions ) ) {
+		foreach ( explode( ',', strtolower( (string) $field->allowedExtensions ) ) as $e ) {
+			$e = trim( $e, " .\t\n\r" );
+			if ( '' !== $e ) {
+				$exts[] = $e;
+			}
+		}
+	}
+	$max_mb = ! empty( $field->maxFileSize ) ? (float) $field->maxFileSize : round( wp_max_upload_size() / 1048576, 1 );
+	$max_n  = $multi && ! empty( $field->maxFiles ) ? (int) $field->maxFiles : ( $multi ? 0 : 1 );
+	$rules  = array();
+	if ( $exts ) {
+		/* translators: %s: file types such as jpg, png */
+		$rules[] = sprintf( __( 'Allowed: %s', 'dns-theme-v4' ), implode( ', ', $exts ) );
+	}
+	/* translators: %s: size such as 5 */
+	$rules[] = sprintf( __( 'Max size: %s MB', 'dns-theme-v4' ), rtrim( rtrim( number_format( $max_mb, 1, '.', '' ), '0' ), '.' ) );
+	if ( $max_n > 1 ) {
+		/* translators: %d: number of files */
+		$rules[] = sprintf( __( 'Up to %d files', 'dns-theme-v4' ), $max_n );
+	}
+	$out = '<div class="gfn-file" data-gfn-file data-max-mb="' . esc_attr( $max_mb ) . '" data-max-files="' . (int) $max_n . '" data-exts="' . esc_attr( implode( ',', $exts ) ) . '">'
+		. '<input class="gfn-file__input" type="file" id="' . esc_attr( $id ) . '" name="' . ( $multi ? 'gfn_files_' . $fid . '[]' : 'input_' . $fid ) . '"' . ( $multi ? ' multiple' : '' ) . ( $exts ? ' accept="' . esc_attr( '.' . implode( ',.', $exts ) ) . '"' : '' ) . $aria . '>'
+		. '<p class="gfn-file__rules">' . esc_html( implode( ' · ', $rules ) ) . '</p>'
+		. '<ul class="gfn-file__list" data-gfn-file-list></ul></div>';
+	// The post image's title / caption / description boxes.
+	if ( 'post_image' === $field->type ) {
+		$out .= '<div class="gfn-sub gfn-sub--post-image">';
+		foreach ( array( '1' => array( 'displayTitle', __( 'Title', 'dns-theme-v4' ) ), '4' => array( 'displayCaption', __( 'Caption', 'dns-theme-v4' ) ), '7' => array( 'displayDescription', __( 'Description', 'dns-theme-v4' ) ) ) as $n => $spec ) {
+			if ( $field->{$spec[0]} ) {
+				$out .= '<label class="gfn-sub__item"><input class="input" type="text" name="input_' . $fid . '_' . $n . '"><span class="gfn-sub__label">' . esc_html( $spec[1] ) . '</span></label>';
+			}
+		}
+		$out .= '</div>';
+	}
+	return $out;
+}
+
+/**
+ * A list: rows of one or more boxes with add / remove buttons. The values are sent
+ * as one flat list in row order, as Gravity Forms expects.
+ *
+ * @param GF_Field $field Field.
+ * @param string   $id    Element id.
+ * @param mixed    $value Pre-filled value.
+ * @return string
+ */
+function dns_v4_gf_list_control( $field, $id, $value ) {
+	$fid  = (int) $field->id;
+	$cols = ( $field->enableColumns && is_array( $field->choices ) && $field->choices ) ? array_values( $field->choices ) : array();
+	$n    = max( 1, count( $cols ) );
+	$max  = (int) $field->maxRows;
+	$rows = 1;
+	$vals = ( is_array( $value ) && $value ) ? array_values( $value ) : array();
+	if ( $vals ) {
+		$rows = max( 1, (int) ceil( count( $vals ) / $n ) );
+	}
+	$out = '<div class="gfn-list" data-gfn-list data-cols="' . (int) $n . '" data-max="' . $max . '" id="' . esc_attr( $id ) . '">';
+	if ( $cols ) {
+		$out .= '<div class="gfn-list__head" aria-hidden="true" style="--cols:' . (int) $n . '">';
+		foreach ( $cols as $c ) {
+			$out .= '<span>' . esc_html( $c['text'] ) . '</span>';
+		}
+		$out .= '</div>';
+	}
+	for ( $r = 0; $r < $rows; $r++ ) {
+		$out .= '<div class="gfn-list__row" data-gfn-list-row style="--cols:' . (int) $n . '">';
+		for ( $c = 0; $c < $n; $c++ ) {
+			$label = $cols ? $cols[ $c ]['text'] : $field->label;
+			$out  .= '<input class="input" type="text" name="input_' . $fid . '[]" aria-label="' . esc_attr( $label ) . '" value="' . esc_attr( isset( $vals[ $r * $n + $c ] ) && is_scalar( $vals[ $r * $n + $c ] ) ? (string) $vals[ $r * $n + $c ] : '' ) . '">';
+		}
+		$out .= '<span class="gfn-list__actions">'
+			. '<button type="button" class="icon-btn" data-gfn-list-add aria-label="' . esc_attr__( 'Add a row', 'dns-theme-v4' ) . '">' . dns_v4_icon( 'plus', 'h-4 w-4' ) . '</button>'
+			. '<button type="button" class="icon-btn" data-gfn-list-del aria-label="' . esc_attr__( 'Remove this row', 'dns-theme-v4' ) . '">' . dns_v4_icon( 'minus', 'h-4 w-4' ) . '</button>'
+			. '</span></div>';
+	}
+	return $out . '</div>';
 }
 
 /**
@@ -482,7 +853,13 @@ function dns_v4_gf_rest_submit( WP_REST_Request $req ) {
 		return new WP_Error( 'dns_v4_gf_form', __( 'This form is not available.', 'dns-theme-v4' ), array( 'status' => 404 ) );
 	}
 
-	$body = $req->get_json_params();
+	// Plain forms are sent as JSON; forms with a file go as multipart (the files ride along).
+	$ctype     = $req->get_content_type();
+	$multipart = ! empty( $ctype['value'] ) && 0 === strpos( strtolower( (string) $ctype['value'] ), 'multipart/' );
+	$body      = $multipart ? $req->get_body_params() : $req->get_json_params();
+	if ( ! is_array( $body ) ) {
+		$body = array();
+	}
 	if ( ! empty( $body['dns_v4_hp'] ) ) {
 		// Honeypot tripped: pretend success.
 		return rest_ensure_response( array( 'is_valid' => true, 'confirmation' => array( 'type' => 'message', 'message' => '' ) ) );
@@ -495,11 +872,18 @@ function dns_v4_gf_rest_submit( WP_REST_Request $req ) {
 	set_transient( $key, (int) get_transient( $key ) + 1, 10 * MINUTE_IN_SECONDS );
 
 	// Only pass inputs that belong to this form (input_12, input_43_2…).
+	$sent   = $multipart ? $body : (array) ( isset( $body['values'] ) ? $body['values'] : array() );
 	$values = array();
-	foreach ( (array) ( isset( $body['values'] ) ? $body['values'] : array() ) as $name => $v ) {
+	foreach ( $sent as $name => $v ) {
 		if ( preg_match( '/^input_\d+(_\d+)?$/', (string) $name ) ) {
-			$values[ $name ] = is_array( $v ) ? array_map( 'sanitize_textarea_field', $v ) : sanitize_textarea_field( (string) $v );
+			$values[ $name ] = is_array( $v ) ? array_map( 'sanitize_textarea_field', array_map( 'strval', array_filter( $v, 'is_scalar' ) ) ) : sanitize_textarea_field( (string) $v );
 		}
+	}
+	// The posted values travel in $values only (merged again by Gravity Forms); files keep their $_FILES entry.
+	$_POST = array();
+	$upload_error = dns_v4_gf_prepare_uploads( $form );
+	if ( is_wp_error( $upload_error ) ) {
+		return rest_ensure_response( array( 'is_valid' => false, 'messages' => array( (string) $upload_error->get_error_data() => $upload_error->get_error_message() ) ) );
 	}
 
 	// Count pages so the final page is the "source" — on the last page
@@ -552,6 +936,77 @@ function dns_v4_gf_rest_submit( WP_REST_Request $req ) {
 		$confirmation['message'] = '<p>' . esc_html__( 'Thank you! We’ll be in touch soon.', 'dns-theme-v4' ) . '</p>';
 	}
 	return rest_ensure_response( array( 'is_valid' => true, 'confirmation' => $confirmation ) );
+}
+
+/**
+ * Several files in one upload field. Gravity Forms' own page sends them one at a
+ * time in the background; here they arrive together with the form, so each one is
+ * checked (type, size, count) and put where Gravity Forms looks for finished
+ * background uploads. Single-file fields need nothing: Gravity Forms reads $_FILES.
+ *
+ * @param array $form Form.
+ * @return true|WP_Error WP_Error carries the field id as its data.
+ */
+function dns_v4_gf_prepare_uploads( $form ) {
+	$uploaded = array();
+	$uid      = wp_generate_password( 13, false, false );
+	foreach ( $form['fields'] as $field ) {
+		if ( 'fileupload' !== dns_v4_gf_effective_type( $field ) || empty( $field->multipleFiles ) ) {
+			continue;
+		}
+		$key = 'gfn_files_' . (int) $field->id;
+		if ( empty( $_FILES[ $key ]['name'] ) || ! is_array( $_FILES[ $key ]['name'] ) ) {
+			continue;
+		}
+		$f       = $_FILES[ $key ]; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- public form endpoint, bot-protected above.
+		$allowed = ! empty( $field->allowedExtensions ) ? GFCommon::clean_extensions( explode( ',', strtolower( (string) $field->allowedExtensions ) ) ) : array();
+		$max     = ! empty( $field->maxFileSize ) ? (float) $field->maxFileSize * 1048576 : wp_max_upload_size();
+		$count   = 0;
+		$dir     = GFFormsModel::get_upload_path( (int) $form['id'] ) . '/tmp/';
+		wp_mkdir_p( $dir );
+		GFCommon::recursive_add_index_file( $dir );
+		foreach ( $f['name'] as $i => $name ) {
+			if ( '' === (string) $name || UPLOAD_ERR_NO_FILE === (int) $f['error'][ $i ] ) {
+				continue;
+			}
+			++$count;
+			$name = sanitize_file_name( wp_basename( (string) $name ) );
+			if ( UPLOAD_ERR_OK !== (int) $f['error'][ $i ] || ! is_uploaded_file( $f['tmp_name'][ $i ] ) ) {
+				return new WP_Error( 'dns_v4_gf_upload', __( 'The file could not be uploaded.', 'dns-theme-v4' ), (string) $field->id );
+			}
+			if ( ! empty( $field->maxFiles ) && $count > (int) $field->maxFiles ) {
+				/* translators: %d: number of files */
+				return new WP_Error( 'dns_v4_gf_upload', sprintf( __( 'You can upload up to %d files.', 'dns-theme-v4' ), (int) $field->maxFiles ), (string) $field->id );
+			}
+			if ( (float) $f['size'][ $i ] > $max ) {
+				return new WP_Error( 'dns_v4_gf_upload', __( 'The file is too big.', 'dns-theme-v4' ), (string) $field->id );
+			}
+			if ( GFCommon::file_name_has_disallowed_extension( $name ) || ( $allowed && ! GFCommon::match_file_extension( $name, $allowed ) ) ) {
+				return new WP_Error( 'dns_v4_gf_upload', __( 'This file type is not allowed.', 'dns-theme-v4' ), (string) $field->id );
+			}
+			$valid = GFCommon::check_type_and_ext( array( 'name' => $name, 'tmp_name' => $f['tmp_name'][ $i ] ), $name );
+			if ( is_wp_error( $valid ) ) {
+				return new WP_Error( 'dns_v4_gf_upload', $valid->get_error_message(), (string) $field->id );
+			}
+			$temp = sanitize_file_name( $uid . '_input_' . (int) $field->id . '_' . GFCommon::random_str( 16 ) . '_' . $name );
+			if ( ! move_uploaded_file( $f['tmp_name'][ $i ], $dir . $temp ) ) {
+				return new WP_Error( 'dns_v4_gf_upload', __( 'The file could not be uploaded.', 'dns-theme-v4' ), (string) $field->id );
+			}
+			$entry = array( 'temp_filename' => $temp, 'uploaded_filename' => $name );
+			// Newer Gravity Forms signs each finished upload; the signing method is private, so it is called by reflection.
+			if ( method_exists( 'GF_Field_FileUpload', 'get_tmp_file_hash' ) ) {
+				$sign = new ReflectionMethod( 'GF_Field_FileUpload', 'get_tmp_file_hash' );
+				$sign->setAccessible( true );
+				$entry['hash'] = $sign->invoke( null, $temp, $name );
+			}
+			$uploaded[ 'input_' . (int) $field->id ][] = $entry;
+		}
+	}
+	if ( $uploaded ) {
+		$_POST['gform_uploaded_files'] = wp_json_encode( $uploaded );
+		$_POST['gform_unique_id']      = $uid;
+	}
+	return true;
 }
 
 /* ---------------------------------------------------------------------------
