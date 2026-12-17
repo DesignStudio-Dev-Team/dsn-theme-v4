@@ -225,7 +225,7 @@
 	.header-fade--strong { --hf: .8; }
 	.site-header--overlay.header-fade { isolation: isolate; }
 	.site-header--overlay.header-fade::before { content: ""; position: absolute; inset: 0 0 -1.5rem; z-index: -1; pointer-events: none; transition: opacity .3s ease;
-		background: linear-gradient(to bottom, rgb(var(--c-deep) / var(--hf, .55)) 0%, rgb(var(--c-deep) / calc(var(--hf, .55) * .45)) 55%, rgb(var(--c-deep) / 0) 100%); }
+		background: linear-gradient(to bottom, rgb(0 0 0 / var(--hf, .55)) 0%, rgb(0 0 0 / calc(var(--hf, .55) * .45)) 55%, rgb(0 0 0 / 0) 100%); }
 	.site-header--overlay.header-fade.is-scrolled::before { opacity: 0; }
 	.dns-v4-logo-invert { filter: brightness(0) invert(1); }
 	/* !important: WooCommerce's legacy page CSS resets img height on cart/checkout/account. */
