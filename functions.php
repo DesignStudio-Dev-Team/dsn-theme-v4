@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DNS_V4_VERSION', '4.0.2' );
+define( 'DNS_V4_VERSION', '4.0.3' );
 define( 'DNS_V4_DIR', get_template_directory() );
 define( 'DNS_V4_URI', get_template_directory_uri() );
 
