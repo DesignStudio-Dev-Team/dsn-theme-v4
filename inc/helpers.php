@@ -576,6 +576,42 @@ function dns_v4_header_inner_overlay() {
 }
 
 /**
+ * Strengths of the dark fade behind the transparent header.
+ *
+ * @return string[] key => label.
+ */
+function dns_v4_header_gradient_choices() {
+	return array(
+		'off'    => __( 'None', 'dns-theme-v4' ),
+		'soft'   => __( 'Soft', 'dns-theme-v4' ),
+		'medium' => __( 'Medium', 'dns-theme-v4' ),
+		'strong' => __( 'Strong', 'dns-theme-v4' ),
+	);
+}
+
+/**
+ * The strength of the dark fade behind the header on this page: the page's own choice (Header box),
+ * else Theme Settings → Header & Footer. Only matters while the header is transparent.
+ *
+ * @return string 'off' | 'soft' | 'medium' | 'strong'.
+ */
+function dns_v4_header_gradient() {
+	$valid = array_keys( dns_v4_header_gradient_choices() );
+	$id    = 0;
+	if ( is_singular() ) {
+		$id = (int) get_queried_object_id();
+	} elseif ( is_home() && (int) get_option( 'page_for_posts' ) ) {
+		$id = (int) get_option( 'page_for_posts' );
+	}
+	$own = $id ? (string) get_post_meta( $id, '_dns_v4_header_gradient', true ) : '';
+	if ( in_array( $own, $valid, true ) ) {
+		return $own;
+	}
+	$site = (string) dns_v4_opt( 'header_gradient' );
+	return in_array( $site, $valid, true ) ? $site : 'off';
+}
+
+/**
  * The header choice for this request, worked out once.
  *
  * @return array { layout: string, explicit: bool }

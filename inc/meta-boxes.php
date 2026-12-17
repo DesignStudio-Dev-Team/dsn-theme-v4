@@ -613,6 +613,11 @@ add_action(
 				foreach ( dns_v4_header_choices() as $key => $label ) {
 					echo '<option value="' . esc_attr( $key ) . '"' . selected( $value, $key, false ) . '>' . esc_html( $label ) . '</option>';
 				}
+				$fade = (string) get_post_meta( $post->ID, '_dns_v4_header_gradient', true );
+				echo '</select></p><p><label for="dns-v4-header-gradient"><strong>' . esc_html__( 'Dark fade behind the transparent header', 'dns-theme-v4' ) . '</strong></label><select id="dns-v4-header-gradient" class="widefat" name="dns_v4_header_gradient"><option value="">' . esc_html__( 'Site setting', 'dns-theme-v4' ) . '</option>';
+				foreach ( dns_v4_header_gradient_choices() as $key => $label ) {
+					echo '<option value="' . esc_attr( $key ) . '"' . selected( $fade, $key, false ) . '>' . esc_html( $label ) . '</option>';
+				}
 				echo '</select></p><p class="description">' . esc_html__( 'Cinematic is see-through over a dark picture or banner at the top of the page and turns solid when scrolling; on a page that starts light it turns solid by itself.', 'dns-theme-v4' ) . '</p>';
 			},
 			null,
@@ -633,6 +638,12 @@ add_action(
 			update_post_meta( $post_id, '_dns_v4_header', $value );
 		} else {
 			delete_post_meta( $post_id, '_dns_v4_header' );
+		}
+		$fade = isset( $_POST['dns_v4_header_gradient'] ) ? sanitize_key( wp_unslash( $_POST['dns_v4_header_gradient'] ) ) : '';
+		if ( in_array( $fade, array_keys( dns_v4_header_gradient_choices() ), true ) ) {
+			update_post_meta( $post_id, '_dns_v4_header_gradient', $fade );
+		} else {
+			delete_post_meta( $post_id, '_dns_v4_header_gradient' );
 		}
 	}
 );
