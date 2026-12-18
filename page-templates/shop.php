@@ -24,6 +24,7 @@ while ( have_posts() ) :
 		'template-parts/content/page-hero',
 		null,
 		array(
+			'compact' => true,
 			'text'    => ( $dns_v4_intro && false === stripos( $dns_v4_intro, 'template' ) ) ? $dns_v4_intro : __( 'Water care, covers, steps and accessories — the same products our service team trusts. Fast local delivery or free in-store pickup.', 'dns-theme-v4' ),
 		)
 	);
@@ -33,7 +34,7 @@ while ( have_posts() ) :
 		$dns_v4_terms = $dns_v4_tiles ? get_terms( array( 'taxonomy' => 'product_cat', 'include' => $dns_v4_tiles, 'hide_empty' => false, 'orderby' => 'include' ) ) : get_terms( array( 'taxonomy' => 'product_cat', 'parent' => 0, 'hide_empty' => true, 'number' => 4 ) );
 		if ( $dns_v4_terms && ! is_wp_error( $dns_v4_terms ) ) :
 			?>
-			<section class="pt-12 sm:pt-16" aria-labelledby="shop-by-category">
+			<section class="pt-8 sm:pt-10" aria-labelledby="shop-by-category">
 				<div class="container-x">
 					<div class="reveal flex flex-wrap items-end justify-between gap-3">
 						<div>

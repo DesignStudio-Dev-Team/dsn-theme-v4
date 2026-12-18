@@ -31,15 +31,16 @@ if ( ! $dns_v4_desc ) {
 		: __( 'Genuine water care, parts and accessories — shipped fast or ready for in-store pickup.', 'dns-theme-v4' );
 }
 ?>
-<section class="relative isolate overflow-hidden bg-surface">
+<section class="<?php echo esc_attr( dns_v4_banner_class( 'light' ) ); ?>">
+	<?php dns_v4_banner_fx(); ?>
 	<div class="pointer-events-none absolute -right-40 -top-40 -z-10 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.14),transparent_65%)]"></div>
-	<div class="container-x grid items-center gap-8 py-10 sm:py-14 <?php echo $dns_v4_hero && $dns_v4_is_tubs ? 'lg:grid-cols-[1.2fr_.8fr]' : ''; ?>">
+	<div class="container-x grid items-center gap-8 py-5 sm:py-7 <?php echo $dns_v4_hero && $dns_v4_is_tubs ? 'lg:grid-cols-[1.2fr_.8fr]' : ''; ?>">
 		<div>
 			<?php woocommerce_breadcrumb(); ?>
-			<h1 class="mt-4 font-display text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl"><?php echo esc_html( $dns_v4_title ); ?></h1>
-			<p class="mt-4 max-w-2xl text-lg leading-relaxed text-ink/65"><?php echo esc_html( $dns_v4_desc ); ?></p>
+			<h1 class="mt-2 font-display text-3xl leading-[1.05] tracking-tight text-ink sm:text-4xl lg:text-5xl"><?php echo esc_html( $dns_v4_title ); ?></h1>
+			<p class="mt-2 max-w-2xl text-base leading-relaxed text-ink/65 sm:text-lg"><?php echo esc_html( $dns_v4_desc ); ?></p>
 			<?php if ( $dns_v4_is_tubs ) : ?>
-				<div class="mt-7 flex flex-col gap-3 sm:flex-row">
+				<div class="mt-4 flex flex-col gap-3 sm:flex-row">
 					<?php echo dns_v4_quote_button( __( 'Get pricing on this collection', 'dns-theme-v4' ), 'btn btn-accent', array( 'source' => 'category-hero', 'interest' => 'Hot Tubs', 'product' => $dns_v4_title ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<a href="<?php echo esc_url( home_url( '/#finder' ) ); ?>" class="btn btn-outline"><?php dns_v4_the_icon( 'sparkle', 'h-4 w-4' ); ?><?php esc_html_e( 'Help me choose', 'dns-theme-v4' ); ?></a>
 				</div>

@@ -65,7 +65,7 @@ $dns_v4_sub    = $dns_v4_meta['collection'] ? $dns_v4_meta['collection'] : wp_st
 				<?php dns_v4_price_block( $dns_v4_p ); ?>
 			<?php endif; ?>
 		</div>
-		<div class="relative z-10 mt-4 flex gap-2">
+		<div class="relative z-10 mt-3 flex items-stretch gap-2">
 			<?php if ( $dns_v4_quote ) : ?>
 				<?php /* translators: %s: product name, e.g. Grandee */ echo dns_v4_quote_button( sprintf( __( 'Request %s pricing', 'dns-theme-v4' ), $dns_v4_p->get_name() ), 'btn btn-accent btn-sm h-auto min-w-0 flex-1 whitespace-normal px-3 py-2 text-center leading-tight', array( 'product' => $dns_v4_p->get_name(), 'image' => $dns_v4_img_id ? wp_get_attachment_image_url( $dns_v4_img_id, 'thumbnail' ) : '', 'interest' => 'Hot Tubs', 'source' => 'product-card' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>			<?php elseif ( 'reserve' === $dns_v4_mode ) : ?>
 				<?php echo dns_v4_quote_button( __( 'Reserve for pickup', 'dns-theme-v4' ), 'btn btn-primary btn-sm h-auto min-w-0 flex-1 whitespace-normal px-3 py-2 text-center leading-tight', array( 'product' => $dns_v4_p->get_name(), 'image' => $dns_v4_img_id ? wp_get_attachment_image_url( $dns_v4_img_id, 'thumbnail' ) : '', 'interest' => 'Reserve for pickup', 'source' => 'reserve-card', 'title' => __( 'Reserve for pickup', 'dns-theme-v4' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

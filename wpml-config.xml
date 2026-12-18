@@ -250,6 +250,12 @@
 		<custom-field action="copy">_dns_v4_buy_mode</custom-field>
 		<custom-field action="copy">_dns_v4_header</custom-field>
 		<custom-field action="copy">_dns_v4_header_gradient</custom-field>
+		<custom-field action="copy">_dns_v4_banner_style</custom-field>
+		<custom-field action="copy">_dns_v4_banner_height</custom-field>
+		<custom-field action="copy">_dns_v4_banner_ripple</custom-field>
+		<custom-field action="copy">_dns_v4_banner_c1</custom-field>
+		<custom-field action="copy">_dns_v4_banner_c2</custom-field>
+		<custom-field action="copy">_dns_v4_banner_image</custom-field>
 
 		<!-- Popups (inc/popups.php). -->
 		<custom-field action="copy">_dns_v4_popup_start</custom-field>
@@ -346,14 +352,6 @@
 			<key name="promotions_terms" />
 			<key name="promotions_shop_title" />
 			<key name="promotions_shop_text" />
-			<key name="promotions_evergreen_title" />
-			<key name="promotions_evergreen_text" />
-			<key name="promotions_evergreen">
-				<key name="*">
-					<key name="title" />
-					<key name="text" />
-				</key>
-			</key>
 			<key name="cta_title" />
 			<key name="cta_text" />
 			<key name="financing_benefits" />

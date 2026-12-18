@@ -42,11 +42,13 @@ while ( have_posts() ) :
 		'text'    => '' !== $dns_v4_p['form_text'] ? $dns_v4_p['form_text'] : __( 'Tell us a little about what you’re looking for. A member of our local team will get back to you with pricing, how this offer applies to you and financing options — no pressure, no obligation.', 'dns-theme-v4' ),
 	);
 	$dns_v4_side     = 'side' === $dns_v4_p['form_place'];
+	// The same column split, width and faded line as the big offer on the Promotions page.
+	$dns_v4_lay  = dns_v4_promotion_layout( $dns_v4_p );
+	$dns_v4_left = (int) $dns_v4_lay['split'];
 	?>
-	<section class="relative isolate overflow-hidden <?php echo esc_attr( $dns_v4_p['tone'] ); ?>">
+	<section class="promo-spotlight promo-spotlight--hero promo-hero--<?php echo esc_attr( $dns_v4_lay['width'] ); ?> promo-spotlight--rule-<?php echo esc_attr( $dns_v4_lay['rule'] ); ?> relative isolate grid items-center overflow-hidden <?php echo esc_attr( $dns_v4_p['tone'] ); ?>" style="--split:<?php echo (int) $dns_v4_left; ?>fr <?php echo (int) ( 100 - $dns_v4_left ); ?>fr;--split-pos:<?php echo (int) $dns_v4_left; ?>%">
 		<div class="pointer-events-none absolute -left-32 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-accent)/.3),transparent_65%)]" aria-hidden="true"></div>
-		<div class="container-x grid items-center gap-10 py-10 sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
-			<div>
+		<div class="promo-spotlight__text">
 				<nav class="text-sm <?php echo $dns_v4_dark ? 'text-white/75' : 'text-ink/65'; ?>" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
 					<a class="text-action hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a>
 					<span class="mx-1.5" aria-hidden="true">/</span><a class="text-action hover:underline" href="<?php echo esc_url( get_post_type_archive_link( DNS_V4_PROMO_CPT ) ); ?>"><?php echo esc_html( $dns_v4_name ); ?></a>
@@ -81,7 +83,7 @@ while ( have_posts() ) :
 					<?php get_template_part( 'template-parts/promotion/cta', null, array( 'promo' => $dns_v4_p, 'size' => 'btn-lg', 'second' => true ) ); ?>
 				</div>
 			</div>
-			<div class="relative">
+			<div class="promo-spotlight__media relative">
 				<?php if ( $dns_v4_p['thumb'] ) : ?>
 					<?php // The whole graphic at its own shape: nothing of the offer is cropped away, a tall flyer just stands tall. ?>
 					<div class="promo-photo relative flex items-center justify-center overflow-hidden rounded-card bg-black/10 p-3 shadow-lift sm:p-4">
@@ -93,7 +95,6 @@ while ( have_posts() ) :
 					</div>
 				<?php endif; ?>
 			</div>
-		</div>
 	</section>
 
 	<section class="section bg-white">

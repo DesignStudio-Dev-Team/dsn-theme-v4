@@ -25,7 +25,8 @@ while ( have_posts() ) :
 	$dns_v4_words = '' !== $dns_v4_v['transcript'] ? str_word_count( $dns_v4_v['transcript'] ) : 0;
 	?>
 	<article <?php post_class(); ?>>
-		<section class="bg-ink text-white">
+		<section class="<?php echo esc_attr( dns_v4_banner_class( 'dark' ) ); ?>">
+			<?php dns_v4_banner_fx(); ?>
 			<div class="container-x pb-10 pt-6 sm:pb-12">
 				<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
 					<a class="text-action hover:underline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'dns-theme-v4' ); ?></a><span class="mx-1.5" aria-hidden="true">/</span>

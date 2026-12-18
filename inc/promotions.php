@@ -539,6 +539,9 @@ function dns_v4_promotion( $post ) {
 		'countdown'  => '0' !== $meta( 'countdown' ),
 		'tease'      => '1' === $meta( 'tease' ),
 		'hide_dates' => '1' === $meta( 'hide_dates' ),
+		'split'      => $meta( 'split' ),
+		'width'      => $meta( 'width' ),
+		'rule'       => $meta( 'rule' ),
 		'start'      => $start,
 		'end'        => $end,
 		'state'      => $state,
@@ -807,33 +810,43 @@ function dns_v4_promotion_products( $promo, $limit = 8 ) {
 }
 
 /**
- * The year-round offers (Promotions → Settings): rows that have a title, with
- * a safe icon name and link. Empty when the switch is off.
+ * The choices for how the big (spotlight) offer on the Promotions page is laid out.
  *
- * @return array[] Each: icon, title, text, link.
+ * @return array[] split / width / rule => key => label.
  */
-function dns_v4_promotion_evergreen() {
-	static $cache = array();
-	$key = dns_v4_lang_key( 'evergreen' );
-	if ( isset( $cache[ $key ] ) ) {
-		return $cache[ $key ];
+function dns_v4_promotion_layout_choices() {
+	return array(
+		'split' => array(
+			'50' => __( '50 / 50 — text and picture equal', 'dns-theme-v4' ),
+			'55' => __( '55 / 45 — balanced', 'dns-theme-v4' ),
+			'60' => __( '60 / 40 — more room for the text', 'dns-theme-v4' ),
+			'75' => __( '75 / 25 — wide text, slim picture', 'dns-theme-v4' ),
+		),
+		'width' => array(
+			'fixed' => __( 'Fixed width — a card inside the page margins', 'dns-theme-v4' ),
+			'full'  => __( 'Full width — edge to edge', 'dns-theme-v4' ),
+		),
+		'rule'  => array(
+			'fade' => __( 'Faded line between the columns', 'dns-theme-v4' ),
+			'none' => __( 'No line', 'dns-theme-v4' ),
+		),
+	);
+}
+
+/**
+ * How the spotlight offer is laid out: the promotion's own choice (Look box), else Theme Settings → Promotions settings.
+ *
+ * @param array $promo Promotion data from dns_v4_promotion().
+ * @return array { split: string, width: string, rule: string }
+ */
+function dns_v4_promotion_layout( $promo ) {
+	$choices = dns_v4_promotion_layout_choices();
+	$out     = array();
+	foreach ( array( 'split', 'width', 'rule' ) as $key ) {
+		$own         = isset( $promo[ $key ] ) ? (string) $promo[ $key ] : '';
+		$val         = isset( $choices[ $key ][ $own ] ) ? $own : (string) dns_v4_opt( 'promotions_' . $key );
+		$out[ $key ] = isset( $choices[ $key ][ $val ] ) ? $val : dns_v4_defaults()[ 'promotions_' . $key ];
 	}
-	$out = array();
-	if ( dns_v4_opt( 'promotions_evergreen_on' ) ) {
-		foreach ( (array) dns_v4_opt( 'promotions_evergreen' ) as $row ) {
-			$title = isset( $row['title'] ) ? trim( (string) $row['title'] ) : '';
-			if ( '' === $title ) {
-				continue;
-			}
-			$out[] = array(
-				'icon'  => ! empty( $row['icon'] ) ? sanitize_key( $row['icon'] ) : 'tag',
-				'title' => $title,
-				'text'  => isset( $row['text'] ) ? trim( (string) $row['text'] ) : '',
-				'link'  => isset( $row['link'] ) ? trim( (string) $row['link'] ) : '',
-			);
-		}
-	}
-	$cache[ $key ] = $out;
 	return $out;
 }
 
@@ -1389,6 +1402,27 @@ function dns_v4_promotion_meta_box( $post ) {
 					<label class="dns-v4-promo__swatch dns-v4-promo__swatch--<?php echo esc_attr( $key ); ?>"><input type="radio" name="dns_v4_promo[style]" value="<?php echo esc_attr( $key ); ?>" <?php checked( $style, $key ); ?>><span><?php echo esc_html( $s[0] ); ?></span></label>
 				<?php endforeach; ?>
 			</div>
+			<p><strong><?php esc_html_e( 'Layout of the big offer on the Promotions page', 'dns-theme-v4' ); ?></strong><br><span class="description"><?php esc_html_e( 'Only used when this offer is the spotlight. “Site setting” follows Promotions → Settings.', 'dns-theme-v4' ); ?></span></p>
+			<p class="dns-v4-promo__cols">
+				<?php
+				$layout_labels = array(
+					'split' => __( 'Column split', 'dns-theme-v4' ),
+					'width' => __( 'Width', 'dns-theme-v4' ),
+					'rule'  => __( 'Line between columns', 'dns-theme-v4' ),
+				);
+				foreach ( dns_v4_promotion_layout_choices() as $lk => $lchoices ) :
+					$lv = $v( $lk );
+					?>
+					<label><?php echo esc_html( $layout_labels[ $lk ] ); ?><br>
+						<select name="dns_v4_promo[<?php echo esc_attr( $lk ); ?>]">
+							<option value=""><?php esc_html_e( 'Site setting', 'dns-theme-v4' ); ?></option>
+							<?php foreach ( $lchoices as $ck => $cl ) : ?>
+								<option value="<?php echo esc_attr( $ck ); ?>" <?php selected( $lv, $ck ); ?>><?php echo esc_html( $cl ); ?></option>
+							<?php endforeach; ?>
+						</select>
+					</label>
+				<?php endforeach; ?>
+			</p>
 			<?php
 			$check( 'featured', __( 'Spotlight: show it big at the top of the Promotions page', 'dns-theme-v4' ) );
 			$check( 'countdown', __( 'Show a live countdown to the end time', 'dns-theme-v4' ), '1' );
@@ -1454,6 +1488,9 @@ function dns_v4_promotion_save( $post_id ) {
 		'countdown'  => 'flag',
 		'tease'      => 'flag',
 		'hide_dates' => 'flag',
+		'split'      => 'layout',
+		'width'      => 'layout',
+		'rule'       => 'layout',
 		'bar_on'     => 'flag',
 		'bar_text'   => 160,
 		'bar_link'   => 40,
@@ -1490,6 +1527,10 @@ function dns_v4_promotion_save( $post_id ) {
 					break;
 				case 'shortcode':
 					$val = dns_v4_promotion_clean_shortcode( $raw );
+					break;
+				case 'layout':
+					$lc  = dns_v4_promotion_layout_choices();
+					$val = isset( $lc[ $key ][ $raw ] ) ? $raw : '';
 					break;
 				case 'place':
 					$val = in_array( $raw, array( 'bottom', 'side', 'none' ), true ) ? $raw : 'bottom';
