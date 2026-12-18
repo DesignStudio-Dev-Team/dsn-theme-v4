@@ -21,7 +21,8 @@ $dns_v4_stats   = dns_v4_about_rows( 'hero_stats', 'value' );
 $dns_v4_main    = isset( $dns_v4_blocks['locations'] ) ? 'locations' : '';
 $dns_v4_second  = isset( $dns_v4_blocks['team'] ) ? 'team' : ( isset( $dns_v4_blocks['story'] ) ? 'story' : '' );
 ?>
-<section class="relative isolate overflow-hidden bg-ink text-white">
+<section class="<?php echo esc_attr( dns_v4_banner_class( 'dark' ) ); ?>">
+	<?php dns_v4_banner_fx(); ?>
 	<div class="pointer-events-none absolute -right-40 -top-40 -z-10 h-[620px] w-[620px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.55),transparent_65%)]" aria-hidden="true"></div>
 	<div class="pointer-events-none absolute -bottom-48 -left-32 -z-10 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-accent)/.25),transparent_65%)]" aria-hidden="true"></div>
 	<div class="container-x grid items-center gap-10 py-14 sm:py-20 lg:py-24 <?php echo $dns_v4_image ? 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:gap-16' : ''; ?>">

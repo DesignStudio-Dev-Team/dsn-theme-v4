@@ -47,7 +47,7 @@ $dns_v4_total = count( $dns_v4_all ) - count( $dns_v4_hide );
 $dns_v4_intro = $dns_v4_review
 	? sprintf(
 		/* translators: %d: number of days */
-		_n( 'New answers written for you. Read them, then approve the ones you like: each goes live when you approve it, or by itself after %d day.', 'New answers written for you. Read them, then approve the ones you like: each goes live when you approve it, or by itself after %d days.', max( 1, dns_v4_faq_review_days() ), 'dns-theme-v4' ),
+		_n( 'These new answers are not public yet. Read them, then approve the ones you like: each goes live on your site when you approve it, or by itself after %d day.', 'These new answers are not public yet. Read them, then approve the ones you like: each goes live on your site when you approve it, or by itself after %d days.', max( 1, dns_v4_faq_review_days() ), 'dns-theme-v4' ),
 		dns_v4_faq_review_days()
 	)
 	: ( $dns_v4_term->description
@@ -55,35 +55,41 @@ $dns_v4_intro = $dns_v4_review
 	/* translators: %s: product line or topic, e.g. Hot Tubs */
 	: sprintf( __( 'Straight answers about %s from our experts. Get the quick answer in seconds, or read the full answer when you want the detail.', 'dns-theme-v4' ), $dns_v4_term->name ) );
 if ( $dns_v4_review && ! dns_v4_faq_review_days() ) {
-	$dns_v4_intro = __( 'New answers written for you. Read them, then approve the ones you like: each goes live when you approve it.', 'dns-theme-v4' );
+	$dns_v4_intro = __( 'These new answers are not public yet. Read them, then approve the ones you like: each goes live on your site when you approve it.', 'dns-theme-v4' );
 }
 ?>
 <div class="dns-v4-faq" data-faq-root>
 
 	<?php // The glow shapes are clipped in their own layer, so the search suggestions can drop below the banner (z-20 keeps them over the next section). ?>
-	<section class="relative isolate z-20 bg-surface">
+	<section class="<?php echo esc_attr( dns_v4_banner_class( 'light', array( 'overflow' => false ) ) ); ?> z-20">
+		<?php dns_v4_banner_fx(); ?>
 		<div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
 			<div class="absolute -right-32 -top-32 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.16),transparent_65%)]"></div>
 			<div class="absolute -bottom-40 -left-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-accent)/.14),transparent_65%)]"></div>
 		</div>
-		<div class="container-x py-14 text-center sm:py-20">
-			<nav class="mb-4 flex flex-wrap items-center justify-center gap-2 text-sm font-semibold" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
+		<div class="container-x text-center <?php echo $dns_v4_review ? 'py-5 sm:py-7' : 'py-14 sm:py-20'; ?>">
+			<nav class="<?php echo $dns_v4_review ? 'mb-2' : 'mb-4'; ?> flex flex-wrap items-center justify-center gap-2 text-sm font-semibold" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>
 				<a class="inline-flex items-center gap-1.5 text-action hover:underline" href="<?php echo esc_url( $dns_v4_landing ); ?>"><?php dns_v4_the_icon( 'arrow-l', 'h-4 w-4' ); ?><?php esc_html_e( 'All FAQs', 'dns-theme-v4' ); ?></a>
 				<?php if ( ! $dns_v4_is_line ) : ?>
 					<span class="text-ink/35" aria-hidden="true">/</span>
 					<a class="text-action hover:underline" href="<?php echo esc_url( get_term_link( $dns_v4_line ) ); ?>"><?php echo esc_html( $dns_v4_line->name ); ?></a>
 				<?php endif; ?>
 			</nav>
-			<h1 class="mx-auto mt-2 max-w-4xl font-display text-4xl leading-[1.05] tracking-tight text-ink text-balance sm:text-5xl lg:text-6xl">
+			<h1 class="mx-auto max-w-4xl font-display leading-[1.05] tracking-tight text-ink text-balance <?php echo $dns_v4_review ? 'text-3xl sm:text-4xl' : 'mt-2 text-4xl sm:text-5xl lg:text-6xl'; ?>">
 				<?php
 				/* translators: %s: product line or topic, e.g. Hot Tubs */
-				echo esc_html( $dns_v4_review ? __( 'New FAQs to review', 'dns-theme-v4' ) : ( $dns_v4_is_line ? sprintf( __( '%s FAQs', 'dns-theme-v4' ), $dns_v4_term->name ) : $dns_v4_term->name ) );
+				echo esc_html( $dns_v4_review ? __( 'FAQs to review and approve', 'dns-theme-v4' ) : ( $dns_v4_is_line ? sprintf( __( '%s FAQs', 'dns-theme-v4' ), $dns_v4_term->name ) : $dns_v4_term->name ) );
 				?>
 			</h1>
-			<p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink/65"><?php echo esc_html( $dns_v4_intro ); ?></p>
+			<?php if ( $dns_v4_review ) : ?>
+					<p class="mx-auto mt-3 inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1 text-sm font-semibold text-ink"><?php dns_v4_the_icon( 'shield', 'h-4 w-4' ); ?><?php esc_html_e( 'Not public yet — only people with this private page can see these', 'dns-theme-v4' ); ?></p>
+				<?php endif; ?>
+				<p class="mx-auto max-w-2xl leading-relaxed text-ink/65 <?php echo $dns_v4_review ? 'mt-3 text-base' : 'mt-5 text-lg'; ?>"><?php echo esc_html( $dns_v4_intro ); ?></p>
 			<?php dns_v4_faq_review_notice(); ?>
 
-			<form class="relative z-30 mx-auto mt-9 max-w-2xl text-left" role="search" action="<?php echo esc_url( get_term_link( $dns_v4_term ) ); ?>" method="get" data-faq-search-form>
+			<?php // The review page has no search: it only lists what waits for approval. ?>
+				<?php if ( ! $dns_v4_review ) : ?>
+				<form class="relative z-30 mx-auto mt-9 max-w-2xl text-left" role="search" action="<?php echo esc_url( get_term_link( $dns_v4_term ) ); ?>" method="get" data-faq-search-form>
 				<label for="dns-v4-faq-search" class="sr-only"><?php esc_html_e( 'Search FAQs', 'dns-theme-v4' ); ?></label>
 				<div class="relative">
 					<span class="pointer-events-none absolute left-5 top-1/2 -translate-y-1/2 text-ink/40"><?php dns_v4_the_icon( 'search', 'h-5 w-5' ); ?></span>
@@ -100,9 +106,12 @@ if ( $dns_v4_review && ! dns_v4_faq_review_days() ) {
 				</div>
 				<script type="application/json" data-faq-index><?php echo wp_json_encode( dns_v4_faq_index( $dns_v4_review ? $dns_v4_all : dns_v4_faq_landing_posts() ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ); ?></script>
 			</form>
-			<p class="mt-4 text-sm text-ink/55" aria-live="polite" data-faq-status data-one="<?php esc_attr_e( '1 question', 'dns-theme-v4' ); ?>" data-many="<?php esc_attr_e( '%d questions', 'dns-theme-v4' ); ?>">
+			<?php endif; ?>
+			<?php if ( ! $dns_v4_review || $dns_v4_total ) : ?>
+			<p class="<?php echo $dns_v4_review ? 'mt-3' : 'mt-4'; ?> text-sm text-ink/55" aria-live="polite" data-faq-status data-one="<?php esc_attr_e( '1 question', 'dns-theme-v4' ); ?>" data-many="<?php esc_attr_e( '%d questions', 'dns-theme-v4' ); ?>">
 				<?php /* translators: %d: number of FAQs */ echo esc_html( sprintf( _n( '%d question', '%d questions', $dns_v4_total, 'dns-theme-v4' ), $dns_v4_total ) ); ?>
 			</p>
+			<?php endif; ?>
 		</div>
 	</section>
 
@@ -166,7 +175,9 @@ if ( $dns_v4_review && ! dns_v4_faq_review_days() ) {
 					</section>
 				<?php endforeach; ?>
 
-				<?php if ( ! $dns_v4_groups ) : ?>
+				<?php if ( ! $dns_v4_groups && $dns_v4_review ) : ?>
+					<?php get_template_part( 'template-parts/faq/review-sample' ); ?>
+				<?php elseif ( ! $dns_v4_groups ) : ?>
 					<p class="rounded-card bg-surface p-10 text-center text-ink/60"><?php esc_html_e( 'No FAQs have been published yet.', 'dns-theme-v4' ); ?></p>
 				<?php endif; ?>
 

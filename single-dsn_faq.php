@@ -69,7 +69,8 @@ while ( have_posts() ) :
 	$dns_v4_h2  = 'scroll-mt-[var(--toc-scroll,10rem)]';
 	?>
 	<div class="dns-v4-faq">
-		<section class="relative isolate overflow-hidden bg-surface">
+		<section class="<?php echo esc_attr( dns_v4_banner_class( 'light' ) ); ?>">
+			<?php dns_v4_banner_fx(); ?>
 			<div class="pointer-events-none absolute -right-32 -top-32 -z-10 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.14),transparent_65%)]"></div>
 			<div class="container-x py-12 sm:py-16">
 				<nav class="mb-5 flex flex-wrap items-center gap-2 text-sm font-semibold" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>

@@ -33,7 +33,8 @@ while ( have_posts() ) :
 	$dns_v4_photos = array_values( array_unique( array_filter( array_merge( array( (int) $dns_v4_s['thumb'] ), array_map( 'intval', $dns_v4_s['gallery'] ) ) ) ) );
 	$dns_v4_np     = count( $dns_v4_photos );
 	?>
-		<header class="relative isolate overflow-hidden bg-ink text-white">
+		<header class="<?php echo esc_attr( dns_v4_banner_class( 'dark' ) ); ?>">
+			<?php dns_v4_banner_fx(); ?>
 			<div class="pointer-events-none absolute -right-32 -top-40 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.5),transparent_65%)]" aria-hidden="true"></div>
 			<div class="container-x grid items-center gap-8 py-10 sm:py-12<?php echo $dns_v4_np ? ' lg:grid-cols-[1.05fr_1fr] lg:gap-14' : ''; ?>">
 				<div class="min-w-0">

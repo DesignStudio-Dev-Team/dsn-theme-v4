@@ -22,7 +22,8 @@ $dns_v4_name  = dns_v4_portfolio_label();
 $dns_v4_all   = get_post_type_archive_link( DNS_V4_PORTFOLIO_CPT );
 $dns_v4_share = dns_v4_portfolio_share_url();
 ?>
-<section class="relative isolate overflow-hidden bg-ink text-white">
+<section class="<?php echo esc_attr( dns_v4_banner_class( 'dark' ) ); ?>">
+	<?php dns_v4_banner_fx(); ?>
 	<div class="pointer-events-none absolute -right-32 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.5),transparent_65%)]" aria-hidden="true"></div>
 	<?php // A compact band so the stories start right away: the path, the title and intro on the left, "One of our customers?" on the right. ?>
 	<div class="container-x py-6 sm:py-9">

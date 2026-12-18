@@ -648,6 +648,134 @@ function dns_v4_faq_review_notice() {
 	echo '<p class="mx-auto mt-6 max-w-2xl rounded-btn bg-accent/10 px-4 py-3 text-sm font-semibold text-ink" role="status">' . esc_html( $ok ? __( 'Approved. The FAQ is now live in its category.', 'dns-theme-v4' ) : __( 'That FAQ could not be approved. Check that it has a category to go live in.', 'dns-theme-v4' ) ) . '</p>';
 }
 
+// ── Password for the review page ──────────────────────────────────────────────
+
+/**
+ * The password asked for before the review page (or a FAQ in review) is shown. Theme Settings → FAQ
+ * settings → "Password for the review page" (FAQ by default). Blank = no password.
+ *
+ * @return string
+ */
+function dns_v4_faq_review_password() {
+	return trim( (string) dns_v4_opt( 'faq_review_password' ) );
+}
+
+/**
+ * The value kept in the visitor's cookie once the password was typed. It is derived from the password, so
+ * changing the password signs everyone out, and the password itself never sits in the browser.
+ *
+ * @return string
+ */
+function dns_v4_faq_review_cookie_value() {
+	return hash_hmac( 'sha256', 'dns_v4_faq_review|' . dns_v4_faq_review_password(), wp_salt( 'auth' ) );
+}
+
+/**
+ * May this visitor see the review page? Yes when there is no password, for signed-in editors, for someone
+ * with the private link (?k=), and for anyone who typed the password (cookie).
+ *
+ * @return bool
+ */
+function dns_v4_faq_review_unlocked() {
+	if ( '' === dns_v4_faq_review_password() ) {
+		return true;
+	}
+	if ( is_user_logged_in() && current_user_can( 'edit_posts' ) ) {
+		return true;
+	}
+	if ( dns_v4_faq_review_guest() ) {
+		return true;
+	}
+	$cookie = isset( $_COOKIE['dns_v4_faq_review'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['dns_v4_faq_review'] ) ) : '';
+	return '' !== $cookie && hash_equals( dns_v4_faq_review_cookie_value(), $cookie );
+}
+
+/**
+ * Is this request for the review page while the password has not been given?
+ *
+ * @return bool
+ */
+function dns_v4_faq_review_gated() {
+	return did_action( 'wp' ) && dns_v4_faq_enabled() && dns_v4_faq_review_request() && ! dns_v4_faq_review_unlocked();
+}
+
+// A page that asks for the password is private to the visitor: never cached.
+add_action(
+	'template_redirect',
+	function () {
+		if ( dns_v4_faq_review_gated() && ! headers_sent() ) {
+			nocache_headers();
+			if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+				define( 'DONOTCACHEPAGE', true );
+			}
+		}
+	},
+	22
+);
+
+// The password page replaces the review page's own template (nothing of the FAQs is printed).
+add_filter(
+	'template_include',
+	function ( $template ) {
+		if ( dns_v4_faq_review_gated() ) {
+			$gate = locate_template( 'template-parts/faq/review-gate.php' );
+			return $gate ? $gate : $template;
+		}
+		return $template;
+	},
+	99
+);
+
+/**
+ * Where the visitor goes after typing the password: the page they came from, only when it is on this site.
+ *
+ * @param string $given Submitted address.
+ * @return string
+ */
+function dns_v4_faq_review_back( $given ) {
+	$term = dns_v4_faq_review_term();
+	$home = $term ? get_term_link( $term ) : home_url( '/' );
+	$home = is_string( $home ) ? $home : home_url( '/' );
+	$host = wp_parse_url( home_url(), PHP_URL_HOST );
+	$to   = esc_url_raw( $given );
+	// Compare hosts (never the start of the text): only an address on this site is trusted.
+	return $to && wp_parse_url( $to, PHP_URL_HOST ) === $host ? remove_query_arg( 'faq_pw', $to ) : $home;
+}
+
+/**
+ * The password form was sent. Ten wrong tries an hour from one address are the most (shared with the
+ * private-link check); the address itself is never stored.
+ */
+function dns_v4_faq_review_handle_unlock() {
+	$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+	$back   = dns_v4_faq_review_back( isset( $_POST['back'] ) ? wp_unslash( $_POST['back'] ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- the address is validated by dns_v4_faq_review_back(); the password is the check.
+	if ( 'POST' !== $method || dns_v4_faq_review_blocked() ) {
+		wp_die( esc_html__( 'Too many tries. Please wait an hour and try again.', 'dns-theme-v4' ), '', array( 'response' => 429 ) );
+	}
+	$given = isset( $_POST['pw'] ) ? mb_substr( trim( (string) wp_unslash( $_POST['pw'] ) ), 0, 100 ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- compared, never stored or printed.
+	$right = dns_v4_faq_review_password();
+	if ( '' !== $right && hash_equals( $right, $given ) ) {
+		setcookie(
+			'dns_v4_faq_review',
+			dns_v4_faq_review_cookie_value(),
+			array(
+				'expires'  => time() + 7 * DAY_IN_SECONDS,
+				'path'     => '/',
+				'secure'   => is_ssl(),
+				'httponly' => true,
+				'samesite' => 'Lax',
+			)
+		);
+		wp_safe_redirect( $back );
+		exit;
+	}
+	dns_v4_faq_review_blocked( true );
+	wp_safe_redirect( add_query_arg( 'faq_pw', '0', $back ) );
+	exit;
+}
+add_action( 'admin_post_nopriv_dns_v4_faq_review_unlock', 'dns_v4_faq_review_handle_unlock' );
+add_action( 'admin_post_dns_v4_faq_review_unlock', 'dns_v4_faq_review_handle_unlock' );
+
 // ── Admin ─────────────────────────────────────────────────────────────────────
 
 add_action(

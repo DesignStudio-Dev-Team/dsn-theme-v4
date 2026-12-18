@@ -22,7 +22,8 @@ while ( have_posts() ) :
 	);
 	?>
 	<article <?php post_class(); ?>>
-		<section class="relative isolate overflow-hidden bg-ink text-white">
+		<section class="<?php echo esc_attr( dns_v4_banner_class( 'dark' ) ); ?>">
+			<?php dns_v4_banner_fx(); ?>
 			<div class="pointer-events-none absolute -right-32 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.5),transparent_65%)]" aria-hidden="true"></div>
 			<div class="container-x py-12 sm:py-16">
 				<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>

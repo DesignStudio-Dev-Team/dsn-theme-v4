@@ -7,13 +7,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DNS_V4_VERSION', '4.0.5' );
+define( 'DNS_V4_VERSION', '4.0.6' );
 define( 'DNS_V4_DIR', get_template_directory() );
 define( 'DNS_V4_URI', get_template_directory_uri() );
 
 require DNS_V4_DIR . '/inc/i18n.php';
 require DNS_V4_DIR . '/inc/options.php';
 require DNS_V4_DIR . '/inc/helpers.php';
+require DNS_V4_DIR . '/inc/banner.php';
 require DNS_V4_DIR . '/inc/security.php';
 require DNS_V4_DIR . '/inc/typography.php';
 require DNS_V4_DIR . '/inc/accessibility.php';

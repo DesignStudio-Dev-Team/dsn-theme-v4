@@ -118,7 +118,8 @@ $dns_v4_i18n = array(
 ?>
 <div class="dns-v4-faq" data-faq-root>
 
-	<section class="relative isolate overflow-hidden bg-surface">
+	<section class="<?php echo esc_attr( dns_v4_banner_class( 'light' ) ); ?>">
+		<?php dns_v4_banner_fx(); ?>
 		<div class="pointer-events-none absolute -left-32 -top-40 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.16),transparent_65%)]"></div>
 		<div class="pointer-events-none absolute -bottom-48 -right-24 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-accent)/.14),transparent_65%)]"></div>
 		<div class="container-x grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">

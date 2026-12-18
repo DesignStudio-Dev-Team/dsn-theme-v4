@@ -19,7 +19,8 @@ $dns_v4_topics = is_wp_error( $dns_v4_topics ) ? array() : $dns_v4_topics;
 $dns_v4_name   = dns_v4_video_label();
 $dns_v4_all    = get_post_type_archive_link( DNS_V4_VIDEO_CPT );
 ?>
-<section class="relative isolate overflow-hidden bg-ink text-white">
+<section class="<?php echo esc_attr( dns_v4_banner_class( 'dark' ) ); ?>">
+	<?php dns_v4_banner_fx(); ?>
 	<div class="pointer-events-none absolute -right-32 -top-40 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.5),transparent_65%)]" aria-hidden="true"></div>
 	<div class="container-x py-14 sm:py-20">
 		<nav class="text-sm text-white/70" aria-label="<?php esc_attr_e( 'Breadcrumb', 'dns-theme-v4' ); ?>" data-breadcrumb>

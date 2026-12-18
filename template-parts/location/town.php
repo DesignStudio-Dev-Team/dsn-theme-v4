@@ -23,7 +23,8 @@ $dns_v4_embed   = dns_v4_location_map_embed( $dns_v4_s );
 $dns_v4_map_title = sprintf( __( 'Map of %s', 'dns-theme-v4' ), $dns_v4_s['name'] );
 ?>
 <article <?php post_class(); ?>>
-	<header class="relative isolate overflow-hidden bg-ink text-white">
+	<header class="<?php echo esc_attr( dns_v4_banner_class( 'dark' ) ); ?>">
+		<?php dns_v4_banner_fx(); ?>
 		<div class="pointer-events-none absolute -right-32 -top-40 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgb(var(--c-primary)/.5),transparent_65%)]" aria-hidden="true"></div>
 		<div class="container-x grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
 			<div>
