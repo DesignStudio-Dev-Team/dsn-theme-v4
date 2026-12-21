@@ -561,13 +561,21 @@ function dns_v4_gf_address_control( $field, $form, $addr, $id, $ph, $aria, $valu
 
 	// Parts the form hides still have to be sent: Gravity Forms checks the state and country against the field's
 	// settings and rejects a blank one ("Please enter a valid value"), which is what a ZIP-only address would hit.
-	$kept   = '';
-	$shown  = array();
+	// Gravity Forms 3 identifies countries by their two-letter code (US, CA…), so that is what is sent.
+	// Older versions (before 3.0.3) use the country's name instead.
+	$by_code    = method_exists( $field, 'is_country_code' );
+	$fixed_code = $fixed ? ( $by_code ? $field->get_country_code( $fixed ) : $fixed ) : '';
+	$default_c  = (string) $field->defaultCountry;
+	if ( $by_code && '' !== $default_c ) {
+		$default_c = (string) $field->get_country_code( $default_c );
+	}
+	$kept       = '';
+	$shown      = array();
 	foreach ( $addr as $in ) {
 		$shown[ substr( (string) $in['id'], -1 ) ] = true;
 	}
 	if ( ! isset( $shown['6'] ) ) {
-		$kept .= '<input type="hidden" name="input_' . $fid . '_6" value="' . esc_attr( $fixed ? $fixed : (string) $field->defaultCountry ) . '">';
+		$kept .= '<input type="hidden" name="input_' . $fid . '_6" value="' . esc_attr( $fixed_code ? $fixed_code : $default_c ) . '">';
 	}
 	if ( ! isset( $shown['4'] ) && ! empty( $def['states'] ) ) {
 		$dstate = ( 'canadian' === $atype && $field->defaultProvince ) ? (string) $field->defaultProvince : (string) $field->defaultState;
@@ -586,14 +594,17 @@ function dns_v4_gf_address_control( $field, $form, $addr, $id, $ph, $aria, $valu
 		if ( '6' === $sfx ) {
 			// The country: fixed by the address type, hidden in the form, or chosen from the list.
 			if ( $fixed || $field->hideCountry ) {
-				$out .= '<input type="hidden" name="input_' . $fid . '_6" value="' . esc_attr( $fixed ? $fixed : (string) $field->defaultCountry ) . '">';
+				$out .= '<input type="hidden" name="input_' . $fid . '_6" value="' . esc_attr( $fixed_code ? $fixed_code : $default_c ) . '">';
 				continue;
 			}
 			$list = array( '' => '' );
 			foreach ( $field->get_countries() as $country ) {
-				$list[ $country ] = $country;
+				$code = $by_code ? $field->get_country_code( $country ) : $country;
+				if ( '' !== $code ) {
+					$list[ $code ] = $country;
+				}
 			}
-			$out .= dns_v4_gf_sub_input( $in, $ac_map['6'], $list, (string) $field->defaultCountry );
+			$out .= dns_v4_gf_sub_input( $in, $ac_map['6'], $list, $default_c );
 			continue;
 		}
 		if ( '4' === $sfx && ! empty( $def['states'] ) && is_array( $def['states'] ) ) {
