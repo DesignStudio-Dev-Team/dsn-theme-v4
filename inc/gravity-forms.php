@@ -559,23 +559,28 @@ function dns_v4_gf_address_control( $field, $form, $addr, $id, $ph, $aria, $valu
 	$fixed  = ! empty( $def['country'] ) ? (string) $def['country'] : '';
 	$ac_map = array( '1' => 'address-line1', '2' => 'address-line2', '3' => 'address-level2', '4' => 'address-level1', '5' => 'postal-code', '6' => 'country-name' );
 
+	// Parts the form hides still have to be sent: Gravity Forms checks the state and country against the field's
+	// settings and rejects a blank one ("Please enter a valid value"), which is what a ZIP-only address would hit.
+	$kept   = '';
+	$shown  = array();
+	foreach ( $addr as $in ) {
+		$shown[ substr( (string) $in['id'], -1 ) ] = true;
+	}
+	if ( ! isset( $shown['6'] ) ) {
+		$kept .= '<input type="hidden" name="input_' . $fid . '_6" value="' . esc_attr( $fixed ? $fixed : (string) $field->defaultCountry ) . '">';
+	}
+	if ( ! isset( $shown['4'] ) && ! empty( $def['states'] ) ) {
+		$dstate = ( 'canadian' === $atype && $field->defaultProvince ) ? (string) $field->defaultProvince : (string) $field->defaultState;
+		$kept  .= '<input type="hidden" name="input_' . $fid . '_4" value="' . esc_attr( $dstate ) . '">';
+	}
+
 	// A single visible part is one plain box (a ZIP-only address).
 	if ( 1 === count( $addr ) ) {
 		$sfx = substr( (string) $addr[0]['id'], -1 );
-		return '<input class="input" type="text"' . ( '5' === $sfx ? ' inputmode="numeric" maxlength="10"' : '' ) . ' autocomplete="' . esc_attr( isset( $ac_map[ $sfx ] ) ? $ac_map[ $sfx ] : 'off' ) . '" id="' . $id . '" name="input_' . esc_attr( str_replace( '.', '_', $addr[0]['id'] ) ) . '"' . $ph . $aria . '>';
+		return $kept . '<input class="input" type="text"' . ( '5' === $sfx ? ' inputmode="numeric" maxlength="10"' : '' ) . ' autocomplete="' . esc_attr( isset( $ac_map[ $sfx ] ) ? $ac_map[ $sfx ] : 'off' ) . '" id="' . $id . '" name="input_' . esc_attr( str_replace( '.', '_', $addr[0]['id'] ) ) . '"' . $ph . $aria . '>';
 	}
 
-	$out = '<div class="gfn-sub gfn-sub--address">';
-	// A United States / Canadian address sends its country without asking, even when the form hides that part.
-	if ( $fixed ) {
-		$shown = false;
-		foreach ( $addr as $in ) {
-			$shown = $shown || '6' === substr( (string) $in['id'], -1 );
-		}
-		if ( ! $shown ) {
-			$out .= '<input type="hidden" name="input_' . $fid . '_6" value="' . esc_attr( $fixed ) . '">';
-		}
-	}
+	$out = '<div class="gfn-sub gfn-sub--address">' . $kept;
 	foreach ( $addr as $in ) {
 		$sfx = substr( (string) $in['id'], -1 );
 		if ( '6' === $sfx ) {
