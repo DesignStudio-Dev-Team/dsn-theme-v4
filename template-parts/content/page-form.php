@@ -52,7 +52,7 @@ $dns_v4_hide     = '1' === get_post_meta( $dns_v4_id, '_dsn_two_col_hide_title',
 				<?php endif; ?>
 				<div class="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent"></div>
 				<?php if ( $dns_v4_logo ) : ?>
-					<div class="absolute bottom-5 left-5 rounded-btn bg-[#fff]/95 px-4 py-3 shadow-lg"><?php echo dns_v4_img( $dns_v4_logo, 'medium', array( 'class' => 'h-8 w-auto', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+					<div class="absolute bottom-5 left-5 rounded-btn bg-[#fff] px-4 py-3 shadow-lg"><?php echo dns_v4_img( $dns_v4_logo, 'medium_large', array( 'class' => 'h-9 w-auto max-w-[12rem] object-contain sm:h-12 sm:max-w-[14rem]', 'alt' => '' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 				<?php endif; ?>
 			</div>
 			<?php if ( dns_v4_opt( 'show_trust_boxes' ) ) : ?>
