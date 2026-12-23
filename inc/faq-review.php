@@ -18,6 +18,11 @@
  *   page (/faqs/new-faqs/?k=…) lets a guest, who has no login, approve too. The key is checked on
  *   every approval, can be replaced at any time, and works only on FAQs in review. Logged-in
  *   approval always works, with or without it.
+ * - Each FAQ in review shows a live countdown to its automatic go-live, an "Approve now" button and a
+ *   "Disapprove" form (what to change; name and email optional). A disapproval is kept under FAQs →
+ *   Feedback, emailed like other feedback, and pauses the countdown for that FAQ until it is edited
+ *   (editing restarts the full review time). Whoever may approve may also disapprove: signed-in
+ *   editors, the private link, or anyone who typed the review page's password.
  * - The automatic step is a plain schedule (hourly event + a once-a-minute check on page loads),
  *   decided from stored dates, so it needs no extra service.
  *
@@ -31,6 +36,7 @@ define( 'DNS_V4_FAQ_REVIEW_START', '_dns_v4_faq_review_start' );   // UTC timest
 define( 'DNS_V4_FAQ_REVIEW_TARGET', '_dns_v4_faq_review_target' ); // Term IDs it goes live in.
 define( 'DNS_V4_FAQ_REVIEW_DONE', '_dns_v4_faq_review_done' );     // array( time, how (dealer|link|auto), user ).
 define( 'DNS_V4_FAQ_REVIEW_KEY', 'dns_v4_faq_review_key' );         // Option: the secret in the private review link.
+define( 'DNS_V4_FAQ_REVIEW_HOLD', '_dns_v4_faq_review_hold' );     // UTC timestamp of the last "Disapprove" (pauses the countdown).
 
 // ── The category ──────────────────────────────────────────────────────────────
 
@@ -129,7 +135,17 @@ function dns_v4_faq_review_start( $post_id ) {
  */
 function dns_v4_faq_review_due( $post_id ) {
 	$days = dns_v4_faq_review_days();
-	return $days && dns_v4_faq_review_target( $post_id ) ? dns_v4_faq_review_start( $post_id ) + $days * DAY_IN_SECONDS : 0;
+	return $days && ! dns_v4_faq_review_held( $post_id ) && dns_v4_faq_review_target( $post_id ) ? dns_v4_faq_review_start( $post_id ) + $days * DAY_IN_SECONDS : 0;
+}
+
+/**
+ * Was this FAQ disapproved (its countdown is paused until it is edited)?
+ *
+ * @param int $post_id FAQ ID.
+ * @return bool
+ */
+function dns_v4_faq_review_held( $post_id ) {
+	return (bool) get_post_meta( $post_id, DNS_V4_FAQ_REVIEW_HOLD, true );
 }
 
 /**
@@ -288,6 +304,7 @@ add_action(
 		}
 		if ( ! get_post_meta( $object_id, DNS_V4_FAQ_REVIEW_START, true ) ) {
 			update_post_meta( $object_id, DNS_V4_FAQ_REVIEW_START, time() );
+			delete_post_meta( $object_id, DNS_V4_FAQ_REVIEW_HOLD );
 		}
 		delete_post_meta( $object_id, DNS_V4_FAQ_REVIEW_DONE );
 	},
@@ -301,7 +318,7 @@ add_action(
  * Move a FAQ out of review into the categories it was meant for.
  *
  * @param int    $post_id FAQ ID.
- * @param string $how     'dealer' (a signed-in person), 'link' (someone with the private link) or 'auto' (the review days ran out).
+ * @param string $how     'dealer' (a signed-in person), 'link' (someone with the private link), 'visitor' (someone who typed the page's password) or 'auto' (the review days ran out).
  * @return bool False when it isn't in review or has no category to go to.
  */
 function dns_v4_faq_review_approve( $post_id, $how ) {
@@ -312,12 +329,13 @@ function dns_v4_faq_review_approve( $post_id, $how ) {
 	wp_set_object_terms( $post_id, $target, DNS_V4_FAQ_TAX );
 	delete_post_meta( $post_id, DNS_V4_FAQ_REVIEW_START );
 	delete_post_meta( $post_id, DNS_V4_FAQ_REVIEW_TARGET );
+	delete_post_meta( $post_id, DNS_V4_FAQ_REVIEW_HOLD );
 	update_post_meta(
 		$post_id,
 		DNS_V4_FAQ_REVIEW_DONE,
 		array(
 			'time' => time(),
-			'how'  => in_array( $how, array( 'dealer', 'link' ), true ) ? $how : 'auto',
+			'how'  => in_array( $how, array( 'dealer', 'link', 'visitor' ), true ) ? $how : 'auto',
 			'user' => 'dealer' === $how ? get_current_user_id() : 0,
 		)
 	);
@@ -582,70 +600,282 @@ function dns_v4_faq_review_handle_approve() {
 add_action( 'admin_post_dns_v4_faq_approve', 'dns_v4_faq_review_handle_approve' );
 
 /**
- * The "goes live on …" line and Approve button for a FAQ in review, shown only to people who can
- * edit it. Nothing for any other FAQ.
+ * The seconds left as "9 days 04:12:33" (the page's script keeps it ticking).
+ *
+ * @param int $left Seconds.
+ * @return string
+ */
+function dns_v4_faq_review_left_text( $left ) {
+	$left = max( 0, (int) $left );
+	$days = (int) floor( $left / DAY_IN_SECONDS );
+	$out  = $days ? sprintf( /* translators: %d: number of days */ _n( '%d day', '%d days', $days, 'dns-theme-v4' ), $days ) . ' ' : '';
+	return $out . sprintf( '%02d:%02d:%02d', floor( ( $left % DAY_IN_SECONDS ) / HOUR_IN_SECONDS ), floor( ( $left % HOUR_IN_SECONDS ) / MINUTE_IN_SECONDS ), $left % MINUTE_IN_SECONDS );
+}
+
+/**
+ * The hidden fields that prove who is acting: a nonce for a signed-in editor, the key for the private
+ * link, the token for someone who typed the password.
+ *
+ * @param WP_Post $post FAQ.
+ * @param string  $who  Actor from dns_v4_faq_review_actor().
+ */
+function dns_v4_faq_review_auth_fields( $post, $who ) {
+	echo '<input type="hidden" name="action" value="dns_v4_faq_review_act"><input type="hidden" name="post" value="' . (int) $post->ID . '">';
+	if ( 'link' === $who ) {
+		echo '<input type="hidden" name="k" value="' . esc_attr( dns_v4_faq_review_key() ) . '">';
+	} elseif ( 'visitor' === $who ) {
+		echo '<input type="hidden" name="t" value="' . esc_attr( dns_v4_faq_review_token( $post->ID ) ) . '">';
+	} else {
+		wp_nonce_field( 'dns_v4_faq_review_act_' . $post->ID, '_wpnonce', false );
+	}
+}
+
+/**
+ * The review bar of a FAQ in review: the live countdown to its automatic go-live, "Approve now" and
+ * "Disapprove" (a short form: what to change, name and email optional). Shown only to people who may
+ * act (signed-in editors, the private link, the review page's password). Nothing for any other FAQ.
  *
  * @param int|WP_Post|null $post FAQ (default: the current post).
- * @param string           $to   Where to go afterwards: 'single' (the FAQ's new address) or '' (back).
+ * @param string           $to   Where to go afterwards: 'single' (the FAQ's own page) or '' (the review page).
  */
 function dns_v4_faq_review_controls( $post = null, $to = '' ) {
 	$post = get_post( $post );
 	if ( ! $post || ! dns_v4_faq_is_staged( $post ) ) {
 		return;
 	}
-	$can   = current_user_can( 'edit_post', $post->ID );
-	$guest = ! $can && dns_v4_faq_review_guest(); // Has the private link.
-	if ( ! $can && ! $guest ) {
+	$who = dns_v4_faq_review_actor( $post->ID );
+	if ( '' === $who ) {
 		return;
 	}
 	$target = dns_v4_faq_review_target( $post->ID );
 	$due    = dns_v4_faq_review_due( $post->ID );
+	$held   = dns_v4_faq_review_held( $post->ID );
 	$names  = array();
 	foreach ( $target as $tid ) {
 		$t       = get_term( $tid, DNS_V4_FAQ_TAX );
 		$names[] = $t instanceof WP_Term ? dns_v4_faq_short_cat( $t->name ) : '';
 	}
-	echo '<div class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-btn bg-accent/10 px-4 py-3 text-sm text-ink" role="group" aria-label="' . esc_attr__( 'Review this FAQ', 'dns-theme-v4' ) . '">';
-	echo '<p class="m-0 min-w-0 flex-1">';
+	$id = (int) $post->ID;
+	echo '<div class="mt-5 grid gap-3 rounded-btn bg-accent/10 px-4 py-3 text-sm text-ink" role="group" aria-label="' . esc_attr__( 'Review this FAQ', 'dns-theme-v4' ) . '">';
+	echo '<p class="m-0">';
 	if ( ! $target ) {
 		echo '<strong>' . esc_html__( 'Waiting for review.', 'dns-theme-v4' ) . '</strong> ';
-		if ( $can ) {
-			echo '<a class="text-action hover:underline" href="' . esc_url( get_edit_post_link( $post->ID, '' ) ) . '">' . esc_html__( 'Choose where it should go live', 'dns-theme-v4' ) . '</a>';
+		if ( 'dealer' === $who ) {
+			echo '<a class="text-action hover:underline" href="' . esc_url( get_edit_post_link( $id, '' ) ) . '">' . esc_html__( 'Choose where it should go live', 'dns-theme-v4' ) . '</a>';
 		}
 	} else {
-		echo '<strong>' . esc_html__( 'Waiting for your review.', 'dns-theme-v4' ) . '</strong> ';
+		echo '<strong>' . esc_html( $held ? __( 'Changes requested.', 'dns-theme-v4' ) : __( 'Waiting for your review.', 'dns-theme-v4' ) ) . '</strong> ';
 		/* translators: %s: category names, e.g. Hot Tubs, Buyer */
 		echo esc_html( sprintf( __( 'It goes live in: %s.', 'dns-theme-v4' ), implode( ', ', array_filter( $names ) ) ) ) . ' ';
-		if ( $due ) {
-			$left = (int) ceil( ( $due - time() ) / DAY_IN_SECONDS );
-			/* translators: 1: date, 2: number of days left */
-			echo esc_html( sprintf( _n( 'Automatically on %1$s (%2$d day left).', 'Automatically on %1$s (%2$d days left).', max( 0, $left ), 'dns-theme-v4' ), wp_date( get_option( 'date_format' ), $due ), max( 0, $left ) ) );
+		if ( $held ) {
+			esc_html_e( 'Thank you for your feedback. The automatic go-live is paused while we make the changes. You can still approve it any time.', 'dns-theme-v4' );
+		} elseif ( $due ) {
+			$left = max( 0, $due - time() );
+			echo esc_html__( 'It will be approved automatically in', 'dns-theme-v4' ) . ' <strong class="whitespace-nowrap tabular-nums" data-review-countdown data-due="' . (int) $due . '" data-now="' . (int) time() . '" data-day="' . esc_attr__( 'day', 'dns-theme-v4' ) . '" data-days="' . esc_attr__( 'days', 'dns-theme-v4' ) . '" data-live="' . esc_attr__( 'Going live now…', 'dns-theme-v4' ) . '">' . esc_html( dns_v4_faq_review_left_text( $left ) ) . '</strong> ';
+			/* translators: %s: date */
+			echo esc_html( sprintf( __( '(on %s).', 'dns-theme-v4' ), wp_date( get_option( 'date_format' ), $due ) ) ) . ' ';
+			esc_html_e( 'Approve it now to skip the wait, or disapprove it and tell us what to change.', 'dns-theme-v4' );
 		}
 	}
 	echo '</p>';
 	if ( $target ) {
+		echo '<div class="flex flex-wrap items-start gap-2">';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="m-0">';
-		if ( $guest ) {
-			echo '<input type="hidden" name="action" value="dns_v4_faq_guest_approve"><input type="hidden" name="post" value="' . (int) $post->ID . '"><input type="hidden" name="k" value="' . esc_attr( dns_v4_faq_review_key() ) . '">';
-		} else {
-			echo '<input type="hidden" name="action" value="dns_v4_faq_approve"><input type="hidden" name="post" value="' . (int) $post->ID . '"><input type="hidden" name="to" value="' . esc_attr( $to ) . '">';
-			wp_nonce_field( 'dns_v4_faq_approve_' . $post->ID, '_wpnonce', false );
-		}
-		echo '<button type="submit" class="btn btn-accent btn-sm">' . esc_html__( 'Approve and publish now', 'dns-theme-v4' ) . '</button>';
+		dns_v4_faq_review_auth_fields( $post, $who );
+		echo '<input type="hidden" name="do" value="approve"><input type="hidden" name="to" value="' . esc_attr( $to ) . '">';
+		echo '<button type="submit" class="btn btn-accent btn-sm">' . esc_html__( 'Approve now', 'dns-theme-v4' ) . '</button>';
 		echo '</form>';
+		echo '<details class="open:w-full">';
+		echo '<summary class="btn btn-outline btn-sm cursor-pointer list-none [&::-webkit-details-marker]:hidden">' . esc_html__( 'Disapprove', 'dns-theme-v4' ) . '</summary>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="mt-3 grid gap-3 rounded-card bg-white p-4 text-left">';
+		dns_v4_faq_review_auth_fields( $post, $who );
+		echo '<input type="hidden" name="do" value="disapprove"><input type="hidden" name="to" value="' . esc_attr( $to ) . '">';
+		echo '<p class="m-0 text-ink/70">' . esc_html__( 'What should change so you can approve it? Your feedback goes to our team, and the automatic go-live is paused for this FAQ until we have updated it. Your name and email are optional.', 'dns-theme-v4' ) . '</p>';
+		echo '<div class="field"><label for="faq-dis-msg-' . $id . '" class="mb-1.5 block text-[13px] font-semibold text-ink/75">' . esc_html__( 'Your feedback', 'dns-theme-v4' ) . ' <span aria-hidden="true">*</span></label>';
+		echo '<textarea id="faq-dis-msg-' . $id . '" name="message" rows="4" maxlength="2000" required class="input"></textarea></div>';
+		echo '<div class="grid gap-3 sm:grid-cols-2">';
+		echo '<div class="field"><label for="faq-dis-name-' . $id . '" class="mb-1.5 block text-[13px] font-semibold text-ink/75">' . esc_html__( 'Name (optional)', 'dns-theme-v4' ) . '</label><input id="faq-dis-name-' . $id . '" name="name" type="text" maxlength="80" autocomplete="name" class="input"></div>';
+		echo '<div class="field"><label for="faq-dis-email-' . $id . '" class="mb-1.5 block text-[13px] font-semibold text-ink/75">' . esc_html__( 'Email (optional)', 'dns-theme-v4' ) . '</label><input id="faq-dis-email-' . $id . '" name="email" type="email" maxlength="120" autocomplete="email" class="input"></div>';
+		echo '</div>';
+		echo '<div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>';
+		echo '<div><button type="submit" class="btn btn-accent btn-sm">' . esc_html__( 'Send feedback', 'dns-theme-v4' ) . '</button></div>';
+		echo '</form>';
+		echo '</details>';
+		echo '</div>';
 	}
 	echo '</div>';
 }
 
 /**
- * "Approved" message for editors after pressing Approve.
+ * Prove who is acting on a POSTed review form.
+ *
+ * @param int $post_id FAQ ID.
+ * @return string 'dealer', 'link', 'visitor', or '' when the proof is missing or wrong.
+ */
+function dns_v4_faq_review_authorize( $post_id ) {
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- each branch checks its own proof (nonce, secret key or token).
+	if ( is_user_logged_in() && current_user_can( 'edit_post', $post_id ) ) {
+		return isset( $_POST['_wpnonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_POST['_wpnonce'] ) ), 'dns_v4_faq_review_act_' . $post_id ) ? 'dealer' : '';
+	}
+	$key = isset( $_POST['k'] ) ? sanitize_text_field( wp_unslash( $_POST['k'] ) ) : '';
+	if ( '' !== $key ) {
+		return dns_v4_faq_review_key_ok( $key ) ? 'link' : '';
+	}
+	$token = isset( $_POST['t'] ) ? sanitize_text_field( wp_unslash( $_POST['t'] ) ) : '';
+	// phpcs:enable
+	if ( '' !== $token && dns_v4_faq_review_cookie_ok() && hash_equals( dns_v4_faq_review_token( $post_id ), $token ) ) {
+		return 'visitor';
+	}
+	return '';
+}
+
+/**
+ * Approve or disapprove from the review bar. POST only; the proof of who is acting is checked first.
+ */
+function dns_v4_faq_review_handle_act() {
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- dns_v4_faq_review_authorize() checks the proof.
+	$method  = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : '';
+	$post_id = isset( $_POST['post'] ) ? absint( $_POST['post'] ) : 0;
+	$do      = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
+	$to      = isset( $_POST['to'] ) ? sanitize_key( wp_unslash( $_POST['to'] ) ) : '';
+	// phpcs:enable
+	if ( 'POST' !== $method || dns_v4_faq_review_blocked() ) {
+		wp_die( esc_html__( 'This link has expired. Please go back and try again.', 'dns-theme-v4' ), '', array( 'response' => 403 ) );
+	}
+	$who = $post_id ? dns_v4_faq_review_authorize( $post_id ) : '';
+	if ( '' === $who ) {
+		dns_v4_faq_review_blocked( true );
+		wp_die( esc_html__( 'This link has expired. Please go back and try again.', 'dns-theme-v4' ), '', array( 'response' => 403 ) );
+	}
+
+	$term = dns_v4_faq_review_term();
+	$list = $term ? get_term_link( $term ) : home_url( '/' );
+	$list = is_string( $list ) ? $list : home_url( '/' );
+	$base = 'single' === $to ? get_permalink( $post_id ) : $list;
+	if ( 'link' === $who ) {
+		$base = add_query_arg( 'k', dns_v4_faq_review_key(), $base );
+	}
+	$args = array();
+	if ( ! dns_v4_faq_is_staged( $post_id ) ) {
+		$args['faq_approved'] = '0';
+	} elseif ( 'approve' === $do ) {
+		$done = dns_v4_faq_review_approve( $post_id, $who );
+		if ( $done && 'single' === $to ) {
+			$base = get_permalink( $post_id ); // Live now: its new address, no key.
+		}
+		$args['faq_approved'] = $done ? '1' : '0';
+	} elseif ( 'disapprove' === $do ) {
+		$args['faq_disapproved'] = dns_v4_faq_review_disapprove( $post_id );
+	}
+	wp_safe_redirect( add_query_arg( $args, remove_query_arg( array( 'faq_approved', 'faq_disapproved' ), $base ) ) );
+	exit;
+}
+add_action( 'admin_post_nopriv_dns_v4_faq_review_act', 'dns_v4_faq_review_handle_act' );
+add_action( 'admin_post_dns_v4_faq_review_act', 'dns_v4_faq_review_handle_act' );
+
+/**
+ * Record a disapproval: kept under FAQs → Feedback, emailed like other feedback, and the countdown for
+ * this FAQ is paused. The caller has already proven who is acting.
+ *
+ * @param int $post_id FAQ in review.
+ * @return string '1' sent, 'short' message too short, '0' could not be saved.
+ */
+function dns_v4_faq_review_disapprove( $post_id ) {
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- the caller proved who is acting.
+	// A bot fills the hidden field; people never see it. The answer looks like success.
+	if ( isset( $_POST['website'] ) && '' !== trim( (string) wp_unslash( $_POST['website'] ) ) ) {
+		return '1';
+	}
+	$message = isset( $_POST['message'] ) ? mb_substr( sanitize_textarea_field( wp_unslash( $_POST['message'] ) ), 0, 2000 ) : '';
+	$name    = isset( $_POST['name'] ) ? mb_substr( sanitize_text_field( wp_unslash( $_POST['name'] ) ), 0, 80 ) : '';
+	$email   = isset( $_POST['email'] ) ? mb_substr( sanitize_email( wp_unslash( $_POST['email'] ) ), 0, 120 ) : '';
+	// phpcs:enable
+	if ( mb_strlen( trim( $message ) ) < 5 ) {
+		return 'short';
+	}
+	$key   = 'dns_v4_fbrl_' . md5( dns_v4_client_ip() ); // Shared with the anonymous feedback limit.
+	$count = (int) get_transient( $key );
+	if ( $count >= 10 || ! defined( 'DNS_V4_FAQ_FEEDBACK_CPT' ) || ! post_type_exists( DNS_V4_FAQ_FEEDBACK_CPT ) ) {
+		return '0';
+	}
+	/* translators: %s: the feedback text */
+	$title = mb_substr( sprintf( __( 'Not approved: %s', 'dns-theme-v4' ), $message ), 0, 80 );
+	$id    = wp_insert_post(
+		array(
+			'post_type'    => DNS_V4_FAQ_FEEDBACK_CPT,
+			'post_status'  => 'publish',
+			'post_title'   => $title,
+			'post_content' => $message,
+		),
+		true
+	);
+	if ( is_wp_error( $id ) ) {
+		return '0';
+	}
+	update_post_meta( $id, '_dns_v4_fb_faq', $post_id );
+	update_post_meta( $id, '_dns_v4_fb_kind', 'disapproved' );
+	if ( '' !== $name ) {
+		update_post_meta( $id, '_dns_v4_fb_name', $name );
+	}
+	if ( '' !== $email ) {
+		update_post_meta( $id, '_dns_v4_fb_email', $email );
+	}
+	set_transient( $key, $count + 1, HOUR_IN_SECONDS );
+	update_post_meta( $post_id, DNS_V4_FAQ_REVIEW_HOLD, time() );
+
+	// Same recipients as the anonymous feedback: the dealer's address, with DesignStudio in Bcc (or alone when none is set).
+	$bcc = sanitize_email( (string) apply_filters( 'dns_v4_faq_feedback_bcc', defined( 'DNS_V4_FAQ_FEEDBACK_BCC' ) ? DNS_V4_FAQ_FEEDBACK_BCC : '' ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+	$to  = sanitize_email( (string) dns_v4_opt( 'faq_feedback_email' ) );
+	if ( ! $to ) {
+		$to  = $bcc;
+		$bcc = '';
+	}
+	if ( $to ) {
+		$from = ( '' !== $name || '' !== $email ) ? trim( $name . ' ' . ( '' !== $email ? '<' . $email . '>' : '' ) ) : __( 'Anonymous', 'dns-theme-v4' );
+		/* translators: %s: the FAQ's question */
+		$subject = '[' . wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) . '] ' . sprintf( __( 'FAQ not approved: “%s”', 'dns-theme-v4' ), wp_strip_all_tags( get_the_title( $post_id ) ) );
+		$headers = $bcc && strtolower( $bcc ) !== strtolower( $to ) ? array( 'Bcc: ' . $bcc ) : array();
+		wp_mail( $to, $subject, $message . "\n\n— " . $from . "\n" . admin_url( 'post.php?post=' . (int) $post_id . '&action=edit' ), $headers );
+	}
+	return '1';
+}
+
+// Editing a disapproved FAQ ends the pause and starts a full review period again.
+add_action(
+	'save_post_' . DNS_V4_FAQ_CPT,
+	function ( $post_id ) {
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) || ! is_admin() || ! current_user_can( 'edit_post', $post_id ) || ! dns_v4_faq_review_held( $post_id ) ) {
+			return;
+		}
+		delete_post_meta( $post_id, DNS_V4_FAQ_REVIEW_HOLD );
+		update_post_meta( $post_id, DNS_V4_FAQ_REVIEW_START, time() );
+	},
+	30
+);
+
+/**
+ * "Approved" / "Thank you" message after pressing a review button.
  */
 function dns_v4_faq_review_notice() {
-	if ( ! isset( $_GET['faq_approved'] ) || ! ( current_user_can( 'edit_posts' ) || dns_v4_faq_review_guest() ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+	if ( ! ( current_user_can( 'edit_posts' ) || dns_v4_faq_review_guest() || dns_v4_faq_review_cookie_ok() ) ) {
 		return;
 	}
-	$ok = '1' === (string) wp_unslash( $_GET['faq_approved'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	echo '<p class="mx-auto mt-6 max-w-2xl rounded-btn bg-accent/10 px-4 py-3 text-sm font-semibold text-ink" role="status">' . esc_html( $ok ? __( 'Approved. The FAQ is now live in its category.', 'dns-theme-v4' ) : __( 'That FAQ could not be approved. Check that it has a category to go live in.', 'dns-theme-v4' ) ) . '</p>';
+	$text = '';
+	if ( isset( $_GET['faq_approved'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+		$text = '1' === (string) wp_unslash( $_GET['faq_approved'] ) ? __( 'Approved. The FAQ is now live in its category.', 'dns-theme-v4' ) : __( 'That FAQ could not be approved. Check that it has a category to go live in.', 'dns-theme-v4' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	} elseif ( isset( $_GET['faq_disapproved'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$flag = sanitize_key( wp_unslash( $_GET['faq_disapproved'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( '1' === $flag ) {
+			$text = __( 'Thank you. Your feedback was sent to our team. This FAQ stays hidden, and its automatic go-live is paused until we have updated it.', 'dns-theme-v4' );
+		} elseif ( 'short' === $flag ) {
+			$text = __( 'Please write a few words about what should change, then send it again.', 'dns-theme-v4' );
+		} else {
+			$text = __( 'We could not send your feedback. Please try again.', 'dns-theme-v4' );
+		}
+	}
+	if ( '' !== $text ) {
+		echo '<p class="mx-auto mt-6 max-w-2xl rounded-btn bg-accent/10 px-4 py-3 text-sm font-semibold text-ink" role="status">' . esc_html( $text ) . '</p>';
+	}
 }
 
 // ── Password for the review page ──────────────────────────────────────────────
@@ -686,8 +916,48 @@ function dns_v4_faq_review_unlocked() {
 	if ( dns_v4_faq_review_guest() ) {
 		return true;
 	}
+	return dns_v4_faq_review_cookie_ok();
+}
+
+/**
+ * Did this visitor type the review page's password (valid cookie)? False when there is no password.
+ *
+ * @return bool
+ */
+function dns_v4_faq_review_cookie_ok() {
+	if ( '' === dns_v4_faq_review_password() ) {
+		return false;
+	}
 	$cookie = isset( $_COOKIE['dns_v4_faq_review'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['dns_v4_faq_review'] ) ) : '';
 	return '' !== $cookie && hash_equals( dns_v4_faq_review_cookie_value(), $cookie );
+}
+
+/**
+ * A per-FAQ token for visitors who typed the password: the cookie is HttpOnly, so the form carries
+ * this proof instead (it can only be made from the cookie's value).
+ *
+ * @param int $post_id FAQ ID.
+ * @return string
+ */
+function dns_v4_faq_review_token( $post_id ) {
+	return hash_hmac( 'sha256', 'dns_v4_faq_act|' . (int) $post_id, dns_v4_faq_review_cookie_value() );
+}
+
+/**
+ * Who is looking, as far as acting on this FAQ goes: 'dealer' (signed in, may edit it), 'link' (has the
+ * private link), 'visitor' (typed the review page's password) or '' (may read at most).
+ *
+ * @param int $post_id FAQ ID.
+ * @return string
+ */
+function dns_v4_faq_review_actor( $post_id ) {
+	if ( current_user_can( 'edit_post', $post_id ) ) {
+		return 'dealer';
+	}
+	if ( dns_v4_faq_review_guest() ) {
+		return 'link';
+	}
+	return dns_v4_faq_review_cookie_ok() ? 'visitor' : '';
 }
 
 /**
@@ -888,7 +1158,9 @@ add_action(
 		if ( dns_v4_faq_is_staged( $post_id ) ) {
 			$due = dns_v4_faq_review_due( $post_id );
 			echo '<strong>' . esc_html__( 'In review', 'dns-theme-v4' ) . '</strong><br>';
-			if ( $due ) {
+			if ( dns_v4_faq_review_held( $post_id ) ) {
+				esc_html_e( 'Not approved: changes requested (countdown paused)', 'dns-theme-v4' );
+			} elseif ( $due ) {
 				/* translators: %s: date */
 				echo esc_html( sprintf( __( 'Live on %s', 'dns-theme-v4' ), wp_date( get_option( 'date_format' ), $due ) ) );
 			} elseif ( ! dns_v4_faq_review_target( $post_id ) ) {

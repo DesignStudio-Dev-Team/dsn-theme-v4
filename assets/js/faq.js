@@ -718,6 +718,32 @@
 			}
 		} );
 	} );
+	// FAQ review: the live countdown to a new FAQ's automatic go-live. It counts from the server's clock
+	// (data-now), so a wrong clock on the visitor's device doesn't matter.
+	ready( function () {
+		var boxes = document.querySelectorAll( '[data-review-countdown]' );
+		if ( ! boxes.length ) {
+			return;
+		}
+		var started = Date.now();
+		function pad( n ) {
+			return n < 10 ? '0' + n : String( n );
+		}
+		function tick() {
+			Array.prototype.forEach.call( boxes, function ( el ) {
+				var now = parseInt( el.getAttribute( 'data-now' ), 10 ) + Math.floor( ( Date.now() - started ) / 1000 );
+				var left = parseInt( el.getAttribute( 'data-due' ), 10 ) - now;
+				if ( left <= 0 ) {
+					el.textContent = el.getAttribute( 'data-live' );
+					return;
+				}
+				var d = Math.floor( left / 86400 );
+				el.textContent = ( d ? d + ' ' + el.getAttribute( d === 1 ? 'data-day' : 'data-days' ) + ' ' : '' ) + pad( Math.floor( ( left % 86400 ) / 3600 ) ) + ':' + pad( Math.floor( ( left % 3600 ) / 60 ) ) + ':' + pad( left % 60 );
+			} );
+		}
+		tick();
+		window.setInterval( tick, 1000 );
+	} );
 	// FAQ feedback: the "Anonymous feedback" button opens a small dialog (focus moves in, Tab stays
 	// inside, Escape closes, focus goes back) and sends the message to the theme's endpoint.
 	ready( function () {

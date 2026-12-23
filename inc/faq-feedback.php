@@ -86,6 +86,9 @@ add_action(
 			$faq = (int) get_post_meta( $post_id, '_dns_v4_fb_faq', true );
 			if ( $faq && get_post( $faq ) ) {
 				echo '<a href="' . esc_url( get_edit_post_link( $faq ) ) . '">' . esc_html( get_the_title( $faq ) ) . '</a>';
+				if ( 'disapproved' === get_post_meta( $post_id, '_dns_v4_fb_kind', true ) ) {
+					echo '<br><strong>' . esc_html__( 'Not approved (review)', 'dns-theme-v4' ) . '</strong>';
+				}
 			} else {
 				echo '<span aria-hidden="true">—</span>';
 			}
