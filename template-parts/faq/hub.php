@@ -47,7 +47,7 @@ $dns_v4_total = count( $dns_v4_all ) - count( $dns_v4_hide );
 $dns_v4_intro = $dns_v4_review
 	? sprintf(
 		/* translators: %d: number of days */
-		_n( 'These new answers are not public yet. Read them, then approve the ones you like: each goes live on your site when you approve it, or by itself after %d day.', 'These new answers are not public yet. Read them, then approve the ones you like: each goes live on your site when you approve it, or by itself after %d days.', max( 1, dns_v4_faq_review_days() ), 'dns-theme-v4' ),
+		_n( 'These new answers are not public yet. Read each one, then approve it, or disapprove it and tell us what to change. If you do nothing, each one is approved automatically after %d day (the countdown is on each answer).', 'These new answers are not public yet. Read each one, then approve it, or disapprove it and tell us what to change. If you do nothing, each one is approved automatically after %d days (the countdown is on each answer).', max( 1, dns_v4_faq_review_days() ), 'dns-theme-v4' ),
 		dns_v4_faq_review_days()
 	)
 	: ( $dns_v4_term->description
@@ -55,7 +55,7 @@ $dns_v4_intro = $dns_v4_review
 	/* translators: %s: product line or topic, e.g. Hot Tubs */
 	: sprintf( __( 'Straight answers about %s from our experts. Get the quick answer in seconds, or read the full answer when you want the detail.', 'dns-theme-v4' ), $dns_v4_term->name ) );
 if ( $dns_v4_review && ! dns_v4_faq_review_days() ) {
-	$dns_v4_intro = __( 'These new answers are not public yet. Read them, then approve the ones you like: each goes live on your site when you approve it.', 'dns-theme-v4' );
+	$dns_v4_intro = __( 'These new answers are not public yet. Read each one, then approve it, or disapprove it and tell us what to change. Each goes live on your site once you approve it.', 'dns-theme-v4' );
 }
 ?>
 <div class="dns-v4-faq" data-faq-root>
@@ -176,7 +176,7 @@ if ( $dns_v4_review && ! dns_v4_faq_review_days() ) {
 				<?php endforeach; ?>
 
 				<?php if ( ! $dns_v4_groups && $dns_v4_review ) : ?>
-					<?php get_template_part( 'template-parts/faq/review-sample' ); ?>
+					<p class="rounded-card bg-surface p-10 text-center text-ink/60"><?php esc_html_e( 'Nothing is waiting for review right now. New answers from our team will appear here.', 'dns-theme-v4' ); ?></p>
 				<?php elseif ( ! $dns_v4_groups ) : ?>
 					<p class="rounded-card bg-surface p-10 text-center text-ink/60"><?php esc_html_e( 'No FAQs have been published yet.', 'dns-theme-v4' ); ?></p>
 				<?php endif; ?>
