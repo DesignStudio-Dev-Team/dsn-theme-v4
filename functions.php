@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DNS_V4_VERSION', '4.1.0' );
+define( 'DNS_V4_VERSION', '4.1.1' );
 define( 'DNS_V4_DIR', get_template_directory() );
 define( 'DNS_V4_URI', get_template_directory_uri() );
 
@@ -31,6 +31,7 @@ require DNS_V4_DIR . '/inc/forms.php';
 require DNS_V4_DIR . '/inc/rest.php';
 require DNS_V4_DIR . '/inc/financing.php';
 require DNS_V4_DIR . '/inc/gravity-forms.php';
+require DNS_V4_DIR . '/inc/gravity-forms-captcha.php';
 require DNS_V4_DIR . '/inc/meta-boxes.php';
 require DNS_V4_DIR . '/inc/page-layouts.php';
 require DNS_V4_DIR . '/inc/authors.php';

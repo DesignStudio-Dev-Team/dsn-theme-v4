@@ -8285,3 +8285,11 @@ msgstr ""
 #: inc/about.php
 msgid "jobs@example.com"
 msgstr ""
+
+#: inc/gravity-forms.php
+msgid "Please confirm you’re not a robot."
+msgstr ""
+
+#: inc/gravity-forms.php
+msgid "The spam check didn’t load. Please reload the page and try again, or call us."
+msgstr ""

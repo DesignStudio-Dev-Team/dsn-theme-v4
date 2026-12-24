@@ -8324,3 +8324,11 @@ msgid "See the %d opening"
 msgid_plural "See all %d openings"
 msgstr[0] "Voir l’offre (%d)"
 msgstr[1] "Voir les %d offres"
+
+#: inc/gravity-forms.php
+msgid "Please confirm you’re not a robot."
+msgstr "Veuillez confirmer que vous n’êtes pas un robot."
+
+#: inc/gravity-forms.php
+msgid "The spam check didn’t load. Please reload the page and try again, or call us."
+msgstr "La vérification anti-spam ne s’est pas chargée. Rechargez la page et réessayez, ou appelez-nous."

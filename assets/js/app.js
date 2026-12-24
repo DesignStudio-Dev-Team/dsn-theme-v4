@@ -1228,11 +1228,138 @@
 				box.hidden = ! msg;
 			}
 		};
+		// ----- CAPTCHA: Google reCAPTCHA and Cloudflare Turnstile (inc/gravity-forms-captcha.php) -----
+		// The widgets are drawn here; their token goes with the answers and Gravity Forms checks it
+		// on the server. Google's / Cloudflare's script loads with defer, so wait for it.
+		const captchaApi = ( kind ) =>
+			new Promise( ( resolve, reject ) => {
+				let tries = 0;
+				const tick = () => {
+					let api = null;
+					if ( kind === 'turnstile' ) {
+						api = window.turnstile && window.turnstile.render ? window.turnstile : null;
+					} else {
+						const g = window.grecaptcha;
+						const base = /^enterprise/.test( kind ) ? g && g.enterprise : g;
+						api = base && base.ready ? base : null;
+					}
+					if ( api ) {
+						if ( kind === 'turnstile' ) {
+							resolve( api );
+						} else {
+							api.ready( () => resolve( api ) );
+						}
+						return;
+					}
+					if ( ++tries > 200 ) {
+						reject( new Error( t.captchaLoad ) );
+						return;
+					}
+					setTimeout( tick, 100 );
+				};
+				tick();
+			} );
+		const captchas = $$( '[data-gfn-captcha]', form ).map( ( box ) => {
+			const w = { box, kind: box.dataset.gfnCaptcha, field: box.closest( '.gfn-field' ), api: null, id: null, wait: null };
+			const opts = { sitekey: box.dataset.sitekey };
+			[ 'theme', 'size', 'badge' ].forEach( ( k ) => {
+				if ( box.dataset[ k ] ) {
+					opts[ k ] = box.dataset[ k ];
+				}
+			} );
+			if ( w.kind === 'v2-invisible' ) {
+				opts.size = 'invisible';
+			}
+			if ( w.kind === 'enterprise-checkbox' ) {
+				opts.action = 'submit';
+			}
+			opts.callback = ( token ) => {
+				setError( w.field, '' );
+				if ( w.wait ) {
+					w.wait( token );
+					w.wait = null;
+				}
+			};
+			w.ready = captchaApi( w.kind ).then( ( api ) => {
+				w.api = api;
+				w.id = api.render( box, opts );
+				return w;
+			} );
+			w.ready.catch( () => {} );
+			return w;
+		} );
+		const captchaOf = ( el ) => captchas.find( ( w ) => w.field === el );
+		// A checkbox has to be ticked before going on; the invisible kinds and Turnstile work on their own.
+		const captchaMissing = ( w ) => {
+			if ( w.kind !== 'v2' && w.kind !== 'enterprise-checkbox' ) {
+				return '';
+			}
+			return w.api && w.api.getResponse( w.id ) ? '' : t.captcha;
+		};
+		const captchaToken = async ( w ) => {
+			await w.ready;
+			let token = w.api.getResponse( w.id ) || '';
+			if ( ! token && ( w.kind === 'v2-invisible' || w.kind === 'turnstile' ) ) {
+				token = await new Promise( ( resolve ) => {
+					w.wait = resolve;
+					// Turnstile usually answers in a second or two; the invisible reCAPTCHA may ask a puzzle.
+					setTimeout( () => resolve( '' ), w.kind === 'turnstile' ? 15000 : 120000 );
+					if ( w.kind === 'v2-invisible' ) {
+						w.api.execute( w.id );
+					}
+				} );
+			}
+			return token;
+		};
+		// The tokens to send: the form-wide reCAPTCHA v3 one, and one per CAPTCHA field the visitor can see.
+		const captchaFields = async () => {
+			const out = {};
+			if ( cfg.captcha ) {
+				const api = await captchaApi( cfg.captcha.kind );
+				out.dns_v4_captcha_v3 = await api.execute( cfg.captcha.key, { action: 'submit' } );
+			}
+			for ( const w of captchas ) {
+				if ( w.field.hidden || pageSkipped( w.field ) ) {
+					continue;
+				}
+				const token = await captchaToken( w );
+				if ( ! token ) {
+					const msg = captchaMissing( w ) || t.captchaLoad;
+					const p = pages.indexOf( w.field.closest( '[data-gfn-page]' ) );
+					if ( p > -1 && p !== current ) {
+						showPage( p );
+					}
+					setError( w.field, msg );
+					throw new Error( msg );
+				}
+				out[ w.kind === 'turnstile' ? 'dns_v4_captcha_turnstile' : 'dns_v4_captcha_recaptcha' ] = token;
+			}
+			return out;
+		};
+		// A token works once: after a refused try, the widgets start again.
+		const captchaReset = () =>
+			captchas.forEach( ( w ) => {
+				if ( w.api ) {
+					try {
+						w.api.reset( w.id );
+					} catch ( e ) {}
+				}
+			} );
+
 		const validatePage = ( page ) => {
 			let firstBad = null;
 			$$( '.gfn-field', page ).forEach( ( el ) => {
 				if ( el.hidden ) {
 					setError( el, '' );
+					return;
+				}
+				const cw = captchaOf( el );
+				if ( cw ) {
+					const cmsg = captchaMissing( cw );
+					setError( el, cmsg );
+					if ( cmsg && ! firstBad ) {
+						firstBad = el;
+					}
 					return;
 				}
 				// Address line 2 is never required; a required list needs one filled box, not all of them.
@@ -1461,8 +1588,10 @@
 				values[ `input_${ fid }_3` ] = cut < 0 ? name : name.slice( 0, cut );
 				values[ `input_${ fid }_6` ] = cut < 0 ? '' : name.slice( cut + 1 );
 			} );
+			let sent = false;
 			try {
 				const hp = ( $( '[name="dns_v4_hp"]', form ) || {} ).value || '';
+				const captcha = await captchaFields();
 				const chosen = $$( 'input[type=file]', form ).filter( ( i ) => i.files && i.files.length );
 				let init;
 				if ( chosen.length ) {
@@ -1476,10 +1605,11 @@
 					} );
 					fd.append( 'page', window.location.href );
 					fd.append( 'dns_v4_hp', hp );
+					Object.keys( captcha ).forEach( ( k ) => fd.append( k, captcha[ k ] ) );
 					chosen.forEach( ( i ) => Array.from( i.files ).forEach( ( f ) => fd.append( i.name, f ) ) );
 					init = { method: 'POST', body: fd };
 				} else {
-					init = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( { values, page: window.location.href, dns_v4_hp: hp } ) };
+					init = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify( Object.assign( { values, page: window.location.href, dns_v4_hp: hp }, captcha ) ) };
 				}
 				const res = await fetch( `${ L.rest }gf/${ cfg.formId }`, init );
 				const json = await res.json().catch( () => ( {} ) );
@@ -1499,10 +1629,12 @@
 					if ( firstPage !== null && firstPage !== current ) {
 						showPage( firstPage );
 					}
-					alertBox.textContent = t.error;
+					// A message for the whole form (e.g. the reCAPTCHA check failed) says more than the general one.
+					alertBox.textContent = json.message || t.error;
 					alertBox.hidden = false;
 					return;
 				}
+				sent = true;
 				store.set( 'dns_v4_lead', Date.now() );
 				track( 'generate_lead', { source: `gravity-form-${ cfg.formId }` } );
 				const c = json.confirmation || {};
@@ -1523,6 +1655,9 @@
 			} finally {
 				btn.disabled = false;
 				label.textContent = orig;
+				if ( ! sent ) {
+					captchaReset();
+				}
 			}
 		} );
 
