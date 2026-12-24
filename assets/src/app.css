@@ -765,6 +765,10 @@
 	.gfn-field--html hr { @apply my-1 border-0 border-t border-ink/10; }
 	.gfn-field--section { @apply mt-2 border-t border-ink/10 pt-5; }
 	.gfn-section__title { @apply font-display text-xl text-ink; }
+	/* CAPTCHA (inc/gravity-forms-captcha.php): Google's checkbox is 304px wide, so it may not push a narrow form wider. */
+	.gfn-captcha { @apply max-w-full overflow-x-auto; }
+	/* The invisible reCAPTCHA takes no room (its badge is pinned to the corner by Google); its error line still shows. */
+	.gfn-field--captcha-invisible:not(.is-invalid) { position: absolute; width: 1px; height: 1px; }
 	/* Choices: every option is the same size, in even columns that fill the row; the dot sits level with the text.
 	   Give the field the CSS class gfn-choices-inline for compact, side-by-side boxes. */
 	.gfn-choices { @apply grid items-stretch gap-2; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); }

@@ -9,8 +9,10 @@
  * the entry, sends notifications, runs add-on feeds and resolves
  * confirmations exactly as configured in the form editor.
  *
- * Forms using a feature the renderer doesn't draw itself (CAPTCHA, credit card,
- * pricing and calculations, repeaters, add-on fields, save & continue…) fall back
+ * Google reCAPTCHA (v2, v3, Enterprise) and Cloudflare Turnstile are drawn too, see
+ * inc/gravity-forms-captcha.php. Forms using a feature the renderer doesn't draw itself
+ * (other CAPTCHA kinds, credit card, pricing and calculations, repeaters, add-on fields,
+ * save & continue…) fall back
  * to Gravity Forms' own output automatically, so nothing breaks. That output is
  * dressed in the theme's look by the "Gravity Forms' own form" block of app.css,
  * and those pages load jQuery as before.
@@ -79,6 +81,13 @@ function dns_v4_gf_unsupported_reason( $form ) {
 		return 'save-and-continue';
 	}
 	foreach ( $form['fields'] as $field ) {
+		// Google reCAPTCHA and Cloudflare Turnstile are drawn here when their keys are set (inc/gravity-forms-captcha.php).
+		if ( in_array( $field->type, array( 'captcha', 'recaptcha_checkbox', 'turnstile' ), true ) ) {
+			if ( ! function_exists( 'dns_v4_gf_captcha_kind' ) || '' === dns_v4_gf_captcha_kind( $field ) ) {
+				return 'field ' . $field->id . ' captcha';
+			}
+			continue;
+		}
 		if ( ! in_array( $field->type, dns_v4_gf_supported_types(), true ) ) {
 			return 'field type ' . $field->type;
 		}
@@ -217,8 +226,15 @@ function dns_v4_gf_render( $atts ) {
 			/* translators: %d: number of files */
 			'fileMany' => __( 'You can upload up to %d files.', 'dns-theme-v4' ),
 			'removeFile' => __( 'Remove', 'dns-theme-v4' ),
+			'captcha'     => __( 'Please confirm you’re not a robot.', 'dns-theme-v4' ),
+			'captchaLoad' => __( 'The spam check didn’t load. Please reload the page and try again, or call us.', 'dns-theme-v4' ),
 		),
 	);
+	// reCAPTCHA v3 / Enterprise score keys: a token is fetched when the form is sent (inc/gravity-forms-captcha.php).
+	$captcha = function_exists( 'dns_v4_gf_captcha_form_config' ) ? dns_v4_gf_captcha_form_config( $form ) : null;
+	if ( $captcha ) {
+		$config['captcha'] = $captcha;
+	}
 	$button  = ! empty( $form['button']['text'] ) ? $form['button']['text'] : __( 'Submit', 'dns-theme-v4' );
 	$label_pos = ! empty( $form['labelPlacement'] ) ? $form['labelPlacement'] : 'top_label';
 	$desc_pos  = ! empty( $form['descriptionPlacement'] ) ? $form['descriptionPlacement'] : 'below';
@@ -314,6 +330,9 @@ function dns_v4_gf_field_html( $field, $form, $field_values, $section, $desc_pos
 	$style = $span && $span < 12 ? ' style="--span:' . $span . '"' : '';
 	$class = 'gfn-field gfn-field--' . $type . ( $span && $span < 12 ? ' gfn-field--part' : '' ) . ( $field->isRequired ? ' is-required' : '' ) . ( $field->cssClass ? ' ' . esc_attr( $field->cssClass ) : '' );
 
+	if ( in_array( $type, array( 'captcha', 'recaptcha_checkbox', 'turnstile' ), true ) ) {
+		return dns_v4_gf_captcha_field_html( $field, $class, $attrs, $style );
+	}
 	if ( 'html' === $type ) {
 		return '<div class="' . $class . '"' . $attrs . $style . '>' . wp_kses_post( GFCommon::replace_variables_prepopulate( $field->content ) ) . '</div>';
 	}
@@ -865,7 +884,10 @@ add_action(
 function dns_v4_gf_rest_submit( WP_REST_Request $req ) {
 	$form_id = absint( $req['id'] );
 	$form    = GFAPI::get_form( $form_id );
-	if ( ! $form || empty( $form['is_active'] ) || dns_v4_gf_unsupported_reason( $form ) ) {
+	// Judge the form as the visitor saw it: add-ons change it before it is drawn (e.g. a reCAPTCHA
+	// v2 field without keys is taken out), and the check must match the one in dns_v4_gf_render().
+	$shown = $form ? gf_apply_filters( array( 'gform_pre_render', $form_id ), $form, false, array() ) : $form;
+	if ( ! $form || empty( $form['is_active'] ) || ! empty( $form['is_trash'] ) || dns_v4_gf_unsupported_reason( $shown ) ) {
 		return new WP_Error( 'dns_v4_gf_form', __( 'This form is not available.', 'dns-theme-v4' ), array( 'status' => 404 ) );
 	}
 
@@ -897,6 +919,10 @@ function dns_v4_gf_rest_submit( WP_REST_Request $req ) {
 	}
 	// The posted values travel in $values only (merged again by Gravity Forms); files keep their $_FILES entry.
 	$_POST = array();
+	// CAPTCHA tokens go where Gravity Forms and its add-ons read them.
+	if ( function_exists( 'dns_v4_gf_captcha_to_post' ) ) {
+		dns_v4_gf_captcha_to_post( $form, $body );
+	}
 	$upload_error = dns_v4_gf_prepare_uploads( $form );
 	if ( is_wp_error( $upload_error ) ) {
 		return rest_ensure_response( array( 'is_valid' => false, 'messages' => array( (string) $upload_error->get_error_data() => $upload_error->get_error_message() ) ) );
@@ -934,7 +960,9 @@ function dns_v4_gf_rest_submit( WP_REST_Request $req ) {
 		foreach ( (array) $result['validation_messages'] as $fid => $msg ) {
 			$messages[ (string) $fid ] = wp_strip_all_tags( $msg );
 		}
-		return rest_ensure_response( array( 'is_valid' => false, 'messages' => $messages ) );
+		// A message for the whole form (e.g. "The reCAPTCHA response was missing or invalid.").
+		$form_error = isset( GFFormDisplay::$submission[ $form_id ]['form_level_error'] ) ? wp_strip_all_tags( (string) GFFormDisplay::$submission[ $form_id ]['form_level_error'] ) : '';
+		return rest_ensure_response( array( 'is_valid' => false, 'messages' => $messages, 'message' => $form_error ) );
 	}
 
 	if ( ! empty( $result['entry_id'] ) && $page ) {
@@ -1031,10 +1059,31 @@ function dns_v4_gf_prepare_uploads( $form ) {
  * ------------------------------------------------------------------------ */
 
 /**
- * Remove Gravity Forms front-end scripts/styles.
+ * Remove Gravity Forms front-end scripts/styles. This runs twice: in the head (before
+ * the page's forms are drawn) and in the footer. When a form on the page fell back to
+ * Gravity Forms' own output after the first run, what the first run removed is put back:
+ * add-ons enqueue some scripts once per page rather than per form (the reCAPTCHA add-on's
+ * Google script and token code), and the fallback form needs them.
  */
 function dns_v4_gf_dequeue_assets() {
-	if ( is_admin() || ! dns_v4_opt( 'gf_native' ) || dns_v4_gf_fallback_used() ) {
+	static $removed = array(
+		'script' => array(),
+		'style'  => array(),
+	);
+	if ( is_admin() || ! dns_v4_opt( 'gf_native' ) ) {
+		return;
+	}
+	if ( dns_v4_gf_fallback_used() ) {
+		foreach ( $removed['script'] as $handle ) {
+			wp_enqueue_script( $handle );
+		}
+		foreach ( $removed['style'] as $handle ) {
+			wp_enqueue_style( $handle );
+		}
+		$removed = array(
+			'script' => array(),
+			'style'  => array(),
+		);
 		return;
 	}
 	foreach ( array( wp_scripts(), wp_styles() ) as $deps ) {
@@ -1042,8 +1091,10 @@ function dns_v4_gf_dequeue_assets() {
 			if ( 0 === strpos( $handle, 'gform_' ) || 0 === strpos( $handle, 'gforms_' ) || 0 === strpos( $handle, 'gravity_forms' ) || 0 === strpos( $handle, 'gravityforms' ) ) {
 				if ( $deps instanceof WP_Scripts ) {
 					wp_dequeue_script( $handle );
+					$removed['script'][] = $handle;
 				} else {
 					wp_dequeue_style( $handle );
+					$removed['style'][] = $handle;
 				}
 			}
 		}
